@@ -1,0 +1,18 @@
+# Changelog
+
+## Unreleased
+
+- Rewrite the project overview, contribution guide, security notes, and publishing instructions for the GitHub repository.
+- Add a dashboard preview and a concise validation table to the README. Scientific source and recorded test results are unchanged.
+
+## 0.2.0 — 2026-10-09
+
+- Include all six BootLoops repositories at pinned published commits, including all 50 toolkit packages from BootLoops 1.0.1.
+- Preserve every published source file and original license notice; record per-file SHA-256 integrity hashes.
+- Add exact-version, artifact-hash-checked Python setup and optional simulation dependencies.
+- Add a unified tool launcher and disposable-copy battery runner with complete logs and explicit blocked, failed, timeout, and skip-notice states.
+- Include the original AxiomLab 0.1.0 application separately; it remains a four-tool dashboard.
+- Add release checks, contribution/security documents, publishing instructions, and GitHub Actions definitions.
+- Record actual delivery validation and its limitations; no claim of full engine parity or universal scientific correctness.
+
+The preserved upstream changelog is `vendor/bootloops/CHANGELOG.md`.

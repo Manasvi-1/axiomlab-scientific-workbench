@@ -1,0 +1,552 @@
+{
+ "producer": {
+  "script": "scripts/ship_r2_receipts.py",
+  "script_sha256": "737339ff19797e3db831b053372cff2c50334f4ba7a70739fcafb6cbc5105d05",
+  "package_git_head": "0bdba21f4b34ea73486a7c6def8e45c908a9ef44",
+  "package_git_tree": "545a9670b94c44e89932a2336c961b3be178df13",
+  "package_git_dirty": false,
+  "generated_utc": "2026-09-14T17:11:32Z"
+ },
+ "rewrite_rule": "absolute paths under the producing package root rewritten to bundle-relative 'pins/...' or 'phyloexact/...' paths; the producer's repository toplevel and launch line reduced to record-relative content (every absolute token, the key=value form included); a producer host name removed; every other byte of the receipt unchanged; no rooted path string and no rooted path fragment in the receipt text survives -- asserted on every receipt shipped in the run, and on every row carried forward by re-scanning its shipped bytes (carried_forward.text_scan)",
+ "receipts": [
+  {
+   "name": "R2_MEASURE_1min_x8.json",
+   "sha256_shipped": "161550871910ad50aa949a838508c3e6eb588f36698dbee41b57d06fe02c6d98",
+   "sha256_received": "601ed00026c48688390a28a5f13bb6d1bfb4df4f5a15e5cba14ff05accfef3d9",
+   "producer": {
+    "script": "scripts/r2_measure.py",
+    "script_sha256": "5816d948ab34579850e7c3c7749479e6a3c6da1dfeb38e92e84b85bdeb5bdb5f",
+    "package_git_head": "3cc7c2608d9faaefed4a9ae4ae7f7a87875d535c",
+    "package_git_tree": "245412f7924b9ad919038478560865cbafae6bd1",
+    "package_git_branch": "fix/next-cut-2026-09-07",
+    "package_git_toplevel": "<repository toplevel on the producing host>",
+    "package_relpath_in_repo": "tools/jackandjill",
+    "package_git_dirty": false,
+    "package_git_status": [],
+    "engine_pins": {
+     "r2_enclosure_v3": {
+      "relpath": "pins/phylo_r2_enclosure/enclosure_v3.py",
+      "sha256": "843bbb5a0eb086940759c51e0f6c1bacfa4206ebf2028212d05ca9bd2e5108dc"
+     },
+     "r2_enclosure_v2": {
+      "relpath": "pins/phylo_r2_enclosure/enclosure_v2.py",
+      "sha256": "a396b8ff6e426b58bd5c2f85a618a27a6fc87e14440911bd84c6fa970f2ba7d4"
+     },
+     "r2_enclosure": {
+      "relpath": "pins/phylo_r2_enclosure/enclosure.py",
+      "sha256": "3bd1c4581b7af9b9682254801f7daea967eebe73515463e1621882c3c2ea848b"
+     },
+     "r2_rigor_v3": {
+      "relpath": "pins/phylo_r2_enclosure/RIGOR_V3.md",
+      "sha256": "b8f9641ee249b5ce7c2c7557a073f70cb45069f1563008d5a7f6c130b9c5edac"
+     }
+    },
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "cores_logical": 96,
+    "launch": "r2_measure.py --minutes 1 --procs 8 --out R2_MEASURE_1min_x8.json",
+    "started_utc": "2026-09-07T16:42:27Z",
+    "dataset": {
+     "counts": {
+      "AAAA": 3,
+      "AGCT": 1,
+      "AACC": 2,
+      "ACAC": 1,
+      "GGTT": 1,
+      "CCCC": 2,
+      "TTTT": 1,
+      "AATT": 1
+     },
+     "n_sites": 12,
+     "sha256": "8c5c759834399136ca247da97a10c752ab00817fb54eac4eced1480d941b3b48",
+     "taxa": [
+      "t1",
+      "t2",
+      "t3",
+      "t4"
+     ]
+    },
+    "budget": {
+     "minutes": 1.0,
+     "procs": 8
+    },
+    "finished_utc": "2026-09-07T16:46:39Z",
+    "script_rebind": {
+     "from": "4e367331a702ef1e84a59603bf551c344ab0e9be0371b037ab629117acc5dae8",
+     "to": "5816d948ab34579850e7c3c7749479e6a3c6da1dfeb38e92e84b85bdeb5bdb5f",
+     "unchanged_outside": [
+      "_git",
+      "git_info"
+     ],
+     "why": "the measurement script's git-identity helpers (_git, git_info) were re-routed through scripts/_producer's isolated plumbing reader after this receipt was measured; the measurement code -- every function that produced a value in this receipt -- is byte-for-byte the code at the producing head (gate V36 holds the two sources equal outside the named functions)"
+    }
+   },
+   "paths_rewritten": [
+    "pins/phylo_r2_enclosure/RIGOR_V3.md",
+    "pins/phylo_r2_enclosure/enclosure_v3.py",
+    "producer.launch (absolute tokens -> basenames)",
+    "producer.package_git_toplevel"
+   ],
+   "script_rebind": {
+    "sha256_shipped_before": "92f2fead7111b65f555844df2bd83aaac735ad3ab47246674e7fd2882029d955",
+    "why": "the measurement script's git-identity helpers (_git, git_info) were re-routed through scripts/_producer's isolated plumbing reader after this receipt was measured; the measurement code -- every function that produced a value in this receipt -- is byte-for-byte the code at the producing head (gate V36 holds the two sources equal outside the named functions)"
+   }
+  },
+  {
+   "name": "R2_MEASURE_5min_x32.json",
+   "sha256_shipped": "033fa832355483c66781ecf82c1ecbca1cbf566eaff7526eb057298761658b77",
+   "sha256_received": "95f20d7d3d2fa5a1f3993e4474fd48f7360f74d3190f4d171f4e44f9b2fad70d",
+   "producer": {
+    "script": "scripts/r2_measure.py",
+    "script_sha256": "5816d948ab34579850e7c3c7749479e6a3c6da1dfeb38e92e84b85bdeb5bdb5f",
+    "package_git_head": "3cc7c2608d9faaefed4a9ae4ae7f7a87875d535c",
+    "package_git_tree": "245412f7924b9ad919038478560865cbafae6bd1",
+    "package_git_branch": "fix/next-cut-2026-09-07",
+    "package_git_toplevel": "<repository toplevel on the producing host>",
+    "package_relpath_in_repo": "tools/jackandjill",
+    "package_git_dirty": false,
+    "package_git_status": [],
+    "engine_pins": {
+     "r2_enclosure_v3": {
+      "relpath": "pins/phylo_r2_enclosure/enclosure_v3.py",
+      "sha256": "843bbb5a0eb086940759c51e0f6c1bacfa4206ebf2028212d05ca9bd2e5108dc"
+     },
+     "r2_enclosure_v2": {
+      "relpath": "pins/phylo_r2_enclosure/enclosure_v2.py",
+      "sha256": "a396b8ff6e426b58bd5c2f85a618a27a6fc87e14440911bd84c6fa970f2ba7d4"
+     },
+     "r2_enclosure": {
+      "relpath": "pins/phylo_r2_enclosure/enclosure.py",
+      "sha256": "3bd1c4581b7af9b9682254801f7daea967eebe73515463e1621882c3c2ea848b"
+     },
+     "r2_rigor_v3": {
+      "relpath": "pins/phylo_r2_enclosure/RIGOR_V3.md",
+      "sha256": "b8f9641ee249b5ce7c2c7557a073f70cb45069f1563008d5a7f6c130b9c5edac"
+     }
+    },
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "cores_logical": 96,
+    "launch": "r2_measure.py --minutes 5 --procs 32 --out R2_MEASURE_5min_x32.json",
+    "started_utc": "2026-09-07T16:21:44Z",
+    "dataset": {
+     "counts": {
+      "AAAA": 3,
+      "AGCT": 1,
+      "AACC": 2,
+      "ACAC": 1,
+      "GGTT": 1,
+      "CCCC": 2,
+      "TTTT": 1,
+      "AATT": 1
+     },
+     "n_sites": 12,
+     "sha256": "8c5c759834399136ca247da97a10c752ab00817fb54eac4eced1480d941b3b48",
+     "taxa": [
+      "t1",
+      "t2",
+      "t3",
+      "t4"
+     ]
+    },
+    "budget": {
+     "minutes": 5.0,
+     "procs": 32
+    },
+    "finished_utc": "2026-09-07T16:42:27Z",
+    "script_rebind": {
+     "from": "4e367331a702ef1e84a59603bf551c344ab0e9be0371b037ab629117acc5dae8",
+     "to": "5816d948ab34579850e7c3c7749479e6a3c6da1dfeb38e92e84b85bdeb5bdb5f",
+     "unchanged_outside": [
+      "_git",
+      "git_info"
+     ],
+     "why": "the measurement script's git-identity helpers (_git, git_info) were re-routed through scripts/_producer's isolated plumbing reader after this receipt was measured; the measurement code -- every function that produced a value in this receipt -- is byte-for-byte the code at the producing head (gate V36 holds the two sources equal outside the named functions)"
+    }
+   },
+   "paths_rewritten": [
+    "pins/phylo_r2_enclosure/RIGOR_V3.md",
+    "pins/phylo_r2_enclosure/enclosure_v3.py",
+    "producer.launch (absolute tokens -> basenames)",
+    "producer.package_git_toplevel"
+   ],
+   "script_rebind": {
+    "sha256_shipped_before": "35164c1375d45223f4e1833126531d74154ffd6e633217ac0db3a5eaa76122af",
+    "why": "the measurement script's git-identity helpers (_git, git_info) were re-routed through scripts/_producer's isolated plumbing reader after this receipt was measured; the measurement code -- every function that produced a value in this receipt -- is byte-for-byte the code at the producing head (gate V36 holds the two sources equal outside the named functions)"
+   }
+  },
+  {
+   "name": "R2_MEASURE_long_assembly_12site.json",
+   "sha256_shipped": "25c810eba40c7dd800dcc054c3187b3654a776f31442c0a9fa3b502063440b47",
+   "sha256_received": "da6ba1306f663c612bac455d27f76080a64903de51ed85964af1fbe33b0b927c",
+   "producer": {
+    "script": "scripts/ship_long_run_assembly.py",
+    "script_sha256": "de8e81121aa16a95ae590ade1ba6ff6993f2063f6158340c123236dd7614ef56",
+    "package_git_head": "2fdffc4a6ce5f5d85fdf62c88090f9aeb4424115",
+    "package_git_tree": "08ec1734836648e7f42d1f24b0661c3a38dc553b",
+    "head_rebind": {
+     "from": "59cc697b364dab6af78b66882f184ab40fdb77e2",
+     "to": "2fdffc4a6ce5f5d85fdf62c88090f9aeb4424115",
+     "tree": "08ec1734836648e7f42d1f24b0661c3a38dc553b",
+     "why": "the producing history was rewritten after the record shipped (commit messages only: the tree of every commit is unchanged); the head re-bound to the commit of the same tree in the delivered history"
+    },
+    "package_git_branch": "cure10/ship",
+    "package_git_toplevel": "<repository toplevel on the producing host>",
+    "package_relpath_in_repo": "tools/jackandjill",
+    "package_git_dirty": false,
+    "package_git_status": [],
+    "engine_pins": {
+     "r2_enclosure_v3": {
+      "relpath": "pins/phylo_r2_enclosure/enclosure_v3.py",
+      "sha256": "843bbb5a0eb086940759c51e0f6c1bacfa4206ebf2028212d05ca9bd2e5108dc"
+     },
+     "r2_enclosure_v2": {
+      "relpath": "pins/phylo_r2_enclosure/enclosure_v2.py",
+      "sha256": "a396b8ff6e426b58bd5c2f85a618a27a6fc87e14440911bd84c6fa970f2ba7d4"
+     },
+     "r2_enclosure": {
+      "relpath": "pins/phylo_r2_enclosure/enclosure.py",
+      "sha256": "3bd1c4581b7af9b9682254801f7daea967eebe73515463e1621882c3c2ea848b"
+     },
+     "r2_rigor_v3": {
+      "relpath": "pins/phylo_r2_enclosure/RIGOR_V3.md",
+      "sha256": "b8f9641ee249b5ce7c2c7557a073f70cb45069f1563008d5a7f6c130b9c5edac"
+     }
+    },
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "launch": "ship_long_run_assembly.py --assembly ASSEMBLY_GTR_12site_gtrg12_long.json --run-log run_gtrg12.log --out R2_MEASURE_long_assembly_12site.json",
+    "started_utc": "2026-09-08T10:58:46Z",
+    "dataset": {
+     "fixture": "12site",
+     "counts": {
+      "AAAA": 3,
+      "AGCT": 1,
+      "AACC": 2,
+      "ACAC": 1,
+      "GGTT": 1,
+      "CCCC": 2,
+      "TTTT": 1,
+      "AATT": 1
+     },
+     "n_sites": 12,
+     "sha256": "8c5c759834399136ca247da97a10c752ab00817fb54eac4eced1480d941b3b48",
+     "taxa": [
+      "t1",
+      "t2",
+      "t3",
+      "t4"
+     ]
+    },
+    "assembly": {
+     "record": "ASSEMBLY_GTR_12site_gtrg12_long.json",
+     "record_sha256": "2cdd8858983b20657f8fd72542b35f2c98692c2f868e099093324547c2ff22c8",
+     "assembler_script": "assemble_gtr.py",
+     "assembler_script_sha256": "c35a97bee674d182f0805e72f84979b79107885850fe612c6d5664c56259d351",
+     "path": "enclosure_v3.assemble_only3(tag, 'gtr') on the checkpoint (replay_v3 + partition_gate + v2._assemble; no compute re-done)",
+     "tag": "gtrg12_long",
+     "engine_case": "px_8c5c75983439_a01b3dfd",
+     "engine_case_note": "the assembler's process-id suffix ('_<pid>') removed from the recorded case name",
+     "pinned_point": {
+      "pi": [
+       "(3, 10)",
+       "(1, 4)",
+       "(1, 5)",
+       "(1, 4)"
+      ],
+      "s": [
+       "(2, 1)",
+       "(8, 1)",
+       "(1, 1)",
+       "(3, 1)",
+       "(10, 1)",
+       "(1, 1)"
+      ],
+      "alpha": "(1, 2)",
+      "ncat": 4
+     },
+     "engine_model_path": "gtr",
+     "source_checkpoint": "v3_cells_gtrg12_long.jsonl.CHECKPOINT_2026-09-07T20:55:30Z",
+     "source_sha256": "15ddfeb54d7739f6c34e31f714facc115c036f717060b45773e89e30ebdad08b",
+     "source_lines": 41011688,
+     "source_bytes": 8177107288,
+     "orphans_dropped": 0,
+     "gate_line": "[gate] partition identity: {'passed': True, 'leaves': 14641639, 'deficit': '0', 'deficit_float': 0.0} (orphans dropped: 0)",
+     "replay_wall_s": 305.7,
+     "engine_wall_s": 299.6,
+     "memory_peak_kb": 36178020,
+     "memory_peak_note": "ru_maxrss of the assembler process (kB), as the assembly record reports it",
+     "assembled_started_utc": "2026-09-07T22:05:07Z",
+     "assembled_finished_utc": "2026-09-07T22:10:21Z",
+     "assembly_wall_s": 313.6,
+     "run": {
+      "script": null,
+      "script_source": "not recorded: the run log names no launch script (its JOINED line carries the process id, start stamp, cgroup, process count and tag; its CELLS_LOG line the cells log, the engine entry and the engine pins) and the assembly record's script field is the ASSEMBLER's (producer.assembly.assembler_script), not the run's -- null, nothing typed in its place",
+      "entry": "stage2_v3(..., tag='gtrg12_long')",
+      "entry_source": "the run log's CELLS_LOG line, RESUME <entry>: the engine entry the run resumed under, as the run printed it (the tag it carries is the assembly record's, bound; the arguments the run elided are on no record)",
+      "minutes": null,
+      "minutes_on_record": false,
+      "prec": 128,
+      "prec_source": "the run entry's own default: lanes.r2v3.stage2_v3(prec=<n>) read from the shipped lane's signature (inspect.signature); the run was launched at the entry's default precision",
+      "procs": 10,
+      "procs_source": "the run log's JOINED line (producer.assembly.run_log.procs)",
+      "wall_s": 18191,
+      "wall_s_source": "the run log's last [round] line (producer.assembly.run_log.last_round: the wall at that round's leaves, below the assembled leaf count)",
+      "note": "a long checkpointed run: the engine's cells log is the checkpoint (resume by tag); every value here is read off a record and its source named -- the assembly record's run block where it carries one, else the run log (procs, wall_s, entry) or the run entry's own default (prec, prec_source); a value on no record is null by name (script) -- nothing here is typed; the certificate's budget_minutes is the recorded clock when on record and otherwise null (budget_minutes_source), and its wall_seconds the run's wall from the run log's last [round] line, bound to that round (wall_seconds_round, wall_seconds_source)"
+     },
+     "run_log": {
+      "log": "run_gtrg12.log",
+      "log_sha256": "c059abfe2aa9f31b952ea88e21a8751c327313c705f18a12f905a3956ddf996b",
+      "lines": 580,
+      "procs": 10,
+      "tag": "gtrg12_long",
+      "entry": "stage2_v3(..., tag='gtrg12_long')",
+      "entry_tag": "gtrg12_long",
+      "engine_pins_prefix": {
+       "r2_enclosure_v3": "843bbb5a0eb08694",
+       "r2_enclosure_v2": "a396b8ff6e426b58",
+       "r2_enclosure": "3bd1c4581b7af9b9"
+      },
+      "engine_pins_prefix_note": "the pin prefixes the run printed on its CELLS_LOG line, each bound here to the package's pin table (a mismatch refuses the receipt)",
+      "last_round": {
+       "round": 6433,
+       "leaves": 14631147,
+       "wall_s": 18191
+      },
+      "note": "facts read off the run's own log (the JOINED line's procs and tag; the CELLS_LOG line's RESUME entry and printed pins; the last [round] line's round, leaves and wall); the log is named by its basename and sha256; the host name the log prints is never read"
+     }
+    },
+    "certificate_builder": "px.evidence(ds, '12|34', model='GTR+G', register='R2') with lanes.r2v3.stage2_v3 replaced for that one call by a function returning the assembled engine result (mid, rad exact; leaves; prec; partition_gate; box_path 'v3'; engine_model_path 'gtr') after checking the front door asked for the recorded point on the recorded fixture; the wrapper (evidence -> _run_r2_gtr -> certs.r2_block / certs.base_certificate) is the live route's; then wall_seconds := the run's wall from the run log's last [round] line, bound to that round (wall_seconds_round; wall_seconds_source names it), budget_minutes := the recorded clock or null with budget_minutes_source, and capability_snapshot := an 'omitted' marker (the ship process's snapshot is not the producer's); the replay wall and the run's facts are above",
+    "front_door_asked": {
+     "point": {
+      "pi": [
+       "(3, 10)",
+       "(1, 4)",
+       "(1, 5)",
+       "(1, 4)"
+      ],
+      "s": [
+       "(2, 1)",
+       "(8, 1)",
+       "(1, 1)",
+       "(3, 1)",
+       "(10, 1)",
+       "(1, 1)"
+      ],
+      "alpha": "(1, 2)",
+      "ncat": 4
+     },
+     "prec": 128,
+     "minutes": 0.0,
+     "topology": "12|34"
+    },
+    "finished_utc": "2026-09-08T10:58:46Z"
+   },
+   "paths_rewritten": [
+    "pins/phylo_r2_enclosure/RIGOR_V3.md",
+    "pins/phylo_r2_enclosure/enclosure_v3.py",
+    "producer.launch (absolute tokens -> basenames, the key=value form included)",
+    "producer.package_git_toplevel"
+   ]
+  },
+  {
+   "name": "R2_MEASURE_long_assembly_trnaq.json",
+   "sha256_shipped": "19148ea5240c0a50145cfd4bfa0c2705031bc71a58bbd6c04968f4ea6daaa835",
+   "sha256_received": "35632faaa3697f7e8b94849d1c993b004b5c5b5c39065f1a76feca9950d487e3",
+   "producer": {
+    "script": "scripts/ship_long_run_assembly.py",
+    "script_sha256": "de8e81121aa16a95ae590ade1ba6ff6993f2063f6158340c123236dd7614ef56",
+    "package_git_head": "2fdffc4a6ce5f5d85fdf62c88090f9aeb4424115",
+    "package_git_tree": "08ec1734836648e7f42d1f24b0661c3a38dc553b",
+    "head_rebind": {
+     "from": "59cc697b364dab6af78b66882f184ab40fdb77e2",
+     "to": "2fdffc4a6ce5f5d85fdf62c88090f9aeb4424115",
+     "tree": "08ec1734836648e7f42d1f24b0661c3a38dc553b",
+     "why": "the producing history was rewritten after the record shipped (commit messages only: the tree of every commit is unchanged); the head re-bound to the commit of the same tree in the delivered history"
+    },
+    "package_git_branch": "cure10/ship",
+    "package_git_toplevel": "<repository toplevel on the producing host>",
+    "package_relpath_in_repo": "tools/jackandjill",
+    "package_git_dirty": false,
+    "package_git_status": [],
+    "engine_pins": {
+     "r2_enclosure_v3": {
+      "relpath": "pins/phylo_r2_enclosure/enclosure_v3.py",
+      "sha256": "843bbb5a0eb086940759c51e0f6c1bacfa4206ebf2028212d05ca9bd2e5108dc"
+     },
+     "r2_enclosure_v2": {
+      "relpath": "pins/phylo_r2_enclosure/enclosure_v2.py",
+      "sha256": "a396b8ff6e426b58bd5c2f85a618a27a6fc87e14440911bd84c6fa970f2ba7d4"
+     },
+     "r2_enclosure": {
+      "relpath": "pins/phylo_r2_enclosure/enclosure.py",
+      "sha256": "3bd1c4581b7af9b9682254801f7daea967eebe73515463e1621882c3c2ea848b"
+     },
+     "r2_rigor_v3": {
+      "relpath": "pins/phylo_r2_enclosure/RIGOR_V3.md",
+      "sha256": "b8f9641ee249b5ce7c2c7557a073f70cb45069f1563008d5a7f6c130b9c5edac"
+     }
+    },
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "launch": "ship_long_run_assembly.py --assembly ASSEMBLY_GTR_trnaq_trnaq_gtrg4_long.json --run-log run_trnaq.log --out R2_MEASURE_long_assembly_trnaq.json",
+    "started_utc": "2026-09-08T10:58:46Z",
+    "dataset": {
+     "fixture": "trnaq",
+     "pin": "trnaq_fasta",
+     "relpath": "pins/phylo_gkz/realdata/trnaq_quartet.fasta",
+     "fixture_sha256": "46ce802d24b35e4a5967e0524170491ade916904fc66e9c07e40430e755cab4c",
+     "n_sites": 68,
+     "sha256": "825982082dce20d8cafe517bab6140ff0895412756c400fdb3d9200b53438d1f",
+     "taxa": [
+      "V00711.1/3842-3772",
+      "X14848.1/3820-3750",
+      "X52392.1/5172-5102",
+      "M10217.1/5909-5841"
+     ]
+    },
+    "assembly": {
+     "record": "ASSEMBLY_GTR_trnaq_trnaq_gtrg4_long.json",
+     "record_sha256": "664b2633374f8c279fc0fe7e180f4a2e2139dd625cabf5dc0338437b1dfaf130",
+     "assembler_script": "assemble_gtr.py",
+     "assembler_script_sha256": "c35a97bee674d182f0805e72f84979b79107885850fe612c6d5664c56259d351",
+     "path": "enclosure_v3.assemble_only3(tag, 'gtr') on the checkpoint (replay_v3 + partition_gate + v2._assemble; no compute re-done)",
+     "tag": "trnaq_gtrg4_long",
+     "engine_case": "px_825982082dce_a01b3dfd",
+     "engine_case_note": "the assembler's process-id suffix ('_<pid>') removed from the recorded case name",
+     "pinned_point": {
+      "pi": [
+       "(3, 10)",
+       "(1, 4)",
+       "(1, 5)",
+       "(1, 4)"
+      ],
+      "s": [
+       "(2, 1)",
+       "(8, 1)",
+       "(1, 1)",
+       "(3, 1)",
+       "(10, 1)",
+       "(1, 1)"
+      ],
+      "alpha": "(1, 2)",
+      "ncat": 4
+     },
+     "engine_model_path": "gtr",
+     "source_checkpoint": "v3_cells_trnaq_gtrg4_long.jsonl.FINAL_2026-09-08T01:25:44Z",
+     "source_sha256": "aae27dc1e8b627b4ef362ca138db0ed2b421dcc2ef275210f2be6a1f9064de81",
+     "source_lines": 53554022,
+     "source_bytes": 10650577951,
+     "orphans_dropped": 0,
+     "gate_line": "[gate] partition identity: {'passed': True, 'leaves': 18766693, 'deficit': '0', 'deficit_float': 0.0} (orphans dropped: 0)",
+     "replay_wall_s": 403.2,
+     "engine_wall_s": 394.8,
+     "memory_peak_kb": 45371004,
+     "memory_peak_note": "ru_maxrss of the assembler process (kB), as the assembly record reports it",
+     "assembled_started_utc": "2026-09-08T01:27:37Z",
+     "assembled_finished_utc": "2026-09-08T01:34:30Z",
+     "assembly_wall_s": 413.4,
+     "run": {
+      "script": null,
+      "script_source": "not recorded: the run log names no launch script (its JOINED line carries the process id, start stamp, cgroup, process count and tag; its CELLS_LOG line the cells log, the engine entry and the engine pins) and the assembly record's script field is the ASSEMBLER's (producer.assembly.assembler_script), not the run's -- null, nothing typed in its place",
+      "entry": "stage2_v3(..., tag='trnaq_gtrg4_long')",
+      "entry_source": "the run log's CELLS_LOG line, RESUME <entry>: the engine entry the run resumed under, as the run printed it (the tag it carries is the assembly record's, bound; the arguments the run elided are on no record)",
+      "minutes": null,
+      "minutes_on_record": false,
+      "prec": 128,
+      "prec_source": "the run entry's own default: lanes.r2v3.stage2_v3(prec=<n>) read from the shipped lane's signature (inspect.signature); the run was launched at the entry's default precision",
+      "procs": 24,
+      "procs_source": "the run log's JOINED line (producer.assembly.run_log.procs)",
+      "wall_s": 34258,
+      "wall_s_source": "the run log's last [round] line (producer.assembly.run_log.last_round: the wall at that round's leaves, below the assembled leaf count)",
+      "note": "a long checkpointed run: the engine's cells log is the checkpoint (resume by tag); every value here is read off a record and its source named -- the assembly record's run block where it carries one, else the run log (procs, wall_s, entry) or the run entry's own default (prec, prec_source); a value on no record is null by name (script) -- nothing here is typed; the certificate's budget_minutes is the recorded clock when on record and otherwise null (budget_minutes_source), and its wall_seconds the run's wall from the run log's last [round] line, bound to that round (wall_seconds_round, wall_seconds_source)"
+     },
+     "run_log": {
+      "log": "run_trnaq.log",
+      "log_sha256": "39e0360a95f9f6ab1dd1b5a78f817acbfccb21d2841fa124914009fe969763e9",
+      "lines": 1093,
+      "procs": 24,
+      "tag": "trnaq_gtrg4_long",
+      "entry": "stage2_v3(..., tag='trnaq_gtrg4_long')",
+      "entry_tag": "trnaq_gtrg4_long",
+      "engine_pins_prefix": {
+       "r2_enclosure_v3": "843bbb5a0eb08694",
+       "r2_enclosure_v2": "a396b8ff6e426b58",
+       "r2_enclosure": "3bd1c4581b7af9b9"
+      },
+      "engine_pins_prefix_note": "the pin prefixes the run printed on its CELLS_LOG line, each bound here to the package's pin table (a mismatch refuses the receipt)",
+      "last_round": {
+       "round": 8491,
+       "leaves": 18762583,
+       "wall_s": 34258
+      },
+      "note": "facts read off the run's own log (the JOINED line's procs and tag; the CELLS_LOG line's RESUME entry and printed pins; the last [round] line's round, leaves and wall); the log is named by its basename and sha256; the host name the log prints is never read"
+     }
+    },
+    "certificate_builder": "px.evidence(ds, '12|34', model='GTR+G', register='R2') with lanes.r2v3.stage2_v3 replaced for that one call by a function returning the assembled engine result (mid, rad exact; leaves; prec; partition_gate; box_path 'v3'; engine_model_path 'gtr') after checking the front door asked for the recorded point on the recorded fixture; the wrapper (evidence -> _run_r2_gtr -> certs.r2_block / certs.base_certificate) is the live route's; then wall_seconds := the run's wall from the run log's last [round] line, bound to that round (wall_seconds_round; wall_seconds_source names it), budget_minutes := the recorded clock or null with budget_minutes_source, and capability_snapshot := an 'omitted' marker (the ship process's snapshot is not the producer's); the replay wall and the run's facts are above",
+    "front_door_asked": {
+     "point": {
+      "pi": [
+       "(3, 10)",
+       "(1, 4)",
+       "(1, 5)",
+       "(1, 4)"
+      ],
+      "s": [
+       "(2, 1)",
+       "(8, 1)",
+       "(1, 1)",
+       "(3, 1)",
+       "(10, 1)",
+       "(1, 1)"
+      ],
+      "alpha": "(1, 2)",
+      "ncat": 4
+     },
+     "prec": 128,
+     "minutes": 0.0,
+     "topology": "12|34"
+    },
+    "finished_utc": "2026-09-08T10:58:46Z"
+   },
+   "paths_rewritten": [
+    "pins/phylo_r2_enclosure/RIGOR_V3.md",
+    "pins/phylo_r2_enclosure/enclosure_v3.py",
+    "producer.launch (absolute tokens -> basenames, the key=value form included)",
+    "producer.package_git_toplevel"
+   ]
+  }
+ ],
+ "carried_forward": {
+  "names": [
+   "R2_MEASURE_1min_x8.json",
+   "R2_MEASURE_5min_x32.json",
+   "R2_MEASURE_long_assembly_12site.json",
+   "R2_MEASURE_long_assembly_trnaq.json"
+  ],
+  "from_provenance_sha256": "037b01900d31a38982bca08dc0ae145fe44b143cd4065584a95976761e010d98",
+  "text_scan": {
+   "R2_MEASURE_1min_x8.json": {
+    "sha256_shipped": "161550871910ad50aa949a838508c3e6eb588f36698dbee41b57d06fe02c6d98",
+    "rooted_fragments_in_text": 0,
+    "rooted_strings": 0
+   },
+   "R2_MEASURE_5min_x32.json": {
+    "sha256_shipped": "033fa832355483c66781ecf82c1ecbca1cbf566eaff7526eb057298761658b77",
+    "rooted_fragments_in_text": 0,
+    "rooted_strings": 0
+   },
+   "R2_MEASURE_long_assembly_12site.json": {
+    "sha256_shipped": "25c810eba40c7dd800dcc054c3187b3654a776f31442c0a9fa3b502063440b47",
+    "rooted_fragments_in_text": 0,
+    "rooted_strings": 0
+   },
+   "R2_MEASURE_long_assembly_trnaq.json": {
+    "sha256_shipped": "19148ea5240c0a50145cfd4bfa0c2705031bc71a58bbd6c04968f4ea6daaa835",
+    "rooted_fragments_in_text": 0,
+    "rooted_strings": 0
+   }
+  },
+  "note": "every row carried verbatim from the previous PROVENANCE.json (its sha256 recorded) by --recheck: no receipt re-shipped; every shipped receipt's bytes re-hashed against its row and its whole text re-scanned with the same text rule (rooted_in_text) and the string rule -- the counts are the scan's, not typed"
+ }
+}

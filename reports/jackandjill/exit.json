@@ -1,0 +1,6 @@
+{
+  "returncode": -999,
+  "command": "python -m phyloexact.validate --report results.json",
+  "coverage": "Default suite; excludes parity/full tiers",
+  "timeout_seconds": 450
+}

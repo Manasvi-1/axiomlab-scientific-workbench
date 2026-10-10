@@ -1,0 +1,186 @@
+{
+ "record": "the STAGED GM certificate: the GM R3 certificate the front door emits under gate V17 (d)'s construction (a staged synthetic calibration record, the lane's deterministic stub sampler with numpy arithmetic), recorded on an install carrying numba with its dataset's counts; the plant registry's fixture r3_gm_pinned reads it through the pin layer so the GM lane's record row carries planted controls on every install; its three calibration rows fail by name (the package ships no GM calibration table)",
+ "dataset": {
+  "counts": {
+   "AAAA": 2,
+   "AGCT": 1,
+   "AACC": 1
+  },
+  "taxa": [
+   "t1",
+   "t2",
+   "t3",
+   "t4"
+  ],
+  "sha256": "4190c8b87ae898940a51ec4fe66dcd94728f2587852b08165025fac8fb535f0b"
+ },
+ "certificate": {
+  "register": "R3",
+  "model": "GM (general Markov, Barry-Hartigan 1987; root DECLARED at R1 = cherry join of the topology's first pair; collapsed-SMC R3 lane)",
+  "prior": "root pi ~ Dirichlet(1,1,1,1); every row of every edge matrix M_e iid ~ Dirichlet(1,1,1,1) (PROPER prior, total volume 1); root DECLARED at R1 = the (a,b)-cherry join node (the GM prior pushforward is root-dependent)",
+  "dataset_sha256": "4190c8b87ae898940a51ec4fe66dcd94728f2587852b08165025fac8fb535f0b",
+  "taxa": [
+   "t1",
+   "t2",
+   "t3",
+   "t4"
+  ],
+  "topology": "12|34",
+  "dataset": {
+   "kind": "counts_raw",
+   "N_used": 4,
+   "dropped_columns": 0
+  },
+  "suite_version": "phyloexact-0.2.1",
+  "capability_snapshot": {
+   "python": "3.12.3",
+   "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+   "cores_logical": 96,
+   "cgroup_quota_cores": null,
+   "flint": true,
+   "flint_error": null,
+   "torch": true,
+   "cuda": false,
+   "gpu_mem_gb": null,
+   "numpy": true,
+   "scipy": true,
+   "numba": true,
+   "cores": 96,
+   "start_method": "fork",
+   "fork": true,
+   "build": {
+    "numpy": "2.4.1",
+    "scipy": "1.16.3",
+    "blas": "scipy-openblas 0.3.30",
+    "lapack": "scipy-openblas 0.3.30",
+    "machine": "x86_64",
+    "simd": [
+     "X86_V3",
+     "X86_V4",
+     "AVX512_ICL",
+     "AVX512_SPR"
+    ]
+   }
+  },
+  "wall_seconds": 0.021,
+  "r0_precheck": {
+   "available": true,
+   "wall_seconds": 0.002,
+   "raw": {
+    "order": 1,
+    "n_generators": 0,
+    "forced_ties": [],
+    "n_orbits": 3
+   },
+   "folded_k2p": {
+    "order": 8,
+    "n_generators": 3,
+    "forced_ties": [
+     [
+      "13|24",
+      "14|23"
+     ]
+    ],
+    "n_orbits": 2
+   },
+   "folded": {
+    "order": 8,
+    "n_generators": 3,
+    "forced_ties": [
+     [
+      "13|24",
+      "14|23"
+     ]
+    ],
+    "n_orbits": 2
+   },
+   "applicable_registers": [
+    "NONE (R0 class fence: GM is rooting-dependent, outside the H0-H3 leaf-exchangeable class; counterexample on record -- stabilizer reported for information only)"
+   ],
+   "forced_ties_involving_topology": []
+  },
+  "point": -39.324,
+  "calibration": {
+   "calibration_id": "R3-cal-gm-synthetic-plants",
+   "calibration_path": "calibration_gm_synthetic.json",
+   "calibration_sha256": "00b57350c40ce6bdffa60bfa81d897044e57f3c7d5d39116f02c3347a85ee8d5",
+   "anchor_grading_summary": "0 GM cases vs R1 anchors; mean|dev|=0.0e+00 @P=64",
+   "anchor_register": "R1",
+   "tolerances": {
+    "run_abs_dev": {
+     "64": 0.25
+    }
+   }
+  },
+  "budget": 64,
+  "seed": 1,
+  "n_evals": 256,
+  "estimator_mode": "csmc",
+  "engine": {
+   "pin": "gm_lane",
+   "path": "phyloexact/lanes/gm.py",
+   "sha256": "bccf25f0018c0dfcfeed3e49351f16d1dda1b0b8d7cc54289a6ee7b2a60f89aa",
+   "lane": "phyloexact.lanes.gm (collapsed annealed SMC)",
+   "engine": "r3-gm-csmc",
+   "validated": "graded against exact GM referee cases",
+   "kernels": "compiled (numba njit, threads<=4)",
+   "numba": true,
+   "gm_csmc": {
+    "seed_replicate_sd": 0.06454972243679027,
+    "replicate_logZ": [
+     -39.249,
+     -39.299,
+     -39.349000000000004,
+     -39.399
+    ],
+    "replicate_seeds": [
+     1101,
+     1102,
+     1103,
+     1104
+    ],
+    "n_rep": 4,
+    "budget_particles": 64,
+    "logZ_pooled_lme": -39.32243805303303,
+    "config": {
+     "n_sweeps": 3,
+     "rho": 0.9,
+     "cap": 0.02
+    },
+    "n_temps": [
+     3,
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  "notes": [
+   "R3-certified-calibrated: float-class, graded against R1 anchors; carries its calibration file reference",
+   "seed-replicate SD at budget P=64: 0.0645 nats over 4 replicates (float-class, LABELED: internal-coherence error bar, NOT a certified enclosure; the SMC estimator is unbiased for Z, not logZ -- pooled log-mean-exp view -39.322438)",
+   "n_evals counts SITE-UPDATES (P*N*sweeps summed over the adaptive ladder, all replicates) -- the collapsed-Gibbs cost atom, not likelihood evaluations",
+   "landmine (hard-removed path): estimate_v2/v1 IS chain measured 3-6.4 nats LOW on exact GM referee cases; mode='v1'/'v2' raises for GM"
+  ]
+ },
+ "scrub": {
+  "rule": "rooted path strings rewritten: a path under the package root to its bundle-relative form, the synthetic calibration record's temporary path to its basename; every other byte as emitted",
+  "rewrites": [
+   {
+    "to": "calibration_gm_synthetic.json",
+    "was_rooted": true
+   },
+   {
+    "to": "phyloexact/lanes/gm.py",
+    "was_rooted": true
+   }
+  ]
+ },
+ "producer": {
+  "script": "scripts/ship_gm_staged_fixture.py",
+  "script_sha256": "8a990cb2c5279648dc6672be375bd635362ca0565b2ed41fb167b781acff9d57",
+  "package_git_head": "74333d9f3957207fc7a4362a68d286cc1bce3ab3",
+  "package_git_tree": "7eb2763d7a13eef10c5eb910c0b18be909d11616",
+  "package_git_dirty": false,
+  "generated_utc": "2026-09-14T10:15:15Z"
+ }
+}

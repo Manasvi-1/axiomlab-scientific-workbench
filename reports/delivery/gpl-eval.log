@@ -1,0 +1,1 @@
+gpl-eval selftest: SKIPPED (named engine gate) — no `julia` on PATH. GPLEval.jl is a Julia package (julia >= 1.10); install julia (e.g. via juliaup), then rerun. This skip is the designed engine-absent behavior for a partial-class package, not breakage. Nothing was verified.

@@ -1,0 +1,101 @@
+{
+ "case_id": "hominoid5-mt-trnaphe",
+ "gene": "tRNA-Phe",
+ "type": "mitochondrial tRNA gene, 5-taxon hominoid quintet",
+ "taxa": [
+  {
+   "taxon": "human",
+   "accession": "NC_012920",
+   "product": "tRNA-Phe",
+   "location": "577..647",
+   "start_1based": 577,
+   "end_1based": 647,
+   "strand": "+",
+   "length_nt": 71,
+   "genbank_sha256": "7530d659e7174272372814edfecb2ece1f87a444395a861fcdf1b977c4aa5c1f",
+   "fetch_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_012920&rettype=gb&retmode=text"
+  },
+  {
+   "taxon": "chimp",
+   "accession": "NC_001643",
+   "product": "tRNA-Phe",
+   "location": "1..71",
+   "start_1based": 1,
+   "end_1based": 71,
+   "strand": "+",
+   "length_nt": 71,
+   "genbank_sha256": "c4a607813cd6a2fc08726df6623504b420bae059458eb3c0e44e5fe08374e740",
+   "fetch_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_001643&rettype=gb&retmode=text"
+  },
+  {
+   "taxon": "gorilla",
+   "accession": "NC_001645",
+   "product": "tRNA-Phe",
+   "location": "1..71",
+   "start_1based": 1,
+   "end_1based": 71,
+   "strand": "+",
+   "length_nt": 71,
+   "genbank_sha256": "1d0f03acda82881c291ab6c7f1b10eac83498daf8aea8e77356b004154edf138",
+   "fetch_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_001645&rettype=gb&retmode=text"
+  },
+  {
+   "taxon": "orangutan",
+   "accession": "NC_001646",
+   "product": "tRNA-Phe",
+   "location": "1..71",
+   "start_1based": 1,
+   "end_1based": 71,
+   "strand": "+",
+   "length_nt": 71,
+   "genbank_sha256": "657c2f7c69f4373cf8ef8f1a53449e65e8811be11b6f06a24f1d920844131fef",
+   "fetch_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_001646&rettype=gb&retmode=text"
+  },
+  {
+   "taxon": "gibbon",
+   "accession": "NC_002082",
+   "product": "tRNA-Phe",
+   "location": "1..69",
+   "start_1based": 1,
+   "end_1based": 69,
+   "strand": "+",
+   "length_nt": 69,
+   "genbank_sha256": "175ca410024562f3d26a7063effa0869fc6d4d7b3af17545a1aa47215dffee6e",
+   "fetch_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_002082&rettype=gb&retmode=text"
+  }
+ ],
+ "alignment": "exact Needleman-Wunsch star alignment (match=1, mismatch=-1, gap=-2, reference=human, once-a-gap-always-a-gap merge); gaps present",
+ "alignment_length": 73,
+ "n_taxa": 5,
+ "fetch_date": "2026-07-09",
+ "curated_utc": "2026-07-09T16:46:46.156668+00:00",
+ "gap_policy": "columns with any non-ACGT char (incl. gaps) dropped at fold",
+ "fasta_sha256": "b77078bfa3a18d8919871bf66efe85129c91a20a651b5266580471079d8b5b45",
+ "pattern_counts": {
+  "xxxxx": 54,
+  "xxxyx": 3,
+  "xyxxx": 3,
+  "xxxxy": 3,
+  "xxyxy": 1,
+  "xxxyy": 2,
+  "xyyyx": 1
+ },
+ "N": 67,
+ "ncols": 73,
+ "dropped_columns": 6,
+ "n_const_xxxxx": 54,
+ "m5": 13,
+ "audit_taxon_order": true,
+ "audit_gb_slice_eq_fasta": true,
+ "audit_column_accounting": true,
+ "marginal_4taxon_counts": {
+  "xxxx": 59,
+  "xxxy": 5,
+  "xyxx": 3,
+  "xxyx": 1,
+  "xyyy": 1
+ },
+ "marginal_4taxon_dropped": 4,
+ "audit_4taxon_marginal_consistent": true,
+ "curation": "curated from the cited NCBI RefSeq records (accessions in 'taxa'); gene slice extracted and aligned; audits recorded in the audit_* fields"
+}

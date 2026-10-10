@@ -1,0 +1,15 @@
+{
+  "scope": "Installed optional Python wheels; not a native-engine correctness claim.",
+  "artifacts": [
+    {
+      "name": "cypari2",
+      "version": "2.2.4",
+      "sha256": "d73ff3eaa67ceba6ffd4388f21755c062a6a841c9587dd397a823d113b40d321"
+    },
+    {
+      "name": "cysignals",
+      "version": "1.12.6",
+      "sha256": "26a79edceeee7d74609b0cc73b4c3d93301e488dca28b166b3667049a2ee559c"
+    }
+  ]
+}

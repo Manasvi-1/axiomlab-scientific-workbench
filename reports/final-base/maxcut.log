@@ -1,0 +1,14 @@
+[gfp-matmul  ] expect=exact-at-boundary      got=exact                              PASS    0.0s
+[topbox-cal  ] expect=elliptic               got=elliptic                           PASS    0.6s  j_distinct=4
+[g0-3loop    ] expect=polylog                got=polylog                            PASS   21.2s
+[ell-3loop   ] expect=elliptic               got=elliptic                           PASS   24.9s  j_distinct=4
+SKIP pent5: external data dir not present (set MAXCUT_R3C to a dir containing baikov_ls.py)
+[K3-ord3     ] expect=K3                     got=K3                                 PASS    0.1s
+[sunpair-red ] expect=2×elliptic             got=2×elliptic (reducible)             PASS    0.1s
+
+SUMMARY: 4/5 validation targets PASS (calibration topbox: PASS; gfp-matmul probe: PASS)
+[selftest:T1-boundary-a] PASS  |delta|=0.0
+[selftest:T2-integrability] PASS  rel_digits=[57.18, 57.18]
+[selftest:T3-steps3-6] PASS  min_digits=13.1 (need 10); per-order=[(0, 13.22), (1, 13.1), (2, 13.33), (3, 14.05)]; wall=6.7s
+[selftest:T4-negative-control] PASS  perturbed min_digits=6.0 (need 10) -> gate FAILS as required
+selftest: PASS (4 legs)

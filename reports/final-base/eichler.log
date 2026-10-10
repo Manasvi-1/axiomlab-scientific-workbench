@@ -1,0 +1,22 @@
+PILOT: True 0.005s
+CONTROL: CONTROL-PASS: quintic (published n1..n4 + closed-form y0 + mirror q2=770 + self-duality + two-route Yukawa) AND Rodland BOTH MUM points (published n2..n5 each, n0 fits integral)
+rows: 28 / 28 boolean PASS; wall 0.152s
+M  PASS  mirror6 control battery CONTROL-PASS (0.2s; receipts in /tmp/tmp.IPgUrJeSaB/mirror6)
+L6 REFUSED (as documented)  mirror6/run_l6.py names the missing sha-pinned L6_exact.json
+S1 PASS  mestre_port invariants + conic vs Sage doctest vectors (exact)
+x = (15649381/239148450 + 23581/47829690*s409)
+y = (-61754385979/5230176601500 + -145857331/1046035320300*s409)
+z = (-193608508149256433/416929542491664225000 + -390419873976133/16677181699666569000*s409)
+diagonal:
+ d0 = (-2356196117/435848050125 + -29952293/87169610025*s409)
+ d1 = (-256672885697483710472/5413117521075536041909245 + 23243234729676253304/5413117521075536041909245*s409)
+ d2 = (668709038656763567141907156277/8707626291133179098146436136686323200 + -32845218076953416989225642831/8707626291133179098146436136686323200*s409)
+embedding +: signs [-1, 1, 1] (indefinite needed for real points)
+embedding -: signs [1, -1, 1] (indefinite needed for real points)
+NO K-POINT in box 60 -> Mestre obstruction candidate; recording diagonal + delta
+S2 PASS  conic_fast: diagonalization exact (no K-point in box -> obstruction candidate recorded, as documented)
+R1 PASS  invariant_harness refuses loudly without G2KIT_TRUE_JSON
+R2 PASS  pslq_law_template refuses loudly without invariants_pipeline
+G  PASS  genus2 selftest 4/4 legs
+T  SKIP  theta9: no battery ships (reference receipts not distributed; 10 fixture files present, engine = Eichler.jl via EICHLER_PROJECT)
+eichler selftest: ALL PASS (M + G; L6 refused by name; T skipped by name) wall 1.8s  outdir=/tmp/tmp.IPgUrJeSaB

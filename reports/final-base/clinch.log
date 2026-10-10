@@ -1,0 +1,10 @@
+PASS  L1 planted optimum + corner + out-of-scope  [0.1s]  interior certified + exact-optimum containment; corner certified with strict KKT; undeclared-bound fat-ball refusal; out-of-scope typed
+PASS  L2 planted saddle -> PD refusal naming the direction  [0.0s]  saddle: existence+uniqueness certified, PD REFUSED naming the flipped block + float-diagnostic direction
+FAIL  L3 flat-valley control (v3.6 unpinned vs v3.7 pinned)  [0.0s]  FileNotFoundError: [Errno 2] No such file or directory: 'clinch_l3/L3_RESULTS.json'
+FAIL  L4 oracle-tamper / mutation controls  [0.1s]  FileNotFoundError: [Errno 2] No such file or directory: 'clinch_fit13_null/CERT.json'
+PASS  L5 precision honesty: dps ladder agrees; starved prec refuses  [0.0s]  dps 30/50/80 certified (margins ['3.9e-08', '3.9e-08', '3.9e-08']); prec=8 refused
+FAIL  L6 flagship receipts: fit13_null + fit17_null  [0.0s]  AssertionError: clinch_fit13_null/CERT.json missing — run battery/flagship.py
+PASS  L7 engine exhaustion path: all rungs raise -> typed refusal (etienne F6)  [0.0s]  4 rungs all raised; typed refusal 'all-rungs-failed' with per-rung classes listed — no crash
+PASS  L8 centered space: reduced-Hessian PD (rank-4 congruence extension)  [0.0s]  centered KKT fixture CERTIFIED-INTERIOR with PD_REDUCED_CERTIFIED: inertia (9, 1, 0), reduced dim 8, min margin 1, exact KKT point contained; flipped-border control -> kkt-signature (2 negatives vs 1 allowed); flipped-la
+OVERALL FAIL: ['L3 flat-valley control (v3.6 unpinned vs v3.7 pinned)', 'L4 oracle-tamper / mutation controls', 'L6 flagship receipts: fit13_null + fit17_null'] (0s)
+clinch selftest PASS — self-contained legs green; receipt-gated legs (L3/L6 and L4's receipt sub-leg) skipped: CLINCH_REFERENCE_DIR unset (the reference results are not shipped; see GUIDE.md)

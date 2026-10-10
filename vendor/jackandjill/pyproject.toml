@@ -1,0 +1,52 @@
+[build-system]
+# The in-tree backend (_build_backend.py): EDITABLE installs (`pip install -e
+# .`) delegate to setuptools and leave the tree as found; NON-EDITABLE builds
+# (pip install <dir>, pip wheel, python -m build) are refused by name -- the
+# package runs from its source tree (pins/, the pages and the examples beside
+# the package directory), which a stand-alone wheel cannot carry.  See
+# README.md, 'Install'.
+requires = ["setuptools>=64"]
+build-backend = "_build_backend"
+backend-path = ["."]
+
+[project]
+name = "phyloexact"
+version = "1.0.0"
+authors = [
+  {name = "Matthew D. Schwartz"},
+]
+description = "Register-honest, hardware-adaptive, self-certifying phylogenetic evidence (R0 decidability / R1 exact / R2 enclosure / R3 estimates with measured calibration)"
+requires-python = ">=3.10"
+readme = "README.md"
+license = {file = "LICENSE"}
+dependencies = ["numpy>=1.22", "scipy>=1.8", "mpmath>=1.2", "sympy>=1.10"]
+# Floors WITHOUT ceilings, on purpose: no receipt fences a version range,
+# so the suite is version-honest instead of version-pinned.  The one
+# scipy-implementation-sensitive check -- V23(d)'s fixture-bank bit-match
+# (lb_star comes from scipy's L-BFGS-B) -- is HARD on the scipy the banks
+# were cut with (validate.V23_BANKED_SCIPY) and a NAMED advisory on any
+# other; every other gate is exactness- or tolerance-based and does not
+# depend on the installed versions.
+# python-flint unlocks the R2 register; torch+CUDA unlocks the large-m R1 GPU
+# backend.  Both are optional by design ("runs on what it can or what it
+# must"): their absence is probed, reported, and named in every
+# RegisterUnavailable -- never silently worked around.
+
+[project.optional-dependencies]
+r2 = ["python-flint"]
+# the GM collapsed-SMC lane (r3-gm-csmc) requires numba: the graded kernel
+# is compiled and there is no ungraded fallback (register law); every other
+# lane runs without it and the router names the missing capability.
+gm = ["numba"]
+
+[tool.setuptools]
+packages = ["phyloexact", "phyloexact.lanes", "phyloexact.hill", "phyloexact.quintet", "phyloexact.quintet._vendor"]
+
+[tool.setuptools.package-data]
+# lanes/data/ is the staging location for a user-supplied GM calibration
+# record (lanes/gm.py resolves it by module-relative path; the certificate
+# carries its sha256).  No record is bundled.
+"phyloexact.lanes" = ["data/*.json"]
+# the quintet vendored tree ships whole (contract docs, C source,
+# build script, compiled hot loop)
+"phyloexact.quintet._vendor" = ["*.md", "*.c", "*.sh", "*.so"]

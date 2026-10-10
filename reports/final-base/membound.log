@@ -1,0 +1,16 @@
+# membound battery  dps=9
+  [PASS] laurent-algebra          9/9 identities  (0.0s)
+  [PASS] weight-engine-B1         +inf digits vs hand formula  (0.0s)
+  [PASS] prescription-phase       ret/adv null, fey = 2pi weight  (0.0s)
+  [PASS] domain-classes           6 sign-domains partitioned, multiplicities conserved  (0.0s)
+  [PASS] mellin-closed-form       orders 0/1/2 agree 10.4/10.1/10.8 digits  (0.4s)
+  [PASS] engine-order0-exact      j1(0) vs 1/30: 9.66d; j3(0) vs -8/105: 9.72d (regression)  (14.9s)
+  [PASS] pole-assembly            I1[eps^-1] vs 1/(15(8pi)^4): 9.78 digits; IBP smoke  (0.0s)
+  [PASS] boundary-vector-contract emit/load round-trip, contract fields, k=7 layer  (0.0s)
+  [PASS] octant-domains           14 octant-domains (2 same + 6 gt + 6 lt), classes conserved  (0.0s)
+  [PASS] octant-coords            13/13 geometry identities  (0.0s)
+  [PASS] weight-engine-coupler    6/6 coupler phase routings vs hand formula  (0.0s)
+  [PASS] engine3-order0-exact     same-class 4.3d vs closed form; J(0) vs 3/8: 2.49d (14-domain sum)  (2.6s)
+  [PASS] cli-user-spec            8/8 J(0) vs -1/15: 8.71d; farm vs library J(0)/J(1): 9.66/+infd  (6.7s)
+# default tier: 13/13 legs pass  wall=24.7s
+# BATTERY: PASS

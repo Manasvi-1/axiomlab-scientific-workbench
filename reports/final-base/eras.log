@@ -1,0 +1,23 @@
+== eras selftest: anchors + derivative + plants through the dual path ==
+
+-- (a) anchors, prec 384, gate 1e-30 (banked ~5e-51) --
+OK   T1 unc/collapsed: |dlog anchor| < [4.36e-51 +/- 8.29e-55], rad 1.59e-105
+OK   T1 corr/product : |dlog anchor| < [3.54e-51 +/- 1.76e-54], rad 7.27e-112
+OK   T1 unc/product  : |dlog anchor| < [4.36e-51 +/- 8.29e-55]
+OK   T2 unc/collapsed: |dlog anchor| < [4.72e-51 +/- 4.43e-54], rad 2.48e-109
+OK   T2 corr/product : |dlog anchor| < [2.91e-51 +/- 3.68e-54], rad 4.69e-112
+OK   T2 unc/product  : |dlog anchor| < [4.72e-51 +/- 4.43e-54]
+OK   off-anchor collapsed vs product: |dlog| < [+/- 1.02e-111]
+
+-- forward-mode derivative vs central FD (h=2^-64), prec 512, gate 1e-20 --
+OK   G_unc (collapsed, full s3 closure): rel FD-dual diff [3.08e-36 +/- 3.33e-39] (gate 1e-20), dual-d relrad [3.81e-127 +/- 4.17e-130]; dlogF/dp = [-47.2616 +/- 1.30e-6] (true sensitivity)
+OK   L_corr (4-dim product): rel FD-dual diff [1.54e-34 +/- 2.83e-37] (gate 1e-20), dual-d relrad [3.37e-150 +/- 2.37e-153]; dlogF/dp = [-562.263 +/- 3.81e-4] (true sensitivity)
+
+-- (c) planted error 0001:+1, prec 384 --
+OK   T1 unc/collapsed moves [-2.00938 +/- 1.98e-6]
+OK   T1 corr/product  moves [-1.62641 +/- 6.20e-7]
+OK   T2 unc/collapsed moves [-2.38656 +/- 7.41e-7]
+OK   T2 corr/product  moves [-2.21945 +/- 1.65e-6]
+OK   fiber shift equality: collapsed [-2.0093780297553597250 +/- 2.89e-20] vs product [-2.0093780297553597250 +/- 2.89e-20], |diff| < [+/- 3.59e-105]
+
+SELFTEST PASS (0.1s, maxrss 33.5 MB)

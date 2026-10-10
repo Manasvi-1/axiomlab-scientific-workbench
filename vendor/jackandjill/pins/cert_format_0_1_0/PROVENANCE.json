@@ -1,0 +1,229 @@
+{
+ "calls": {
+  "R0": "decidability(ds, '12|34')",
+  "R3": "evidence(ds, '12|34', model='JC69', register='R3', budget=2000).certificate",
+  "adequacy-check": "check_adequacy(ds, '12|34', 'JC69', register='R1')",
+  "pail-marginal": "pail_evidence(ds, 'JC69', register='R1').certificate",
+  "pail-row": "pail_row(ds, models=('JC69', 'K2P'), register='R1').certificate",
+  "prior-predictive": "lanes.adequacy.prior_predictive('JC69', '12|34')[1]",
+  "model-comparison": "compare_models(ds, '12|34', models=('K2P', 'JC69'), register='R3', budget=2000, seed=1).certificate"
+ },
+ "cwd_was_foreign": true,
+ "dataset": {
+  "counts": {
+   "AAAA": 3,
+   "AACC": 2,
+   "AATT": 1,
+   "ACAC": 1,
+   "AGCT": 1,
+   "CCCC": 2,
+   "GGTT": 1,
+   "TTTT": 1
+  },
+  "note": "the counts fixture gate V36 uses; the prior predictive names no dataset",
+  "sha256": "8c5c759834399136ca247da97a10c752ab00817fb54eac4eced1480d941b3b48",
+  "taxa": [
+   "t1",
+   "t2",
+   "t3",
+   "t4"
+  ]
+ },
+ "emitted_utc": "2026-09-07T23:52:17Z",
+ "emitting_package": {
+  "__version__": "0.1.0",
+  "git_head": "51dccfcdab9badbdb67deb93bc3d728411d3216f",
+  "git_tree": "054996ec585558f3709f51e4b94ed5ca1c059ff0",
+  "git_worktree_clean": true,
+  "package_relpath": "tools/jackandjill",
+  "suite_version": "phyloexact-0.1.0"
+ },
+ "fixtures": [
+  {
+   "branch": "R3",
+   "file": "cert_0_1_0_R3.json",
+   "kind": null,
+   "register": "R3",
+   "sha256": "671bab2ad4bdd9c2ae095bd891cefa88c78baee7e2a65fc30ce59b7c97d72624",
+   "suite_version": "phyloexact-0.1.0",
+   "sha256_emitted": "f95688dff134b5ae2ca35c51f5501500d050e450cd51c4a60a8585e238875221",
+   "paths_rewritten": [
+    "pins/phylo_r3_package/certified_evidence",
+    "pins/phylo_r3_package/certified_evidence/data/calibration_v1/calibration.json",
+    "pins/phylo_r3_package/certified_evidence/estimator.py"
+   ]
+  },
+  {
+   "branch": "R0",
+   "file": "cert_0_1_0_R0.json",
+   "kind": null,
+   "register": "R0",
+   "sha256": "e0fe28def8c803afb2f4c6c208dd2a54baed2ac4bb2e85955c29642c2266a252",
+   "suite_version": "phyloexact-0.1.0",
+   "sha256_emitted": "6eec94a01f45fe9f910a563e225185472b534d054f9199aa4b1e2f4ff13c6861",
+   "paths_rewritten": [
+    "pins/phylo_bio/decidability.py"
+   ]
+  },
+  {
+   "branch": "adequacy-check",
+   "file": "cert_0_1_0_adequacy_check.json",
+   "kind": "adequacy-check",
+   "register": "R1-adequacy",
+   "sha256": "1c386f29ffea4c04504d8e1a169fa4ca4967fbe36a6397a3bc22e59cb237e9a9",
+   "suite_version": "phyloexact-0.1.0",
+   "sha256_emitted": "cdd5bc67acb288729e97b29e26a14e9165d89bd57b18d5d482ae9c3b0bf57919",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  },
+  {
+   "branch": "prior-predictive",
+   "file": "cert_0_1_0_prior_predictive.json",
+   "kind": "prior-predictive",
+   "register": "R1-adequacy",
+   "sha256": "f07cbc29314152e443259654b65e5cb6f3a64516b362503ac84b62da4380206f",
+   "suite_version": "phyloexact-0.1.0",
+   "sha256_emitted": "02a08316b8d82198003d7738a601f4ee5d5099d8c2015a5e2860563701554cb9",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  },
+  {
+   "branch": "pail-marginal",
+   "file": "cert_0_1_0_pail_marginal.json",
+   "kind": "pail-marginal",
+   "register": "R1",
+   "sha256": "487f96b6c2c8a4489ea80ce275ab81ef4674ccca3d0e78d1d5b80a392d1f2117",
+   "suite_version": "phyloexact-0.1.0",
+   "sha256_emitted": "1589aab746be3e2e5856b78d763836ffebb55851c2bcf68e4904924eb7e7c682",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  },
+  {
+   "branch": "pail-row",
+   "file": "cert_0_1_0_pail_row.json",
+   "kind": "pail-row",
+   "register": "R1",
+   "sha256": "39ea650edcd4f6f5dccbbc9dd9bc75ac36a742f6c2c8e8fc700c97f5529496e7",
+   "suite_version": "phyloexact-0.1.0",
+   "sha256_emitted": "69bfd85df500fac019ee42ae133eb7ae15bf55ca7e0b7c07cf457c03bb52eb88",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  },
+  {
+   "branch": "model-comparison",
+   "file": "cert_0_1_0_model_comparison.json",
+   "kind": "model-comparison",
+   "register": "R3",
+   "sha256": "02f2ed7492189686671a8cdd5676acee370bc5f387bc49436648ebd9d067ff47",
+   "suite_version": "phyloexact-0.1.0",
+   "sha256_emitted": "3c6b9247ba223b98fddb21cf350d253a7e7d9b8979b45c615de7ca98ca66b994",
+   "paths_rewritten": [
+    "pins/phylo_r3_package/certified_evidence",
+    "pins/phylo_r3_package/certified_evidence/data/calibration_k2p_v1/calibration.json",
+    "pins/phylo_r3_package/certified_evidence/data/calibration_v1/calibration.json",
+    "pins/phylo_r3_package/certified_evidence/estimator.py"
+   ]
+  }
+ ],
+ "python": "3.12.3",
+ "what": "genuine previous-format certificates: one honest certificate of every branch in verify._CERT_FORMAT_SINCE, emitted by the shipped 0.1.0 package through its own front door (no field rewritten), for gate V36's certificate-format-window legs: this verifier must refuse each one BY NAME as a version gap ('re-emit') with NO other check failing",
+ "scrub": {
+  "rule": "absolute path strings under the producing package root (the segment before the pins directory in the fixture's own path strings; scripts/ship_r2_receipts.py relativize) rewritten to bundle-relative 'pins/...' / 'phyloexact/...' paths; every other byte of the fixture unchanged (emitted formatting kept); no rooted path string survives (asserted); the pin table re-generated from the shipped bytes",
+  "script": "scripts/scrub_cert_fixture_paths.py",
+  "script_sha256": "a858881900ea12b9dd096033e9dfac9f665a7b15316366ca0e853cb38308b635",
+  "rule_source": "scripts/ship_r2_receipts.py (relativize, _rooted_strings)",
+  "package_git_head_before_scrub": "b90c6ef2a5e6bd7d38738c71eac9e961dbf4440e",
+  "package_git_tree_before_scrub": "be29202da9ded26b520f0eee671c5212b1439ff9",
+  "applied_utc": "2026-09-09T02:40:31Z",
+  "what": "the fixtures' recorded absolute paths (the producing checkout's engine / rigor / calibration / estimator-package paths) rewritten to bundle-relative form; sha256_emitted on each row is the sha256 of the bytes the previous package emitted, sha256 the sha256 of the shipped (scrubbed) bytes that the pin table records; emitting_package is the emitting head, untouched"
+ },
+ "engine_bound_fixtures": [
+  {
+   "branch": "R2 (engine identity jcr_r2_lane)",
+   "file": "cert_0_1_0_R2_jcr_r2_lane.json",
+   "kind": null,
+   "register": "R2",
+   "engine_pin": "jcr_r2_lane",
+   "engine_sha256": "76f5c7745db18a4860d0355a8dc48d4abca8dcae63341e2dc01b498a5622ad69",
+   "sha256": "c98d48c301d4b3e2278ce202b467d5e883b369fb3ab575a400e7d2e27916a9cd",
+   "suite_version": "phyloexact-0.1.0",
+   "note": "the JC+R enclosure lane's R2 certificate as the 0.1.0-labelled package emitted it (no engine.stats.class_sha256): cut verbatim (keys sorted, indent 1) from the 0.1.0-era ladder receipt's certificates['N8_r2'] (source: that receipt's sha, not shipped; the shipped ladder is a later run bound as shipped_successor) -- the receipt was already shipped path-scrubbed, so no path is rewritten; the format window binds this lane's format to 0.2.0 by the ENGINE identity (verify._CERT_FORMAT_SINCE_ENGINE)",
+   "source": {
+    "receipt": "JCR_R2_MEASURE_ladder.json as the 0.1.0-labelled package emitted it (the 0.1.0-era ladder receipt)",
+    "receipt_shipped": false,
+    "receipt_sha256": "32ab90da552fdc03621a441a70c649b1191a776a88e9b05d0c8007b57dd3eef3",
+    "certificate_key": "N8_r2",
+    "producer_git_head": "e1378bec60fa9ceb61f50a6a269ee7e8d9fc2eea",
+    "producer_git_tree": "fe3dad90a550b1a9bd0ab14351c9a1c0835205a6",
+    "producer_git_branch": "cure5/v32-jcr",
+    "producer_git_dirty": false,
+    "note": "the fixture was cut verbatim (keys sorted, indent 1) from certificates['N8_r2'] of the 0.1.0-era ladder receipt, whose sha256 is recorded here; that receipt is NOT shipped -- the package ships a later run of the same ladder (shipped_successor), and gate V36 checks this block by object",
+    "shipped_successor": {
+     "receipt": "pins/jcr_r2_measure/JCR_R2_MEASURE_ladder.json",
+     "pin_key": "jcr_r2_measure_ladder",
+     "receipt_sha256": "b7f1caff65fbbbd41d9ce591e0168a151b08839b813b7740993c5e03ebd5827c",
+     "certificate_key": "N8_r2",
+     "producer_git_head": "c39ab7e0dff63f0255d8ea04147e86139154768f",
+     "producer_git_tree": "fa1126674df885e71488d842d16b13ea24fbdf40",
+     "relation": "a later run of the same ladder by the 0.2.0-labelled package (its producer head recorded beside); its certificate under the same key agrees with this fixture on every field except those listed in differs_in (recomputed by gate V36 as a flat diff of the two certificates and held equal to this list)",
+     "differs_in": [
+      "engine/stats/class_sha256",
+      "engine/stats/wall_s",
+      "r0_precheck/wall_seconds",
+      "suite_version",
+      "wall_seconds"
+     ],
+     "successor_rebind": {
+      "from_receipt_sha256": "9507a2324444e3e78aab317ff65aacfab13a41b4e622d17cc2a434adc08ea713",
+      "why": "the shipped successor receipt's producer script sha was re-bound (scripts/rebind_producer_script.py: the measurement script's git-identity helpers (_git, git_info) were re-routed through scripts/_producer's isolated plumbing reader after this receipt was measured; the measurement code -- every function that produced a value in this receipt -- is byte-for-byte the code at the producing head (gate V36 holds the two sources equal outside the named functions)); its bytes changed, its values and producer head did not; the previous sha recorded"
+     }
+    }
+   },
+   "emitting_package": {
+    "suite_version": "phyloexact-0.1.0",
+    "git_head": "e1378bec60fa9ceb61f50a6a269ee7e8d9fc2eea",
+    "git_tree": "fe3dad90a550b1a9bd0ab14351c9a1c0835205a6",
+    "git_worktree_clean": true
+   },
+   "cut_utc": "2026-09-08T01:53:36Z",
+   "source_block_reemitted_utc": "2026-09-08T11:00:59Z"
+  }
+ ],
+ "previous_format_fixtures": [
+  {
+   "branch": "R3",
+   "file": "cert_0_1_0_R3_pre_package_files.json",
+   "pin_key": "cert_0_1_0_R3_pre_package_files",
+   "kind": null,
+   "register": "R3",
+   "suite_version": "phyloexact-0.1.0",
+   "sha256": "ed485fb8f30bbc13a8e2024e957d13f92f49f1fa9934a72cb687033a1a818fda",
+   "call": "evidence(ds, '12|34', model='JC69', register='R3', budget=2000).certificate",
+   "cwd_was_foreign": true,
+   "emitted_utc": "2026-09-08T05:37:58Z",
+   "emitting_package": {
+    "__version__": "0.1.0",
+    "git_head": "2c9d3d55aa25cf569c6fde0ef23afba424019ea0",
+    "git_tree": "b8ee21b21d0ea1f3412a75887db66182ce6cb46e",
+    "git_worktree_clean": true,
+    "package_relpath": "tools/jackandjill",
+    "suite_version": "phyloexact-0.1.0"
+   },
+   "note": "the GENUINELY previous-format R3 certificate: emitted by the 0.1.0 tree at 2c9d3d5 (= 3cc7c26^, the last head whose R3 certificates carry no engine.sha256 and no engine.package_files -- the sha-bound estimator identity landed at 3cc7c26 inside the 0.1.0 label) through its own front door in a foreign cwd on the same counts fixture; gate V36 refuses it BY NAME on the version gap as the only failed check, and relabelled to the current version it fails by name on the engine identity (no sha the pin table carries)",
+   "dataset_sha256": "8c5c759834399136ca247da97a10c752ab00817fb54eac4eced1480d941b3b48",
+   "sha256_emitted": "e4c88910e79bdb108ebb2246e6e32e8dc61bf236162f17ff485e1d58a1be790c",
+   "paths_rewritten": [
+    "pins/phylo_r3_package/certified_evidence",
+    "pins/phylo_r3_package/certified_evidence/data/calibration_v1/calibration.json"
+   ]
+  }
+ ],
+ "notes": [
+  "the model-comparison fixture was emitted later from the same 0.1.0 tree (a git archive of the recorded head, clean by construction) when the compound's format changed at 0.2.1 (the headline law); emitted_utc_model_comparison records when"
+ ],
+ "emitted_utc_model_comparison": "2026-09-09T02:34:58Z"
+}

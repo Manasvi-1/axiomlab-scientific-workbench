@@ -1,0 +1,89 @@
+{
+ "register": "R1",
+ "model": "K3ST (phys domain; three substitution types alpha/beta/gamma, 64 translation classes)",
+ "prior": "(D-phys) per-edge UNNORMALIZED Lebesgue on the physical image {0<p,q,r<1: p>qr, q>pr, r>pq} of the rate-time orthant in the K3ST spectral variables (volume 1/4 per edge; rate-times iid Exp(4))",
+ "dataset_sha256": "fc24713e4fb398d577d01a95bab756548857c8c45f21a46987e986c19be0c56a",
+ "taxa": [
+  "hu",
+  "ch",
+  "go",
+  "or"
+ ],
+ "topology": "12|34",
+ "dataset": {
+  "kind": "counts_raw",
+  "N_used": 5,
+  "dropped_columns": 0
+ },
+ "suite_version": "phyloexact-0.2.0",
+ "capability_snapshot": {
+  "python": "3.12.3",
+  "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+  "cores_logical": 96,
+  "cgroup_quota_cores": 4,
+  "flint": true,
+  "flint_error": null,
+  "torch": false,
+  "cuda": false,
+  "gpu_mem_gb": null,
+  "numpy": true,
+  "scipy": true,
+  "numba": false,
+  "cores": 4
+ },
+ "wall_seconds": 0.241,
+ "r0_precheck": {
+  "available": true,
+  "wall_seconds": 0.001,
+  "raw": {
+   "order": 1,
+   "n_generators": 0,
+   "forced_ties": [],
+   "n_orbits": 3
+  },
+  "folded_k2p": {
+   "order": 4,
+   "n_generators": 2,
+   "forced_ties": [],
+   "n_orbits": 3
+  },
+  "folded": {
+   "order": 8,
+   "n_generators": 3,
+   "forced_ties": [
+    [
+     "13|24",
+     "14|23"
+    ]
+   ],
+   "n_orbits": 2
+  },
+  "applicable_registers": [
+   "raw (any leaf-exchangeable model)"
+  ],
+  "forced_ties_involving_topology": []
+ },
+ "value": {
+  "num": "180986596025048950868783",
+  "den": "1545668842757412508517007360000000000"
+ },
+ "denominator_bound": {
+  "bound": "den(Z) | 256^5 * lcm(1..7)^15 (K3ST rationality lemma, domain phys)",
+  "divides": true
+ },
+ "engine": {
+  "pin": "k3st_engine",
+  "path": "pins/phylo_k3st_engine/engine.py",
+  "sha256": "e1a0dfd3bbbaa0b1d51047069f989a62b703a72790d7781fca2b506204baac1e",
+  "lane": "phylo_k3st_engine/engine.py",
+  "mode": "k3st-micro (count-basis site convolution), domain phys",
+  "stats": {
+   "N": 5,
+   "domain": "phys",
+   "support": 94464
+  }
+ },
+ "notes": [
+  "exact micro engine (count-basis convolution against the phys-domain moment table), domain=phys (phys default; rect is explicit opt-in); N=5 <= 5"
+ ]
+}

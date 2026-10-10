@@ -1,0 +1,773 @@
+{
+ "register": "R1",
+ "model": "K3ST (phys domain; three substitution types alpha/beta/gamma, 64 translation classes) vs K3ST (rect domain; three substitution types alpha/beta/gamma, 64 translation classes) (PAIL row)",
+ "prior": {
+  "K3ST-phys": {
+   "parameters": "(D-phys) per-edge UNNORMALIZED Lebesgue on the physical image {0<p,q,r<1: p>qr, q>pr, r>pq} of the rate-time orthant in the K3ST spectral variables (volume 1/4 per edge; rate-times iid Exp(4))",
+   "topology": "uniform 1/3 over {12|34, 13|24, 14|23}"
+  },
+  "K3ST-rect": {
+   "parameters": "(D-rect) per-edge UNNORMALIZED Lebesgue on (0,1)^3 in the K3ST spectral variables (unphysical certification rectangle; Z may be negative)",
+   "topology": "uniform 1/3 over {12|34, 13|24, 14|23}"
+  }
+ },
+ "dataset_sha256": "fc24713e4fb398d577d01a95bab756548857c8c45f21a46987e986c19be0c56a",
+ "taxa": [
+  "hu",
+  "ch",
+  "go",
+  "or"
+ ],
+ "topology": "Zbar(12|34,13|24,14|23; uniform 1/3)",
+ "dataset": {
+  "kind": "counts_raw",
+  "N_used": 5,
+  "dropped_columns": 0
+ },
+ "suite_version": "phyloexact-0.2.0",
+ "capability_snapshot": {
+  "python": "3.12.3",
+  "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+  "cores_logical": 96,
+  "cgroup_quota_cores": 4,
+  "flint": true,
+  "flint_error": null,
+  "torch": false,
+  "cuda": false,
+  "gpu_mem_gb": null,
+  "numpy": true,
+  "scipy": true,
+  "numba": false,
+  "cores": 4
+ },
+ "wall_seconds": 2.415,
+ "kind": "pail-row",
+ "row": {
+  "models": {
+   "K3ST-phys": {
+    "model": "K3ST (phys domain; three substitution types alpha/beta/gamma, 64 translation classes)",
+    "register": "R1",
+    "prior": {
+     "parameters": "(D-phys) per-edge UNNORMALIZED Lebesgue on the physical image {0<p,q,r<1: p>qr, q>pr, r>pq} of the rate-time orthant in the K3ST spectral variables (volume 1/4 per edge; rate-times iid Exp(4))",
+     "topology": "uniform 1/3 over {12|34, 13|24, 14|23}"
+    },
+    "ln_Zbar_normalized": -23.4559617973757,
+    "winner": "12|34",
+    "forced_tie_all3": false,
+    "prior_volume_total": {
+     "num": "1",
+     "den": "1024"
+    },
+    "error_nats": 0.0,
+    "marginal": {
+     "topologies": [
+      "12|34",
+      "13|24",
+      "14|23"
+     ],
+     "topology_prior": "uniform 1/3 over the three unrooted quartet topologies (no tree is ever chosen)",
+     "per_topology": {
+      "12|34": {
+       "register": "R1",
+       "value": {
+        "num": "180986596025048950868783",
+        "den": "1545668842757412508517007360000000000"
+       },
+       "logZ": -29.775810146103012
+      },
+      "13|24": {
+       "register": "R1",
+       "value": {
+        "num": "113552516795690434572541",
+        "den": "3091337685514825017034014720000000000"
+       },
+       "logZ": -30.93511486712319
+      },
+      "14|23": {
+       "register": "R1",
+       "value": {
+        "num": "113552516795690434572541",
+        "den": "3091337685514825017034014720000000000"
+       },
+       "logZ": -30.93511486712319
+      }
+     },
+     "Zbar": {
+      "num": "8181642022798316262259",
+      "den": "128805736896451042376417280000000000"
+     },
+     "ln_Zbar": -30.387433602975157,
+     "prior_volume_total": {
+      "num": "1",
+      "den": "1024"
+     },
+     "Zbar_normalized": {
+      "num": "8181642022798316262259",
+      "den": "125786852437940471070720000000000"
+     },
+     "ln_Zbar_normalized": -23.4559617973757,
+     "winner": "12|34",
+     "forced_tie_all3": false,
+     "tie_criterion": "exact equality of the three R1 fractions",
+     "top_margin": 1.1593047210201775,
+     "seed_replicate_sd": null,
+     "seed_sd_max": null,
+     "margin_resolved": null,
+     "margin_criterion": null,
+     "per_topology_error_nats": {
+      "12|34": 0.0,
+      "13|24": 0.0,
+      "14|23": 0.0
+     },
+     "error_nats": 0.0,
+     "error_note": null,
+     "error_method": "max over the legs of each leg's own bound -- R1: 0; R2: the half-width of its certified interval in nats (unbounded when one-sided); R3: the calibrated absolute-deviation tolerance (calibration.tolerances.run_abs_dev) at the largest graded budget <= the run budget, ungraded below the table; ln-mean-exp is 1-Lipschitz in the sup norm of the leg logs",
+     "protocol": "PAIL protocol of record (pinned; gate V18 checks the exact identities and the register discipline)"
+    }
+   },
+   "K3ST-rect": {
+    "model": "K3ST (rect domain; three substitution types alpha/beta/gamma, 64 translation classes)",
+    "register": "R1",
+    "prior": {
+     "parameters": "(D-rect) per-edge UNNORMALIZED Lebesgue on (0,1)^3 in the K3ST spectral variables (unphysical certification rectangle; Z may be negative)",
+     "topology": "uniform 1/3 over {12|34, 13|24, 14|23}"
+    },
+    "ln_Zbar_normalized": -22.945014074091908,
+    "winner": "12|34",
+    "forced_tie_all3": false,
+    "prior_volume_total": {
+     "num": "1",
+     "den": "1"
+    },
+    "error_nats": 0.0,
+    "marginal": {
+     "topologies": [
+      "12|34",
+      "13|24",
+      "14|23"
+     ],
+     "topology_prior": "uniform 1/3 over the three unrooted quartet topologies (no tree is ever chosen)",
+     "per_topology": {
+      "12|34": {
+       "register": "R1",
+       "value": {
+        "num": "24336875023027",
+        "den": "110805439331916840960000"
+       },
+       "logZ": -22.239049010717356
+      },
+      "13|24": {
+       "register": "R1",
+       "value": {
+        "num": "234070055966221",
+        "den": "4432217573276673638400000"
+       },
+       "logZ": -23.664300700589735
+      },
+      "14|23": {
+       "register": "R1",
+       "value": {
+        "num": "234070055966221",
+        "den": "4432217573276673638400000"
+       },
+       "logZ": -23.664300700589735
+      }
+     },
+     "Zbar": {
+      "num": "240269185475587",
+      "den": "2216108786638336819200000"
+     },
+     "ln_Zbar": -22.945014074091908,
+     "prior_volume_total": {
+      "num": "1",
+      "den": "1"
+     },
+     "Zbar_normalized": {
+      "num": "240269185475587",
+      "den": "2216108786638336819200000"
+     },
+     "ln_Zbar_normalized": -22.945014074091908,
+     "winner": "12|34",
+     "forced_tie_all3": false,
+     "tie_criterion": "exact equality of the three R1 fractions",
+     "top_margin": 1.425251689872379,
+     "seed_replicate_sd": null,
+     "seed_sd_max": null,
+     "margin_resolved": null,
+     "margin_criterion": null,
+     "per_topology_error_nats": {
+      "12|34": 0.0,
+      "13|24": 0.0,
+      "14|23": 0.0
+     },
+     "error_nats": 0.0,
+     "error_note": null,
+     "error_method": "max over the legs of each leg's own bound -- R1: 0; R2: the half-width of its certified interval in nats (unbounded when one-sided); R3: the calibrated absolute-deviation tolerance (calibration.tolerances.run_abs_dev) at the largest graded budget <= the run budget, ungraded below the table; ln-mean-exp is 1-Lipschitz in the sup norm of the leg logs",
+     "protocol": "PAIL protocol of record (pinned; gate V18 checks the exact identities and the register discipline)"
+    }
+   }
+  },
+  "deltas": {
+   "K3ST-phys_minus_K3ST-rect": {
+    "ln": -0.5109477232837918,
+    "register": "R1",
+    "mixed": false,
+    "exact": {
+     "num": "127240896738559414510651968",
+     "den": "212094056232011316394259375"
+    },
+    "error_nats": 0.0
+   }
+  },
+  "mixed_registers": false,
+  "claim_register": "R1",
+  "prior_note": "Deltas compare PROPER-PRIOR (prior-volume-normalized) marginalized evidences; the pinned K2P (D-mech) prior is unnormalized Lebesgue (total volume (2/3)^5), all other pinned priors are proper \u2014 same convention as px.compare_models",
+  "protocol": "PAIL protocol of record (pinned; gate V18 checks the exact identities and the register discipline)"
+ },
+ "sub_certificates": {
+  "K3ST-phys": {
+   "12|34": {
+    "register": "R1",
+    "model": "K3ST (phys domain; three substitution types alpha/beta/gamma, 64 translation classes)",
+    "prior": "(D-phys) per-edge UNNORMALIZED Lebesgue on the physical image {0<p,q,r<1: p>qr, q>pr, r>pq} of the rate-time orthant in the K3ST spectral variables (volume 1/4 per edge; rate-times iid Exp(4))",
+    "dataset_sha256": "fc24713e4fb398d577d01a95bab756548857c8c45f21a46987e986c19be0c56a",
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ],
+    "topology": "12|34",
+    "dataset": {
+     "kind": "counts_raw",
+     "N_used": 5,
+     "dropped_columns": 0
+    },
+    "suite_version": "phyloexact-0.2.0",
+    "capability_snapshot": {
+     "python": "3.12.3",
+     "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+     "cores_logical": 96,
+     "cgroup_quota_cores": 4,
+     "flint": true,
+     "flint_error": null,
+     "torch": false,
+     "cuda": false,
+     "gpu_mem_gb": null,
+     "numpy": true,
+     "scipy": true,
+     "numba": false,
+     "cores": 4
+    },
+    "wall_seconds": 0.243,
+    "r0_precheck": {
+     "available": true,
+     "wall_seconds": 0.001,
+     "raw": {
+      "order": 1,
+      "n_generators": 0,
+      "forced_ties": [],
+      "n_orbits": 3
+     },
+     "folded_k2p": {
+      "order": 4,
+      "n_generators": 2,
+      "forced_ties": [],
+      "n_orbits": 3
+     },
+     "folded": {
+      "order": 8,
+      "n_generators": 3,
+      "forced_ties": [
+       [
+        "13|24",
+        "14|23"
+       ]
+      ],
+      "n_orbits": 2
+     },
+     "applicable_registers": [
+      "raw (any leaf-exchangeable model)"
+     ],
+     "forced_ties_involving_topology": []
+    },
+    "value": {
+     "num": "180986596025048950868783",
+     "den": "1545668842757412508517007360000000000"
+    },
+    "denominator_bound": {
+     "bound": "den(Z) | 256^5 * lcm(1..7)^15 (K3ST rationality lemma, domain phys)",
+     "divides": true
+    },
+    "engine": {
+     "pin": "k3st_engine",
+     "path": "pins/phylo_k3st_engine/engine.py",
+     "sha256": "e1a0dfd3bbbaa0b1d51047069f989a62b703a72790d7781fca2b506204baac1e",
+     "lane": "phylo_k3st_engine/engine.py",
+     "mode": "k3st-micro (count-basis site convolution), domain phys",
+     "stats": {
+      "N": 5,
+      "domain": "phys",
+      "support": 94464
+     }
+    },
+    "notes": [
+     "exact micro engine (count-basis convolution against the phys-domain moment table), domain=phys (phys default; rect is explicit opt-in); N=5 <= 5"
+    ]
+   },
+   "13|24": {
+    "register": "R1",
+    "model": "K3ST (phys domain; three substitution types alpha/beta/gamma, 64 translation classes)",
+    "prior": "(D-phys) per-edge UNNORMALIZED Lebesgue on the physical image {0<p,q,r<1: p>qr, q>pr, r>pq} of the rate-time orthant in the K3ST spectral variables (volume 1/4 per edge; rate-times iid Exp(4))",
+    "dataset_sha256": "fc24713e4fb398d577d01a95bab756548857c8c45f21a46987e986c19be0c56a",
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ],
+    "topology": "13|24",
+    "dataset": {
+     "kind": "counts_raw",
+     "N_used": 5,
+     "dropped_columns": 0
+    },
+    "suite_version": "phyloexact-0.2.0",
+    "capability_snapshot": {
+     "python": "3.12.3",
+     "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+     "cores_logical": 96,
+     "cgroup_quota_cores": 4,
+     "flint": true,
+     "flint_error": null,
+     "torch": false,
+     "cuda": false,
+     "gpu_mem_gb": null,
+     "numpy": true,
+     "scipy": true,
+     "numba": false,
+     "cores": 4
+    },
+    "wall_seconds": 0.495,
+    "r0_precheck": {
+     "available": true,
+     "wall_seconds": 0.001,
+     "raw": {
+      "order": 1,
+      "n_generators": 0,
+      "forced_ties": [],
+      "n_orbits": 3
+     },
+     "folded_k2p": {
+      "order": 4,
+      "n_generators": 2,
+      "forced_ties": [],
+      "n_orbits": 3
+     },
+     "folded": {
+      "order": 8,
+      "n_generators": 3,
+      "forced_ties": [
+       [
+        "13|24",
+        "14|23"
+       ]
+      ],
+      "n_orbits": 2
+     },
+     "applicable_registers": [
+      "raw (any leaf-exchangeable model)"
+     ],
+     "forced_ties_involving_topology": []
+    },
+    "value": {
+     "num": "113552516795690434572541",
+     "den": "3091337685514825017034014720000000000"
+    },
+    "denominator_bound": {
+     "bound": "den(Z) | 256^5 * lcm(1..7)^15 (K3ST rationality lemma, domain phys)",
+     "divides": true
+    },
+    "engine": {
+     "pin": "k3st_engine",
+     "path": "pins/phylo_k3st_engine/engine.py",
+     "sha256": "e1a0dfd3bbbaa0b1d51047069f989a62b703a72790d7781fca2b506204baac1e",
+     "lane": "phylo_k3st_engine/engine.py",
+     "mode": "k3st-micro (count-basis site convolution), domain phys",
+     "stats": {
+      "N": 5,
+      "domain": "phys",
+      "support": 189504
+     }
+    },
+    "notes": [
+     "exact micro engine (count-basis convolution against the phys-domain moment table), domain=phys (phys default; rect is explicit opt-in); N=5 <= 5"
+    ]
+   },
+   "14|23": {
+    "register": "R1",
+    "model": "K3ST (phys domain; three substitution types alpha/beta/gamma, 64 translation classes)",
+    "prior": "(D-phys) per-edge UNNORMALIZED Lebesgue on the physical image {0<p,q,r<1: p>qr, q>pr, r>pq} of the rate-time orthant in the K3ST spectral variables (volume 1/4 per edge; rate-times iid Exp(4))",
+    "dataset_sha256": "fc24713e4fb398d577d01a95bab756548857c8c45f21a46987e986c19be0c56a",
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ],
+    "topology": "14|23",
+    "dataset": {
+     "kind": "counts_raw",
+     "N_used": 5,
+     "dropped_columns": 0
+    },
+    "suite_version": "phyloexact-0.2.0",
+    "capability_snapshot": {
+     "python": "3.12.3",
+     "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+     "cores_logical": 96,
+     "cgroup_quota_cores": 4,
+     "flint": true,
+     "flint_error": null,
+     "torch": false,
+     "cuda": false,
+     "gpu_mem_gb": null,
+     "numpy": true,
+     "scipy": true,
+     "numba": false,
+     "cores": 4
+    },
+    "wall_seconds": 0.474,
+    "r0_precheck": {
+     "available": true,
+     "wall_seconds": 0.001,
+     "raw": {
+      "order": 1,
+      "n_generators": 0,
+      "forced_ties": [],
+      "n_orbits": 3
+     },
+     "folded_k2p": {
+      "order": 4,
+      "n_generators": 2,
+      "forced_ties": [],
+      "n_orbits": 3
+     },
+     "folded": {
+      "order": 8,
+      "n_generators": 3,
+      "forced_ties": [
+       [
+        "13|24",
+        "14|23"
+       ]
+      ],
+      "n_orbits": 2
+     },
+     "applicable_registers": [
+      "raw (any leaf-exchangeable model)"
+     ],
+     "forced_ties_involving_topology": []
+    },
+    "value": {
+     "num": "113552516795690434572541",
+     "den": "3091337685514825017034014720000000000"
+    },
+    "denominator_bound": {
+     "bound": "den(Z) | 256^5 * lcm(1..7)^15 (K3ST rationality lemma, domain phys)",
+     "divides": true
+    },
+    "engine": {
+     "pin": "k3st_engine",
+     "path": "pins/phylo_k3st_engine/engine.py",
+     "sha256": "e1a0dfd3bbbaa0b1d51047069f989a62b703a72790d7781fca2b506204baac1e",
+     "lane": "phylo_k3st_engine/engine.py",
+     "mode": "k3st-micro (count-basis site convolution), domain phys",
+     "stats": {
+      "N": 5,
+      "domain": "phys",
+      "support": 189504
+     }
+    },
+    "notes": [
+     "exact micro engine (count-basis convolution against the phys-domain moment table), domain=phys (phys default; rect is explicit opt-in); N=5 <= 5"
+    ]
+   }
+  },
+  "K3ST-rect": {
+   "12|34": {
+    "register": "R1",
+    "model": "K3ST (rect domain; three substitution types alpha/beta/gamma, 64 translation classes)",
+    "prior": "(D-rect) per-edge UNNORMALIZED Lebesgue on (0,1)^3 in the K3ST spectral variables (unphysical certification rectangle; Z may be negative)",
+    "dataset_sha256": "fc24713e4fb398d577d01a95bab756548857c8c45f21a46987e986c19be0c56a",
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ],
+    "topology": "12|34",
+    "dataset": {
+     "kind": "counts_raw",
+     "N_used": 5,
+     "dropped_columns": 0
+    },
+    "suite_version": "phyloexact-0.2.0",
+    "capability_snapshot": {
+     "python": "3.12.3",
+     "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+     "cores_logical": 96,
+     "cgroup_quota_cores": 4,
+     "flint": true,
+     "flint_error": null,
+     "torch": false,
+     "cuda": false,
+     "gpu_mem_gb": null,
+     "numpy": true,
+     "scipy": true,
+     "numba": false,
+     "cores": 4
+    },
+    "wall_seconds": 0.237,
+    "r0_precheck": {
+     "available": true,
+     "wall_seconds": 0.001,
+     "raw": {
+      "order": 1,
+      "n_generators": 0,
+      "forced_ties": [],
+      "n_orbits": 3
+     },
+     "folded_k2p": {
+      "order": 4,
+      "n_generators": 2,
+      "forced_ties": [],
+      "n_orbits": 3
+     },
+     "folded": {
+      "order": 8,
+      "n_generators": 3,
+      "forced_ties": [
+       [
+        "13|24",
+        "14|23"
+       ]
+      ],
+      "n_orbits": 2
+     },
+     "applicable_registers": [
+      "raw (any leaf-exchangeable model)"
+     ],
+     "forced_ties_involving_topology": []
+    },
+    "value": {
+     "num": "24336875023027",
+     "den": "110805439331916840960000"
+    },
+    "denominator_bound": {
+     "bound": "den(Z) | 256^5 * lcm(1..6)^15 (K3ST rationality lemma, domain rect)",
+     "divides": true
+    },
+    "engine": {
+     "pin": "k3st_engine",
+     "path": "pins/phylo_k3st_engine/engine.py",
+     "sha256": "e1a0dfd3bbbaa0b1d51047069f989a62b703a72790d7781fca2b506204baac1e",
+     "lane": "phylo_k3st_engine/engine.py",
+     "mode": "k3st-micro (count-basis site convolution), domain rect",
+     "stats": {
+      "N": 5,
+      "domain": "rect",
+      "support": 94464
+     }
+    },
+    "notes": [
+     "exact micro engine (count-basis convolution against the rect-domain moment table), domain=rect (phys default; rect is explicit opt-in); N=5 <= 5",
+     "(D-rect) is the unphysical certification rectangle: Z can be legitimately NEGATIVE there"
+    ]
+   },
+   "13|24": {
+    "register": "R1",
+    "model": "K3ST (rect domain; three substitution types alpha/beta/gamma, 64 translation classes)",
+    "prior": "(D-rect) per-edge UNNORMALIZED Lebesgue on (0,1)^3 in the K3ST spectral variables (unphysical certification rectangle; Z may be negative)",
+    "dataset_sha256": "fc24713e4fb398d577d01a95bab756548857c8c45f21a46987e986c19be0c56a",
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ],
+    "topology": "13|24",
+    "dataset": {
+     "kind": "counts_raw",
+     "N_used": 5,
+     "dropped_columns": 0
+    },
+    "suite_version": "phyloexact-0.2.0",
+    "capability_snapshot": {
+     "python": "3.12.3",
+     "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+     "cores_logical": 96,
+     "cgroup_quota_cores": 4,
+     "flint": true,
+     "flint_error": null,
+     "torch": false,
+     "cuda": false,
+     "gpu_mem_gb": null,
+     "numpy": true,
+     "scipy": true,
+     "numba": false,
+     "cores": 4
+    },
+    "wall_seconds": 0.477,
+    "r0_precheck": {
+     "available": true,
+     "wall_seconds": 0.001,
+     "raw": {
+      "order": 1,
+      "n_generators": 0,
+      "forced_ties": [],
+      "n_orbits": 3
+     },
+     "folded_k2p": {
+      "order": 4,
+      "n_generators": 2,
+      "forced_ties": [],
+      "n_orbits": 3
+     },
+     "folded": {
+      "order": 8,
+      "n_generators": 3,
+      "forced_ties": [
+       [
+        "13|24",
+        "14|23"
+       ]
+      ],
+      "n_orbits": 2
+     },
+     "applicable_registers": [
+      "raw (any leaf-exchangeable model)"
+     ],
+     "forced_ties_involving_topology": []
+    },
+    "value": {
+     "num": "234070055966221",
+     "den": "4432217573276673638400000"
+    },
+    "denominator_bound": {
+     "bound": "den(Z) | 256^5 * lcm(1..6)^15 (K3ST rationality lemma, domain rect)",
+     "divides": true
+    },
+    "engine": {
+     "pin": "k3st_engine",
+     "path": "pins/phylo_k3st_engine/engine.py",
+     "sha256": "e1a0dfd3bbbaa0b1d51047069f989a62b703a72790d7781fca2b506204baac1e",
+     "lane": "phylo_k3st_engine/engine.py",
+     "mode": "k3st-micro (count-basis site convolution), domain rect",
+     "stats": {
+      "N": 5,
+      "domain": "rect",
+      "support": 189504
+     }
+    },
+    "notes": [
+     "exact micro engine (count-basis convolution against the rect-domain moment table), domain=rect (phys default; rect is explicit opt-in); N=5 <= 5",
+     "(D-rect) is the unphysical certification rectangle: Z can be legitimately NEGATIVE there"
+    ]
+   },
+   "14|23": {
+    "register": "R1",
+    "model": "K3ST (rect domain; three substitution types alpha/beta/gamma, 64 translation classes)",
+    "prior": "(D-rect) per-edge UNNORMALIZED Lebesgue on (0,1)^3 in the K3ST spectral variables (unphysical certification rectangle; Z may be negative)",
+    "dataset_sha256": "fc24713e4fb398d577d01a95bab756548857c8c45f21a46987e986c19be0c56a",
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ],
+    "topology": "14|23",
+    "dataset": {
+     "kind": "counts_raw",
+     "N_used": 5,
+     "dropped_columns": 0
+    },
+    "suite_version": "phyloexact-0.2.0",
+    "capability_snapshot": {
+     "python": "3.12.3",
+     "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+     "cores_logical": 96,
+     "cgroup_quota_cores": 4,
+     "flint": true,
+     "flint_error": null,
+     "torch": false,
+     "cuda": false,
+     "gpu_mem_gb": null,
+     "numpy": true,
+     "scipy": true,
+     "numba": false,
+     "cores": 4
+    },
+    "wall_seconds": 0.489,
+    "r0_precheck": {
+     "available": true,
+     "wall_seconds": 0.001,
+     "raw": {
+      "order": 1,
+      "n_generators": 0,
+      "forced_ties": [],
+      "n_orbits": 3
+     },
+     "folded_k2p": {
+      "order": 4,
+      "n_generators": 2,
+      "forced_ties": [],
+      "n_orbits": 3
+     },
+     "folded": {
+      "order": 8,
+      "n_generators": 3,
+      "forced_ties": [
+       [
+        "13|24",
+        "14|23"
+       ]
+      ],
+      "n_orbits": 2
+     },
+     "applicable_registers": [
+      "raw (any leaf-exchangeable model)"
+     ],
+     "forced_ties_involving_topology": []
+    },
+    "value": {
+     "num": "234070055966221",
+     "den": "4432217573276673638400000"
+    },
+    "denominator_bound": {
+     "bound": "den(Z) | 256^5 * lcm(1..6)^15 (K3ST rationality lemma, domain rect)",
+     "divides": true
+    },
+    "engine": {
+     "pin": "k3st_engine",
+     "path": "pins/phylo_k3st_engine/engine.py",
+     "sha256": "e1a0dfd3bbbaa0b1d51047069f989a62b703a72790d7781fca2b506204baac1e",
+     "lane": "phylo_k3st_engine/engine.py",
+     "mode": "k3st-micro (count-basis site convolution), domain rect",
+     "stats": {
+      "N": 5,
+      "domain": "rect",
+      "support": 189504
+     }
+    },
+    "notes": [
+     "exact micro engine (count-basis convolution against the rect-domain moment table), domain=rect (phys default; rect is explicit opt-in); N=5 <= 5",
+     "(D-rect) is the unphysical certification rectangle: Z can be legitimately NEGATIVE there"
+    ]
+   }
+  }
+ },
+ "notes": [
+  "PAIL protocol of record (pinned; gate V18 checks the exact identities and the register discipline)"
+ ]
+}

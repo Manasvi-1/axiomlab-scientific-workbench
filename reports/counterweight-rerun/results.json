@@ -1,0 +1,59 @@
+{
+  "all_selected_pass_without_notices": true,
+  "counts": {
+    "PASS": 1
+  },
+  "coverage_note": "PASS means the declared battery exited zero; it does not prove every numerical branch or external engine works. Notices are detected conservatively from output.",
+  "environment": {
+    "core_ready": true,
+    "engines": {
+      "Singular": null,
+      "amflow_cli": null,
+      "cmake": "/workspace/scratch/3d172b3106b3/release-env/bin/cmake",
+      "fer64": null,
+      "fflowcli": null,
+      "form": null,
+      "gp": null,
+      "julia": "/workspace/scratch/3d172b3106b3/julia-runtime/julia-1.11.7/bin/julia",
+      "kira": null,
+      "msolve": null
+    },
+    "note": "Presence checks do not validate engine versions or numerical correctness.",
+    "packages": {
+      "PyYAML": "6.0.3",
+      "dynesty": "3.0.0",
+      "gmpy2": "2.2.1",
+      "mpmath": "1.3.0",
+      "msprime": "1.4.4",
+      "networkx": "3.5",
+      "numba": "0.68.0",
+      "numpy": "2.3.3",
+      "pytest": "8.4.2",
+      "python-flint": "0.8.0",
+      "scipy": "1.16.2",
+      "sympy": "1.14.0",
+      "tskit": "1.0.3"
+    },
+    "platform": "Linux-6.18.44-x86_64-with-glibc2.39",
+    "proc_pid_matches_python": false,
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+  },
+  "finished_utc": "2026-10-09T21:21:32.592600+00:00",
+  "results": {
+    "counterweight": {
+      "command": "julia --project=. test/runtests.jl",
+      "log": "counterweight.log",
+      "package": "counterweight",
+      "returncode": 0,
+      "seconds": 36.95,
+      "status": "PASS",
+      "tail": "\u250c Warning: Assignment to `r` in soft scope is ambiguous because a global variable by the same name exists: `r` will be treated as a new local. Disambiguate by using `local r` to suppress this warning or `global r` to assign to the existing global variable.\n\u2514 @ /tmp/axiomlab-batteries-9r7aj3j2/vendor/bootloops/tools/counterweight/test/test_sec53_qorbit.jl:65\n\u250c Warning: Assignment to `dt` in soft scope is ambiguous because a global variable by the same name exists: `dt` will be treated as a new local. Disambiguate by using `local dt` to suppress this warning or `global dt` to assign to the existing global variable.\n\u2514 @ /tmp/axiomlab-batteries-9r7aj3j2/vendor/bootloops/tools/counterweight/test/test_sec53_qorbit.jl:65\n======================================================================\nSame-orbit \u00b1 shear (T_q = M(x)/q\u0302) \u2014 unit tests\n======================================================================\n\n[S1] constant orbit Laurent term in K components\n    B(y) = y*[0 -3//2; -1//2 0]   => PASS\n\n[S2] same-orbit \u00b1 shear fires on the \u00b1 pair\n    move: same-orbit \u00b1 shear T_q=M(x)/q: raise \u03bb=-1, lower \u03bb=1 at both roots of 1*x^0+0*x^1+1*x^2\n    obs(alg) 2000001//500000 -> 1//250000   det T = 1   => PASS\n\n[S3] public driver reaches the shear\n    history[1] = same-orbit \u00b1 shear T_q=M(x)/q: raise \u03bb=-1, lower \u03bb=1 at both roots of 1*x^0+0*x^1+1*x^2\n    => PASS\n\n[S4] odd-class control refuses\n    moved = false   => PASS\n\n[S5] wrong-\u03b3 mutation fails the gate\n    wrong-\u03b3 result non-Fuchsian   => PASS\n\n======================================================================\nALL same-orbit shear unit tests PASS (5/5)\n======================================================================\n======================================================================\nVALIDATION GATE (a): massless planar double box \u2014 Henn 1304.1806\n======================================================================\n\n[1] Henn canonical connection: certify eps-form\n    fuchsian = true\n    singular_points = [\"0\", \"-1\"]\n    epsform = true\n    dlog = true\n    algebraic_factors = AbstractString[]\n    => PASS: Henn basis is eps-form, dlog, singular {0,-1}, alphabet {x,1+x}.\n    residue at x=0 == a ? true\n    residue at x=-1 == b ? true\n\n[2] Scramble to a generic non-UT Fuchsian basis A'\n    A' Fuchsian? true\n    A' eps-form? false  (expected false)\n\n[3] Run engine: reduce A' to eps-form\n    ok = true   (4.83 s)\n    balance rounds = 0\n    recovered fuchsian = true\n    recovered singular_points = [\"0\", \"-1\"]\n    recovered epsform = true\n    recovered dlog = true\n\n[4] Gauge-equivalence to Henn: residue eigenvalues match\n    eig(a)   = [\"-2\", \"0\", \"1\"]\n    eig(res0)= [\"-2\", \"0\", \"1\"]   match? true\n    eig(b)   = [\"0\", \"1\", \"2\"]\n    eig(resm1)=[\"0\", \"1\", \"2\"]   match? true\n\n======================================================================\nVALIDATION GATE (a): PASS \u2014 engine reproduced the Henn massless double box\neps-form (Atilde eps-independent, dlog, alphabet {x,1+x}) from a scrambled basis.\n======================================================================\nPASS engine b53_chart1_x ok = true (t = 3.2 s)\nPASS engine b53_raw_s STOP by name (t = 0.8 s): no eps^0-reducing balance found and constant eps-decoupling \nPASS engine b53_landau_x STOP by name (t = 1.3 s): no eps^0-reducing balance found and constant eps-decoupling \nPASS verifier PASS on the engine's fresh output\nPASS verifier row-major CONTROL rc 3 on the fresh output\nPASS verifier PASS on the pinned Lee form\nPASS verifier PASS on the pinned engine form\nPASS verifier row-major CONTROL rc 3 on the pinned Lee form\nPASS verifier row-major CONTROL rc 3 on the pinned engine form\nPASS verifier FAIL rc 3 on planted_drop_last_balance\nPASS verifier FAIL rc 3 on planted_mutated_Atilde\nPASS verifier FAIL rc 3 on planted_eps_in_Atilde\nSEC53_QORBIT: ALL LEGS AS EXPECTED\n",
+      "verification_class": "selftest"
+    }
+  },
+  "schema": 1,
+  "selected_packages": [
+    "counterweight"
+  ],
+  "started_utc": "2026-10-09T21:18:01.954201+00:00"
+}

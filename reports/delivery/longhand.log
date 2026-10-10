@@ -1,0 +1,35 @@
+=== route A: arbitrary-precision parametric evaluator (fast tier) ===
+[kernel] _I2 vs direct quad, closed + series branches: worst agree ~40 d (need >=20)
+  PASS
+[box gauss] M5=2 dps=15 -> agree vs pinned reference ~14 d (need >=12)
+  PASS
+[box depth] dps=35 ~36 d (need >=30); cross-chart dps=20 ~21 d (need >=18); truncated-input control ~17 d (need 12-22)
+  PASS
+[tanh-sinh 2d] int (1+x+y)^-3 over [0,inf)^2 -> agree vs 1/2 ~99 d (need >=8)
+  PASS
+[spec checks] box spec E=4 deg(F0)=2; negative controls rejected 2/2
+  PASS
+[make_eval] rational-point check vs Fraction reference: rel dev 9.7e-46 (need <1e-30)
+  PASS
+[qmc box 3d] serial N=8009 4 shifts -> agree ~5 d pull 0.47 sigma (need >=3 d, <=5 sigma)
+  PASS
+[qmc toy 6d] serial N=8009 4 shifts -> I vs exact 13/1080: agree ~4 d pull 0.25 sigma (need >=3 d, <=5 sigma)
+  PASS
+[reductions] stage1 ok=True; full: degenerate ok=True, generic ok=True, single-factor-stops ok=True; reduce_one_quadratic vs _I2 worst ~25 d (need >=10)
+  PASS
+[general (a,b)] a=-1,b=1 fallback: vars [x0, x1] (need [x0, x1]); rational-point value exact match=True
+  PASS
+[U/F front end] SKIP (pySecDec not installed -- propagator front end not exercised; pip install pySecDec to enable)
+parametric fast battery PASS  (6.0s wall; single-process -- run --full for the multi-process farm)
+=== route B: pySecDec disteval driver (tests/test_disteval.py) ===
+[disteval] -m pytest -q -rs -p no:cacheprovider /tmp/axiomlab-batteries-pbnzcaf3/vendor/bootloops/tools/longhand/tests
+..s.................s..........s                                         [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_disteval.py:156: no compiled package on this host (LONGHAND_DISTEVAL_PACKAGE_DIR, or the older name PYSECDEC_POINT_PACKAGE_DIR, unset): the package is not a fixture
+SKIPPED [1] tests/test_disteval.py:373: pySecDec 1.6.6 with pySecDecContrib is not importable on this host: the stand-in check imports it
+SKIPPED [1] tests/test_disteval.py:678: pySecDec 1.6.6 with pySecDecContrib is not importable on this host: the stand-in check imports it
+29 passed, 3 skipped in 6.98s
+[disteval] pytest rc=0
+  PASS
+disteval battery PASS  (7.2s wall)
+longhand battery PASS  (route A rc=0, route B rc=0; 13.2s wall)

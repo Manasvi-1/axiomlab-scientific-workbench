@@ -1,2 +1,125 @@
-# axiomlab-scientific-workbench
-Scientific computing workbench with exact arithmetic, reproducible setup, and explicit validation reports.
+# AxiomLab
+
+A local workbench for exact calculations, reproducible scientific tools, and results you can inspect.
+
+AxiomLab combines a Python application with the published BootLoops 1.0.1 toolkit. The application provides a dashboard, API, and CLI for four exact-arithmetic tools. The scientific collection includes all 50 toolkit packages and six pinned source repositories, with their original authorship and licenses preserved.
+
+The workbench adds dependency setup, source integrity checks, isolated test runs, and reports that distinguish a passed check from missing data, missing software, or a timeout.
+
+![AxiomLab dashboard](apps/axiomlab/docs/dashboard-desktop.png)
+
+## Try the dashboard
+
+From the repository directory, run:
+
+```sh
+python3 workbench.py app
+```
+
+Open [localhost:8765](http://127.0.0.1:8765). The application needs **Python 3.11 or newer** and has no third-party Python dependencies. On Windows, use `python` if `python3` is unavailable.
+
+| Tool | Purpose |
+|---|---|
+| Polynomial integration | Compute and verify an exact polynomial integral |
+| Linear systems | Solve with exact arithmetic and check the residual |
+| Polynomial fitting | Fit training points and check held-out points, including real and imaginary components |
+| Root intervals | Check a real polynomial's root bracket and return an interval |
+
+Run history is stored locally in SQLite. Reports include the inputs, verification outcome, and information needed to replay the calculation. See the [application guide](apps/axiomlab/README.md) and [API reference](apps/axiomlab/docs/API.md).
+
+The dashboard covers these four tools. The full toolkit uses the Python, Julia, and native interfaces documented by each scientific package.
+
+## Set up the scientific toolkit
+
+The tested environment is **Linux x86_64 with Python 3.12**. Use WSL2 on Windows.
+
+```sh
+python3 workbench.py verify-source
+python3 workbench.py setup
+.venv/bin/python workbench.py doctor
+.venv/bin/python workbench.py list
+.venv/bin/python workbench.py test coalescer gatekeeper cutbasis
+```
+
+Setup creates `.venv` and installs the versions and artifact hashes recorded in the lock file. The optional `--simulation` flag adds msprime, tskit, and numba. `--pari` adds the pinned cypari2 bridge wheels for CPython 3.12 on Linux x86_64.
+
+Native engines and reference datasets are installed separately. Start with [engine setup](docs/ENGINES.md) and [data requirements](docs/DATA_REQUIREMENTS.md), then read the relevant package's `GUIDE.md`.
+
+To run a package command through the workbench:
+
+```sh
+.venv/bin/python workbench.py run coalescer coalescer.py --test
+```
+
+This configures the package's Python paths and forwards the remaining arguments. It runs trusted local code; it is not an interface for executing untrusted jobs.
+
+## What has been tested
+
+The recorded release checks cover **58 application tests**, **23 distribution tests**, and the integrity of **4,038 upstream files**.
+
+The scientific results combine a full Python run with separate Julia and PARI runs:
+
+| Outcome | Packages |
+|---|---:|
+| Battery passed without detected skip notices | 19 |
+| Battery passed with skip notices | 26 |
+| Blocked by required research data | 3 |
+| Blocked by the test host's process isolation | 2 |
+
+That is **45 successful battery exits out of 50**, with incomplete scientific coverage. Some external-engine checks were skipped, and the separate JaCKandJill suite has no completed overall verdict. A successful battery establishes what its recorded checks exercised; it does not validate every computation the package can perform.
+
+The [validation report](docs/VALIDATION.md) contains every package result, the exact environments, raw logs, and remaining limitations. Its [combined JSON record](reports/delivery/combined-results.json) can be inspected programmatically.
+
+Run all registered batteries:
+
+```sh
+.venv/bin/python workbench.py test --jobs 4 --timeout 600
+```
+
+Require complete declared coverage:
+
+```sh
+.venv/bin/python workbench.py test --prepare-julia --require-complete --timeout 900
+```
+
+The strict command returns nonzero if a package is blocked or reports skip notices. Missing prerequisites remain visible in the report.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `apps/axiomlab/` | Dashboard, API, CLI, exact-arithmetic engine, and application tests |
+| `workbench.py` | Setup, environment checks, source verification, package commands, and battery runner |
+| `vendor/bootloops/` | BootLoops 1.0.1: 50 toolkit packages, house engines, operations tools, and fixtures |
+| `vendor/jackandjill/` | Published JaCKandJill / phyloexact source and fixtures |
+| `vendor/kira/`, `vendor/blade/`, `vendor/amflow-cpp/` | Published engine forks and their build instructions |
+| `vendor/skills/` | Published agent instructions, included as files; no skills are activated automatically |
+| `docs/` | Setup, validation, data requirements, and publishing notes |
+| `reports/` | Recorded test output and environment details |
+| `scripts/` and `tests/` | Release tooling and its tests |
+| `UPSTREAM.lock.json` | Six source commits and a per-file SHA-256 inventory |
+
+The upstream directories stay side by side because some tools resolve dependencies through that layout. Their source files and notices are unchanged from the pinned commits.
+
+## Development
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 scripts/release_check.py
+cd apps/axiomlab
+python3 -m unittest discover -s tests -v
+```
+
+GitHub Actions definitions cover the application, distribution, and selected scientific batteries. A separate manual workflow requests complete toolkit coverage. Its result depends on available engines and data; the application checks are a separate measure.
+
+The Dockerfile provides a Python CLI environment. It has not been built in the recorded validation environment and does not include every native engine or reference dataset.
+
+Contributions should include a small reproducible case and explain what was checked. Read [CONTRIBUTING.md](CONTRIBUTING.md) before updating a source snapshot, and [SECURITY.md](SECURITY.md) before using unfamiliar inputs. Publishing and release commands are in [docs/PUBLISH.md](docs/PUBLISH.md).
+
+## Credits and licenses
+
+The BootLoops collection and its scientific methods belong to the authors credited in the original repositories. This is an independent distribution with additional workbench tooling and an application. It does not claim to have independently rewritten BootLoops or established broader scientific superiority.
+
+AxiomLab's application and distribution tooling use the [MIT license](LICENSE). Files under `vendor/` retain their own licenses, including MIT, CC BY 4.0, GPL, BSD, and the documented component-specific terms. The root license does not replace them.
+
+Read [NOTICE](NOTICE) and [THIRD_PARTY.md](THIRD_PARTY.md) for the attribution and license map. This project is not affiliated with or endorsed by BootLoops or its authors.

@@ -1,0 +1,24 @@
+#NEXUS
+begin data;
+  dimensions ntax=5 nchar=67;
+  format datatype=dna gap=-;
+  matrix
+    human        GTTTATGTAGCTTACTCCTCAAAGCAATACACTGAAAATGTTTAGACGGCTCACCACCCCATAAACA
+    chimp        GTTTATGTAGCTTACCCCTCAAAGCAATACACTGAAAATGTTTCGACGGTTTACCACCCCATAAACA
+    gorilla      GTTTATGTAGCTTACTCCCCAAAGCAATACACTGAAAATGTTTCGACGGCTCACCACCCCATAAACA
+    orangutan    GTTTATGTAGCTTATTCCTCAAAGCAATACACTGAAAATGTCTCGATGGCCCACCGCCCCATAAACA
+    gibbon       GTTTATGTAGCTTACTACCCAAAGCAAAACACTGAAAATGTCGAGACGGCTCACCGCCCCATAAACA
+  ;
+end;
+
+begin trees;
+  tree fixedtree = ((human,gorilla),chimp,(orangutan,gibbon));
+end;
+
+begin mrbayes;
+  set autoclose=yes nowarn=yes seed=12345 swapseed=54321;
+  lset nst=1 rates=equal;
+  prset statefreqpr=fixed(equal) brlenspr=unconstrained:exponential(1.333333333333) topologypr=fixed(fixedtree);
+  mcmcp nruns=4 nchains=1 printfreq=100000 samplefreq=100 diagnfreq=1000000 file=quintet_T_C_13_45_2;
+  ss ngen=5100000 nsteps=50 alpha=0.4;
+end;

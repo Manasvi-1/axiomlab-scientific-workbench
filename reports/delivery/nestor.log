@@ -1,0 +1,24 @@
+[selftest] P1   PASS 4/(1+x^2) vs pi: 40.3 d (bar 30)
+[nestor.md6] int_[0,1] dps=30 md=6 nodes=584 chunks=6 nproc=1
+  => 2.0  selfcons(md5<->6)=46.3d  wall=0s
+[selftest] P2   PASS x^-1/2 vs 2: inf d (spec verified)
+[nestor.md6] int_[0,1] dps=30 md=6 nodes=629 chunks=6 nproc=1
+  => 3.14159265358979323846264338328  selfcons(md5<->6)=45.7d  wall=0s
+[selftest] P3   PASS 1/sqrt(x(1-x)) vs pi: 40.3 d
+[selftest] P4   PASS nested 1/(1+xy) vs pi^2/12: 31.8 d (bar 20)
+[selftest] P5   PASS farm md6 vs closed form 40.3 d, vs serial 54.3 d, selfcons 46.8 d, 541 nodes, wall 0.1s
+[nestor.md6] int_[0,1] dps=30 md=6 nodes=539 chunks=6 nproc=1
+  => -1.0  selfcons(md5<->6)=44.2d  wall=0s
+[selftest] P6   PASS log(x) vs -1: inf d (log spec verified)
+[selftest] M1   PASS undeclared-singularity dent CAUGHT
+[selftest] M2   PASS exponent -1 refused at declaration
+[selftest] M3   PASS refusal receipt: SpecRefusal, value=None
+moment_powerlog: all closed forms match adaptive quad >=30 d  OK
+[selftest] D1   PASS power-log moments closed form
+addback_endpoint (A (w-1)log(w-1) * 1/(w+c)^2): 33 d  OK
+[selftest] D2   PASS closed-form add-back vs quad
+disp_subtracted level 5 vs reference: 46 d  OK
+[selftest] D3   PASS subtracted assembly level 5 vs reference
+add-back sign mutation control: 46 d -> 0 d  OK
+[selftest] D4   PASS add-back sign mutation control
+[selftest] 13/13 controls passed, wall 2.6 s -> PASS

@@ -1,0 +1,27 @@
+AxiomLab Scientific Workbench 0.2.0
+Independent distribution and original application prepared for Manasvi Gowda P.
+Original distribution tooling and application: Copyright (c) 2026 Manasvi Gowda P.
+
+BootLoops, its protocols, and JaCKandJill were created by Matthew D. Schwartz,
+with code written by Claude under his supervision. The original notices
+identify Copyright (c) 2026 Anthropic, PBC. All original notices are retained.
+BootLoops states that it is not an officially supported Anthropic product.
+
+Source: https://github.com/BootLoops-ai
+Website and citation: M. D. Schwartz, BootLoops 1.0 (2026), https://www.bootloops.ai
+Exact source commits, file paths, and hashes: UPSTREAM.lock.json.
+
+The scientific source snapshots under vendor/ are byte-identical to the pinned
+upstream commits. Changes in this distribution are the sibling collection
+layout, setup and validation tooling, publishing files, and the separate
+AxiomLab app. None of those changes are attributed to the upstream authors.
+
+Code, prose, reference data, and vendored or derived material keep their own
+licenses. Root LICENSE applies only to original distribution material and
+the AxiomLab app, not to vendor/ or third-party dependencies. See THIRD_PARTY.md
+and each preserved component's LICENSE, COPYING, NOTICE, and provenance files.
+The root license does not relicense GPL components or CC BY documentation.
+
+No endorsement or affiliation with any original author or organization is
+claimed. No rights in upstream trademarks or unpublished research data are
+granted by this distribution.

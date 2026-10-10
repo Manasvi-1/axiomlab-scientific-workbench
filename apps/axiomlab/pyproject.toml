@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "axiomlab-local"
+version = "0.1.0"
+description = "Exact-arithmetic experiments with explicit verification and auditable local receipts"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+axiomlab = "axiomlab.__main__:main"
+
+[tool.setuptools.package-data]
+axiomlab = ["static/*.html"]
+
+[tool.setuptools.packages.find]
+include = ["axiomlab*"]
+

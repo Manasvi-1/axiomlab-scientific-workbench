@@ -1,0 +1,325 @@
+#!/bin/bash
+
+# =============================================================================
+# auto_install_macos
+# Automatic installation script for Blade on macOS (Apple Silicon / ARM64)
+# Uses Homebrew + LLVM 18 (with OpenMP support)
+# =============================================================================
+
+set -e
+
+# ---- Color output helpers ----
+GREEN="\033[32m"
+RED="\033[31m"
+MAGENTA="\033[35m"
+YELLOW="\033[33m"
+RESET="\033[0m"
+
+msg()  { echo -e "${GREEN} $1 ${RESET}"; }
+err()  { echo -e "${RED} $1 ${RESET}"; }
+warn() { echo -e "${YELLOW} $1 ${RESET}"; }
+
+# ---- Configuration ----
+bladedir=$PWD
+
+# =====================================================================
+# 1. Environment pre-checks
+# =====================================================================
+msg "\n====== Blade auto-installer for macOS (ARM64) ======"
+msg "Blade will be installed at ${MAGENTA}${bladedir}${RESET}"
+
+# Check macOS
+if [ "$(uname -s)" != "Darwin" ]; then
+  err "This script is designed for macOS only. For Linux, use ./auto_install"
+  exit 1
+fi
+
+# Check ARM64 (Apple Silicon)
+arch=$(uname -m)
+if [ "$arch" != "arm64" ]; then
+  warn "Warning: This script is optimized for Apple Silicon (ARM64)."
+  warn "Detected architecture: $arch. Proceeding, but some settings may need adjustment."
+fi
+
+# Check whether Blade is already installed
+if [ -f "$bladedir/install_manifest.txt" ]; then
+  msg "\n   Blade is already installed."
+  msg "   To reinstall, run ./uninstall first."
+  exit 0
+fi
+
+# Check whether working directory is writable
+if ! mkdir -p "$bladedir/.blade_check_privilege" 2>/dev/null; then
+  err "The current directory is not writable. Please run from a writable location."
+  exit 1
+fi
+rm -rf "$bladedir/.blade_check_privilege"
+
+# Check Xcode Command Line Tools
+if ! xcode-select -p &>/dev/null; then
+  err "Xcode Command Line Tools are not installed."
+  err "Please install them with: xcode-select --install"
+  exit 1
+fi
+
+# =====================================================================
+# 2. Homebrew check
+# =====================================================================
+if ! command -v brew &>/dev/null; then
+  err "Homebrew is not installed."
+  err "Please install it from https://brew.sh :"
+  err '  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"'
+  exit 1
+fi
+
+HOMEBREW_PREFIX=$(brew --prefix)
+msg "\n   Homebrew detected at: $HOMEBREW_PREFIX"
+
+# =====================================================================
+# 3. Install basic tools via Homebrew
+# =====================================================================
+msg "\n   Installing basic tools..."
+
+brew_install_if_missing() {
+  if brew list "$1" &>/dev/null; then
+    msg "   $1 is already installed"
+  else
+    msg "   brew install $1"
+    brew install "$1"
+  fi
+}
+
+brew_install_if_missing cmake
+brew_install_if_missing git
+
+# =====================================================================
+# 4. Install LLVM 18 and OpenMP runtime
+# =====================================================================
+msg "\n   Installing LLVM 18 (for OpenMP support)..."
+brew_install_if_missing llvm@18
+brew_install_if_missing libomp
+
+LLVM_PREFIX="$HOMEBREW_PREFIX/opt/llvm@18"
+LIBOMP_PREFIX="$HOMEBREW_PREFIX/opt/libomp"
+if [ ! -x "$LLVM_PREFIX/bin/clang" ]; then
+  err "LLVM 18 clang not found at $LLVM_PREFIX/bin/clang"
+  err "Please check your LLVM installation."
+  exit 1
+fi
+if [ ! -f "$LIBOMP_PREFIX/include/omp.h" ]; then
+  err "omp.h not found at $LIBOMP_PREFIX/include/omp.h"
+  err "Please check your libomp installation."
+  exit 1
+fi
+msg "   LLVM 18 detected at: $LLVM_PREFIX"
+msg "   libomp detected at: $LIBOMP_PREFIX"
+
+# Set compiler environment for all subsequent builds
+export CC="$LLVM_PREFIX/bin/clang"
+export CXX="$LLVM_PREFIX/bin/clang++"
+export LDFLAGS="-L$LLVM_PREFIX/lib"
+export CPPFLAGS="-I$LLVM_PREFIX/include"
+
+# =====================================================================
+# 5. Install GMP, MPFR, FLINT via Homebrew
+# =====================================================================
+msg "\n   Installing math libraries..."
+
+brew_install_if_missing gmp
+brew_install_if_missing mpfr
+brew_install_if_missing flint
+
+GMP_PREFIX="$HOMEBREW_PREFIX/opt/gmp"
+MPFR_PREFIX="$HOMEBREW_PREFIX/opt/mpfr"
+FLINT_PREFIX="$HOMEBREW_PREFIX/opt/flint"
+
+# Verify installations
+for lib in gmp mpfr flint; do
+  case "$lib" in
+    gmp)   lib_prefix="$GMP_PREFIX" ;;
+    mpfr)  lib_prefix="$MPFR_PREFIX" ;;
+    flint) lib_prefix="$FLINT_PREFIX" ;;
+  esac
+  if [ ! -d "$lib_prefix/lib" ]; then
+    err "$lib installation not found at $lib_prefix/lib"
+    exit 1
+  fi
+  msg "   $lib detected at: $lib_prefix"
+done
+
+# =====================================================================
+# 6. Build FiniteFlow from source
+# =====================================================================
+FFLOW_PREFIX="$HOMEBREW_PREFIX/opt/finiteflow"
+
+# Check if fflow is already installed
+if [ -f "$FFLOW_PREFIX/lib/libfflow.dylib" ] && [ -d "$FFLOW_PREFIX/include/fflow" ] && [ -f "$FFLOW_PREFIX/fflowmlink.dylib" ]; then
+  msg "\n   FiniteFlow is already installed at $FFLOW_PREFIX"
+else
+  msg "\n   Building FiniteFlow from source..."
+
+  FFLOW_BUILD_DIR=$(mktemp -d)
+  trap "rm -rf $FFLOW_BUILD_DIR" EXIT
+
+  # Pinned to a fixed commit so fresh installs are reproducible instead of
+  # tracking master (whose API can drift).  Same pin as ./auto_install; the
+  # unpacked directory keeps the name finiteflow-master so the paths below
+  # are unchanged.
+  FFLOW_COMMIT=b951bf7361643292ae3846383281e5f4626dad78
+  msg "   Downloading FiniteFlow (pinned commit ${FFLOW_COMMIT:0:12})..."
+  cd "$FFLOW_BUILD_DIR"
+  curl -L --progress-bar -o "finiteflow-$FFLOW_COMMIT.zip" "https://github.com/peraro/finiteflow/archive/$FFLOW_COMMIT.zip"
+  unzip -q "finiteflow-$FFLOW_COMMIT.zip"
+  mv "finiteflow-$FFLOW_COMMIT" finiteflow-master
+
+  msg "   Configuring FiniteFlow..."
+  cd finiteflow-master
+
+  # On macOS with Homebrew, GMP/MPFR/FLINT headers are in separate keg directories.
+  # FLINT's headers #include <mpfr.h> and <gmp.h> directly, so the compiler needs
+  # explicit -I paths for all transitive dependencies.
+  FFLOW_EXTRA_INCLUDES="-I$GMP_PREFIX/include -I$MPFR_PREFIX/include -I$FLINT_PREFIX/include"
+  FFLOW_EXTRA_LDFLAGS="-L$GMP_PREFIX/lib -L$MPFR_PREFIX/lib -L$FLINT_PREFIX/lib"
+
+  cmake . \
+    -DCMAKE_C_COMPILER="$CC" \
+    -DCMAKE_CXX_COMPILER="$CXX" \
+    -DCMAKE_INSTALL_PREFIX="$FFLOW_PREFIX" \
+    -DCMAKE_PREFIX_PATH="$GMP_PREFIX;$MPFR_PREFIX;$FLINT_PREFIX" \
+    -DCMAKE_OSX_ARCHITECTURES=arm64 \
+    -DCMAKE_C_FLAGS="$FFLOW_EXTRA_INCLUDES" \
+    -DCMAKE_CXX_FLAGS="$FFLOW_EXTRA_INCLUDES" \
+    -DCMAKE_EXE_LINKER_FLAGS="$FFLOW_EXTRA_LDFLAGS" \
+    -DCMAKE_SHARED_LINKER_FLAGS="$FFLOW_EXTRA_LDFLAGS" \
+    -DBUILD_SHARED_LIBS=ON
+
+  msg "   Compiling FiniteFlow..."
+  make -j$(sysctl -n hw.ncpu)
+
+  msg "   Installing FiniteFlow to $FFLOW_PREFIX ..."
+  make install
+
+  # Blade's CMakeLists.txt uses find_path to locate fflowmlink.dylib
+  # directly under DFFLOWMLINK_DIR, then looks for mathlink/FiniteFlow.m
+  # relative to that found path. So the layout must be:
+  #   $FFLOW_PREFIX/fflowmlink.dylib
+  #   $FFLOW_PREFIX/mathlink/FiniteFlow.m
+  # (libfflow.dylib is already installed to $FFLOW_PREFIX/lib/ by make install,
+  #  and will be found via CMAKE_PREFIX_PATH)
+
+  # fflowmlink (MathLink interface) is only built if Mathematica is found.
+  # If built, it stays in the build directory. Copy it to $FFLOW_PREFIX root.
+  if [ -f "$FFLOW_BUILD_DIR/finiteflow-master/fflowmlink.dylib" ]; then
+    cp "$FFLOW_BUILD_DIR/finiteflow-master/fflowmlink.dylib" "$FFLOW_PREFIX/"
+  elif [ -f "$FFLOW_BUILD_DIR/finiteflow-master/libfflowmlink.dylib" ]; then
+    cp "$FFLOW_BUILD_DIR/finiteflow-master/libfflowmlink.dylib" "$FFLOW_PREFIX/fflowmlink.dylib"
+  else
+    warn "   fflowmlink.dylib not built (Mathematica not found)."
+    warn "   Blade's FiniteFlow integration (Mathematica) will not be available."
+    warn "   The C/C++ components (recmod, dynamicrr, ssolve) will still work."
+  fi
+
+  # Copy FiniteFlow.m (Mathematica interface) if present
+  if [ -f "$FFLOW_BUILD_DIR/finiteflow-master/mathlink/FiniteFlow.m" ]; then
+    mkdir -p "$FFLOW_PREFIX/mathlink"
+    cp "$FFLOW_BUILD_DIR/finiteflow-master/mathlink/FiniteFlow.m" "$FFLOW_PREFIX/mathlink/"
+  fi
+
+  # Cleanup: remove trap since we're done
+  rm -rf "$FFLOW_BUILD_DIR"
+  trap - EXIT
+
+  # Verify
+  if [ -f "$FFLOW_PREFIX/lib/libfflow.dylib" ]; then
+    msg "   FiniteFlow installed successfully at $FFLOW_PREFIX"
+  else
+    err "   FiniteFlow installation failed!"
+    exit 1
+  fi
+fi
+
+# Determine the fflowmlink directory for Blade's install.in.txt
+# Blade expects: DFFLOWMLINK_DIR points to a directory containing:
+#   - libfflow.dylib (or its parent lib/ is in search path)
+#   - fflowmlink.dylib
+#   - mathlink/FiniteFlow.m
+# The cmake FindFFLOW module searches CMAKE_PREFIX_PATH for the library,
+# while DFFLOWMLINK_DIR is only used to locate fflowmlink.dylib and FiniteFlow.m
+FFLOWMLINK_DIR="$FFLOW_PREFIX"
+
+# =====================================================================
+# 7. Configure install.in.txt for macOS
+# =====================================================================
+msg "\n   Configuring install.in.txt..."
+
+cd "$bladedir"
+
+# Backup original
+if [ -f install.in.txt ] && [ ! -f install.in.txt.bak ]; then
+  cp install.in.txt install.in.txt.bak
+  msg "   Backed up install.in.txt -> install.in.txt.bak"
+fi
+
+# Use sed to update all configuration values
+# macOS BSD sed requires -i '' (empty extension for in-place edit)
+
+# Update DFFLOWMLINK_DIR
+sed -i '' "s|^DFFLOWMLINK_DIR=.*|DFFLOWMLINK_DIR=\"${FFLOWMLINK_DIR}\"|" install.in.txt
+
+# Update DCMAKE_PREFIX_PATH
+sed -i '' "s|^DCMAKE_PREFIX_PATH=.*|DCMAKE_PREFIX_PATH=\"${GMP_PREFIX}\;${MPFR_PREFIX}\;${FLINT_PREFIX}\;${FFLOW_PREFIX}\"|" install.in.txt
+
+# Update macOS compiler paths
+sed -i '' "s|^DMacOS_C_COMPILER=.*|DMacOS_C_COMPILER=\"${LLVM_PREFIX}/bin/clang\"|" install.in.txt
+sed -i '' "s|^DMacOS_CXX_COMPILER=.*|DMacOS_CXX_COMPILER=\"${LLVM_PREFIX}/bin/clang++\"|" install.in.txt
+
+msg "   install.in.txt configured:"
+msg "     DFFLOWMLINK_DIR  = $FFLOWMLINK_DIR"
+msg "     DCMAKE_PREFIX_PATH = $GMP_PREFIX;$MPFR_PREFIX;$FLINT_PREFIX;$FFLOW_PREFIX"
+msg "     DMacOS_C_COMPILER  = $LLVM_PREFIX/bin/clang"
+msg "     DMacOS_CXX_COMPILER = $LLVM_PREFIX/bin/clang++"
+
+# =====================================================================
+# 8. Build and install Blade
+# =====================================================================
+msg "\n   Building Blade..."
+
+cd "$bladedir"
+
+# Clean previous cmake cache if it exists (might be from a Linux build)
+if [ -f CMakeCache.txt ]; then
+  warn "   Removing existing CMakeCache.txt (may be from a different platform)"
+  rm -f CMakeCache.txt
+  rm -rf CMakeFiles
+fi
+
+# Homebrew's libomp is a separate keg-only package from LLVM.
+# CMake's find_package(OpenMP) needs explicit hints to locate omp.h and libomp.dylib.
+cmake . \
+  -DCMAKE_OSX_ARCHITECTURES=arm64 \
+  -DOpenMP_C_FLAGS="-fopenmp -I$LIBOMP_PREFIX/include" \
+  -DOpenMP_CXX_FLAGS="-fopenmp -I$LIBOMP_PREFIX/include" \
+  -DOpenMP_C_LIB_NAMES="omp" \
+  -DOpenMP_CXX_LIB_NAMES="omp" \
+  -DOpenMP_omp_LIBRARY="$LIBOMP_PREFIX/lib/libomp.dylib" \
+  -DCMAKE_C_FLAGS="-I$GMP_PREFIX/include -I$MPFR_PREFIX/include -I$FLINT_PREFIX/include -I$LIBOMP_PREFIX/include" \
+  -DCMAKE_CXX_FLAGS="-I$GMP_PREFIX/include -I$MPFR_PREFIX/include -I$FLINT_PREFIX/include -I$LIBOMP_PREFIX/include" \
+  -DCMAKE_EXE_LINKER_FLAGS="-L$GMP_PREFIX/lib -L$MPFR_PREFIX/lib -L$FLINT_PREFIX/lib -L$LIBOMP_PREFIX/lib -L$LLVM_PREFIX/lib" \
+  -DCMAKE_SHARED_LINKER_FLAGS="-L$GMP_PREFIX/lib -L$MPFR_PREFIX/lib -L$FLINT_PREFIX/lib -L$LIBOMP_PREFIX/lib -L$LLVM_PREFIX/lib"
+make install
+
+# =====================================================================
+# 9. Verify installation
+# =====================================================================
+if [ -f "$bladedir/install_manifest.txt" ]; then
+  msg "\n ======================================================"
+  msg "  Congratulations! Blade is installed successfully."
+  msg "  Installation path: ${MAGENTA}${bladedir}${RESET}"
+  msg "  Executables:       ${MAGENTA}${bladedir}/bin/${RESET}"
+  msg "  Libraries:         ${MAGENTA}${bladedir}/lib/${RESET}"
+  msg " ======================================================"
+else
+  err "\n Error! Installation failed."
+  err " Please check the output above for errors."
+  exit 1
+fi

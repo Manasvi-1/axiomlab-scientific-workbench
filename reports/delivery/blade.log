@@ -1,0 +1,15 @@
+blade selftest: BLADE_PORT_ROOT unset and no --root given — the reference-bank legs are SKIPPED (the bank is not distributed with this repository); running the self-contained raw-system section only
+blade selftest --full: root=(none)
+  phase0=(none)
+  scratch=/tmp/blade_selftest_bemy6xfy
+  [PASS] I.rawsys :: fflow_system without fflow_columns refused -- fflow_system needs the fflow_columns companion (system column id -> integral index map; {'
+  [PASS] I.rawsys :: no lane keys -> typed refusal names all lanes -- spec provides none of kira_table / kira_config_dir / database_dir / fflow_system -- provid
+  [SKIP] I.rawsys end-to-end: binaries ['redg1', 'fitrel', 'fflowcli'] not built under BLADE_BIN_DIR=/tmp/axiomlab-batteries-pbnzcaf3/vendor/blade/bin -- build the blade fork to arm this leg
+
+========================================================================
+section       test                                        result
+------------------------------------------------------------------------
+I.rawsys      fflow_system without fflow_columns refused  PASS
+I.rawsys      no lane keys -> typed refusal names all lan PASS
+------------------------------------------------------------------------
+2/2 passed in 0.1s wall

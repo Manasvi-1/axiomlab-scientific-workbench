@@ -1,0 +1,11 @@
+#NEXUS
+begin data;
+  dimensions ntax=4 nchar=24;
+  format datatype=dna gap=-;
+  matrix
+    t1           GCTACGGACTTTGGTTGGAGCGGT
+    t2           GCTACGGAGGTCGGTTGAAGCGGT
+    t3           GCGACGGCCTTCGGTCGAAGCGAT
+    t4           GCGACGACCTCCGGTTGAAGCGGT
+  ;
+end;

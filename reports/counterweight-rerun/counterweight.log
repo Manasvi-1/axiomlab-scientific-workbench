@@ -1,0 +1,77 @@
+┌ Warning: Assignment to `r` in soft scope is ambiguous because a global variable by the same name exists: `r` will be treated as a new local. Disambiguate by using `local r` to suppress this warning or `global r` to assign to the existing global variable.
+└ @ /tmp/axiomlab-batteries-9r7aj3j2/vendor/bootloops/tools/counterweight/test/test_sec53_qorbit.jl:65
+┌ Warning: Assignment to `dt` in soft scope is ambiguous because a global variable by the same name exists: `dt` will be treated as a new local. Disambiguate by using `local dt` to suppress this warning or `global dt` to assign to the existing global variable.
+└ @ /tmp/axiomlab-batteries-9r7aj3j2/vendor/bootloops/tools/counterweight/test/test_sec53_qorbit.jl:65
+======================================================================
+Same-orbit ± shear (T_q = M(x)/q̂) — unit tests
+======================================================================
+
+[S1] constant orbit Laurent term in K components
+    B(y) = y*[0 -3//2; -1//2 0]   => PASS
+
+[S2] same-orbit ± shear fires on the ± pair
+    move: same-orbit ± shear T_q=M(x)/q: raise λ=-1, lower λ=1 at both roots of 1*x^0+0*x^1+1*x^2
+    obs(alg) 2000001//500000 -> 1//250000   det T = 1   => PASS
+
+[S3] public driver reaches the shear
+    history[1] = same-orbit ± shear T_q=M(x)/q: raise λ=-1, lower λ=1 at both roots of 1*x^0+0*x^1+1*x^2
+    => PASS
+
+[S4] odd-class control refuses
+    moved = false   => PASS
+
+[S5] wrong-γ mutation fails the gate
+    wrong-γ result non-Fuchsian   => PASS
+
+======================================================================
+ALL same-orbit shear unit tests PASS (5/5)
+======================================================================
+======================================================================
+VALIDATION GATE (a): massless planar double box — Henn 1304.1806
+======================================================================
+
+[1] Henn canonical connection: certify eps-form
+    fuchsian = true
+    singular_points = ["0", "-1"]
+    epsform = true
+    dlog = true
+    algebraic_factors = AbstractString[]
+    => PASS: Henn basis is eps-form, dlog, singular {0,-1}, alphabet {x,1+x}.
+    residue at x=0 == a ? true
+    residue at x=-1 == b ? true
+
+[2] Scramble to a generic non-UT Fuchsian basis A'
+    A' Fuchsian? true
+    A' eps-form? false  (expected false)
+
+[3] Run engine: reduce A' to eps-form
+    ok = true   (4.83 s)
+    balance rounds = 0
+    recovered fuchsian = true
+    recovered singular_points = ["0", "-1"]
+    recovered epsform = true
+    recovered dlog = true
+
+[4] Gauge-equivalence to Henn: residue eigenvalues match
+    eig(a)   = ["-2", "0", "1"]
+    eig(res0)= ["-2", "0", "1"]   match? true
+    eig(b)   = ["0", "1", "2"]
+    eig(resm1)=["0", "1", "2"]   match? true
+
+======================================================================
+VALIDATION GATE (a): PASS — engine reproduced the Henn massless double box
+eps-form (Atilde eps-independent, dlog, alphabet {x,1+x}) from a scrambled basis.
+======================================================================
+PASS engine b53_chart1_x ok = true (t = 3.2 s)
+PASS engine b53_raw_s STOP by name (t = 0.8 s): no eps^0-reducing balance found and constant eps-decoupling 
+PASS engine b53_landau_x STOP by name (t = 1.3 s): no eps^0-reducing balance found and constant eps-decoupling 
+PASS verifier PASS on the engine's fresh output
+PASS verifier row-major CONTROL rc 3 on the fresh output
+PASS verifier PASS on the pinned Lee form
+PASS verifier PASS on the pinned engine form
+PASS verifier row-major CONTROL rc 3 on the pinned Lee form
+PASS verifier row-major CONTROL rc 3 on the pinned engine form
+PASS verifier FAIL rc 3 on planted_drop_last_balance
+PASS verifier FAIL rc 3 on planted_mutated_Atilde
+PASS verifier FAIL rc 3 on planted_eps_in_Atilde
+SEC53_QORBIT: ALL LEGS AS EXPECTED

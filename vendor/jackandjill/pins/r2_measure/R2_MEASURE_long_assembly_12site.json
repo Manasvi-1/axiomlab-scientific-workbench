@@ -1,0 +1,322 @@
+{
+ "producer": {
+  "script": "scripts/ship_long_run_assembly.py",
+  "script_sha256": "de8e81121aa16a95ae590ade1ba6ff6993f2063f6158340c123236dd7614ef56",
+  "package_git_head": "2fdffc4a6ce5f5d85fdf62c88090f9aeb4424115",
+  "package_git_tree": "08ec1734836648e7f42d1f24b0661c3a38dc553b",
+  "head_rebind": {
+   "from": "59cc697b364dab6af78b66882f184ab40fdb77e2",
+   "to": "2fdffc4a6ce5f5d85fdf62c88090f9aeb4424115",
+   "tree": "08ec1734836648e7f42d1f24b0661c3a38dc553b",
+   "why": "the producing history was rewritten after the record shipped (commit messages only: the tree of every commit is unchanged); the head re-bound to the commit of the same tree in the delivered history"
+  },
+  "package_git_branch": "cure10/ship",
+  "package_git_toplevel": "<repository toplevel on the producing host>",
+  "package_relpath_in_repo": "tools/jackandjill",
+  "package_git_dirty": false,
+  "package_git_status": [],
+  "engine_pins": {
+   "r2_enclosure_v3": {
+    "relpath": "pins/phylo_r2_enclosure/enclosure_v3.py",
+    "sha256": "843bbb5a0eb086940759c51e0f6c1bacfa4206ebf2028212d05ca9bd2e5108dc"
+   },
+   "r2_enclosure_v2": {
+    "relpath": "pins/phylo_r2_enclosure/enclosure_v2.py",
+    "sha256": "a396b8ff6e426b58bd5c2f85a618a27a6fc87e14440911bd84c6fa970f2ba7d4"
+   },
+   "r2_enclosure": {
+    "relpath": "pins/phylo_r2_enclosure/enclosure.py",
+    "sha256": "3bd1c4581b7af9b9682254801f7daea967eebe73515463e1621882c3c2ea848b"
+   },
+   "r2_rigor_v3": {
+    "relpath": "pins/phylo_r2_enclosure/RIGOR_V3.md",
+    "sha256": "b8f9641ee249b5ce7c2c7557a073f70cb45069f1563008d5a7f6c130b9c5edac"
+   }
+  },
+  "python": "3.12.3",
+  "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+  "launch": "ship_long_run_assembly.py --assembly ASSEMBLY_GTR_12site_gtrg12_long.json --run-log run_gtrg12.log --out R2_MEASURE_long_assembly_12site.json",
+  "started_utc": "2026-09-08T10:58:46Z",
+  "dataset": {
+   "fixture": "12site",
+   "counts": {
+    "AAAA": 3,
+    "AGCT": 1,
+    "AACC": 2,
+    "ACAC": 1,
+    "GGTT": 1,
+    "CCCC": 2,
+    "TTTT": 1,
+    "AATT": 1
+   },
+   "n_sites": 12,
+   "sha256": "8c5c759834399136ca247da97a10c752ab00817fb54eac4eced1480d941b3b48",
+   "taxa": [
+    "t1",
+    "t2",
+    "t3",
+    "t4"
+   ]
+  },
+  "assembly": {
+   "record": "ASSEMBLY_GTR_12site_gtrg12_long.json",
+   "record_sha256": "2cdd8858983b20657f8fd72542b35f2c98692c2f868e099093324547c2ff22c8",
+   "assembler_script": "assemble_gtr.py",
+   "assembler_script_sha256": "c35a97bee674d182f0805e72f84979b79107885850fe612c6d5664c56259d351",
+   "path": "enclosure_v3.assemble_only3(tag, 'gtr') on the checkpoint (replay_v3 + partition_gate + v2._assemble; no compute re-done)",
+   "tag": "gtrg12_long",
+   "engine_case": "px_8c5c75983439_a01b3dfd",
+   "engine_case_note": "the assembler's process-id suffix ('_<pid>') removed from the recorded case name",
+   "pinned_point": {
+    "pi": [
+     "(3, 10)",
+     "(1, 4)",
+     "(1, 5)",
+     "(1, 4)"
+    ],
+    "s": [
+     "(2, 1)",
+     "(8, 1)",
+     "(1, 1)",
+     "(3, 1)",
+     "(10, 1)",
+     "(1, 1)"
+    ],
+    "alpha": "(1, 2)",
+    "ncat": 4
+   },
+   "engine_model_path": "gtr",
+   "source_checkpoint": "v3_cells_gtrg12_long.jsonl.CHECKPOINT_2026-09-07T20:55:30Z",
+   "source_sha256": "15ddfeb54d7739f6c34e31f714facc115c036f717060b45773e89e30ebdad08b",
+   "source_lines": 41011688,
+   "source_bytes": 8177107288,
+   "orphans_dropped": 0,
+   "gate_line": "[gate] partition identity: {'passed': True, 'leaves': 14641639, 'deficit': '0', 'deficit_float': 0.0} (orphans dropped: 0)",
+   "replay_wall_s": 305.7,
+   "engine_wall_s": 299.6,
+   "memory_peak_kb": 36178020,
+   "memory_peak_note": "ru_maxrss of the assembler process (kB), as the assembly record reports it",
+   "assembled_started_utc": "2026-09-07T22:05:07Z",
+   "assembled_finished_utc": "2026-09-07T22:10:21Z",
+   "assembly_wall_s": 313.6,
+   "run": {
+    "script": null,
+    "script_source": "not recorded: the run log names no launch script (its JOINED line carries the process id, start stamp, cgroup, process count and tag; its CELLS_LOG line the cells log, the engine entry and the engine pins) and the assembly record's script field is the ASSEMBLER's (producer.assembly.assembler_script), not the run's -- null, nothing typed in its place",
+    "entry": "stage2_v3(..., tag='gtrg12_long')",
+    "entry_source": "the run log's CELLS_LOG line, RESUME <entry>: the engine entry the run resumed under, as the run printed it (the tag it carries is the assembly record's, bound; the arguments the run elided are on no record)",
+    "minutes": null,
+    "minutes_on_record": false,
+    "prec": 128,
+    "prec_source": "the run entry's own default: lanes.r2v3.stage2_v3(prec=<n>) read from the shipped lane's signature (inspect.signature); the run was launched at the entry's default precision",
+    "procs": 10,
+    "procs_source": "the run log's JOINED line (producer.assembly.run_log.procs)",
+    "wall_s": 18191,
+    "wall_s_source": "the run log's last [round] line (producer.assembly.run_log.last_round: the wall at that round's leaves, below the assembled leaf count)",
+    "note": "a long checkpointed run: the engine's cells log is the checkpoint (resume by tag); every value here is read off a record and its source named -- the assembly record's run block where it carries one, else the run log (procs, wall_s, entry) or the run entry's own default (prec, prec_source); a value on no record is null by name (script) -- nothing here is typed; the certificate's budget_minutes is the recorded clock when on record and otherwise null (budget_minutes_source), and its wall_seconds the run's wall from the run log's last [round] line, bound to that round (wall_seconds_round, wall_seconds_source)"
+   },
+   "run_log": {
+    "log": "run_gtrg12.log",
+    "log_sha256": "c059abfe2aa9f31b952ea88e21a8751c327313c705f18a12f905a3956ddf996b",
+    "lines": 580,
+    "procs": 10,
+    "tag": "gtrg12_long",
+    "entry": "stage2_v3(..., tag='gtrg12_long')",
+    "entry_tag": "gtrg12_long",
+    "engine_pins_prefix": {
+     "r2_enclosure_v3": "843bbb5a0eb08694",
+     "r2_enclosure_v2": "a396b8ff6e426b58",
+     "r2_enclosure": "3bd1c4581b7af9b9"
+    },
+    "engine_pins_prefix_note": "the pin prefixes the run printed on its CELLS_LOG line, each bound here to the package's pin table (a mismatch refuses the receipt)",
+    "last_round": {
+     "round": 6433,
+     "leaves": 14631147,
+     "wall_s": 18191
+    },
+    "note": "facts read off the run's own log (the JOINED line's procs and tag; the CELLS_LOG line's RESUME entry and printed pins; the last [round] line's round, leaves and wall); the log is named by its basename and sha256; the host name the log prints is never read"
+   }
+  },
+  "certificate_builder": "px.evidence(ds, '12|34', model='GTR+G', register='R2') with lanes.r2v3.stage2_v3 replaced for that one call by a function returning the assembled engine result (mid, rad exact; leaves; prec; partition_gate; box_path 'v3'; engine_model_path 'gtr') after checking the front door asked for the recorded point on the recorded fixture; the wrapper (evidence -> _run_r2_gtr -> certs.r2_block / certs.base_certificate) is the live route's; then wall_seconds := the run's wall from the run log's last [round] line, bound to that round (wall_seconds_round; wall_seconds_source names it), budget_minutes := the recorded clock or null with budget_minutes_source, and capability_snapshot := an 'omitted' marker (the ship process's snapshot is not the producer's); the replay wall and the run's facts are above",
+  "front_door_asked": {
+   "point": {
+    "pi": [
+     "(3, 10)",
+     "(1, 4)",
+     "(1, 5)",
+     "(1, 4)"
+    ],
+    "s": [
+     "(2, 1)",
+     "(8, 1)",
+     "(1, 1)",
+     "(3, 1)",
+     "(10, 1)",
+     "(1, 1)"
+    ],
+    "alpha": "(1, 2)",
+    "ncat": 4
+   },
+   "prec": 128,
+   "minutes": 0.0,
+   "topology": "12|34"
+  },
+  "finished_utc": "2026-09-08T10:58:46Z"
+ },
+ "legs": {
+  "long_assembly": {
+   "register": "R2",
+   "interval": [
+    -47.68425719921288,
+    -47.53747732855186
+   ],
+   "width_nats": 0.14677987066102105,
+   "one_sided": false,
+   "two_sided": true,
+   "leaves": 14641639,
+   "pinned_point": null,
+   "partition_gate": {
+    "passed": true,
+    "leaves": 14641639,
+    "deficit": "0",
+    "deficit_float": 0.0
+   },
+   "box_path": "v3",
+   "engine_pin": "r2_enclosure_v3",
+   "Z_lo": "113145977568082834783433074683750057470432400690759606987/57896044618658097711785492504343953926634992332820282019728792003956564819968",
+   "Z_hi": "259852704099457183986889639970806596040724576463367826510742234226236907906028120697641803777110935876665722100797435784115600867254133986028396039623383307486100129461503639311717866284471955370629768129005721012970517769979763184275364864257171680516371997788798383844428954771164653624073158816835237990018146734033817657647689328102159231670700854762569107155714707074279872840076229311295744839998462962570439493980970409672508429004147301255439312015481230801148808335939022652977617940421058359933324146809141156390736161427809918550555306078779441548316354484788140036849665/114813069527425452423283320117768198402231770208869520047764273682576626139237031385665948631650626991844596463898746277344711896086305533142593135616665318539129989145312280000688779148240044871428926990063486244781615463646388363947317026040466353970904996558162398808944629605623311649536164221970332681344168908984458505602379484807914058900934776500429002716706625830522008132236281291761267883317206598995396418127021779858404042159853183251540889433902091920554957783589672039160081957216630582755380425583726015528348786419432054508915275783882625175435528800822842770817965453762184851149029376",
+   "logZ_enclosure": "[-47.6 +/- 0.0843]",
+   "verify": {
+    "with_dataset": {
+     "ok": true,
+     "n_performed": 16,
+     "n_skipped": 1,
+     "failed": [],
+     "skipped": [
+      "R1 containment cross-check"
+     ]
+    },
+    "without_dataset": {
+     "ok": true,
+     "n_performed": 14,
+     "n_skipped": 2,
+     "failed": [],
+     "skipped": [
+      "dataset_sha256 recheck",
+      "R1 containment cross-check"
+     ]
+    },
+    "json_round_trip": {
+     "ok": true,
+     "n_performed": 16,
+     "n_skipped": 1,
+     "failed": [],
+     "skipped": [
+      "R1 containment cross-check"
+     ]
+    }
+   },
+   "certificate": {
+    "register": "R2",
+    "model": "GTR+Gamma4 (alpha=1/2, Yang-1994 certified mean-category rates), pinned rational GTR point pi=[(3, 10), (1, 4), (1, 5), (1, 4)], s=[(2, 1), (8, 1), (1, 1), (3, 1), (10, 1), (1, 1)]; branch prior Exponential(4/3) via u=exp(-4t/3)",
+    "prior": "branch lengths t_e ~ iid Exponential(4/3) via u=exp(-4t/3)",
+    "dataset_sha256": "8c5c759834399136ca247da97a10c752ab00817fb54eac4eced1480d941b3b48",
+    "taxa": [
+     "t1",
+     "t2",
+     "t3",
+     "t4"
+    ],
+    "topology": "12|34",
+    "dataset": {
+     "kind": "counts_raw",
+     "N_used": 12,
+     "dropped_columns": 0
+    },
+    "suite_version": "phyloexact-0.2.0",
+    "capability_snapshot": {
+     "omitted": true,
+     "note": "the producing host's capability snapshot is not on the assembly record and the ship process's is not the producer's; the engine pins the run used are bound in producer.engine_pins and the certificate's engine block"
+    },
+    "wall_seconds": 18191.0,
+    "r0_precheck": {
+     "available": true,
+     "wall_seconds": 0.002,
+     "raw": {
+      "order": 1,
+      "n_generators": 0,
+      "forced_ties": [],
+      "n_orbits": 3
+     },
+     "folded_k2p": {
+      "order": 4,
+      "n_generators": 2,
+      "forced_ties": [],
+      "n_orbits": 3
+     },
+     "folded": {
+      "order": 4,
+      "n_generators": 2,
+      "forced_ties": [],
+      "n_orbits": 3
+     },
+     "applicable_registers": [
+      "raw (any leaf-exchangeable model)"
+     ],
+     "forced_ties_involving_topology": []
+    },
+    "enclosure": {
+     "Z_lo": "113145977568082834783433074683750057470432400690759606987/57896044618658097711785492504343953926634992332820282019728792003956564819968",
+     "Z_hi": "259852704099457183986889639970806596040724576463367826510742234226236907906028120697641803777110935876665722100797435784115600867254133986028396039623383307486100129461503639311717866284471955370629768129005721012970517769979763184275364864257171680516371997788798383844428954771164653624073158816835237990018146734033817657647689328102159231670700854762569107155714707074279872840076229311295744839998462962570439493980970409672508429004147301255439312015481230801148808335939022652977617940421058359933324146809141156390736161427809918550555306078779441548316354484788140036849665/114813069527425452423283320117768198402231770208869520047764273682576626139237031385665948631650626991844596463898746277344711896086305533142593135616665318539129989145312280000688779148240044871428926990063486244781615463646388363947317026040466353970904996558162398808944629605623311649536164221970332681344168908984458505602379484807914058900934776500429002716706625830522008132236281291761267883317206598995396418127021779858404042159853183251540889433902091920554957783589672039160081957216630582755380425583726015528348786419432054508915275783882625175435528800822842770817965453762184851149029376",
+     "Z_mid": "484231365454266492124478665266626368628100623499062553306789321843598023464619758395062063968074294144073361169619797913448821356187938848890385978512396481486398604964810430904063440771016313491405319608834589129354686955523550394090227070763337628496149056611618749228689084701471418838278961470161397652183080024795283370297986327080944376006720090553264048013444881384615343395910925887473622798713777591632828515956362010062645164454123024329362097427018848284099573370319081479875842742273530902034686037817350647625697617919085676672362938810616356237608726413610933549006849/229626139054850904846566640235536396804463540417739040095528547365153252278474062771331897263301253983689192927797492554689423792172611066285186271233330637078259978290624560001377558296480089742857853980126972489563230927292776727894634052080932707941809993116324797617889259211246623299072328443940665362688337817968917011204758969615828117801869553000858005433413251661044016264472562583522535766634413197990792836254043559716808084319706366503081778867804183841109915567179344078320163914433261165510760851167452031056697572838864109017830551567765250350871057601645685541635930907524369702298058752",
+     "Z_rad": "35474042744647875849300614674986823453348529427673099714695146608875792347436483000221543586147577609258083031975073654782380378320329123166406100734370133485801653958196847719372291797927597249854216649176852896586348584435975974460502657751005732536594938965978018460168824840857888409867356163509078327853213443272351944997392329123374087334681618971874166297984532763944402284241532735117866881283148333508050472005578809282371693554171578181516526603943613318198043301558963826079393138568585817831962255800931665155774704936534160428747673346942526859023982555965346524692481/229626139054850904846566640235536396804463540417739040095528547365153252278474062771331897263301253983689192927797492554689423792172611066285186271233330637078259978290624560001377558296480089742857853980126972489563230927292776727894634052080932707941809993116324797617889259211246623299072328443940665362688337817968917011204758969615828117801869553000858005433413251661044016264472562583522535766634413197990792836254043559716808084319706366503081778867804183841109915567179344078320163914433261165510760851167452031056697572838864109017830551567765250350871057601645685541635930907524369702298058752",
+     "endpoint_encoding": "exact rationals num/den (dyadic-assembled)",
+     "logZ_enclosure": "[-47.6 +/- 0.0843]",
+     "logZ_lo_float": -47.68425719921288,
+     "logZ_hi_float": -47.53747732855186
+    },
+    "rigor_doc": {
+     "path": "pins/phylo_r2_enclosure/RIGOR_V3.md",
+     "sha256": "b8f9641ee249b5ce7c2c7557a073f70cb45069f1563008d5a7f6c130b9c5edac"
+    },
+    "node_count": {
+     "leaves": 14641639
+    },
+    "prec_bits": 128,
+    "engine": {
+     "pin": "r2_enclosure_v3",
+     "path": "pins/phylo_r2_enclosure/enclosure_v3.py",
+     "sha256": "843bbb5a0eb086940759c51e0f6c1bacfa4206ebf2028212d05ca9bd2e5108dc",
+     "lane": "phylo_r2_enclosure/enclosure_v3.py",
+     "stage": "stage-2 GTR+Gamma4 v3 box path (second-order centered forms, log-u charts, corner-monotone positivity) at the engine's pinned point",
+     "v2_sha256": "a396b8ff6e426b58bd5c2f85a618a27a6fc87e14440911bd84c6fa970f2ba7d4",
+     "v1_sha256": "3bd1c4581b7af9b9682254801f7daea967eebe73515463e1621882c3c2ea848b",
+     "entry": "stage2_v3",
+     "v3_model_path": "gtr"
+    },
+    "one_sided": false,
+    "method": "v3 box path: second-order centered forms integrated exactly per axis (erf/erfi, arb), log-u charts on deep columns, corner-monotone positivity; exact-Fraction partition identity at assembly",
+    "notes": [
+     "GTR+Gamma pinned-point enclosure: the delivered label ('R2' two-sided or 'R2-one-sided') follows the measured lower endpoint (SPEC rule 3, 2026-09-07)",
+     "register label follows the MEASURED enclosure (SPEC rule 3, 2026-09-07): the certified lower endpoint is positive within the budget -> two-sided 'R2'"
+    ],
+    "budget_minutes": null,
+    "box_path": "v3",
+    "partition_gate": {
+     "passed": true,
+     "leaves": 14641639,
+     "deficit": "0",
+     "deficit_float": 0.0
+    },
+    "wall_seconds_round": {
+     "round": 6433,
+     "leaves": 14631147,
+     "wall_s": 18191,
+     "assembled_leaves": 14641639,
+     "note": "the round the wall belongs to: the last [round] line the run printed (producer.assembly.run_log.last_round); the assembled leaf count is node_count.leaves (the checkpoint's) and is >= this round's leaves -- the cells between the last printed line and the checkpoint carry no printed wall, so the wall at the assembled state is on no record"
+    },
+    "wall_seconds_source": "the run's own wall at the last printed round: the last [round] line of the run log (wall_seconds_round: its round, leaves and wall beside the assembled leaf count; producer.assembly.run_log.last_round, the log named by basename and sha256) -- not the wall at the assembled leaf count, which is on no record; the assembler's replay wall is producer.assembly.engine_wall_s, not this field",
+    "budget_minutes_source": "null: the run's clock is on no record (the assembly record carries no run block); the certificate was built from the assembled result by a call that ran no clock -- nothing is typed in its place"
+   }
+  }
+ }
+}

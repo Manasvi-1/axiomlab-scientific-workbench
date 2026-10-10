@@ -1,0 +1,519 @@
+{
+ "register": "R3",
+ "model": "JC69",
+ "prior": {
+  "parameters": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization; equals Exp(4/3) branch-length prior)",
+  "topology": "uniform 1/3 over the three unrooted quartet topologies",
+  "topology_weights": {
+   "12|34": "1/3",
+   "13|24": "1/3",
+   "14|23": "1/3"
+  }
+ },
+ "dataset_sha256": "a565119fd72f61909ad467f430f9712f4af547c40c53ea58fa5276613b8dbceb",
+ "taxa": [
+  "t1",
+  "t2",
+  "t3",
+  "t4"
+ ],
+ "topology": "all(12|34,13|24,14|23)",
+ "dataset": {
+  "kind": "sequences",
+  "N_used": 5,
+  "dropped_columns": 0
+ },
+ "suite_version": "phyloexact-0.2.0",
+ "capability_snapshot": {
+  "python": "3.12.3",
+  "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+  "cores_logical": 96,
+  "cgroup_quota_cores": null,
+  "flint": true,
+  "flint_error": null,
+  "torch": false,
+  "cuda": false,
+  "gpu_mem_gb": null,
+  "numpy": true,
+  "scipy": true,
+  "numba": false,
+  "cores": 96
+ },
+ "wall_seconds": 9.472,
+ "kind": "topology-sum",
+ "summary": {
+  "topologies": [
+   "12|34",
+   "13|24",
+   "14|23"
+  ],
+  "topology_prior": {
+   "12|34": "1/3",
+   "13|24": "1/3",
+   "14|23": "1/3"
+  },
+  "topology_prior_desc": "uniform 1/3 over the three unrooted quartet topologies",
+  "per_topology": {
+   "12|34": {
+    "register": "R3",
+    "point": -26.405170166729484,
+    "logZ": -26.405170166729484,
+    "prior": "1/3",
+    "posterior": 0.2358022261702316,
+    "error_nats": 0.004
+   },
+   "13|24": {
+    "register": "R3",
+    "point": -25.657899173897974,
+    "logZ": -25.657899173897974,
+    "prior": "1/3",
+    "posterior": 0.49783287175624813,
+    "error_nats": 0.004
+   },
+   "14|23": {
+    "register": "R3",
+    "point": -26.283296414700374,
+    "logZ": -26.283296414700374,
+    "prior": "1/3",
+    "posterior": 0.2663649020735219,
+    "error_nats": 0.004
+   }
+  },
+  "claim_register": "R3",
+  "mixed_registers": false,
+  "arithmetic": "float log-sum-exp of the leg estimates (R3 / mixed registers)",
+  "winner": "13|24",
+  "winner_rule": "posterior mode argmax_T prior(T) Z_T (ties -> the first topology in the order 12|34, 13|24, 14|23)",
+  "ln_Z_total": -26.059020605399656,
+  "posterior_sum_float": 1.0000000000000018,
+  "error_nats": 0.004,
+  "error_note": null,
+  "error_method": "max over the legs of each leg's own bound -- R1: 0; R2: the half-width of its certified interval in nats (unbounded when one-sided); R3: the calibrated absolute-deviation tolerance (calibration.tolerances.run_abs_dev) at the largest graded budget <= the run budget, ungraded below the table; ln-sum-exp is 1-Lipschitz in the sup norm of the leg logs, so the sum inherits the largest leg error"
+ },
+ "sub_certificates": {
+  "12|34": {
+   "register": "R3",
+   "model": "JC69",
+   "prior": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization; equals Exp(4/3) branch-length prior)",
+   "dataset_sha256": "a565119fd72f61909ad467f430f9712f4af547c40c53ea58fa5276613b8dbceb",
+   "taxa": [
+    "t1",
+    "t2",
+    "t3",
+    "t4"
+   ],
+   "topology": "12|34",
+   "dataset": {
+    "kind": "sequences",
+    "N_used": 5,
+    "dropped_columns": 0
+   },
+   "suite_version": "phyloexact-0.2.0",
+   "capability_snapshot": {
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "cores_logical": 96,
+    "cgroup_quota_cores": null,
+    "flint": true,
+    "flint_error": null,
+    "torch": false,
+    "cuda": false,
+    "gpu_mem_gb": null,
+    "numpy": true,
+    "scipy": true,
+    "numba": false,
+    "cores": 96
+   },
+   "wall_seconds": 4.397,
+   "r0_precheck": {
+    "available": true,
+    "wall_seconds": 0.0,
+    "raw": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded_k2p": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "applicable_registers": [
+     "raw (any leaf-exchangeable model)",
+     "folded_k2p (ts/tv-preserving base symmetry: K2P class, JC69 included)",
+     "folded (base-symmetric models: JC/Neyman)"
+    ],
+    "forced_ties_involving_topology": []
+   },
+   "point": -26.405170166729484,
+   "calibration": {
+    "calibration_id": "R3-cal-synth-v1",
+    "calibration_path": "pins/phylo_r3_package/certified_evidence/data/calibration_v1/calibration.json",
+    "calibration_sha256": "dda52afd36cc5c05d22850689846d25ff5a9e85562e4d7526c513d567120df27",
+    "anchor_grading_summary": "6 JC cases vs R1-exact anchors; mean|dev|=2.1e-03 @1.0e+04 evals, mean|dev|=3.5e-04 @1.0e+05 evals",
+    "anchor_register": "R1-exact",
+    "tolerances": {
+     "repro_logZ": 1e-06,
+     "run_abs_dev": {
+      "10000": 0.03,
+      "100000": 0.004
+     },
+     "mean_abs_dev": {
+      "10000": 0.009,
+      "100000": 0.002
+     }
+    }
+   },
+   "budget": 100000,
+   "seed": 0,
+   "n_evals": 100000,
+   "estimator_mode": "v1",
+   "engine": {
+    "pin": "r3_estimator",
+    "path": "pins/phylo_r3_package/certified_evidence/estimator.py",
+    "sha256": "03de8ae1b5e24701b8745eca9f65e3ab9fa0ad07e3dcfa944969bb0c562ac80d",
+    "lane": "phylo_r3_package/certified_evidence",
+    "package_pin": "r3_pkg",
+    "package_dir": "pins/phylo_r3_package/certified_evidence",
+    "package_files": {
+     "estimator.py": "03de8ae1b5e24701b8745eca9f65e3ab9fa0ad07e3dcfa944969bb0c562ac80d",
+     "engine.py": "27b9fb022932bd61b20b7e835c2c5e1d82cf320b53ad1916c6c8f5f22b254c13",
+     "models.py": "52cdba060e208dd29d5e4d28ff7102d43551079cf69aa549dbb7eebfa5233352",
+     "prior.py": "a06bca54426f48c93b5e5776eba988be1acc7bd793f8d8595e8ceb9ac51b4b97",
+     "fastlik.py": "c2f5fd60316018bf88e1e55d5dc6751e5ed0506c99140f3aa5cd47a3344cc39e",
+     "fastlik_k2p.py": "b0e57c4f76a44ec5f17c193fa59cee3832c6b0d6b7a0a2f4e01d4ab6e27c0687",
+     "k2p.py": "bd0abf04536b6b6c901f242ff8110c262c2ba952b6a2719f5749b965bae77964",
+     "calibration.py": "2edee3ac212c89aae06403cc111176b79ca05d7a9a62890a588c143f178c2af4"
+    },
+    "version": "0.2.0",
+    "entry": "evidence_jc",
+    "estimator_certificate": {
+     "logZ": -26.405170166729484,
+     "register": "R3-certified-calibrated",
+     "calibration_version": "R3-cal-synth-v1",
+     "calibration_path": "pins/phylo_r3_package/certified_evidence/data/calibration_v1/calibration.json",
+     "calibration_summary": "6 JC cases vs R1-exact anchors; mean|dev|=2.1e-03 @1.0e+04 evals, mean|dev|=3.5e-04 @1.0e+05 evals",
+     "estimator_mode": "v1",
+     "budget": 100000,
+     "n_evals": 100000,
+     "seed": 0,
+     "model": "JC69",
+     "prior": "uniform (banked)",
+     "meta": {
+      "model": "JC69",
+      "ntaxa": 4,
+      "nsites": 5,
+      "npatterns": 4,
+      "taxa": [
+       "t1",
+       "t2",
+       "t3",
+       "t4"
+      ],
+      "tree": "((t1,t2),t3,t4);"
+     }
+    }
+   },
+   "notes": [
+    "R3-certified-calibrated: float-class, graded against R1 anchors; carries its calibration file reference",
+    "estimator prior tag: uniform (banked)",
+    "R2 available for this model: register='R2' (the stage-1 JC enclosure: certified, two-sided; needs python-flint)"
+   ],
+   "r2_available": {
+    "route": "register='R2' (the stage-1 JC enclosure: certified, two-sided; needs python-flint)",
+    "receipt": null
+   }
+  },
+  "13|24": {
+   "register": "R3",
+   "model": "JC69",
+   "prior": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization; equals Exp(4/3) branch-length prior)",
+   "dataset_sha256": "a565119fd72f61909ad467f430f9712f4af547c40c53ea58fa5276613b8dbceb",
+   "taxa": [
+    "t1",
+    "t2",
+    "t3",
+    "t4"
+   ],
+   "topology": "13|24",
+   "dataset": {
+    "kind": "sequences",
+    "N_used": 5,
+    "dropped_columns": 0
+   },
+   "suite_version": "phyloexact-0.2.0",
+   "capability_snapshot": {
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "cores_logical": 96,
+    "cgroup_quota_cores": null,
+    "flint": true,
+    "flint_error": null,
+    "torch": false,
+    "cuda": false,
+    "gpu_mem_gb": null,
+    "numpy": true,
+    "scipy": true,
+    "numba": false,
+    "cores": 96
+   },
+   "wall_seconds": 2.579,
+   "r0_precheck": {
+    "available": true,
+    "wall_seconds": 0.001,
+    "raw": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded_k2p": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "applicable_registers": [
+     "raw (any leaf-exchangeable model)",
+     "folded_k2p (ts/tv-preserving base symmetry: K2P class, JC69 included)",
+     "folded (base-symmetric models: JC/Neyman)"
+    ],
+    "forced_ties_involving_topology": []
+   },
+   "point": -25.657899173897974,
+   "calibration": {
+    "calibration_id": "R3-cal-synth-v1",
+    "calibration_path": "pins/phylo_r3_package/certified_evidence/data/calibration_v1/calibration.json",
+    "calibration_sha256": "dda52afd36cc5c05d22850689846d25ff5a9e85562e4d7526c513d567120df27",
+    "anchor_grading_summary": "6 JC cases vs R1-exact anchors; mean|dev|=2.1e-03 @1.0e+04 evals, mean|dev|=3.5e-04 @1.0e+05 evals",
+    "anchor_register": "R1-exact",
+    "tolerances": {
+     "repro_logZ": 1e-06,
+     "run_abs_dev": {
+      "10000": 0.03,
+      "100000": 0.004
+     },
+     "mean_abs_dev": {
+      "10000": 0.009,
+      "100000": 0.002
+     }
+    }
+   },
+   "budget": 100000,
+   "seed": 0,
+   "n_evals": 100000,
+   "estimator_mode": "v1",
+   "engine": {
+    "pin": "r3_estimator",
+    "path": "pins/phylo_r3_package/certified_evidence/estimator.py",
+    "sha256": "03de8ae1b5e24701b8745eca9f65e3ab9fa0ad07e3dcfa944969bb0c562ac80d",
+    "lane": "phylo_r3_package/certified_evidence",
+    "package_pin": "r3_pkg",
+    "package_dir": "pins/phylo_r3_package/certified_evidence",
+    "package_files": {
+     "estimator.py": "03de8ae1b5e24701b8745eca9f65e3ab9fa0ad07e3dcfa944969bb0c562ac80d",
+     "engine.py": "27b9fb022932bd61b20b7e835c2c5e1d82cf320b53ad1916c6c8f5f22b254c13",
+     "models.py": "52cdba060e208dd29d5e4d28ff7102d43551079cf69aa549dbb7eebfa5233352",
+     "prior.py": "a06bca54426f48c93b5e5776eba988be1acc7bd793f8d8595e8ceb9ac51b4b97",
+     "fastlik.py": "c2f5fd60316018bf88e1e55d5dc6751e5ed0506c99140f3aa5cd47a3344cc39e",
+     "fastlik_k2p.py": "b0e57c4f76a44ec5f17c193fa59cee3832c6b0d6b7a0a2f4e01d4ab6e27c0687",
+     "k2p.py": "bd0abf04536b6b6c901f242ff8110c262c2ba952b6a2719f5749b965bae77964",
+     "calibration.py": "2edee3ac212c89aae06403cc111176b79ca05d7a9a62890a588c143f178c2af4"
+    },
+    "version": "0.2.0",
+    "entry": "evidence_jc",
+    "estimator_certificate": {
+     "logZ": -25.657899173897974,
+     "register": "R3-certified-calibrated",
+     "calibration_version": "R3-cal-synth-v1",
+     "calibration_path": "pins/phylo_r3_package/certified_evidence/data/calibration_v1/calibration.json",
+     "calibration_summary": "6 JC cases vs R1-exact anchors; mean|dev|=2.1e-03 @1.0e+04 evals, mean|dev|=3.5e-04 @1.0e+05 evals",
+     "estimator_mode": "v1",
+     "budget": 100000,
+     "n_evals": 100000,
+     "seed": 0,
+     "model": "JC69",
+     "prior": "uniform (banked)",
+     "meta": {
+      "model": "JC69",
+      "ntaxa": 4,
+      "nsites": 5,
+      "npatterns": 4,
+      "taxa": [
+       "t1",
+       "t3",
+       "t2",
+       "t4"
+      ],
+      "tree": "((t1,t3),t2,t4);"
+     }
+    }
+   },
+   "notes": [
+    "R3-certified-calibrated: float-class, graded against R1 anchors; carries its calibration file reference",
+    "estimator prior tag: uniform (banked)",
+    "R2 available for this model: register='R2' (the stage-1 JC enclosure: certified, two-sided; needs python-flint)"
+   ],
+   "r2_available": {
+    "route": "register='R2' (the stage-1 JC enclosure: certified, two-sided; needs python-flint)",
+    "receipt": null
+   }
+  },
+  "14|23": {
+   "register": "R3",
+   "model": "JC69",
+   "prior": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization; equals Exp(4/3) branch-length prior)",
+   "dataset_sha256": "a565119fd72f61909ad467f430f9712f4af547c40c53ea58fa5276613b8dbceb",
+   "taxa": [
+    "t1",
+    "t2",
+    "t3",
+    "t4"
+   ],
+   "topology": "14|23",
+   "dataset": {
+    "kind": "sequences",
+    "N_used": 5,
+    "dropped_columns": 0
+   },
+   "suite_version": "phyloexact-0.2.0",
+   "capability_snapshot": {
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "cores_logical": 96,
+    "cgroup_quota_cores": null,
+    "flint": true,
+    "flint_error": null,
+    "torch": false,
+    "cuda": false,
+    "gpu_mem_gb": null,
+    "numpy": true,
+    "scipy": true,
+    "numba": false,
+    "cores": 96
+   },
+   "wall_seconds": 2.495,
+   "r0_precheck": {
+    "available": true,
+    "wall_seconds": 0.001,
+    "raw": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded_k2p": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "applicable_registers": [
+     "raw (any leaf-exchangeable model)",
+     "folded_k2p (ts/tv-preserving base symmetry: K2P class, JC69 included)",
+     "folded (base-symmetric models: JC/Neyman)"
+    ],
+    "forced_ties_involving_topology": []
+   },
+   "point": -26.283296414700374,
+   "calibration": {
+    "calibration_id": "R3-cal-synth-v1",
+    "calibration_path": "pins/phylo_r3_package/certified_evidence/data/calibration_v1/calibration.json",
+    "calibration_sha256": "dda52afd36cc5c05d22850689846d25ff5a9e85562e4d7526c513d567120df27",
+    "anchor_grading_summary": "6 JC cases vs R1-exact anchors; mean|dev|=2.1e-03 @1.0e+04 evals, mean|dev|=3.5e-04 @1.0e+05 evals",
+    "anchor_register": "R1-exact",
+    "tolerances": {
+     "repro_logZ": 1e-06,
+     "run_abs_dev": {
+      "10000": 0.03,
+      "100000": 0.004
+     },
+     "mean_abs_dev": {
+      "10000": 0.009,
+      "100000": 0.002
+     }
+    }
+   },
+   "budget": 100000,
+   "seed": 0,
+   "n_evals": 100000,
+   "estimator_mode": "v1",
+   "engine": {
+    "pin": "r3_estimator",
+    "path": "pins/phylo_r3_package/certified_evidence/estimator.py",
+    "sha256": "03de8ae1b5e24701b8745eca9f65e3ab9fa0ad07e3dcfa944969bb0c562ac80d",
+    "lane": "phylo_r3_package/certified_evidence",
+    "package_pin": "r3_pkg",
+    "package_dir": "pins/phylo_r3_package/certified_evidence",
+    "package_files": {
+     "estimator.py": "03de8ae1b5e24701b8745eca9f65e3ab9fa0ad07e3dcfa944969bb0c562ac80d",
+     "engine.py": "27b9fb022932bd61b20b7e835c2c5e1d82cf320b53ad1916c6c8f5f22b254c13",
+     "models.py": "52cdba060e208dd29d5e4d28ff7102d43551079cf69aa549dbb7eebfa5233352",
+     "prior.py": "a06bca54426f48c93b5e5776eba988be1acc7bd793f8d8595e8ceb9ac51b4b97",
+     "fastlik.py": "c2f5fd60316018bf88e1e55d5dc6751e5ed0506c99140f3aa5cd47a3344cc39e",
+     "fastlik_k2p.py": "b0e57c4f76a44ec5f17c193fa59cee3832c6b0d6b7a0a2f4e01d4ab6e27c0687",
+     "k2p.py": "bd0abf04536b6b6c901f242ff8110c262c2ba952b6a2719f5749b965bae77964",
+     "calibration.py": "2edee3ac212c89aae06403cc111176b79ca05d7a9a62890a588c143f178c2af4"
+    },
+    "version": "0.2.0",
+    "entry": "evidence_jc",
+    "estimator_certificate": {
+     "logZ": -26.283296414700374,
+     "register": "R3-certified-calibrated",
+     "calibration_version": "R3-cal-synth-v1",
+     "calibration_path": "pins/phylo_r3_package/certified_evidence/data/calibration_v1/calibration.json",
+     "calibration_summary": "6 JC cases vs R1-exact anchors; mean|dev|=2.1e-03 @1.0e+04 evals, mean|dev|=3.5e-04 @1.0e+05 evals",
+     "estimator_mode": "v1",
+     "budget": 100000,
+     "n_evals": 100000,
+     "seed": 0,
+     "model": "JC69",
+     "prior": "uniform (banked)",
+     "meta": {
+      "model": "JC69",
+      "ntaxa": 4,
+      "nsites": 5,
+      "npatterns": 4,
+      "taxa": [
+       "t1",
+       "t4",
+       "t2",
+       "t3"
+      ],
+      "tree": "((t1,t4),t2,t3);"
+     }
+    }
+   },
+   "notes": [
+    "R3-certified-calibrated: float-class, graded against R1 anchors; carries its calibration file reference",
+    "estimator prior tag: uniform (banked)",
+    "R2 available for this model: register='R2' (the stage-1 JC enclosure: certified, two-sided; needs python-flint)"
+   ],
+   "r2_available": {
+    "route": "register='R2' (the stage-1 JC enclosure: certified, two-sided; needs python-flint)",
+    "receipt": null
+   }
+  }
+ },
+ "notes": []
+}

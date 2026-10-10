@@ -1,0 +1,237 @@
+{
+ "register": "R3-adequacy",
+ "model": "JC69",
+ "prior": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization; equals Exp(4/3) branch-length prior)",
+ "dataset_sha256": "8c5c759834399136ca247da97a10c752ab00817fb54eac4eced1480d941b3b48",
+ "taxa": [
+  "t1",
+  "t2",
+  "t3",
+  "t4"
+ ],
+ "topology": "12|34",
+ "dataset": {
+  "kind": "counts_raw",
+  "N_used": 12,
+  "dropped_columns": 0
+ },
+ "suite_version": "phyloexact-0.2.0",
+ "capability_snapshot": {
+  "python": "3.12.3",
+  "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+  "cores_logical": 96,
+  "cgroup_quota_cores": 4,
+  "flint": true,
+  "flint_error": null,
+  "torch": false,
+  "cuda": false,
+  "gpu_mem_gb": null,
+  "numpy": true,
+  "scipy": true,
+  "numba": false,
+  "cores": 4
+ },
+ "wall_seconds": 0.075,
+ "kind": "adequacy-check",
+ "register_law": "adequacy register law: 'R1-adequacy' = exact Fractions end-to-end (predictive probs are ratios of R1 evidences); 'R2-adequacy' = certified exact-rational interval bounds on the same statistics, propagated by outward interval arithmetic from sixteen two-sided stage-1 evidence enclosures (JC69 quartets only; refused by name outside that scope); 'R3-adequacy' = float-class LABELED importance-sampling estimates (budget/seed/ESS + MC standard errors recorded) -- never feeds a certified claim; register='auto' downgrades R1->R3 only with the refusal reason recorded in notes and never spends the R2 budget unasked.",
+ "module_version": "jill-adequacy/v2",
+ "float_class": true,
+ "class_system": {
+  "name": "site-pattern",
+  "compression": "site-pattern",
+  "sufficient_for": "any quartet model (the zoo adequacy-hook statistic)"
+ },
+ "n_classes": 9,
+ "N": 12,
+ "table": [
+  {
+   "class": "AAAA",
+   "multiplicity": 1,
+   "n": 3,
+   "observed_freq": {
+    "float": 0.25
+   },
+   "predictive": {
+    "float": 0.0728226992549378,
+    "mc_se": 0.0009884290792889002
+   },
+   "residual_pred_minus_obs": {
+    "float": -0.17717730074506222
+   }
+  },
+  {
+   "class": "AACC",
+   "multiplicity": 1,
+   "n": 2,
+   "observed_freq": {
+    "float": 0.16666666666666666
+   },
+   "predictive": {
+    "float": 0.018211309213565213,
+    "mc_se": 0.0002735127804993115
+   },
+   "residual_pred_minus_obs": {
+    "float": -0.14845535745310146
+   }
+  },
+  {
+   "class": "AATT",
+   "multiplicity": 1,
+   "n": 1,
+   "observed_freq": {
+    "float": 0.08333333333333333
+   },
+   "predictive": {
+    "float": 0.018211309213565226,
+    "mc_se": 0.00027351278049931167
+   },
+   "residual_pred_minus_obs": {
+    "float": -0.0651220241197681
+   }
+  },
+  {
+   "class": "ACAC",
+   "multiplicity": 1,
+   "n": 1,
+   "observed_freq": {
+    "float": 0.08333333333333333
+   },
+   "predictive": {
+    "float": 0.0008100201623158002,
+    "mc_se": 1.747087454051898e-05
+   },
+   "residual_pred_minus_obs": {
+    "float": -0.08252331317101753
+   }
+  },
+  {
+   "class": "AGCT",
+   "multiplicity": 1,
+   "n": 1,
+   "observed_freq": {
+    "float": 0.08333333333333333
+   },
+   "predictive": {
+    "float": 0.0003649853565600231,
+    "mc_se": 8.166245948410053e-06
+   },
+   "residual_pred_minus_obs": {
+    "float": -0.0829683479767733
+   }
+  },
+  {
+   "class": "CCCC",
+   "multiplicity": 1,
+   "n": 2,
+   "observed_freq": {
+    "float": 0.16666666666666666
+   },
+   "predictive": {
+    "float": 0.07282269925493771,
+    "mc_se": 0.000988429079288899
+   },
+   "residual_pred_minus_obs": {
+    "float": -0.09384396741172894
+   }
+  },
+  {
+   "class": "GGTT",
+   "multiplicity": 1,
+   "n": 1,
+   "observed_freq": {
+    "float": 0.08333333333333333
+   },
+   "predictive": {
+    "float": 0.018211309213565226,
+    "mc_se": 0.00027351278049931167
+   },
+   "residual_pred_minus_obs": {
+    "float": -0.0651220241197681
+   }
+  },
+  {
+   "class": "TTTT",
+   "multiplicity": 1,
+   "n": 1,
+   "observed_freq": {
+    "float": 0.08333333333333333
+   },
+   "predictive": {
+    "float": 0.0728226992549378,
+    "mc_se": 0.0009884290792889002
+   },
+   "residual_pred_minus_obs": {
+    "float": -0.010510634078395531
+   }
+  },
+  {
+   "class": "(unseen: all 248 unobserved raw patterns)",
+   "multiplicity": 248,
+   "n": 0,
+   "observed_freq": {
+    "float": 0.0
+   },
+   "predictive": {
+    "float": 0.7257229690756152,
+    "mc_se": 0.003066836802403079
+   },
+   "residual_pred_minus_obs": {
+    "float": 0.7257229690756152
+   }
+  }
+ ],
+ "fold_class_view": {
+  "rows": {
+   "xxxx": {
+    "n": 6,
+    "predictive_float": 0.2184680977648133
+   },
+   "xxyy": {
+    "n": 4,
+    "predictive_float": 0.05463392764069566
+   },
+   "xyxy": {
+    "n": 1,
+    "predictive_float": 0.0008100201623158002
+   },
+   "xyzw": {
+    "n": 1,
+    "predictive_float": 0.0003649853565600231
+   }
+  },
+  "unseen_mass_float": 0.7257229690756152,
+  "note": "grouping VIEW of the site-pattern table, not a sufficient-stat claim"
+ },
+ "predictive_sum_identity": {
+  "statement": "per-draw identity sum_patterns P_theta = 1 holds analytically; table rows + unseen row sum to 1 up to float rounding",
+  "holds": true,
+  "sum": {
+   "float": 1.0
+  }
+ },
+ "discrepancy": {
+  "name": "predictive-vs-saturated log-loss gap = KL(observed class freqs || posterior predictive), nats/site",
+  "D_nats_per_site": 1.9187388267072814,
+  "predictive_logloss_per_site": 3.897943344141606,
+  "saturated_logloss_per_site": 1.9792045174343247,
+  "exact_backing_exp_N_D": null,
+  "float_class": true,
+  "noise_floor_note": "D >= 0 always; for data truly from the model E[D] ~ (K_nonzero-1)/(2N) nats/site (chi-square heuristic) = 0.291667 here; float-class values also carry MC error (see mc_se).",
+  "tie_to_J3": "saturated reference = the J3 sup ceiling applied to the class counts (same convention as the exact route)."
+ },
+ "estimator": {
+  "method": "self-normalized importance sampling from the DECLARED prior (unit-cube inverse-CDF transforms, zoo conventions)",
+  "budget": 20000,
+  "seed": 0,
+  "ess": 552.0753301840363,
+  "warning": "float-class; prior-IS ESS can be poor at large N -- check ess before use"
+ },
+ "engine": {
+  "pin": "adequacy_lane",
+  "path": "phyloexact/lanes/adequacy.py",
+  "sha256": "a7a62191c02d037c5ae57e477575fe13135abdac1269f086bfe53e97dfd1a105",
+  "lane": "phyloexact.lanes.adequacy (labeled R3 route: self-normalized importance sampling)",
+  "mode": "r3-adequacy"
+ },
+ "notes": []
+}

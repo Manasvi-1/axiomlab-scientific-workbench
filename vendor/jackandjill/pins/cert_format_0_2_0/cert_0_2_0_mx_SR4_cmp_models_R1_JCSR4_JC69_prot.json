@@ -1,0 +1,322 @@
+{
+ "register": "R1",
+ "model": "JC-SR4 vs JC69 (model comparison)",
+ "prior": {
+  "A": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization; equals Exp(4/3) branch-length prior)",
+  "B": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization; equals Exp(4/3) branch-length prior)"
+ },
+ "dataset_sha256": "32b6c28cbeea33433fb9e50647f12fa9985b78c5ed6a68cc961bd90269dfecbf",
+ "taxa": [
+  "hu",
+  "ch",
+  "go",
+  "or"
+ ],
+ "topology": "12|34",
+ "dataset": {
+  "kind": "sequences",
+  "N_used": 3,
+  "dropped_columns": 23
+ },
+ "suite_version": "phyloexact-0.2.0",
+ "capability_snapshot": {
+  "python": "3.12.3",
+  "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+  "cores_logical": 96,
+  "cgroup_quota_cores": 4,
+  "flint": true,
+  "flint_error": null,
+  "torch": false,
+  "cuda": false,
+  "gpu_mem_gb": null,
+  "numpy": true,
+  "scipy": true,
+  "numba": false,
+  "cores": 4
+ },
+ "wall_seconds": 0.226,
+ "kind": "model-comparison",
+ "comparison": {
+  "A": {
+   "model": "JC-SR4",
+   "register": "R1",
+   "prior_volume_total": {
+    "num": "1",
+    "den": "1"
+   }
+  },
+  "B": {
+   "model": "JC69",
+   "register": "R1",
+   "prior_volume_total": {
+    "num": "1",
+    "den": "1"
+   }
+  },
+  "order": "BF = evidence[A=JC-SR4] : evidence[B=JC69]",
+  "evidence_ratio_A_over_B": {
+   "num": "41545192234440468789636739136882999498599334774768255962393534584171002297457",
+   "den": "5602194093505656372159979234863500282171915406484357284111249763918108308296681547366400000000"
+  },
+  "bayes_factor_A_over_B": {
+   "num": "41545192234440468789636739136882999498599334774768255962393534584171002297457",
+   "den": "5602194093505656372159979234863500282171915406484357284111249763918108308296681547366400000000"
+  },
+  "bf_interval_A_over_B": null,
+  "log_bf_A_over_B": -39.44290819306707,
+  "mixed_registers": false,
+  "claim_register": "R1",
+  "shared_register_request": "R1",
+  "prior_note": "the Bayes factor divides each evidence by its total prior volume; the pinned K2P (D-mech) prior is UNNORMALIZED Lebesgue (volume (2/3)^5 over the 5 edges), all other pinned priors are proper -- the raw pinned-prior evidence ratio is reported alongside"
+ },
+ "sub_certificates": {
+  "A": {
+   "register": "R1",
+   "model": "JC-SR4",
+   "prior": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization; equals Exp(4/3) branch-length prior)",
+   "dataset_sha256": "32b6c28cbeea33433fb9e50647f12fa9985b78c5ed6a68cc961bd90269dfecbf",
+   "taxa": [
+    "hu",
+    "ch",
+    "go",
+    "or"
+   ],
+   "topology": "12|34",
+   "dataset": {
+    "kind": "sequences",
+    "N_used": 26,
+    "dropped_columns": 0,
+    "recoding": {
+     "scheme": "SR4",
+     "recoded_sha256": "bfe57c576ccdc43d5d03a1c727823478ae5f94eab81c85cd2c165993c9c0d180",
+     "note": "N_used and dropped_columns describe the recoded rows the engine saw; dataset_sha256 hashes the rows as supplied"
+    }
+   },
+   "suite_version": "phyloexact-0.2.0",
+   "capability_snapshot": {
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "cores_logical": 96,
+    "cgroup_quota_cores": 4,
+    "flint": true,
+    "flint_error": null,
+    "torch": false,
+    "cuda": false,
+    "gpu_mem_gb": null,
+    "numpy": true,
+    "scipy": true,
+    "numba": false,
+    "cores": 4
+   },
+   "wall_seconds": 0.225,
+   "r0_precheck": {
+    "available": true,
+    "wall_seconds": 0.002,
+    "raw": {
+     "order": 24,
+     "n_generators": 6,
+     "forced_ties": [
+      [
+       "12|34",
+       "13|24"
+      ],
+      [
+       "12|34",
+       "14|23"
+      ],
+      [
+       "13|24",
+       "14|23"
+      ]
+     ],
+     "n_orbits": 1
+    },
+    "folded_k2p": {
+     "order": 24,
+     "n_generators": 6,
+     "forced_ties": [
+      [
+       "12|34",
+       "13|24"
+      ],
+      [
+       "12|34",
+       "14|23"
+      ],
+      [
+       "13|24",
+       "14|23"
+      ]
+     ],
+     "n_orbits": 1
+    },
+    "folded": {
+     "order": 24,
+     "n_generators": 6,
+     "forced_ties": [
+      [
+       "12|34",
+       "13|24"
+      ],
+      [
+       "12|34",
+       "14|23"
+      ],
+      [
+       "13|24",
+       "14|23"
+      ]
+     ],
+     "n_orbits": 1
+    },
+    "applicable_registers": [
+     "raw (any leaf-exchangeable model)",
+     "folded_k2p (ts/tv-preserving base symmetry: K2P class, JC69 included)",
+     "folded (base-symmetric models: JC/Neyman)"
+    ],
+    "forced_ties_involving_topology": [
+     [
+      "12|34",
+      "13|24"
+     ],
+     [
+      "12|34",
+      "14|23"
+     ]
+    ]
+   },
+   "value": {
+    "num": "13848397411480156263212246378960999832866444924922751987464511528057000765819",
+    "den": "212295419022201711410792164582066890383871128093945812106118169915265905297322632470016819200000000"
+   },
+   "denominator_bound": {
+    "bound": "den(Z) | 256^26 * lcm(1..27)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "pin": "r1_engine",
+    "path": "pins/phylo_k2p_engine/engine.py",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "entry": "jc_evidence",
+    "stats": {
+     "N": 26,
+     "N_B": 26,
+     "m": 0,
+     "base_support": 9855,
+     "mixed_support": 1
+    }
+   },
+   "notes": [
+    "CPU exact route (K2P-engine gate mode), N=26 <= 150",
+    "SR4-recoded on entry (AGNPST|CHWY|DEKQR|FILMV -> ACGT); recoded dataset sha256=bfe57c576ccdc43d5d03a1c727823478ae5f94eab81c85cd2c165993c9c0d180"
+   ]
+  },
+  "B": {
+   "register": "R1",
+   "model": "JC69",
+   "prior": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization; equals Exp(4/3) branch-length prior)",
+   "dataset_sha256": "32b6c28cbeea33433fb9e50647f12fa9985b78c5ed6a68cc961bd90269dfecbf",
+   "taxa": [
+    "hu",
+    "ch",
+    "go",
+    "or"
+   ],
+   "topology": "12|34",
+   "dataset": {
+    "kind": "sequences",
+    "N_used": 3,
+    "dropped_columns": 23
+   },
+   "suite_version": "phyloexact-0.2.0",
+   "capability_snapshot": {
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "cores_logical": 96,
+    "cgroup_quota_cores": 4,
+    "flint": true,
+    "flint_error": null,
+    "torch": false,
+    "cuda": false,
+    "gpu_mem_gb": null,
+    "numpy": true,
+    "scipy": true,
+    "numba": false,
+    "cores": 4
+   },
+   "wall_seconds": 0.002,
+   "r0_precheck": {
+    "available": true,
+    "wall_seconds": 0.001,
+    "raw": {
+     "order": 4,
+     "n_generators": 2,
+     "forced_ties": [
+      [
+       "13|24",
+       "14|23"
+      ]
+     ],
+     "n_orbits": 2
+    },
+    "folded_k2p": {
+     "order": 8,
+     "n_generators": 3,
+     "forced_ties": [
+      [
+       "13|24",
+       "14|23"
+      ]
+     ],
+     "n_orbits": 2
+    },
+    "folded": {
+     "order": 8,
+     "n_generators": 3,
+     "forced_ties": [
+      [
+       "13|24",
+       "14|23"
+      ]
+     ],
+     "n_orbits": 2
+    },
+    "applicable_registers": [
+     "raw (any leaf-exchangeable model)",
+     "folded_k2p (ts/tv-preserving base symmetry: K2P class, JC69 included)",
+     "folded (base-symmetric models: JC/Neyman)"
+    ],
+    "forced_ties_involving_topology": []
+   },
+   "value": {
+    "num": "3060139",
+    "den": "347892350976"
+   },
+   "denominator_bound": {
+    "bound": "den(Z) | 256^3 * lcm(1..4)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "pin": "r1_engine",
+    "path": "pins/phylo_k2p_engine/engine.py",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "entry": "jc_evidence",
+    "stats": {
+     "N": 3,
+     "N_B": 3,
+     "m": 0,
+     "base_support": 51,
+     "mixed_support": 1
+    }
+   },
+   "notes": [
+    "CPU exact route (K2P-engine gate mode), N=3 <= 150"
+   ]
+  }
+ },
+ "notes": []
+}

@@ -1,0 +1,24 @@
+{
+ "what": "pins/certified_table: the full certified benchmark table and its machine-readable records, vendored byte-identical (sha256 per file is the authority; gate V26 verifies them); source_relpath is each file's record-relative name",
+ "producer": {
+  "script": "scripts/vendor_certified_table.py",
+  "sha256": "d5f12273cfaffe303327146506d44f4708cb753ad844baedee11262955d06e74"
+ },
+ "generated_utc": "2026-09-08T11:00:59Z",
+ "files": [
+  {
+   "relpath": "pins/certified_table/CERTIFIED_TABLE_FULL.md",
+   "source_relpath": "CERTIFIED_TABLE_FULL.md",
+   "sha256": "2db3d96da74459845cf1681e8aa60c4233353e91e7ec79197540ec717f12b153",
+   "size": 2839,
+   "source_mtime_utc": "2026-07-10T18:13:58Z"
+  },
+  {
+   "relpath": "pins/certified_table/BENCH_RESULTS_CERTIFIED.json",
+   "source_relpath": "BENCH_RESULTS_CERTIFIED.json",
+   "sha256": "49604a8ac25bd4434c4539962ce3c2bc64b985b37b1ce4f9a7d9a8aecc40d153",
+   "size": 92828,
+   "source_mtime_utc": "2026-07-10T17:24:07Z"
+  }
+ ]
+}

@@ -1,0 +1,674 @@
+{
+ "producer": {
+  "script": "scripts/frontier_pilots.py",
+  "script_sha256": "f07dd78e61096c455941113b2e870f20193d443624d721955e626b7c234e2e13",
+  "package_git_state": "repo",
+  "package_git_head": "ea395a6e78d5e1dbe3c78eab2ddc46434e3bc96a",
+  "package_git_tree": "ae6a6db39bca363e099ed5fe318dd382cad49d49",
+  "package_git_branch": "HEAD",
+  "package_git_toplevel": "<repository toplevel on the producing host>",
+  "package_relpath_in_repo": "tools/jackandjill",
+  "package_git_dirty": false,
+  "package_git_status": [],
+  "engine_pins": {
+   "r3_estimator": {
+    "relpath": "pins/phylo_r3_package/certified_evidence/estimator.py",
+    "sha256": "57d0a8894aa8a55d9043d624bb7eb7c0c32e2f047a3eb28bc2c1d5befd942748"
+   },
+   "r3_calibration": {
+    "relpath": "pins/phylo_r3_package/certified_evidence/calibration.py",
+    "sha256": "7719c1107b68a84c6da46d0c1d37713b7cb074c4c99c08b86365fb2a3adc4057"
+   },
+   "trnaq_fasta": {
+    "relpath": "pins/phylo_gkz/realdata/trnaq_quartet.fasta",
+    "sha256": "46ce802d24b35e4a5967e0524170491ade916904fc66e9c07e40430e755cab4c"
+   }
+  },
+  "python": "3.12.3",
+  "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+  "cores_logical": 96,
+  "launch": "frontier_pilots.py --out FRONTIER_PILOTS.json",
+  "started_utc": "2026-09-17T19:15:23Z",
+  "capability_snapshot": {
+   "python": "3.12.3",
+   "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+   "cores_logical": 96,
+   "cgroup_quota_cores": 4,
+   "flint": true,
+   "flint_error": null,
+   "torch": false,
+   "cuda": false,
+   "gpu_mem_gb": null,
+   "numpy": true,
+   "scipy": true,
+   "numba": false,
+   "cores": 4,
+   "start_method": "fork",
+   "fork": true
+  },
+  "finished_utc": "2026-09-17T19:15:34Z"
+ },
+ "rows": [
+  {
+   "example": "examples/covarion_plugin.py",
+   "example_sha256": "537ff8be1f199768e05ffd34ef5242ad95251140c9131d6ac097bf74ffedbac3",
+   "model": "plugin:covarion-JC",
+   "dataset_sha256": "825982082dce20d8cafe517bab6140ff0895412756c400fdb3d9200b53438d1f",
+   "N_used": 68,
+   "register": "R3",
+   "logZ": -259.52794198530637,
+   "budget": 20000,
+   "n_evals": 20000,
+   "seed": 0,
+   "estimator_mode": "v2",
+   "wall_s": 5.14,
+   "certificate": {
+    "register": "R3",
+    "model": "plugin:covarion-JC",
+    "prior": "uniform on the plug-in's unit cube [0,1]^d (the plug-in's own parameterization; the estimator integrates it as given)",
+    "dataset_sha256": "825982082dce20d8cafe517bab6140ff0895412756c400fdb3d9200b53438d1f",
+    "taxa": [
+     "V00711.1/3842-3772",
+     "X14848.1/3820-3750",
+     "X52392.1/5172-5102",
+     "M10217.1/5909-5841"
+    ],
+    "topology": "12|34",
+    "dataset": {
+     "kind": "sequences",
+     "N_used": 68,
+     "dropped_columns": 0
+    },
+    "suite_version": "phyloexact-0.2.2",
+    "capability_snapshot": {
+     "python": "3.12.3",
+     "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+     "cores_logical": 96,
+     "cgroup_quota_cores": 4,
+     "flint": true,
+     "flint_error": null,
+     "torch": false,
+     "cuda": false,
+     "gpu_mem_gb": null,
+     "numpy": true,
+     "scipy": true,
+     "numba": false,
+     "cores": 4,
+     "start_method": "fork",
+     "fork": true,
+     "build": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "blas": "scipy-openblas 0.3.34.106.0",
+      "lapack": "scipy-openblas 0.3.34.106.0",
+      "machine": "x86_64",
+      "simd": [
+       "X86_V3",
+       "X86_V4",
+       "AVX512_ICL",
+       "AVX512_SPR"
+      ]
+     }
+    },
+    "wall_seconds": 5.137,
+    "r0_precheck": {
+     "available": true,
+     "wall_seconds": 0.002,
+     "raw": {
+      "order": 1,
+      "n_generators": 0,
+      "forced_ties": [],
+      "n_orbits": 3
+     },
+     "folded_k2p": {
+      "order": 1,
+      "n_generators": 0,
+      "forced_ties": [],
+      "n_orbits": 3
+     },
+     "folded": {
+      "order": 1,
+      "n_generators": 0,
+      "forced_ties": [],
+      "n_orbits": 3
+     },
+     "applicable_registers": [
+      "raw (any leaf-exchangeable model)"
+     ],
+     "forced_ties_involving_topology": []
+    },
+    "point": -259.52794198530637,
+    "calibration": {
+     "calibration_id": "R3-cal-synth-v2",
+     "calibration_path": "pins/phylo_r3_package/certified_evidence/data/calibration_v2/calibration.json",
+     "calibration_sha256": "0592b2d962bf6a54291c3c34c44419d743e8b8b2351350cf0ae4555582a03c5d",
+     "anchor_grading_summary": "6 JC cases vs R1-exact anchors; mean|dev|=2.8e-03 @1.0e+04 evals, mean|dev|=3.4e-04 @1.0e+05 evals",
+     "anchor_register": "R1-exact",
+     "tolerances": {
+      "record_id": "R3-seed-sweep-v2",
+      "record_pin": "r3_seed_sweep",
+      "record_sha256": "3d1cee25e329429b97a10a321d7e9bcae7676420479027b7f1a0a7835cda6f72",
+      "lane": "user",
+      "mode": "v2",
+      "rule": "tolerance = 3 x max|dev| over every swept case and seed at that (lane, mode, budget), rounded UP to two significant digits; a rung is graded iff tolerance <= 0.25 nats (USEFUL_TOLERANCE_MAX); a budget carries the tolerance of the largest swept rung at or below it when that rung is graded; the lane's DEFAULT prior only (a caller prior is ungraded); quartets inside the swept N / m only",
+      "seeds": 10,
+      "run_abs_dev": {},
+      "max_abs_dev": {},
+      "n_runs": {},
+      "swept_budgets": [],
+      "dropped_rungs": {},
+      "why_no_rung": "the 'user' lane is not swept by the calibration record (it sweeps ['jc', 'k2p']): no tolerance exists for its points"
+     },
+     "regime": {
+      "declared": {
+       "n_taxa": [],
+       "N_max": null,
+       "m_max": null,
+       "prior": "not swept"
+      },
+      "declared_text": "the 'user' lane is not swept by the calibration record: no request lies inside its regime",
+      "this": {
+       "n_taxa": 4,
+       "N": 68,
+       "m": 25,
+       "caller_prior": false
+      },
+      "inside": false,
+      "reasons": [
+       "the 'user' lane is not swept by the calibration record: no request lies inside its regime"
+      ]
+     }
+    },
+    "budget": 20000,
+    "seed": 0,
+    "n_evals": 20000,
+    "estimator_mode": "v2",
+    "engine": {
+     "pin": "r3_estimator",
+     "path": "pins/phylo_r3_package/certified_evidence/estimator.py",
+     "sha256": "57d0a8894aa8a55d9043d624bb7eb7c0c32e2f047a3eb28bc2c1d5befd942748",
+     "lane": "phylo_r3_package/certified_evidence",
+     "package_pin": "r3_pkg",
+     "package_dir": "pins/phylo_r3_package/certified_evidence",
+     "package_files": {
+      "estimator.py": "57d0a8894aa8a55d9043d624bb7eb7c0c32e2f047a3eb28bc2c1d5befd942748",
+      "engine.py": "cd31482ebbef01dc7867ea474ff2f36a208f746c32cad28f4cbd310e2d3e8df2",
+      "models.py": "deecbfd0b957db29de67ca9275129cc15ccd8219e82d3e38812eff4097cbf04e",
+      "prior.py": "aea1149541651684fd6969f17e87aa942912171d0f1395f93b7743922430070a",
+      "fastlik.py": "c2f5fd60316018bf88e1e55d5dc6751e5ed0506c99140f3aa5cd47a3344cc39e",
+      "fastlik_k2p.py": "b0e57c4f76a44ec5f17c193fa59cee3832c6b0d6b7a0a2f4e01d4ab6e27c0687",
+      "k2p.py": "c0be04baa52b38acfde66e1e9e7250b59b5688fb09ab9f128f85c75260a37f90",
+      "calibration.py": "7719c1107b68a84c6da46d0c1d37713b7cb074c4c99c08b86365fb2a3adc4057",
+      "survey.py": "b1d384e9017eaefe1a2e0aff7436164a088aec0674a98608a9fd8e3b5d8f0195",
+      "dataset.py": "b589e050286fa20194eb4cfed9c54d1de03055cfe66d6756bb06b96bc6aa3231",
+      "registers.py": "7a1fb561290f907fda3eb3935741f0f9a2b45ab76fd60df716f4b2165537de23",
+      "__init__.py": "02f6579bcf5928a0b03f1bdd41ddf50509da18a946f04ad26c76c62a0febe2a1"
+     },
+     "version": "0.3.0",
+     "entry": "evidence_plugin",
+     "estimator_certificate": {
+      "logZ": -259.52794198530637,
+      "register": "R3-estimate",
+      "calibration_version": "R3-cal-synth-v2",
+      "calibration_path": "pins/phylo_r3_package/certified_evidence/data/calibration_v2/calibration.json",
+      "calibration_summary": "6 JC cases vs R1-exact anchors; mean|dev|=2.8e-03 @1.0e+04 evals, mean|dev|=3.4e-04 @1.0e+05 evals",
+      "estimator_mode": "v2",
+      "budget": 20000,
+      "n_evals": 20000,
+      "seed": 0,
+      "model": "covarion-JC",
+      "prior": "uniform (banked)",
+      "meta": {
+       "model": "covarion-JC",
+       "plug_in": true,
+       "mixture_components": 4,
+       "symmetric_images": 0,
+       "tree": null
+      },
+      "replicates": 4,
+      "replicate_logZ": [
+       -259.53862284245275,
+       -259.5392800413249,
+       -259.51222097307993,
+       -259.52190742558486
+      ],
+      "replicate_spread": 0.02705906824496651
+     }
+    },
+    "notes": [
+     "R3 estimate (float Monte Carlo), UNGRADED (no_rung): the 'user' lane is not swept by the calibration record (it sweeps ['jc', 'k2p']): no tolerance exists for its points; replicate spread 0.0270591 nats over 4 internal replicates; no error figure is claimed for this number",
+     "R3 ESTIMATE route (float Monte Carlo): accuracy measured against exact anchors on a calibration class (indicative, not a bound); the certificate carries its calibration record reference and its replicate spread, and its first note is the label that states the grade",
+     "plug-in caveat: the shipped calibration was graded on JC anchors; re-grade against R2 enclosure anchors before leaning on plug-in error bars",
+     "user plug-in: no shipped lane reproduces this point; the verifier can only refuse a relabelled JC run at the recorded budget + seed + mode (a stated limit, SPEC rule 3)",
+     "estimator prior tag: uniform (banked)",
+     "ungraded: the 'user' lane is not swept by the calibration record (it sweeps ['jc', 'k2p']): no tolerance exists for its points -- no error figure is claimed for this number (a compound reading it propagates error None / decidable None; a model comparison says so in comparison.error_note and is refused under strict=True)"
+    ],
+    "replicates": {
+     "R": 4,
+     "logZ": [
+      -259.53862284245275,
+      -259.5392800413249,
+      -259.51222097307993,
+      -259.52190742558486
+     ],
+     "spread_nats": 0.02705906824496651,
+     "structure": "independent scrambled-Sobol replicates of the run's importance stage from ONE fitted multi-start mixture (the post-pilot budget split between them; replicate r of a run seeded s uses scrambling seed s*R + r); the point is their draw-weighted (pooled) mean"
+    }
+   }
+  },
+  {
+   "example": "examples/cat_mixture_plugin.py",
+   "example_sha256": "eb57c01c61d58b422df3c9a5fcc7a5ba6579039a0eef5bb16a5ac530f3627740",
+   "model": "plugin:CAT2-Poisson",
+   "dataset_sha256": "825982082dce20d8cafe517bab6140ff0895412756c400fdb3d9200b53438d1f",
+   "N_used": 68,
+   "register": "R3",
+   "logZ": -258.5214213998164,
+   "budget": 20000,
+   "n_evals": 20000,
+   "seed": 0,
+   "estimator_mode": "v2",
+   "wall_s": 1.75,
+   "certificate": {
+    "register": "R3",
+    "model": "plugin:CAT2-Poisson",
+    "prior": "uniform on the plug-in's unit cube [0,1]^d (the plug-in's own parameterization; the estimator integrates it as given)",
+    "dataset_sha256": "825982082dce20d8cafe517bab6140ff0895412756c400fdb3d9200b53438d1f",
+    "taxa": [
+     "V00711.1/3842-3772",
+     "X14848.1/3820-3750",
+     "X52392.1/5172-5102",
+     "M10217.1/5909-5841"
+    ],
+    "topology": "12|34",
+    "dataset": {
+     "kind": "sequences",
+     "N_used": 68,
+     "dropped_columns": 0
+    },
+    "suite_version": "phyloexact-0.2.2",
+    "capability_snapshot": {
+     "python": "3.12.3",
+     "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+     "cores_logical": 96,
+     "cgroup_quota_cores": 4,
+     "flint": true,
+     "flint_error": null,
+     "torch": false,
+     "cuda": false,
+     "gpu_mem_gb": null,
+     "numpy": true,
+     "scipy": true,
+     "numba": false,
+     "cores": 4,
+     "start_method": "fork",
+     "fork": true,
+     "build": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "blas": "scipy-openblas 0.3.34.106.0",
+      "lapack": "scipy-openblas 0.3.34.106.0",
+      "machine": "x86_64",
+      "simd": [
+       "X86_V3",
+       "X86_V4",
+       "AVX512_ICL",
+       "AVX512_SPR"
+      ]
+     }
+    },
+    "wall_seconds": 1.749,
+    "r0_precheck": {
+     "available": true,
+     "wall_seconds": 0.004,
+     "raw": {
+      "order": 1,
+      "n_generators": 0,
+      "forced_ties": [],
+      "n_orbits": 3
+     },
+     "folded_k2p": {
+      "order": 1,
+      "n_generators": 0,
+      "forced_ties": [],
+      "n_orbits": 3
+     },
+     "folded": {
+      "order": 1,
+      "n_generators": 0,
+      "forced_ties": [],
+      "n_orbits": 3
+     },
+     "applicable_registers": [
+      "raw (any leaf-exchangeable model)"
+     ],
+     "forced_ties_involving_topology": []
+    },
+    "point": -258.5214213998164,
+    "calibration": {
+     "calibration_id": "R3-cal-synth-v2",
+     "calibration_path": "pins/phylo_r3_package/certified_evidence/data/calibration_v2/calibration.json",
+     "calibration_sha256": "0592b2d962bf6a54291c3c34c44419d743e8b8b2351350cf0ae4555582a03c5d",
+     "anchor_grading_summary": "6 JC cases vs R1-exact anchors; mean|dev|=2.8e-03 @1.0e+04 evals, mean|dev|=3.4e-04 @1.0e+05 evals",
+     "anchor_register": "R1-exact",
+     "tolerances": {
+      "record_id": "R3-seed-sweep-v2",
+      "record_pin": "r3_seed_sweep",
+      "record_sha256": "3d1cee25e329429b97a10a321d7e9bcae7676420479027b7f1a0a7835cda6f72",
+      "lane": "user",
+      "mode": "v2",
+      "rule": "tolerance = 3 x max|dev| over every swept case and seed at that (lane, mode, budget), rounded UP to two significant digits; a rung is graded iff tolerance <= 0.25 nats (USEFUL_TOLERANCE_MAX); a budget carries the tolerance of the largest swept rung at or below it when that rung is graded; the lane's DEFAULT prior only (a caller prior is ungraded); quartets inside the swept N / m only",
+      "seeds": 10,
+      "run_abs_dev": {},
+      "max_abs_dev": {},
+      "n_runs": {},
+      "swept_budgets": [],
+      "dropped_rungs": {},
+      "why_no_rung": "the 'user' lane is not swept by the calibration record (it sweeps ['jc', 'k2p']): no tolerance exists for its points"
+     },
+     "regime": {
+      "declared": {
+       "n_taxa": [],
+       "N_max": null,
+       "m_max": null,
+       "prior": "not swept"
+      },
+      "declared_text": "the 'user' lane is not swept by the calibration record: no request lies inside its regime",
+      "this": {
+       "n_taxa": 4,
+       "N": 68,
+       "m": 25,
+       "caller_prior": false
+      },
+      "inside": false,
+      "reasons": [
+       "the 'user' lane is not swept by the calibration record: no request lies inside its regime"
+      ]
+     }
+    },
+    "budget": 20000,
+    "seed": 0,
+    "n_evals": 20000,
+    "estimator_mode": "v2",
+    "engine": {
+     "pin": "r3_estimator",
+     "path": "pins/phylo_r3_package/certified_evidence/estimator.py",
+     "sha256": "57d0a8894aa8a55d9043d624bb7eb7c0c32e2f047a3eb28bc2c1d5befd942748",
+     "lane": "phylo_r3_package/certified_evidence",
+     "package_pin": "r3_pkg",
+     "package_dir": "pins/phylo_r3_package/certified_evidence",
+     "package_files": {
+      "estimator.py": "57d0a8894aa8a55d9043d624bb7eb7c0c32e2f047a3eb28bc2c1d5befd942748",
+      "engine.py": "cd31482ebbef01dc7867ea474ff2f36a208f746c32cad28f4cbd310e2d3e8df2",
+      "models.py": "deecbfd0b957db29de67ca9275129cc15ccd8219e82d3e38812eff4097cbf04e",
+      "prior.py": "aea1149541651684fd6969f17e87aa942912171d0f1395f93b7743922430070a",
+      "fastlik.py": "c2f5fd60316018bf88e1e55d5dc6751e5ed0506c99140f3aa5cd47a3344cc39e",
+      "fastlik_k2p.py": "b0e57c4f76a44ec5f17c193fa59cee3832c6b0d6b7a0a2f4e01d4ab6e27c0687",
+      "k2p.py": "c0be04baa52b38acfde66e1e9e7250b59b5688fb09ab9f128f85c75260a37f90",
+      "calibration.py": "7719c1107b68a84c6da46d0c1d37713b7cb074c4c99c08b86365fb2a3adc4057",
+      "survey.py": "b1d384e9017eaefe1a2e0aff7436164a088aec0674a98608a9fd8e3b5d8f0195",
+      "dataset.py": "b589e050286fa20194eb4cfed9c54d1de03055cfe66d6756bb06b96bc6aa3231",
+      "registers.py": "7a1fb561290f907fda3eb3935741f0f9a2b45ab76fd60df716f4b2165537de23",
+      "__init__.py": "02f6579bcf5928a0b03f1bdd41ddf50509da18a946f04ad26c76c62a0febe2a1"
+     },
+     "version": "0.3.0",
+     "entry": "evidence_plugin",
+     "estimator_certificate": {
+      "logZ": -258.5214213998164,
+      "register": "R3-estimate",
+      "calibration_version": "R3-cal-synth-v2",
+      "calibration_path": "pins/phylo_r3_package/certified_evidence/data/calibration_v2/calibration.json",
+      "calibration_summary": "6 JC cases vs R1-exact anchors; mean|dev|=2.8e-03 @1.0e+04 evals, mean|dev|=3.4e-04 @1.0e+05 evals",
+      "estimator_mode": "v2",
+      "budget": 20000,
+      "n_evals": 20000,
+      "seed": 0,
+      "model": "CAT2-Poisson",
+      "prior": "uniform (banked)",
+      "meta": {
+       "model": "CAT2-Poisson",
+       "plug_in": true,
+       "mixture_components": 4,
+       "symmetric_images": 0,
+       "tree": null
+      },
+      "replicates": 4,
+      "replicate_logZ": [
+       -258.37113427703116,
+       -258.6798434576394,
+       -258.43278772113194,
+       -258.63608917691306
+      ],
+      "replicate_spread": 0.3087091806082185
+     }
+    },
+    "notes": [
+     "R3 estimate (float Monte Carlo), UNGRADED (no_rung): the 'user' lane is not swept by the calibration record (it sweeps ['jc', 'k2p']): no tolerance exists for its points; replicate spread 0.308709 nats over 4 internal replicates; no error figure is claimed for this number",
+     "R3 ESTIMATE route (float Monte Carlo): accuracy measured against exact anchors on a calibration class (indicative, not a bound); the certificate carries its calibration record reference and its replicate spread, and its first note is the label that states the grade",
+     "plug-in caveat: the shipped calibration was graded on JC anchors; re-grade against R2 enclosure anchors before leaning on plug-in error bars",
+     "user plug-in: no shipped lane reproduces this point; the verifier can only refuse a relabelled JC run at the recorded budget + seed + mode (a stated limit, SPEC rule 3)",
+     "estimator prior tag: uniform (banked)",
+     "ungraded: the 'user' lane is not swept by the calibration record (it sweeps ['jc', 'k2p']): no tolerance exists for its points -- no error figure is claimed for this number (a compound reading it propagates error None / decidable None; a model comparison says so in comparison.error_note and is refused under strict=True)"
+    ],
+    "replicates": {
+     "R": 4,
+     "logZ": [
+      -258.37113427703116,
+      -258.6798434576394,
+      -258.43278772113194,
+      -258.63608917691306
+     ],
+     "spread_nats": 0.3087091806082185,
+     "structure": "independent scrambled-Sobol replicates of the run's importance stage from ONE fitted multi-start mixture (the post-pilot budget split between them; replicate r of a run seeded s uses scrambling seed s*R + r); the point is their draw-weighted (pooled) mean"
+    }
+   }
+  },
+  {
+   "example": "examples/msc_quartet_plugin.py",
+   "example_sha256": "fd22c284544be7d7f650ad38da62acd210a259463fd20eb929255e6713e13c48",
+   "model": "plugin:MSC-quartet-JC69",
+   "dataset_sha256": "825982082dce20d8cafe517bab6140ff0895412756c400fdb3d9200b53438d1f",
+   "N_used": 68,
+   "register": "R3",
+   "logZ": -262.7035732788918,
+   "budget": 2000,
+   "n_evals": 2000,
+   "seed": 0,
+   "estimator_mode": "v2",
+   "wall_s": 4.05,
+   "certificate": {
+    "register": "R3",
+    "model": "plugin:MSC-quartet-JC69",
+    "prior": "uniform on the plug-in's unit cube [0,1]^d (the plug-in's own parameterization; the estimator integrates it as given)",
+    "dataset_sha256": "825982082dce20d8cafe517bab6140ff0895412756c400fdb3d9200b53438d1f",
+    "taxa": [
+     "V00711.1/3842-3772",
+     "X14848.1/3820-3750",
+     "X52392.1/5172-5102",
+     "M10217.1/5909-5841"
+    ],
+    "topology": "12|34",
+    "dataset": {
+     "kind": "sequences",
+     "N_used": 68,
+     "dropped_columns": 0
+    },
+    "suite_version": "phyloexact-0.2.2",
+    "capability_snapshot": {
+     "python": "3.12.3",
+     "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+     "cores_logical": 96,
+     "cgroup_quota_cores": 4,
+     "flint": true,
+     "flint_error": null,
+     "torch": false,
+     "cuda": false,
+     "gpu_mem_gb": null,
+     "numpy": true,
+     "scipy": true,
+     "numba": false,
+     "cores": 4,
+     "start_method": "fork",
+     "fork": true,
+     "build": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "blas": "scipy-openblas 0.3.34.106.0",
+      "lapack": "scipy-openblas 0.3.34.106.0",
+      "machine": "x86_64",
+      "simd": [
+       "X86_V3",
+       "X86_V4",
+       "AVX512_ICL",
+       "AVX512_SPR"
+      ]
+     }
+    },
+    "wall_seconds": 4.046,
+    "r0_precheck": {
+     "available": true,
+     "wall_seconds": 0.002,
+     "raw": {
+      "order": 1,
+      "n_generators": 0,
+      "forced_ties": [],
+      "n_orbits": 3
+     },
+     "folded_k2p": {
+      "order": 1,
+      "n_generators": 0,
+      "forced_ties": [],
+      "n_orbits": 3
+     },
+     "folded": {
+      "order": 1,
+      "n_generators": 0,
+      "forced_ties": [],
+      "n_orbits": 3
+     },
+     "applicable_registers": [
+      "raw (any leaf-exchangeable model)"
+     ],
+     "forced_ties_involving_topology": []
+    },
+    "point": -262.7035732788918,
+    "calibration": {
+     "calibration_id": "R3-cal-synth-v2",
+     "calibration_path": "pins/phylo_r3_package/certified_evidence/data/calibration_v2/calibration.json",
+     "calibration_sha256": "0592b2d962bf6a54291c3c34c44419d743e8b8b2351350cf0ae4555582a03c5d",
+     "anchor_grading_summary": "6 JC cases vs R1-exact anchors; mean|dev|=2.8e-03 @1.0e+04 evals, mean|dev|=3.4e-04 @1.0e+05 evals",
+     "anchor_register": "R1-exact",
+     "tolerances": {
+      "record_id": "R3-seed-sweep-v2",
+      "record_pin": "r3_seed_sweep",
+      "record_sha256": "3d1cee25e329429b97a10a321d7e9bcae7676420479027b7f1a0a7835cda6f72",
+      "lane": "user",
+      "mode": "v2",
+      "rule": "tolerance = 3 x max|dev| over every swept case and seed at that (lane, mode, budget), rounded UP to two significant digits; a rung is graded iff tolerance <= 0.25 nats (USEFUL_TOLERANCE_MAX); a budget carries the tolerance of the largest swept rung at or below it when that rung is graded; the lane's DEFAULT prior only (a caller prior is ungraded); quartets inside the swept N / m only",
+      "seeds": 10,
+      "run_abs_dev": {},
+      "max_abs_dev": {},
+      "n_runs": {},
+      "swept_budgets": [],
+      "dropped_rungs": {},
+      "why_no_rung": "the 'user' lane is not swept by the calibration record (it sweeps ['jc', 'k2p']): no tolerance exists for its points"
+     },
+     "regime": {
+      "declared": {
+       "n_taxa": [],
+       "N_max": null,
+       "m_max": null,
+       "prior": "not swept"
+      },
+      "declared_text": "the 'user' lane is not swept by the calibration record: no request lies inside its regime",
+      "this": {
+       "n_taxa": 4,
+       "N": 68,
+       "m": 25,
+       "caller_prior": false
+      },
+      "inside": false,
+      "reasons": [
+       "the 'user' lane is not swept by the calibration record: no request lies inside its regime"
+      ]
+     }
+    },
+    "budget": 2000,
+    "seed": 0,
+    "n_evals": 2000,
+    "estimator_mode": "v2",
+    "engine": {
+     "pin": "r3_estimator",
+     "path": "pins/phylo_r3_package/certified_evidence/estimator.py",
+     "sha256": "57d0a8894aa8a55d9043d624bb7eb7c0c32e2f047a3eb28bc2c1d5befd942748",
+     "lane": "phylo_r3_package/certified_evidence",
+     "package_pin": "r3_pkg",
+     "package_dir": "pins/phylo_r3_package/certified_evidence",
+     "package_files": {
+      "estimator.py": "57d0a8894aa8a55d9043d624bb7eb7c0c32e2f047a3eb28bc2c1d5befd942748",
+      "engine.py": "cd31482ebbef01dc7867ea474ff2f36a208f746c32cad28f4cbd310e2d3e8df2",
+      "models.py": "deecbfd0b957db29de67ca9275129cc15ccd8219e82d3e38812eff4097cbf04e",
+      "prior.py": "aea1149541651684fd6969f17e87aa942912171d0f1395f93b7743922430070a",
+      "fastlik.py": "c2f5fd60316018bf88e1e55d5dc6751e5ed0506c99140f3aa5cd47a3344cc39e",
+      "fastlik_k2p.py": "b0e57c4f76a44ec5f17c193fa59cee3832c6b0d6b7a0a2f4e01d4ab6e27c0687",
+      "k2p.py": "c0be04baa52b38acfde66e1e9e7250b59b5688fb09ab9f128f85c75260a37f90",
+      "calibration.py": "7719c1107b68a84c6da46d0c1d37713b7cb074c4c99c08b86365fb2a3adc4057",
+      "survey.py": "b1d384e9017eaefe1a2e0aff7436164a088aec0674a98608a9fd8e3b5d8f0195",
+      "dataset.py": "b589e050286fa20194eb4cfed9c54d1de03055cfe66d6756bb06b96bc6aa3231",
+      "registers.py": "7a1fb561290f907fda3eb3935741f0f9a2b45ab76fd60df716f4b2165537de23",
+      "__init__.py": "02f6579bcf5928a0b03f1bdd41ddf50509da18a946f04ad26c76c62a0febe2a1"
+     },
+     "version": "0.3.0",
+     "entry": "evidence_plugin",
+     "estimator_certificate": {
+      "logZ": -262.7035732788918,
+      "register": "R3-estimate",
+      "calibration_version": "R3-cal-synth-v2",
+      "calibration_path": "pins/phylo_r3_package/certified_evidence/data/calibration_v2/calibration.json",
+      "calibration_summary": "6 JC cases vs R1-exact anchors; mean|dev|=2.8e-03 @1.0e+04 evals, mean|dev|=3.4e-04 @1.0e+05 evals",
+      "estimator_mode": "v2",
+      "budget": 2000,
+      "n_evals": 2000,
+      "seed": 0,
+      "model": "MSC-quartet-JC69",
+      "prior": "uniform (banked)",
+      "meta": {
+       "model": "MSC-quartet-JC69",
+       "plug_in": true,
+       "mixture_components": 3,
+       "symmetric_images": 0,
+       "tree": null
+      },
+      "replicates": 4,
+      "replicate_logZ": [
+       -262.6118063589634,
+       -262.6797054168082,
+       -262.784961685615,
+       -262.7465850286339
+      ],
+      "replicate_spread": 0.17315532665156752
+     }
+    },
+    "notes": [
+     "R3 estimate (float Monte Carlo), UNGRADED (no_rung): the 'user' lane is not swept by the calibration record (it sweeps ['jc', 'k2p']): no tolerance exists for its points; replicate spread 0.173155 nats over 4 internal replicates; no error figure is claimed for this number",
+     "R3 ESTIMATE route (float Monte Carlo): accuracy measured against exact anchors on a calibration class (indicative, not a bound); the certificate carries its calibration record reference and its replicate spread, and its first note is the label that states the grade",
+     "plug-in caveat: the shipped calibration was graded on JC anchors; re-grade against R2 enclosure anchors before leaning on plug-in error bars",
+     "user plug-in: no shipped lane reproduces this point; the verifier can only refuse a relabelled JC run at the recorded budget + seed + mode (a stated limit, SPEC rule 3)",
+     "estimator prior tag: uniform (banked)",
+     "ungraded: the 'user' lane is not swept by the calibration record (it sweeps ['jc', 'k2p']): no tolerance exists for its points -- no error figure is claimed for this number (a compound reading it propagates error None / decidable None; a model comparison says so in comparison.error_note and is refused under strict=True)"
+    ],
+    "replicates": {
+     "R": 4,
+     "logZ": [
+      -262.6118063589634,
+      -262.6797054168082,
+      -262.784961685615,
+      -262.7465850286339
+     ],
+     "spread_nats": 0.17315532665156752,
+     "structure": "independent scrambled-Sobol replicates of the run's importance stage from ONE fitted multi-start mixture (the post-pilot budget split between them; replicate r of a run seeded s uses scrambling seed s*R + r); the point is their draw-weighted (pooled) mean"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,677 @@
+{
+ "register": "R1-adequacy",
+ "model": "JC69",
+ "prior": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization; equals Exp(4/3) branch-length prior)",
+ "dataset_sha256": "8c5c759834399136ca247da97a10c752ab00817fb54eac4eced1480d941b3b48",
+ "taxa": [
+  "hu",
+  "ch",
+  "go",
+  "or"
+ ],
+ "topology": "12|34",
+ "dataset": {
+  "kind": "counts_raw",
+  "N_used": 12,
+  "dropped_columns": 0
+ },
+ "suite_version": "phyloexact-0.2.0",
+ "capability_snapshot": {
+  "python": "3.12.3",
+  "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+  "cores_logical": 96,
+  "cgroup_quota_cores": 4,
+  "flint": true,
+  "flint_error": null,
+  "torch": false,
+  "cuda": false,
+  "gpu_mem_gb": null,
+  "numpy": true,
+  "scipy": true,
+  "numba": false,
+  "cores": 4
+ },
+ "wall_seconds": 0.228,
+ "kind": "adequacy-check",
+ "register_law": "adequacy register law: 'R1-adequacy' = exact Fractions end-to-end (predictive probs are ratios of R1 evidences); 'R2-adequacy' = certified exact-rational interval bounds on the same statistics, propagated by outward interval arithmetic from sixteen two-sided stage-1 evidence enclosures (JC69 quartets only; refused by name outside that scope); 'R3-adequacy' = float-class LABELED importance-sampling estimates (budget/seed/ESS + MC standard errors recorded) -- never feeds a certified claim; register='auto' downgrades R1->R3 only with the refusal reason recorded in notes and never spends the R2 budget unasked.",
+ "module_version": "jill-adequacy/v2",
+ "class_system": {
+  "name": "fold15",
+  "compression": "fold-class",
+  "sufficient_for": "base-symmetric models (JC69/Neyman)"
+ },
+ "n_classes": 15,
+ "N": 12,
+ "table": [
+  {
+   "class": "xxxx",
+   "multiplicity": 4,
+   "n": 6,
+   "observed_freq": {
+    "num": "1",
+    "den": "2",
+    "float": 0.5
+   },
+   "predictive": {
+    "num": "28084791970668905933528757809579",
+    "den": "96792660258775393275716981265600",
+    "float": 0.2901541490396498
+   },
+   "residual_pred_minus_obs": {
+    "num": "-20311538158718790704329732823221",
+    "den": "96792660258775393275716981265600",
+    "float": -0.2098458509603502
+   }
+  },
+  {
+   "class": "xxxy",
+   "multiplicity": 12,
+   "n": 0,
+   "observed_freq": {
+    "num": "0",
+    "den": "1",
+    "float": 0.0
+   },
+   "predictive": {
+    "num": "1366250251676956983452374431497",
+    "den": "19358532051755078655143396253120",
+    "float": 0.07057612881102161
+   },
+   "residual_pred_minus_obs": {
+    "num": "1366250251676956983452374431497",
+    "den": "19358532051755078655143396253120",
+    "float": 0.07057612881102161
+   }
+  },
+  {
+   "class": "xxyx",
+   "multiplicity": 12,
+   "n": 0,
+   "observed_freq": {
+    "num": "0",
+    "den": "1",
+    "float": 0.0
+   },
+   "predictive": {
+    "num": "1366250251676956983452374431497",
+    "den": "19358532051755078655143396253120",
+    "float": 0.07057612881102161
+   },
+   "residual_pred_minus_obs": {
+    "num": "1366250251676956983452374431497",
+    "den": "19358532051755078655143396253120",
+    "float": 0.07057612881102161
+   }
+  },
+  {
+   "class": "xxyy",
+   "multiplicity": 12,
+   "n": 4,
+   "observed_freq": {
+    "num": "1",
+    "den": "3",
+    "float": 0.3333333333333333
+   },
+   "predictive": {
+    "num": "4297821798741770264925462636269",
+    "den": "19358532051755078655143396253120",
+    "float": 0.22201176139035408
+   },
+   "residual_pred_minus_obs": {
+    "num": "-2155022218509922620122336114771",
+    "den": "19358532051755078655143396253120",
+    "float": -0.11132157194297924
+   }
+  },
+  {
+   "class": "xxyz",
+   "multiplicity": 24,
+   "n": 0,
+   "observed_freq": {
+    "num": "0",
+    "den": "1",
+    "float": 0.0
+   },
+   "predictive": {
+    "num": "3017795630597892246657779184461",
+    "den": "48396330129387696637858490632800",
+    "float": 0.06235587745041429
+   },
+   "residual_pred_minus_obs": {
+    "num": "3017795630597892246657779184461",
+    "den": "48396330129387696637858490632800",
+    "float": 0.06235587745041429
+   }
+  },
+  {
+   "class": "xyxx",
+   "multiplicity": 12,
+   "n": 0,
+   "observed_freq": {
+    "num": "0",
+    "den": "1",
+    "float": 0.0
+   },
+   "predictive": {
+    "num": "1366250251676956983452374431497",
+    "den": "19358532051755078655143396253120",
+    "float": 0.07057612881102161
+   },
+   "residual_pred_minus_obs": {
+    "num": "1366250251676956983452374431497",
+    "den": "19358532051755078655143396253120",
+    "float": 0.07057612881102161
+   }
+  },
+  {
+   "class": "xyxy",
+   "multiplicity": 12,
+   "n": 1,
+   "observed_freq": {
+    "num": "1",
+    "den": "12",
+    "float": 0.08333333333333333
+   },
+   "predictive": {
+    "num": "923125311542987833453782170897",
+    "den": "96792660258775393275716981265600",
+    "float": 0.009537141649738836
+   },
+   "residual_pred_minus_obs": {
+    "num": "-2380976570007209424285322089301",
+    "den": "32264220086258464425238993755200",
+    "float": -0.0737961916835945
+   }
+  },
+  {
+   "class": "xyxz",
+   "multiplicity": 24,
+   "n": 0,
+   "observed_freq": {
+    "num": "0",
+    "den": "1",
+    "float": 0.0
+   },
+   "predictive": {
+    "num": "223908150405363278991941771423",
+    "den": "16132110043129232212619496877600",
+    "float": 0.013879656771912932
+   },
+   "residual_pred_minus_obs": {
+    "num": "223908150405363278991941771423",
+    "den": "16132110043129232212619496877600",
+    "float": 0.013879656771912932
+   }
+  },
+  {
+   "class": "xyyx",
+   "multiplicity": 12,
+   "n": 0,
+   "observed_freq": {
+    "num": "0",
+    "den": "1",
+    "float": 0.0
+   },
+   "predictive": {
+    "num": "168750283900187521235583176557",
+    "den": "19358532051755078655143396253120",
+    "float": 0.00871710124760665
+   },
+   "residual_pred_minus_obs": {
+    "num": "168750283900187521235583176557",
+    "den": "19358532051755078655143396253120",
+    "float": 0.00871710124760665
+   }
+  },
+  {
+   "class": "xyyy",
+   "multiplicity": 12,
+   "n": 0,
+   "observed_freq": {
+    "num": "0",
+    "den": "1",
+    "float": 0.0
+   },
+   "predictive": {
+    "num": "1366250251676956983452374431497",
+    "den": "19358532051755078655143396253120",
+    "float": 0.07057612881102161
+   },
+   "residual_pred_minus_obs": {
+    "num": "1366250251676956983452374431497",
+    "den": "19358532051755078655143396253120",
+    "float": 0.07057612881102161
+   }
+  },
+  {
+   "class": "xyyz",
+   "multiplicity": 24,
+   "n": 0,
+   "observed_freq": {
+    "num": "0",
+    "den": "1",
+    "float": 0.0
+   },
+   "predictive": {
+    "num": "210679168398354907779297390071",
+    "den": "16132110043129232212619496877600",
+    "float": 0.013059616369780747
+   },
+   "residual_pred_minus_obs": {
+    "num": "210679168398354907779297390071",
+    "den": "16132110043129232212619496877600",
+    "float": 0.013059616369780747
+   }
+  },
+  {
+   "class": "xyzw",
+   "multiplicity": 24,
+   "n": 1,
+   "observed_freq": {
+    "num": "1",
+    "den": "12",
+    "float": 0.08333333333333333
+   },
+   "predictive": {
+    "num": "420323590889191840497868457641",
+    "den": "48396330129387696637858490632800",
+    "float": 0.008685030244348193
+   },
+   "residual_pred_minus_obs": {
+    "num": "-1204234639964372070885668587253",
+    "den": "16132110043129232212619496877600",
+    "float": -0.07464830308898514
+   }
+  },
+  {
+   "class": "xyzx",
+   "multiplicity": 24,
+   "n": 0,
+   "observed_freq": {
+    "num": "0",
+    "den": "1",
+    "float": 0.0
+   },
+   "predictive": {
+    "num": "210679168398354907779297390071",
+    "den": "16132110043129232212619496877600",
+    "float": 0.013059616369780747
+   },
+   "residual_pred_minus_obs": {
+    "num": "210679168398354907779297390071",
+    "den": "16132110043129232212619496877600",
+    "float": 0.013059616369780747
+   }
+  },
+  {
+   "class": "xyzy",
+   "multiplicity": 24,
+   "n": 0,
+   "observed_freq": {
+    "num": "0",
+    "den": "1",
+    "float": 0.0
+   },
+   "predictive": {
+    "num": "223908150405363278991941771423",
+    "den": "16132110043129232212619496877600",
+    "float": 0.013879656771912932
+   },
+   "residual_pred_minus_obs": {
+    "num": "223908150405363278991941771423",
+    "den": "16132110043129232212619496877600",
+    "float": 0.013879656771912932
+   }
+  },
+  {
+   "class": "xyzz",
+   "multiplicity": 24,
+   "n": 0,
+   "observed_freq": {
+    "num": "0",
+    "den": "1",
+    "float": 0.0
+   },
+   "predictive": {
+    "num": "3017795630597892246657779184461",
+    "den": "48396330129387696637858490632800",
+    "float": 0.06235587745041429
+   },
+   "residual_pred_minus_obs": {
+    "num": "3017795630597892246657779184461",
+    "den": "48396330129387696637858490632800",
+    "float": 0.06235587745041429
+   }
+  }
+ ],
+ "predictive_sum_identity": {
+  "statement": "sum_k w_k * Z(n+e_k) == Z(n)  <=>  sum_k p_pred(k) == 1, checked as an exact Fraction identity",
+  "holds": true,
+  "sum": {
+   "num": "1",
+   "den": "1",
+   "float": 1.0
+  }
+ },
+ "discrepancy": {
+  "name": "predictive-vs-saturated log-loss gap = KL(observed class freqs || posterior predictive), nats/site",
+  "D_nats_per_site": 0.7766439737616508,
+  "predictive_logloss_per_site": 1.9035727685623267,
+  "saturated_logloss_per_site": 1.1269287948006759,
+  "exact_backing_exp_N_D": {
+   "num": "724722286077294801741627832548474773838595066311242378212322047949184539074742553537161428326549569142662346244589382641793016263358482636061129729690684144485356819359067746632811774274286481670931035719571396717078729519382607851031148075778138653967400667943204675153339270716690220829723599705200890340369317280798602600014550975855170093243079380172800000000000000000000",
+   "den": "64962885962345874166709339908507414454235676033769279521279767057399555927720791726920076926539709021492128423128820852535701811657016140064466048437401698495845074940770460667288853564854572972284952265251476260673739615917208069904223264085059178033433027510009768587794594199601391506677806133602082507771770959708428403332814822804135053800825516138538230324491673457"
+  },
+  "noise_floor_note": "D >= 0 always; for data truly from the model E[D] ~ (K_nonzero-1)/(2N) nats/site (chi-square heuristic, quoted for scale only) = 0.125000 here",
+  "tie_to_J3": "saturated reference = the J3 sup ceiling (lanes.saturated / px.grade_model) applied to the CLASS counts: sup_p prod p_k^{n_k} = prod (n_k/N)^{n_k}.  J3 gaps the EVIDENCE against this reference; D gaps the ONE-NEW-SITE predictive against it.  Same convention, common footing."
+ },
+ "evidence_subcerts": {
+  "Z_data": {
+   "register": "R1",
+   "value": {
+    "num": "20165137553911540265774371097",
+    "den": "232186781105720294967700207581930563127818059776000"
+   },
+   "logZ": -50.797873841881355,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^12 * lcm(1..13)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.012
+  },
+  "Z_plus_class": {
+   "xxxx": {
+    "register": "R1",
+    "value": {
+     "num": "28084791970668905933528757809579",
+     "den": "4457986197229829663379843985573066812054106747699200000"
+    },
+    "logZ": -53.4215111518121,
+    "denominator_bound": {
+     "bound": "den(Z) | 256^13 * lcm(1..14)^5 (Lemma-1 form)",
+     "divides": true
+    },
+    "engine": {
+     "lane": "phylo_k2p_engine/engine.py",
+     "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+     "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+     "path": "pins/phylo_k2p_engine/engine.py"
+    },
+    "wall_seconds": 0.016
+   },
+   "xxxy": {
+    "register": "R1",
+    "value": {
+     "num": "105096173205919767957874956269",
+     "den": "205753209102915215232915876257218468248651080663040000"
+    },
+    "logZ": -55.93384380215143,
+    "denominator_bound": {
+     "bound": "den(Z) | 256^13 * lcm(1..14)^5 (Lemma-1 form)",
+     "divides": true
+    },
+    "engine": {
+     "lane": "phylo_k2p_engine/engine.py",
+     "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+     "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+     "path": "pins/phylo_k2p_engine/engine.py"
+    },
+    "wall_seconds": 0.014
+   },
+   "xxyx": {
+    "register": "R1",
+    "value": {
+     "num": "105096173205919767957874956269",
+     "den": "205753209102915215232915876257218468248651080663040000"
+    },
+    "logZ": -55.93384380215143,
+    "denominator_bound": {
+     "bound": "den(Z) | 256^13 * lcm(1..14)^5 (Lemma-1 form)",
+     "divides": true
+    },
+    "engine": {
+     "lane": "phylo_k2p_engine/engine.py",
+     "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+     "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+     "path": "pins/phylo_k2p_engine/engine.py"
+    },
+    "wall_seconds": 0.014
+   },
+   "xxyy": {
+    "register": "R1",
+    "value": {
+     "num": "4297821798741770264925462636269",
+     "den": "2674791718337897798027906391343840087232464048619520000"
+    },
+    "logZ": -54.78780541094676,
+    "denominator_bound": {
+     "bound": "den(Z) | 256^13 * lcm(1..14)^5 (Lemma-1 form)",
+     "divides": true
+    },
+    "engine": {
+     "lane": "phylo_k2p_engine/engine.py",
+     "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+     "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+     "path": "pins/phylo_k2p_engine/engine.py"
+    },
+    "wall_seconds": 0.017
+   },
+   "xxyz": {
+    "register": "R1",
+    "value": {
+     "num": "3017795630597892246657779184461",
+     "den": "13373958591689488990139531956719200436162320243097600000"
+    },
+    "logZ": -56.75082501808441,
+    "denominator_bound": {
+     "bound": "den(Z) | 256^13 * lcm(1..14)^5 (Lemma-1 form)",
+     "divides": true
+    },
+    "engine": {
+     "lane": "phylo_k2p_engine/engine.py",
+     "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+     "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+     "path": "pins/phylo_k2p_engine/engine.py"
+    },
+    "wall_seconds": 0.014
+   },
+   "xyxx": {
+    "register": "R1",
+    "value": {
+     "num": "105096173205919767957874956269",
+     "den": "205753209102915215232915876257218468248651080663040000"
+    },
+    "logZ": -55.93384380215143,
+    "denominator_bound": {
+     "bound": "den(Z) | 256^13 * lcm(1..14)^5 (Lemma-1 form)",
+     "divides": true
+    },
+    "engine": {
+     "lane": "phylo_k2p_engine/engine.py",
+     "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+     "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+     "path": "pins/phylo_k2p_engine/engine.py"
+    },
+    "wall_seconds": 0.013
+   },
+   "xyxy": {
+    "register": "R1",
+    "value": {
+     "num": "923125311542987833453782170897",
+     "den": "13373958591689488990139531956719200436162320243097600000"
+    },
+    "logZ": -57.935341947513365,
+    "denominator_bound": {
+     "bound": "den(Z) | 256^13 * lcm(1..14)^5 (Lemma-1 form)",
+     "divides": true
+    },
+    "engine": {
+     "lane": "phylo_k2p_engine/engine.py",
+     "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+     "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+     "path": "pins/phylo_k2p_engine/engine.py"
+    },
+    "wall_seconds": 0.013
+   },
+   "xyxz": {
+    "register": "R1",
+    "value": {
+     "num": "223908150405363278991941771423",
+     "den": "4457986197229829663379843985573066812054106747699200000"
+    },
+    "logZ": -58.25325872468689,
+    "denominator_bound": {
+     "bound": "den(Z) | 256^13 * lcm(1..14)^5 (Lemma-1 form)",
+     "divides": true
+    },
+    "engine": {
+     "lane": "phylo_k2p_engine/engine.py",
+     "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+     "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+     "path": "pins/phylo_k2p_engine/engine.py"
+    },
+    "wall_seconds": 0.014
+   },
+   "xyyx": {
+    "register": "R1",
+    "value": {
+     "num": "12980791069245193941198705889",
+     "den": "205753209102915215232915876257218468248651080663040000"
+    },
+    "logZ": -58.02524901372948,
+    "denominator_bound": {
+     "bound": "den(Z) | 256^13 * lcm(1..14)^5 (Lemma-1 form)",
+     "divides": true
+    },
+    "engine": {
+     "lane": "phylo_k2p_engine/engine.py",
+     "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+     "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+     "path": "pins/phylo_k2p_engine/engine.py"
+    },
+    "wall_seconds": 0.013
+   },
+   "xyyy": {
+    "register": "R1",
+    "value": {
+     "num": "105096173205919767957874956269",
+     "den": "205753209102915215232915876257218468248651080663040000"
+    },
+    "logZ": -55.93384380215143,
+    "denominator_bound": {
+     "bound": "den(Z) | 256^13 * lcm(1..14)^5 (Lemma-1 form)",
+     "divides": true
+    },
+    "engine": {
+     "lane": "phylo_k2p_engine/engine.py",
+     "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+     "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+     "path": "pins/phylo_k2p_engine/engine.py"
+    },
+    "wall_seconds": 0.013
+   },
+   "xyyz": {
+    "register": "R1",
+    "value": {
+     "num": "19152651672577718889027035461",
+     "den": "405271472475439060307258544143006073823100613427200000"
+    },
+    "logZ": -58.314158202237124,
+    "denominator_bound": {
+     "bound": "den(Z) | 256^13 * lcm(1..14)^5 (Lemma-1 form)",
+     "divides": true
+    },
+    "engine": {
+     "lane": "phylo_k2p_engine/engine.py",
+     "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+     "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+     "path": "pins/phylo_k2p_engine/engine.py"
+    },
+    "wall_seconds": 0.014
+   },
+   "xyzw": {
+    "register": "R1",
+    "value": {
+     "num": "420323590889191840497868457641",
+     "den": "13373958591689488990139531956719200436162320243097600000"
+    },
+    "logZ": -58.7220820691585,
+    "denominator_bound": {
+     "bound": "den(Z) | 256^13 * lcm(1..14)^5 (Lemma-1 form)",
+     "divides": true
+    },
+    "engine": {
+     "lane": "phylo_k2p_engine/engine.py",
+     "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+     "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+     "path": "pins/phylo_k2p_engine/engine.py"
+    },
+    "wall_seconds": 0.014
+   },
+   "xyzx": {
+    "register": "R1",
+    "value": {
+     "num": "19152651672577718889027035461",
+     "den": "405271472475439060307258544143006073823100613427200000"
+    },
+    "logZ": -58.314158202237124,
+    "denominator_bound": {
+     "bound": "den(Z) | 256^13 * lcm(1..14)^5 (Lemma-1 form)",
+     "divides": true
+    },
+    "engine": {
+     "lane": "phylo_k2p_engine/engine.py",
+     "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+     "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+     "path": "pins/phylo_k2p_engine/engine.py"
+    },
+    "wall_seconds": 0.019
+   },
+   "xyzy": {
+    "register": "R1",
+    "value": {
+     "num": "223908150405363278991941771423",
+     "den": "4457986197229829663379843985573066812054106747699200000"
+    },
+    "logZ": -58.25325872468689,
+    "denominator_bound": {
+     "bound": "den(Z) | 256^13 * lcm(1..14)^5 (Lemma-1 form)",
+     "divides": true
+    },
+    "engine": {
+     "lane": "phylo_k2p_engine/engine.py",
+     "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+     "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+     "path": "pins/phylo_k2p_engine/engine.py"
+    },
+    "wall_seconds": 0.013
+   },
+   "xyzz": {
+    "register": "R1",
+    "value": {
+     "num": "3017795630597892246657779184461",
+     "den": "13373958591689488990139531956719200436162320243097600000"
+    },
+    "logZ": -56.75082501808441,
+    "denominator_bound": {
+     "bound": "den(Z) | 256^13 * lcm(1..14)^5 (Lemma-1 form)",
+     "divides": true
+    },
+    "engine": {
+     "lane": "phylo_k2p_engine/engine.py",
+     "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+     "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+     "path": "pins/phylo_k2p_engine/engine.py"
+    },
+    "wall_seconds": 0.013
+   }
+  }
+ },
+ "notes": []
+}

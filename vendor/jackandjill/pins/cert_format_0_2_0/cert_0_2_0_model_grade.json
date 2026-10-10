@@ -1,0 +1,327 @@
+{
+ "register": "R1",
+ "model": "K2P (mech domain) vs saturated ceiling (misspecification meter)",
+ "prior": {
+  "model": "(D-mech) per-edge UNNORMALIZED Lebesgue on {0<x<1, 0<y<sqrt(x)} (physical region; volume 2/3 per edge)",
+  "saturated": "Dirichlet(alpha=1) symmetric on the (K-1)-simplex, K=256"
+ },
+ "dataset_sha256": "8c5c759834399136ca247da97a10c752ab00817fb54eac4eced1480d941b3b48",
+ "taxa": [
+  "t1",
+  "t2",
+  "t3",
+  "t4"
+ ],
+ "topology": "12|34",
+ "dataset": {
+  "kind": "counts_raw",
+  "N_used": 12,
+  "dropped_columns": 0
+ },
+ "suite_version": "phyloexact-0.2.0",
+ "capability_snapshot": {
+  "python": "3.12.3",
+  "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+  "cores_logical": 96,
+  "cgroup_quota_cores": null,
+  "flint": true,
+  "flint_error": null,
+  "torch": false,
+  "cuda": false,
+  "gpu_mem_gb": null,
+  "numpy": true,
+  "scipy": true,
+  "numba": false,
+  "cores": 96
+ },
+ "wall_seconds": 0.0,
+ "kind": "model-grade",
+ "meter": {
+  "headline": "sup-ceiling gap (theorem-grade: Z_M <= prod (n_k/N)^{n_k} for every i.i.d.-site model and every prior; convention-independent)",
+  "gap_sup_nats_per_site_HEADLINE": 2.624287360665702,
+  "gap_bayes_ambient_nats_per_site": -0.698017439919937,
+  "gap_bayes_observed_nats_per_site": 2.3004361284511816,
+  "declared_convention": "ambient",
+  "alpha": 1,
+  "bayes_reference_note": "the Dirichlet-saturated EVIDENCE is a declared reference, NOT a proven bound (ambient can sit BELOW the model \u2014 the sign is part of the result); 'observed' conditions K on the data (not a coherent prior), quoted for sensitivity",
+  "register_law": "gap register = weaker(model, saturated); exact ratio Z_sat/Z_model present iff both inputs exact",
+  "gaps": {
+   "sup": {
+    "kind": "misspec-gap",
+    "register": "R1",
+    "register_law": "gap register = weaker(model, saturated); exact ratio present iff both inputs exact",
+    "inputs": {
+     "K2P (mech domain)": {
+      "register": "R1",
+      "logZ": -55.2419025372003,
+      "exact": true
+     },
+     "saturated": {
+      "register": "R1-saturated-sup",
+      "logZ": -23.75045420921189,
+      "exact": true,
+      "convention": "sup"
+     }
+    },
+    "N": 12,
+    "gap_nats": 31.491448327988422,
+    "gap_nats_per_site": 2.624287360665702,
+    "sign_convention": "gap = logZ_saturated - logZ_model; positive = model below ceiling",
+    "exact_ratio_sat_over_model": {
+     "num": "3632379376233418496795014643833037177461441163530779494449152000000000",
+     "den": "76494280705277183846563178326740522456094175989597518887"
+    },
+    "dataset_sha256": "8c5c759834399136ca247da97a10c752ab00817fb54eac4eced1480d941b3b48",
+    "suite_version": "jill-saturated/v1.1",
+    "wall_seconds": 2e-05
+   },
+   "ambient": {
+    "kind": "misspec-gap",
+    "register": "R1",
+    "register_law": "gap register = weaker(model, saturated); exact ratio present iff both inputs exact",
+    "inputs": {
+     "K2P (mech domain)": {
+      "register": "R1",
+      "logZ": -55.2419025372003,
+      "exact": true
+     },
+     "saturated": {
+      "register": "R1-saturated",
+      "logZ": -63.61811181623956,
+      "exact": true,
+      "convention": "ambient"
+     }
+    },
+    "N": 12,
+    "gap_nats": -8.376209279039244,
+    "gap_nats_per_site": -0.698017439919937,
+    "sign_convention": "gap = logZ_saturated - logZ_model; positive = model below ceiling",
+    "exact_ratio_sat_over_model": {
+     "num": "33945461491400103332550798218858671664504117221263357813719040000000",
+     "den": "147408723866530956719689578030735571194635586026434677015166484213469101"
+    },
+    "dataset_sha256": "8c5c759834399136ca247da97a10c752ab00817fb54eac4eced1480d941b3b48",
+    "suite_version": "jill-saturated/v1.1",
+    "wall_seconds": 1.2e-05
+   },
+   "observed": {
+    "kind": "misspec-gap",
+    "register": "R1",
+    "register_law": "gap register = weaker(model, saturated); exact ratio present iff both inputs exact",
+    "inputs": {
+     "K2P (mech domain)": {
+      "register": "R1",
+      "logZ": -55.2419025372003,
+      "exact": true
+     },
+     "saturated": {
+      "register": "R1-saturated",
+      "logZ": -27.636668995786135,
+      "exact": true,
+      "convention": "observed"
+     }
+    },
+    "N": 12,
+    "gap_nats": 27.60523354141418,
+    "gap_nats_per_site": 2.3004361284511816,
+    "sign_convention": "gap = logZ_saturated - logZ_model; positive = model below ceiling",
+    "exact_ratio_sat_over_model": {
+     "num": "74546895824251207318542929421807278949499237819245021081108480000000",
+     "den": "76494280705277183846563178326740522456094175989597518887"
+    },
+    "dataset_sha256": "8c5c759834399136ca247da97a10c752ab00817fb54eac4eced1480d941b3b48",
+    "suite_version": "jill-saturated/v1.1",
+    "wall_seconds": 6e-06
+   }
+  }
+ },
+ "sub_certificates": {
+  "model": {
+   "register": "R1",
+   "model": "K2P (mech domain)",
+   "prior": "(D-mech) per-edge UNNORMALIZED Lebesgue on {0<x<1, 0<y<sqrt(x)} (physical region; volume 2/3 per edge)",
+   "dataset_sha256": "8c5c759834399136ca247da97a10c752ab00817fb54eac4eced1480d941b3b48",
+   "taxa": [
+    "t1",
+    "t2",
+    "t3",
+    "t4"
+   ],
+   "topology": "12|34",
+   "dataset": {
+    "kind": "counts_raw",
+    "N_used": 12,
+    "dropped_columns": 0
+   },
+   "suite_version": "phyloexact-0.2.0",
+   "capability_snapshot": {
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "cores_logical": 96,
+    "cgroup_quota_cores": null,
+    "flint": true,
+    "flint_error": null,
+    "torch": false,
+    "cuda": false,
+    "gpu_mem_gb": null,
+    "numpy": true,
+    "scipy": true,
+    "numba": false,
+    "cores": 96
+   },
+   "wall_seconds": 1.788,
+   "r0_precheck": {
+    "available": true,
+    "wall_seconds": 0.002,
+    "raw": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded_k2p": {
+     "order": 4,
+     "n_generators": 2,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded": {
+     "order": 4,
+     "n_generators": 2,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "applicable_registers": [
+     "raw (any leaf-exchangeable model)",
+     "folded_k2p (ts/tv-preserving base symmetry: K2P class, JC69 included)"
+    ],
+    "forced_ties_involving_topology": []
+   },
+   "value": {
+    "num": "76494280705277183846563178326740522456094175989597518887",
+    "den": "74969118945996834102225166123207932787004325412760539930812910210646016000000000"
+   },
+   "denominator_bound": {
+    "bound": "den(Z) | 256^12 * lcm(1..27)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "pin": "r1_engine",
+    "path": "pins/phylo_k2p_engine/engine.py",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "entry": "k2p_evidence",
+    "domain": "mech",
+    "stats": {
+     "N": 12,
+     "N_B": 10,
+     "m": 2,
+     "base_support": 108240,
+     "mixed_support": 208
+    }
+   },
+   "notes": [
+    "full pair-mode, domain=mech (mech default; rect is explicit opt-in); N=12 <= 40, m=2 <= 11, N_B=10 <= 24"
+   ]
+  },
+  "saturated_sup": {
+   "register": "R1-saturated-sup",
+   "model": "saturated-multinomial-sup (plug-in MLE ceiling)",
+   "prior": null,
+   "dataset_sha256": "8c5c759834399136ca247da97a10c752ab00817fb54eac4eced1480d941b3b48",
+   "dataset": {
+    "kind": "counts_raw",
+    "N_used": 12,
+    "K_observed": 8
+   },
+   "convention": {
+    "name": "sup",
+    "likelihood": "ordered-data product over sites; NO multinomial coefficient",
+    "closed_form": "sup_p prod p_k^{n_k} = prod (n_k/N)^{n_k}"
+   },
+   "value": {
+    "num": "1",
+    "den": "20639121408"
+   },
+   "logZ": -23.75045420921189,
+   "logZ_per_site": -1.9792045174343242,
+   "notes": [
+    "Theorem: Z_M <= sup_p L(p) for every i.i.d.-site model and prior; gate (b) verifies this exactly against banked JC."
+   ],
+   "suite_version": "jill-saturated/v1.1",
+   "wall_seconds": 3.4e-05
+  },
+  "saturated_ambient": {
+   "register": "R1-saturated",
+   "model": "saturated-multinomial",
+   "prior": "Dirichlet(alpha=1) symmetric on the (K-1)-simplex, K=256",
+   "dataset_sha256": "8c5c759834399136ca247da97a10c752ab00817fb54eac4eced1480d941b3b48",
+   "dataset": {
+    "kind": "counts_raw",
+    "N_used": 12,
+    "K_observed": 8
+   },
+   "convention": {
+    "name": "ambient",
+    "K_used": 256,
+    "K_ambient": 256,
+    "K_observed": 8,
+    "n_taxa": 4,
+    "n_taxa_inferred_from_labels": true,
+    "alpha": 1,
+    "likelihood": "ordered-data product over sites; NO multinomial coefficient",
+    "closed_form": "Z = B(alpha+n)/B(alpha) = prod_k rising(alpha,n_k) / rising(K*alpha,N)"
+   },
+   "value": {
+    "num": "1",
+    "den": "4255934259612085870198579200"
+   },
+   "logZ": -63.61811181623956,
+   "logZ_per_site": -5.3015093180199635,
+   "notes": [
+    "Bayesian saturated evidence is a declared REFERENCE, not a proven upper bound on other models' evidence; the theorem-grade ceiling is sup_saturated_ceiling (see module docstring).",
+    "'ambient' convention: alpha=1 uniform prior over the full 4^n_taxa pattern simplex."
+   ],
+   "suite_version": "jill-saturated/v1.1",
+   "wall_seconds": 3.3e-05
+  },
+  "saturated_observed": {
+   "register": "R1-saturated",
+   "model": "saturated-multinomial",
+   "prior": "Dirichlet(alpha=1) symmetric on the (K-1)-simplex, K=8",
+   "dataset_sha256": "8c5c759834399136ca247da97a10c752ab00817fb54eac4eced1480d941b3b48",
+   "dataset": {
+    "kind": "counts_raw",
+    "N_used": 12,
+    "K_observed": 8
+   },
+   "convention": {
+    "name": "observed",
+    "K_used": 8,
+    "K_ambient": 256,
+    "K_observed": 8,
+    "n_taxa": 4,
+    "n_taxa_inferred_from_labels": true,
+    "alpha": 1,
+    "likelihood": "ordered-data product over sites; NO multinomial coefficient",
+    "closed_form": "Z = B(alpha+n)/B(alpha) = prod_k rising(alpha,n_k) / rising(K*alpha,N)"
+   },
+   "value": {
+    "num": "1",
+    "den": "1005663859200"
+   },
+   "logZ": -27.636668995786135,
+   "logZ_per_site": -2.3030557496488444,
+   "notes": [
+    "Bayesian saturated evidence is a declared REFERENCE, not a proven upper bound on other models' evidence; the theorem-grade ceiling is sup_saturated_ceiling (see module docstring).",
+    "'observed' convention conditions K on the data (not a coherent prior); quoted for convention-sensitivity only."
+   ],
+   "suite_version": "jill-saturated/v1.1",
+   "wall_seconds": 1.6e-05
+  }
+ },
+ "notes": [
+  "declared PRIMARY Bayesian convention: 'ambient' (both conventions quoted; HEADLINE is the sup gap)"
+ ]
+}

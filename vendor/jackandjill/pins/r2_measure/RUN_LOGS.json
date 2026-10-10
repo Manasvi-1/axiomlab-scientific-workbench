@@ -1,0 +1,136 @@
+{
+ "record": "the run logs of the long-run assembly receipts, shipped scrubbed (RULE) under their own pin keys, each bound to the receipt that names it; gate V36 re-parses every fact from the SHIPPED bytes and holds the receipt to them",
+ "rewrite_rule": "every whitespace-separated token starting with '/' reduced to its basename (a ':<line>:' suffix kept); the JOINED line's host name, its process id (the token after 'pid') and its control-group leaf (the token after 'cgroup') each replaced by '<removed>'; a HEARTBEAT line's processor list (the value of its cpuset field) replaced by '<removed>'; every other byte unchanged (the line count, every [round] line, the JOINED procs / tag and the CELLS_LOG RESUME entry and printed pins byte-identical to the received log, asserted); the shipped text clean under the package's ONE text rule (phyloexact.textscan.record_text_scan: no rooted path fragment, string or token, no run-tree citation behind any prefix, no dot- or home-relative path, no fleet root, no fleet host name -- asserted, the per-class counts recorded); the received sha256, line count and last [round] line held to the shipped receipt that names the log (read through the pin layer) before the log is written",
+ "logs": {
+  "run_gtrg12.log": {
+   "pin_key": "r2_measure_run_log_12site",
+   "relpath": "pins/r2_measure/run_gtrg12.log",
+   "receipt": "R2_MEASURE_long_assembly_12site.json",
+   "receipt_pin_key": "r2_measure_long_12site",
+   "sha256_received": "c059abfe2aa9f31b952ea88e21a8751c327313c705f18a12f905a3956ddf996b",
+   "sha256_shipped": "c12ce89f57d880190e9ca7c5f46c017752039edee26b119949de92779a0c73ff",
+   "bytes_received": 48020,
+   "bytes_shipped": 47168,
+   "lines": 580,
+   "scrub": {
+    "lines_rewritten": 3,
+    "rewrites": [
+     "JOINED host name removed",
+     "rooted token -> basename"
+    ]
+   },
+   "facts": {
+    "last_round": {
+     "round": 6433,
+     "leaves": 14631147,
+     "wall_s": 18191
+    },
+    "round_lines": 545,
+    "rounds_monotone": true,
+    "procs": 10,
+    "tag": "gtrg12_long",
+    "entry": "stage2_v3(..., tag='gtrg12_long')",
+    "engine_pins_prefix": {
+     "r2_enclosure_v3": "843bbb5a0eb08694",
+     "r2_enclosure_v2": "a396b8ff6e426b58",
+     "r2_enclosure": "3bd1c4581b7af9b9"
+    }
+   },
+   "text_scan": {
+    "rooted_fragments": 0,
+    "rooted_tokens": 0,
+    "run_tree_fragments": 0,
+    "relative_fragments": 0,
+    "home_fragments": 0,
+    "fleet_root_fragments": 0,
+    "host_names": 0,
+    "host_process_fragments": 0,
+    "rooted_strings": 0,
+    "host_token_left": 0,
+    "example": null
+   },
+   "rescrub": {
+    "from_sha256_shipped": "2c330dd47a0eab0895ad7c72dffc2a3a6184ea9beab31f92bfec35af234bb0af",
+    "lines_rewritten": 30,
+    "rewrites": [
+     "cgroup leaf removed",
+     "cpuset list removed",
+     "process id removed"
+    ]
+   }
+  },
+  "run_trnaq.log": {
+   "pin_key": "r2_measure_run_log_trnaq",
+   "relpath": "pins/r2_measure/run_trnaq.log",
+   "receipt": "R2_MEASURE_long_assembly_trnaq.json",
+   "receipt_pin_key": "r2_measure_long_trnaq",
+   "sha256_received": "39e0360a95f9f6ab1dd1b5a78f817acbfccb21d2841fa124914009fe969763e9",
+   "sha256_shipped": "4183d8866e9c7960102488622e0936564711f52a6ba6bde35e94d5c95bf2fb87",
+   "bytes_received": 91843,
+   "bytes_shipped": 91536,
+   "lines": 1093,
+   "scrub": {
+    "lines_rewritten": 2,
+    "rewrites": [
+     "JOINED host name removed",
+     "rooted token -> basename"
+    ]
+   },
+   "facts": {
+    "last_round": {
+     "round": 8491,
+     "leaves": 18762583,
+     "wall_s": 34258
+    },
+    "round_lines": 1034,
+    "rounds_monotone": true,
+    "procs": 24,
+    "tag": "trnaq_gtrg4_long",
+    "entry": "stage2_v3(..., tag='trnaq_gtrg4_long')",
+    "engine_pins_prefix": {
+     "r2_enclosure_v3": "843bbb5a0eb08694",
+     "r2_enclosure_v2": "a396b8ff6e426b58",
+     "r2_enclosure": "3bd1c4581b7af9b9"
+    }
+   },
+   "text_scan": {
+    "rooted_fragments": 0,
+    "rooted_tokens": 0,
+    "run_tree_fragments": 0,
+    "relative_fragments": 0,
+    "home_fragments": 0,
+    "fleet_root_fragments": 0,
+    "host_names": 0,
+    "host_process_fragments": 0,
+    "rooted_strings": 0,
+    "host_token_left": 0,
+    "example": null
+   },
+   "rescrub": {
+    "from_sha256_shipped": "844ab6a3ccde5a632f7a8f02d08aaa21ff25428f68e92f4d208a28100df92fc5",
+    "lines_rewritten": 56,
+    "rewrites": [
+     "cgroup leaf removed",
+     "cpuset list removed",
+     "process id removed"
+    ]
+   }
+  }
+ },
+ "producer": {
+  "script": "scripts/ship_run_logs.py",
+  "script_sha256": "832eb8ec036c28ccbe0761f715433440f3ea8345f5163855d60fcf4e3528926f",
+  "package_git_head": "706a796952755d94b2c8558eb2e689bd1c4f4c8f",
+  "package_git_tree": "5179b2a14538e6d612ce5c18c781e085583a1dfc",
+  "package_git_dirty": false,
+  "generated_utc": "2026-09-15T13:15:53Z"
+ },
+ "recheck": {
+  "from_record_sha256": "0ee286870b49b46f6e45b094401e05674f3051b4d2e511ed6df1fe2cd67d8d01",
+  "note": "rows carried from the previous record (its sha256 recorded); every shipped log's bytes re-hashed against its row, its text re-scanned, its facts re-parsed and held to the row and to the receipt that names it; the rewrite_rule refreshed to this script's RULE"
+ },
+ "rescrub": {
+  "from_record_sha256": "e2180659ae7b8d14873ede65f1620b6239295abb6ffb4eb9b2daf8b642fb575a",
+  "note": "the shipped logs re-scrubbed under this script's RULE (the process id, the control-group leaf and the processor lists removed, a rule extended after the logs shipped); every fact re-parsed and held to the row and to the receipt that names the log; the received sha, byte count and line count carried; each row's shipped sha and byte count updated"
+ }
+}

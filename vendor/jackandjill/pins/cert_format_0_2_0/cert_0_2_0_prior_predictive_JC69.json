@@ -1,0 +1,412 @@
+{
+ "kind": "prior-predictive",
+ "register": "R1-adequacy",
+ "model": "JC69",
+ "prior": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization; equals Exp(4/3) branch-length prior)",
+ "dataset_sha256": null,
+ "taxa": null,
+ "topology": "12|34",
+ "dataset": {
+  "kind": "none",
+  "N_used": 0,
+  "dropped_columns": 0,
+  "note": "zero conditioning sites: the prior predictive names no dataset"
+ },
+ "class_system": "fold15",
+ "prior_volume_total": {
+  "num": "1",
+  "den": "1",
+  "float": 1.0
+ },
+ "probs": {
+  "xxxx": {
+   "num": "103",
+   "den": "1024",
+   "float": 0.1005859375
+  },
+  "xxxy": {
+   "num": "81",
+   "den": "1024",
+   "float": 0.0791015625
+  },
+  "xxyx": {
+   "num": "81",
+   "den": "1024",
+   "float": 0.0791015625
+  },
+  "xxyy": {
+   "num": "93",
+   "den": "1024",
+   "float": 0.0908203125
+  },
+  "xxyz": {
+   "num": "45",
+   "den": "512",
+   "float": 0.087890625
+  },
+  "xyxx": {
+   "num": "81",
+   "den": "1024",
+   "float": 0.0791015625
+  },
+  "xyxy": {
+   "num": "33",
+   "den": "1024",
+   "float": 0.0322265625
+  },
+  "xyxz": {
+   "num": "27",
+   "den": "512",
+   "float": 0.052734375
+  },
+  "xyyx": {
+   "num": "33",
+   "den": "1024",
+   "float": 0.0322265625
+  },
+  "xyyy": {
+   "num": "81",
+   "den": "1024",
+   "float": 0.0791015625
+  },
+  "xyyz": {
+   "num": "27",
+   "den": "512",
+   "float": 0.052734375
+  },
+  "xyzw": {
+   "num": "21",
+   "den": "512",
+   "float": 0.041015625
+  },
+  "xyzx": {
+   "num": "27",
+   "den": "512",
+   "float": 0.052734375
+  },
+  "xyzy": {
+   "num": "27",
+   "den": "512",
+   "float": 0.052734375
+  },
+  "xyzz": {
+   "num": "45",
+   "den": "512",
+   "float": 0.087890625
+  }
+ },
+ "sum_identity": {
+  "statement": "sum_k w_k * Z({rep_k: 1}) == vol (the prior's total mass)  <=>  sum_k pi_k == 1, checked as an exact Fraction identity",
+  "holds": true,
+  "sum": {
+   "num": "1",
+   "den": "1",
+   "float": 1.0
+  }
+ },
+ "evidence_subcerts": {
+  "xxxx": {
+   "register": "R1",
+   "value": {
+    "num": "103",
+    "den": "4096"
+   },
+   "logZ": -3.683037178489707,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.002
+  },
+  "xxxy": {
+   "register": "R1",
+   "value": {
+    "num": "27",
+    "den": "4096"
+   },
+   "logZ": -5.021929300715014,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "xxyx": {
+   "register": "R1",
+   "value": {
+    "num": "27",
+    "den": "4096"
+   },
+   "logZ": -5.021929300715014,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "xxyy": {
+   "register": "R1",
+   "value": {
+    "num": "31",
+    "den": "4096"
+   },
+   "logZ": -4.883778962234197,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "xxyz": {
+   "register": "R1",
+   "value": {
+    "num": "15",
+    "den": "4096"
+   },
+   "logZ": -5.6097159656171325,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "xyxx": {
+   "register": "R1",
+   "value": {
+    "num": "27",
+    "den": "4096"
+   },
+   "logZ": -5.021929300715014,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "xyxy": {
+   "register": "R1",
+   "value": {
+    "num": "11",
+    "den": "4096"
+   },
+   "logZ": -5.919870893920972,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "xyxz": {
+   "register": "R1",
+   "value": {
+    "num": "9",
+    "den": "4096"
+   },
+   "logZ": -6.120541589383123,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "xyyx": {
+   "register": "R1",
+   "value": {
+    "num": "11",
+    "den": "4096"
+   },
+   "logZ": -5.919870893920972,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "xyyy": {
+   "register": "R1",
+   "value": {
+    "num": "27",
+    "den": "4096"
+   },
+   "logZ": -5.021929300715014,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "xyyz": {
+   "register": "R1",
+   "value": {
+    "num": "9",
+    "den": "4096"
+   },
+   "logZ": -6.120541589383123,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "xyzw": {
+   "register": "R1",
+   "value": {
+    "num": "7",
+    "den": "4096"
+   },
+   "logZ": -6.3718560176640295,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "xyzx": {
+   "register": "R1",
+   "value": {
+    "num": "9",
+    "den": "4096"
+   },
+   "logZ": -6.120541589383123,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "xyzy": {
+   "register": "R1",
+   "value": {
+    "num": "9",
+    "den": "4096"
+   },
+   "logZ": -6.120541589383123,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "xyzz": {
+   "register": "R1",
+   "value": {
+    "num": "15",
+    "den": "4096"
+   },
+   "logZ": -5.6097159656171325,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  }
+ },
+ "module_version": "jill-adequacy/v2",
+ "suite_version": "phyloexact-0.2.0",
+ "capability_snapshot": {
+  "python": "3.12.3",
+  "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+  "cores_logical": 96,
+  "cgroup_quota_cores": 4,
+  "flint": true,
+  "flint_error": null,
+  "torch": false,
+  "cuda": false,
+  "gpu_mem_gb": null,
+  "numpy": true,
+  "scipy": true,
+  "numba": false,
+  "cores": 4
+ },
+ "wall_seconds": 0.015
+}

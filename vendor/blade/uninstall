@@ -1,0 +1,20 @@
+#! /bin/bash
+
+# remove the files generated during the cmake process
+rm -rf CMakeFiles
+rm -rf CMakeCache.txt
+rm -rf cmake_install.cmake
+rm -rf cmake/cmake_uninstall.cmake
+rm -rf install.m
+rm -rf Makefile
+
+# remove the files generated during the make install process
+rm -rf lib
+rm -rf bin
+rm -rf dynamicrr
+rm -rf fitrel
+rm -rf install_manifest.txt
+rm -rf libsearch.*
+rm -rf recmod
+rm -rf redg1
+rm -rf ssolve

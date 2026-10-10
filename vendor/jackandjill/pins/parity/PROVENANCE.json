@@ -1,0 +1,816 @@
+{
+ "what": "pins/parity: the paper-parity inventory and every bank and dataset it names, vendored with sha256 per file as the authority (gate V26 verifies before reading); source_relpath is each file's record-relative name; a file listed with record_sha256 had the named absolute-path fields replaced by record-relative names when vendored (record_sha256 is the original record's sha256; every other leaf identical)",
+ "producer": {
+  "script": "scripts/make_parity_pins.py",
+  "sha256": "ef8df8dfc68d95282994a267b6a87998f780e3b448958b074fa481381e3a5be0",
+  "keep_record_bytes": false,
+  "vendoring_run": {
+   "script_sha256": "14dfbf6d30013890dc71e79340c8ed6b2cf6afa285e37fac3a3d2c6b3044c7f6",
+   "generated_utc": "2026-09-04T16:44:57Z",
+   "note": "the sha256 of the revision of this script that vendored the files (record roots written in it; banked with the JJ-PARITY receipt, not shipped) and the vendoring stamp; every field it wrote that cannot be recomputed from the shipped bytes is carried verbatim"
+  },
+  "recheck": {
+   "generated_utc": "2026-09-14T17:11:37Z",
+   "n_files_recomputed": 41,
+   "mode": "recheck: every listed file's sha256 and size recomputed from the shipped bytes and found equal to the record; the scrub re-checked"
+  }
+ },
+ "generated_utc": "2026-09-04T16:44:57Z",
+ "source_inventory": {
+  "source_relpath": "PAPER_PARITY_INVENTORY.json",
+  "record_sha256": "536634cb95d22994bd6f0b6be20b2bd47a8bc4562864f4194024410f2dc47e5b",
+  "size": 76665,
+  "source_mtime_utc": "2026-07-11T02:50:26Z",
+  "generated_field": "2026-07-10"
+ },
+ "inventory": {
+  "relpath": "pins/parity/PAPER_PARITY_INVENTORY.json",
+  "sha256": "a1f99aa28c102507f96a64d56316d6f8a11a018783e42e71a8088d15f2ab1d91",
+  "record_sha256": "536634cb95d22994bd6f0b6be20b2bd47a8bc4562864f4194024410f2dc47e5b",
+  "size": 62959,
+  "path_fields_rewritten": 141,
+  "scrubbed_fields": {
+   "backlog_engine.paths": {
+    "rows": 18,
+    "strings_removed": 54
+   },
+   "backlog_engine.also": {
+    "rows": 3,
+    "strings_removed": 3
+   },
+   "banked.float_corroboration": {
+    "rows": 3,
+    "strings_removed": 3
+   }
+  },
+  "n_scrubbed_strings": 60,
+  "prose_fields_rewritten": [
+   "inv.purpose",
+   "inv.router_law.quintets",
+   "inv.counts.note",
+   "inv.rows[33].dataset.note",
+   "inv.rows[34].dataset.note",
+   "inv.rows[35].dataset.note",
+   "inv.rows[36].dataset.note",
+   "inv.rows[36].banked.kind",
+   "inv.rows[36].banked.note",
+   "inv.rows[37].dataset.note",
+   "inv.rows[37].banked.kind",
+   "inv.rows[37].banked.note",
+   "inv.rows[38].dataset.note",
+   "inv.rows[38].banked.kind",
+   "inv.rows[38].banked.note",
+   "inv.rows[39].dataset.note",
+   "inv.rows[39].banked.kind",
+   "inv.rows[39].banked.note",
+   "inv.rows[40].dataset.note",
+   "inv.rows[40].banked.kind",
+   "inv.rows[40].banked.note",
+   "inv.rows[41].dataset.note",
+   "inv.rows[41].banked.kind",
+   "inv.rows[41].banked.note",
+   "inv.rows[42].dataset.note",
+   "inv.rows[42].banked.kind",
+   "inv.rows[42].banked.note",
+   "inv.rows[43].dataset.note",
+   "inv.rows[43].banked.kind",
+   "inv.rows[43].banked.note",
+   "inv.rows[44].dataset.note",
+   "inv.rows[44].banked.kind",
+   "inv.rows[44].banked.note",
+   "inv.rows[51].banked.kind",
+   "inv.rows[52].banked.kind",
+   "inv.rows[53].banked.kind",
+   "inv.rows[54].banked.kind",
+   "inv.rows[55].banked.kind",
+   "inv.rows[56].banked.kind",
+   "inv.rows[57].banked.kind",
+   "inv.rows[58].banked.kind",
+   "inv.rows[59].banked.kind",
+   "inv.rows[60].banked.kind",
+   "inv.rows[61].banked.kind",
+   "inv.rows[62].banked.kind",
+   "inv.rows[63].banked.kind",
+   "inv.rows[64].banked.kind",
+   "inv.rows[65].banked.kind"
+  ],
+  "record_fields_kept_verbatim": [
+   "rows[lysozyme:consA:12|34].backlog_engine.engine/interface",
+   "rows[lysozyme:consA:13|24].backlog_engine.engine/interface",
+   "rows[lysozyme:consA:14|23].backlog_engine.engine/interface",
+   "rows[quintet:FINAL_TABLE:23|45|1].backlog_engine.engine/interface",
+   "rows[quintet:FINAL_TABLE:24|35|1].backlog_engine.engine/interface",
+   "rows[quintet:FINAL_TABLE:25|34|1].backlog_engine.engine/interface",
+   "rows[quintet:FINAL_TABLE:13|45|2].backlog_engine.engine/interface",
+   "rows[quintet:FINAL_TABLE:14|35|2].backlog_engine.engine/interface",
+   "rows[quintet:FINAL_TABLE:15|34|2].backlog_engine.engine/interface",
+   "rows[quintet:FINAL_TABLE:12|45|3].backlog_engine.engine/interface",
+   "rows[quintet:FINAL_TABLE:14|25|3].backlog_engine.engine/interface",
+   "rows[quintet:FINAL_TABLE:15|24|3].backlog_engine.engine/interface",
+   "rows[quintet:FINAL_TABLE:12|35|4].backlog_engine.engine/interface",
+   "rows[quintet:FINAL_TABLE:13|25|4].backlog_engine.engine/interface",
+   "rows[quintet:FINAL_TABLE:15|23|4].backlog_engine.engine/interface",
+   "rows[quintet:FINAL_TABLE:12|34|5].backlog_engine.engine/interface",
+   "rows[quintet:FINAL_TABLE:13|24|5].backlog_engine.engine/interface",
+   "rows[quintet:FINAL_TABLE:14|23|5].backlog_engine.engine/interface"
+  ],
+  "gate_read_fields_verified": 860
+ },
+ "files": [
+  {
+   "relpath": "pins/parity/banks/hominid-mt-trnaleu.exact.json",
+   "kind": "bank",
+   "source_relpath": "realdata_battery/results/hominid-mt-trnaleu.exact.json",
+   "size": 5737,
+   "source_mtime_utc": "2026-07-08T11:07:56Z",
+   "record_sha256": "44adfe2faf5dca1aefe5c80c8985a6ffdd8ee559d8482edc5f48c2515bd3043d",
+   "sha256": "0038bcb626e44cb9ead7905fbb015246d08f8303d1cef1ac0f10c09eaf68fde0",
+   "scrubbed_fields": [
+    {
+     "field": "meta.fasta",
+     "replaced_by": "cases/hominid-mt-trnaleu.fasta"
+    }
+   ],
+   "n_scrubbed": 1,
+   "record_size": 5845,
+   "sha256_before_scrub": "99894f8bdeac6956cd798f4cd779f059026531a647f84f22b4fc0587ec3e70f3",
+   "scrub": {
+    "fields_removed": [
+     "box",
+     "load_at_start"
+    ],
+    "fields_rewritten": []
+   }
+  },
+  {
+   "relpath": "pins/parity/banks/hominid-mt-trnalys.exact.json",
+   "kind": "bank",
+   "source_relpath": "realdata_battery/results/hominid-mt-trnalys.exact.json",
+   "size": 5064,
+   "source_mtime_utc": "2026-07-08T12:57:00Z",
+   "record_sha256": "7c4927d4e0ae374471bfaaf866c25288adaa76ccd6dd0de4cf243c1b154d9fac",
+   "sha256": "b1e8f0e7ab3aa306361b5dd16ba7da9d8a369c30437bf620057f7cdcf124bd81",
+   "scrubbed_fields": [
+    {
+     "field": "meta.fasta",
+     "replaced_by": "cases/hominid-mt-trnalys.fasta"
+    }
+   ],
+   "n_scrubbed": 1,
+   "record_size": 5171,
+   "sha256_before_scrub": "e61a52c4cd6a8fdc807fa9190286e8cd21a78800d662b037ff666bc4cf7a81dc",
+   "scrub": {
+    "fields_removed": [
+     "box",
+     "load_at_start"
+    ],
+    "fields_rewritten": []
+   }
+  },
+  {
+   "relpath": "pins/parity/banks/hominid-mt-trnaphe.exact.json",
+   "kind": "bank",
+   "source_relpath": "realdata_battery/results/hominid-mt-trnaphe.exact.json",
+   "size": 4883,
+   "source_mtime_utc": "2026-07-08T05:51:49Z",
+   "record_sha256": "b76ba6159d436f163d024b5fb4ba71e35d05de2a15e9cefba3865b6c538d878c",
+   "sha256": "a66f9f71f6548fa06bce978c41673ffe76e394e0ef9ea6d818a94a537199a528",
+   "scrubbed_fields": [
+    {
+     "field": "meta.fasta",
+     "replaced_by": "cases/hominid-mt-trnaphe.fasta"
+    }
+   ],
+   "n_scrubbed": 1,
+   "record_size": 4989,
+   "sha256_before_scrub": "39dfce9e11e1bb97bedfa4ef8856af11b41b65182b9f567e90f5697e109f1b70",
+   "scrub": {
+    "fields_removed": [
+     "box",
+     "load_at_start"
+    ],
+    "fields_rewritten": []
+   }
+  },
+  {
+   "relpath": "pins/parity/banks/trna-archaea.exact.json",
+   "kind": "bank",
+   "source_relpath": "realdata_battery/results/trna-archaea.exact.json",
+   "size": 4974,
+   "source_mtime_utc": "2026-07-08T17:33:07Z",
+   "record_sha256": "199ddec8a4756f922dca539187b536ab2113a3911a72802bf788627b75788798",
+   "sha256": "cbfb3a69c47ddcd500d2f5f4025e2eab341309df420d1530b5a5aef7b3a86143",
+   "scrubbed_fields": [
+    {
+     "field": "meta.fasta",
+     "replaced_by": "cases/trna-archaea.fasta"
+    }
+   ],
+   "n_scrubbed": 1,
+   "record_size": 5082,
+   "sha256_before_scrub": "9c8496299f18e096a33561bec87207282dad00172c26e72bb6d42078d401ece4",
+   "scrub": {
+    "fields_removed": [
+     "box",
+     "load_at_start"
+    ],
+    "fields_rewritten": []
+   }
+  },
+  {
+   "relpath": "pins/parity/banks/trna-bacteria.exact.json",
+   "kind": "bank",
+   "source_relpath": "realdata_battery/results/trna-bacteria.exact.json",
+   "size": 4819,
+   "source_mtime_utc": "2026-07-08T09:51:59Z",
+   "record_sha256": "6da5e1c655a5a84e0e755bf07f6e7c0c5c54f386e25396dbe12752765eeb2c60",
+   "sha256": "dd409131499549517ee925c21663d2be6cd0233cfc1ee13eb1fe4045796db983",
+   "scrubbed_fields": [
+    {
+     "field": "meta.fasta",
+     "replaced_by": "cases/trna-bacteria.fasta"
+    }
+   ],
+   "n_scrubbed": 1,
+   "record_size": 4926,
+   "sha256_before_scrub": "aceadf16a299d8fdf85005437fcf701242ef844ad54c37eea9c77e9d17e883bc",
+   "scrub": {
+    "fields_removed": [
+     "box",
+     "load_at_start"
+    ],
+    "fields_rewritten": []
+   }
+  },
+  {
+   "relpath": "pins/parity/banks/trna-crossdomain.exact.json",
+   "kind": "bank",
+   "source_relpath": "realdata_battery/results/trna-crossdomain.exact.json",
+   "size": 4867,
+   "source_mtime_utc": "2026-07-08T15:33:05Z",
+   "record_sha256": "5594c14b9331a11dae204ff708fa9be116745f40e18379cea7763e938699ceba",
+   "sha256": "1ade34e8f199eae57d2659138d4487a42b3de6e40c23c644c90b6dd5900ca18c",
+   "scrubbed_fields": [
+    {
+     "field": "meta.fasta",
+     "replaced_by": "cases/trna-crossdomain.fasta"
+    }
+   ],
+   "n_scrubbed": 1,
+   "record_size": 4975,
+   "sha256_before_scrub": "d5e233eb2dbc8a6cafe8a407467d3788559a65fbf26175ddd6719fffb8ce2f54",
+   "scrub": {
+    "fields_removed": [
+     "box",
+     "load_at_start"
+    ],
+    "fields_rewritten": []
+   }
+  },
+  {
+   "relpath": "pins/parity/banks/trna-fungi.exact.json",
+   "kind": "bank",
+   "source_relpath": "realdata_battery/results/trna-fungi.exact.json",
+   "size": 4842,
+   "source_mtime_utc": "2026-07-08T09:05:06Z",
+   "record_sha256": "27375d79cf0b24bc986cff268efe2eecacebc3a233f7bf346ab1bb029d743b6a",
+   "sha256": "bdc5cc85ba1067cc4a2115f5ae79448bc948f8310a7372b95eb86dc16b49efbc",
+   "scrubbed_fields": [
+    {
+     "field": "meta.fasta",
+     "replaced_by": "cases/trna-fungi.fasta"
+    }
+   ],
+   "n_scrubbed": 1,
+   "record_size": 4948,
+   "sha256_before_scrub": "882a69b4ba1c6b085f8ae2bb80644dfd1c520250a220b5f733be4759097787a4",
+   "scrub": {
+    "fields_removed": [
+     "box",
+     "load_at_start"
+    ],
+    "fields_rewritten": []
+   }
+  },
+  {
+   "relpath": "pins/parity/banks/trna-insects.exact.json",
+   "kind": "bank",
+   "source_relpath": "realdata_battery/results/trna-insects.exact.json",
+   "size": 4549,
+   "source_mtime_utc": "2026-07-08T11:02:58Z",
+   "record_sha256": "6d408019f4c2c16acbe59e978857d926d35b6943244e66ce444b59aa74788936",
+   "sha256": "2d70550ea3b6fc27329b9a8ca5b6f90b6f580ac4d69b72735ca26dce997409a4",
+   "scrubbed_fields": [
+    {
+     "field": "meta.fasta",
+     "replaced_by": "cases/trna-insects.fasta"
+    }
+   ],
+   "n_scrubbed": 1,
+   "record_size": 4655,
+   "sha256_before_scrub": "7cfed1cd5bded5016099a65ed138feaf0d2f8dc734c5c76e474e82c388812515",
+   "scrub": {
+    "fields_removed": [
+     "box",
+     "load_at_start"
+    ],
+    "fields_rewritten": []
+   }
+  },
+  {
+   "relpath": "pins/parity/banks/trna-plants.exact.json",
+   "kind": "bank",
+   "source_relpath": "realdata_battery/results/trna-plants.exact.json",
+   "size": 4859,
+   "source_mtime_utc": "2026-07-08T14:03:00Z",
+   "record_sha256": "3185146c35b0d823ba8aa395d72b6698c843a98b20b56ddc7e5a4f683a6de5e4",
+   "sha256": "871d9ba736852358e27c38e1fa8d7ac8a6199da915b889189d544cb1c00309a2",
+   "scrubbed_fields": [
+    {
+     "field": "meta.fasta",
+     "replaced_by": "cases/trna-plants.fasta"
+    }
+   ],
+   "n_scrubbed": 1,
+   "record_size": 4967,
+   "sha256_before_scrub": "a6f064ab9063c3c005d511f1e204ac30a119d7c2bfdad1b8147bc3b4849b80b9",
+   "scrub": {
+    "fields_removed": [
+     "box",
+     "load_at_start"
+    ],
+    "fields_rewritten": []
+   }
+  },
+  {
+   "relpath": "pins/parity/banks/trna-primates.exact.json",
+   "kind": "bank",
+   "source_relpath": "realdata_battery/results/trna-primates.exact.json",
+   "size": 4798,
+   "source_mtime_utc": "2026-07-08T12:06:02Z",
+   "record_sha256": "4751814661959e357a74d70f9974202f0a1f239a2b40b52f3b550656b89ded9c",
+   "sha256": "de4e32301cbe7d25a8c4e954745979f902437f400c3a8a09da748e56829a35e8",
+   "scrubbed_fields": [
+    {
+     "field": "meta.fasta",
+     "replaced_by": "cases/trna-primates.fasta"
+    }
+   ],
+   "n_scrubbed": 1,
+   "record_size": 4904,
+   "sha256_before_scrub": "8a37b0651b21adf5b0f245a3fbeb8ba6c5b458b40dac8d5a71279f6118b4c052",
+   "scrub": {
+    "fields_removed": [
+     "box",
+     "load_at_start"
+    ],
+    "fields_rewritten": []
+   }
+  },
+  {
+   "relpath": "pins/parity/banks/trna-vertebrates.exact.json",
+   "kind": "bank",
+   "source_relpath": "realdata_battery/results/trna-vertebrates.exact.json",
+   "size": 5235,
+   "source_mtime_utc": "2026-07-08T11:07:56Z",
+   "record_sha256": "b9d4f373abdedc1fafd4d4756ac1469062851a128bf4f552add42c1d18fbab3a",
+   "sha256": "3fb3c440faeed73ac314ce18971107f7f1942c4e97ff406332861c5628c39649",
+   "scrubbed_fields": [
+    {
+     "field": "meta.fasta",
+     "replaced_by": "cases/trna-vertebrates.fasta"
+    }
+   ],
+   "n_scrubbed": 1,
+   "record_size": 5343,
+   "sha256_before_scrub": "0eb25f8a4ef9b4828facf03f9060c6d0f8b96f533c53a2e10592a29d81a4a163",
+   "scrub": {
+    "fields_removed": [
+     "box",
+     "load_at_start"
+    ],
+    "fields_rewritten": []
+   }
+  },
+  {
+   "relpath": "pins/parity/banks/trnaq-anchor-control.exact.json",
+   "kind": "bank",
+   "source_relpath": "realdata_battery/results/trnaq-anchor-control.exact.json",
+   "size": 4730,
+   "source_mtime_utc": "2026-07-08T05:14:47Z",
+   "sha256": "748269acb85e6d4503e3cae3c9624f653c60951992fbf41d4afa45f5d9124793",
+   "sha256_before_scrub": "86b527da27682405e826fbd557acdaca48b46cc359cea47e55f1620d873fd91b",
+   "scrub": {
+    "fields_removed": [
+     "box",
+     "load_at_start"
+    ],
+    "fields_rewritten": [
+     "meta.source"
+    ]
+   }
+  },
+  {
+   "relpath": "pins/parity/banks/FINAL_TABLE.json",
+   "kind": "bank",
+   "source_relpath": "phylo_quintet_real/FINAL_TABLE.json",
+   "size": 9450,
+   "source_mtime_utc": "2026-07-09T21:12:14Z",
+   "sha256": "a3ee8c8c618c7734c7f35592670a34eb42a5d3c7a68e43e790eead535573582b"
+  },
+  {
+   "relpath": "pins/parity/banks/consA_lysozyme_messier1997_result.json",
+   "kind": "bank",
+   "source_relpath": "phylo_realdata_exact/consA/consA_lysozyme_messier1997_result.json",
+   "size": 9956,
+   "source_mtime_utc": "2026-07-09T07:12:58Z",
+   "sha256": "93ebf1be12344f4d8fbd9999fe6892ec39ed19ca47ef2a42a9d2e83f0673fb90"
+  },
+  {
+   "relpath": "pins/parity/banks/consA_rfam5s_rf00001_result.json",
+   "kind": "bank",
+   "source_relpath": "phylo_realdata_exact/consA/consA_rfam5s_rf00001_result.json",
+   "size": 3585,
+   "source_mtime_utc": "2026-07-09T07:12:58Z",
+   "sha256": "f9113bc00c41e2a995d5e7a02959ec8b3553ffbd529ae9cd0cc3d03e4dae20cd"
+  },
+  {
+   "relpath": "pins/parity/banks/MANIFEST.json",
+   "kind": "bank",
+   "source_relpath": "phylo_revbayes/cases/MANIFEST.json",
+   "size": 1519,
+   "source_mtime_utc": "2026-07-10T15:01:46Z",
+   "record_sha256": "bfad2a81191f917012080043d5cd878dca45bf6ab086459234b3f7571be7a1f1",
+   "sha256": "c24835233ff3a7161df19929322e37818599ded08c3a4dcdd97b880c9cf4cba5",
+   "scrubbed_fields": [
+    {
+     "field": "[0].source",
+     "replaced_by": "phylo_mrbayes_prep/trnaq_12-34.nex"
+    },
+    {
+     "field": "[1].source",
+     "replaced_by": "phylo_mrbayes_prep/trnaq_13-24.nex"
+    },
+    {
+     "field": "[2].source",
+     "replaced_by": "phylo_mrbayes_prep/trnaq_14-23.nex"
+    },
+    {
+     "field": "[3].source",
+     "replaced_by": "phylo_quintet_real/mrbayes/quartet_Q_12_34.nex"
+    },
+    {
+     "field": "[4].source",
+     "replaced_by": "phylo_quintet_real/mrbayes/quartet_Q_13_24.nex"
+    },
+    {
+     "field": "[5].source",
+     "replaced_by": "phylo_quintet_real/mrbayes/quartet_Q_14_23.nex"
+    },
+    {
+     "field": "[6].source",
+     "replaced_by": "phylo_quintet_real/mrbayes/quintet_T_A_12_45_3.nex"
+    },
+    {
+     "field": "[7].source",
+     "replaced_by": "phylo_quintet_real/mrbayes/quintet_T_B_23_45_1.nex"
+    },
+    {
+     "field": "[8].source",
+     "replaced_by": "phylo_quintet_real/mrbayes/quintet_T_C_13_45_2.nex"
+    }
+   ],
+   "n_scrubbed": 9,
+   "record_size": 1816
+  },
+  {
+   "relpath": "pins/parity/datasets/banked-lysozyme1997.fasta",
+   "kind": "dataset",
+   "source_relpath": "realdata_battery/cases/banked-lysozyme1997.fasta",
+   "size": 1618,
+   "source_mtime_utc": "2026-07-07T22:14:42Z",
+   "sha256": "22bf74f85e928970c7737899fe4ebc834c6e897f66e67ae1bb5ed24ec8953d6a"
+  },
+  {
+   "relpath": "pins/parity/datasets/banked-rfam5s.fasta",
+   "kind": "dataset",
+   "source_relpath": "realdata_battery/cases/banked-rfam5s.fasta",
+   "size": 536,
+   "source_mtime_utc": "2026-07-07T22:14:42Z",
+   "sha256": "bcdcb0f417e0b4cc14864035f04e39d757bb709b31eb6a843ba70c49b6b1c86a"
+  },
+  {
+   "relpath": "pins/parity/datasets/hominid-mt-trnaleu.fasta",
+   "kind": "dataset",
+   "source_relpath": "realdata_battery/cases/hominid-mt-trnaleu.fasta",
+   "size": 434,
+   "source_mtime_utc": "2026-07-08T00:16:52Z",
+   "sha256": "a36ddffff173246c55abb9be66ba4af1b89e7cf520b7c56167c6e4f855d210e1"
+  },
+  {
+   "relpath": "pins/parity/datasets/hominid-mt-trnalys.fasta",
+   "kind": "dataset",
+   "source_relpath": "realdata_battery/cases/hominid-mt-trnalys.fasta",
+   "size": 394,
+   "source_mtime_utc": "2026-07-08T00:16:52Z",
+   "sha256": "d1d45f896fac6cc178dbe97c1451dc46dad35fc0ebf479d741610b9c8e921c48"
+  },
+  {
+   "relpath": "pins/parity/datasets/hominid-mt-trnaphe.fasta",
+   "kind": "dataset",
+   "source_relpath": "realdata_battery/cases/hominid-mt-trnaphe.fasta",
+   "size": 406,
+   "source_mtime_utc": "2026-07-08T00:16:52Z",
+   "sha256": "594a89b1ab4cdeff22af158e41ae7d71eee27358a41080c0ad05f79b6656a1b0"
+  },
+  {
+   "relpath": "pins/parity/datasets/trna-archaea.fasta",
+   "kind": "dataset",
+   "source_relpath": "realdata_battery/cases/trna-archaea.fasta",
+   "size": 548,
+   "source_mtime_utc": "2026-07-07T22:14:42Z",
+   "sha256": "c651220249a6a528830a6a060afccfc81619e07b67d052071662d883c8cc93b4"
+  },
+  {
+   "relpath": "pins/parity/datasets/trna-bacteria.fasta",
+   "kind": "dataset",
+   "source_relpath": "realdata_battery/cases/trna-bacteria.fasta",
+   "size": 551,
+   "source_mtime_utc": "2026-07-07T22:14:42Z",
+   "sha256": "49858cbb77c4f04fbf5d24161af8164ed55a1a7c72ade32468665ea3255cd9eb"
+  },
+  {
+   "relpath": "pins/parity/datasets/trna-crossdomain.fasta",
+   "kind": "dataset",
+   "source_relpath": "realdata_battery/cases/trna-crossdomain.fasta",
+   "size": 554,
+   "source_mtime_utc": "2026-07-07T22:14:42Z",
+   "sha256": "63d321045aa17272d7c1ed87f05ce9208a6c2e5cfd5dfe5d15f874808cffb432"
+  },
+  {
+   "relpath": "pins/parity/datasets/trna-fungi.fasta",
+   "kind": "dataset",
+   "source_relpath": "realdata_battery/cases/trna-fungi.fasta",
+   "size": 548,
+   "source_mtime_utc": "2026-07-07T22:14:42Z",
+   "sha256": "cf7a8aa9c5c4d2ba4dc8332bab583e0f2c431074b335f10018be5670ba930c2f"
+  },
+  {
+   "relpath": "pins/parity/datasets/trna-insects.fasta",
+   "kind": "dataset",
+   "source_relpath": "realdata_battery/cases/trna-insects.fasta",
+   "size": 543,
+   "source_mtime_utc": "2026-07-07T22:14:42Z",
+   "sha256": "bbd84b384ccdc111cec954652e633c78ef59d0236d31dc693bf5990382d41416"
+  },
+  {
+   "relpath": "pins/parity/datasets/trna-plants.fasta",
+   "kind": "dataset",
+   "source_relpath": "realdata_battery/cases/trna-plants.fasta",
+   "size": 557,
+   "source_mtime_utc": "2026-07-07T22:14:42Z",
+   "sha256": "fad5620407f9f4d550d5bcec46a1b2de9ea8c755f3f5bd6cb8e63a4105fc6c18"
+  },
+  {
+   "relpath": "pins/parity/datasets/trna-primates.fasta",
+   "kind": "dataset",
+   "source_relpath": "realdata_battery/cases/trna-primates.fasta",
+   "size": 554,
+   "source_mtime_utc": "2026-07-07T22:14:42Z",
+   "sha256": "a2b02fcdec76cb7868083438949243e2341bf6dbf3be7dcfe7727dfb663600a9"
+  },
+  {
+   "relpath": "pins/parity/datasets/trna-vertebrates.fasta",
+   "kind": "dataset",
+   "source_relpath": "realdata_battery/cases/trna-vertebrates.fasta",
+   "size": 558,
+   "source_mtime_utc": "2026-07-07T22:14:42Z",
+   "sha256": "ab04864027871285334631013bdc896b5058019e83ff17201eb31a9c5c423b7c"
+  },
+  {
+   "relpath": "pins/parity/datasets/trnaq_12-34.nex",
+   "kind": "dataset",
+   "source_relpath": "phylo_mrbayes_prep/trnaq_12-34.nex",
+   "size": 913,
+   "source_mtime_utc": "2026-07-08T11:46:43Z",
+   "sha256": "e9bd23c341e172a561c765e3e9eb686936ee56d0334614fe07efbb0eb3770aef"
+  },
+  {
+   "relpath": "pins/parity/datasets/trnaq_13-24.nex",
+   "kind": "dataset",
+   "source_relpath": "phylo_mrbayes_prep/trnaq_13-24.nex",
+   "size": 913,
+   "source_mtime_utc": "2026-07-08T11:46:43Z",
+   "sha256": "7f1979cb48d941a0f12f12c65f324efea5719956be86d29b085e523c13daf018"
+  },
+  {
+   "relpath": "pins/parity/datasets/trnaq_14-23.nex",
+   "kind": "dataset",
+   "source_relpath": "phylo_mrbayes_prep/trnaq_14-23.nex",
+   "size": 913,
+   "source_mtime_utc": "2026-07-08T11:46:43Z",
+   "sha256": "580cd302017a0ff7c07e6e6e97e41f9551051945193dee3b64a6ee5fe041a2d0"
+  },
+  {
+   "relpath": "pins/parity/datasets/hominoid5-mt-trnaphe.fasta",
+   "kind": "dataset",
+   "source_relpath": "phylo_quintet_real/data/cases/hominoid5-mt-trnaphe.fasta",
+   "size": 507,
+   "source_mtime_utc": "2026-07-09T16:46:46Z",
+   "sha256": "b77078bfa3a18d8919871bf66efe85129c91a20a651b5266580471079d8b5b45"
+  },
+  {
+   "relpath": "pins/parity/datasets/quartet_Q_12_34.nex",
+   "kind": "dataset",
+   "source_relpath": "phylo_quintet_real/mrbayes/quartet_Q_12_34.nex",
+   "size": 872,
+   "source_mtime_utc": "2026-07-09T21:32:28Z",
+   "sha256": "0e538d7ee6db8ed559cc39f74acb17e60f60e97cd1a1bccdc899f8bfe85ac61b"
+  },
+  {
+   "relpath": "pins/parity/datasets/quartet_Q_13_24.nex",
+   "kind": "dataset",
+   "source_relpath": "phylo_quintet_real/mrbayes/quartet_Q_13_24.nex",
+   "size": 872,
+   "source_mtime_utc": "2026-07-09T21:32:28Z",
+   "sha256": "4d2d044f1da7276f3bb67cfb0d7d37533eb88bc6d833f504b0f5def6c098ce8d"
+  },
+  {
+   "relpath": "pins/parity/datasets/quartet_Q_14_23.nex",
+   "kind": "dataset",
+   "source_relpath": "phylo_quintet_real/mrbayes/quartet_Q_14_23.nex",
+   "size": 872,
+   "source_mtime_utc": "2026-07-09T21:32:28Z",
+   "sha256": "3144b6a499fe8baa6049e6e846d1639e553fff380b1701dca05b2e6613ebbb77"
+  },
+  {
+   "relpath": "pins/parity/datasets/quintet_T_A_12_45_3.nex",
+   "kind": "dataset",
+   "source_relpath": "phylo_quintet_real/mrbayes/quintet_T_A_12_45_3.nex",
+   "size": 962,
+   "source_mtime_utc": "2026-07-09T21:31:39Z",
+   "sha256": "1bb0f7ad426ce8e44823b158158c07f6e82afd2f9c2cbe0fb72249f65110ee7f"
+  },
+  {
+   "relpath": "pins/parity/datasets/quintet_T_B_23_45_1.nex",
+   "kind": "dataset",
+   "source_relpath": "phylo_quintet_real/mrbayes/quintet_T_B_23_45_1.nex",
+   "size": 962,
+   "source_mtime_utc": "2026-07-09T21:31:39Z",
+   "sha256": "911e79443d5e1b689c7ff850f0bdba0866e241af28a233c283b13057bd1bdb09"
+  },
+  {
+   "relpath": "pins/parity/datasets/quintet_T_C_13_45_2.nex",
+   "kind": "dataset",
+   "source_relpath": "phylo_quintet_real/mrbayes/quintet_T_C_13_45_2.nex",
+   "size": 962,
+   "source_mtime_utc": "2026-07-09T21:31:39Z",
+   "sha256": "03a8564983937a2b27fa0a1c0184e378c72c94bf45f44056b32476ecfe89042b"
+  },
+  {
+   "relpath": "pins/parity/datasets/trnaq_quartet.fasta",
+   "kind": "dataset",
+   "source_relpath": "phylo_gkz/realdata/trnaq_quartet.fasta",
+   "size": 356,
+   "source_mtime_utc": "2026-06-29T16:45:07Z",
+   "sha256": "46ce802d24b35e4a5967e0524170491ade916904fc66e9c07e40430e755cab4c"
+  }
+ ],
+ "scrub": {
+  "what": "fleet-register fields scrubbed from the vendored exact banks: the producing host name ('box'), the host load figure at launch ('load_at_start') and the host name inside meta.source free text; every other leaf identical; the sha256 of each bank before the scrub is kept per file (sha256_before_scrub) and the pin authority (sha256) is the scrubbed bytes",
+  "generated_utc": "2026-09-08T01:52:56Z",
+  "banks": [
+   {
+    "relpath": "pins/parity/banks/hominid-mt-trnaleu.exact.json",
+    "fields_removed": [
+     "box",
+     "load_at_start"
+    ],
+    "fields_rewritten": [],
+    "sha256_before": "99894f8bdeac6956cd798f4cd779f059026531a647f84f22b4fc0587ec3e70f3",
+    "sha256_after": "0038bcb626e44cb9ead7905fbb015246d08f8303d1cef1ac0f10c09eaf68fde0"
+   },
+   {
+    "relpath": "pins/parity/banks/hominid-mt-trnalys.exact.json",
+    "fields_removed": [
+     "box",
+     "load_at_start"
+    ],
+    "fields_rewritten": [],
+    "sha256_before": "e61a52c4cd6a8fdc807fa9190286e8cd21a78800d662b037ff666bc4cf7a81dc",
+    "sha256_after": "b1e8f0e7ab3aa306361b5dd16ba7da9d8a369c30437bf620057f7cdcf124bd81"
+   },
+   {
+    "relpath": "pins/parity/banks/hominid-mt-trnaphe.exact.json",
+    "fields_removed": [
+     "box",
+     "load_at_start"
+    ],
+    "fields_rewritten": [],
+    "sha256_before": "39dfce9e11e1bb97bedfa4ef8856af11b41b65182b9f567e90f5697e109f1b70",
+    "sha256_after": "a66f9f71f6548fa06bce978c41673ffe76e394e0ef9ea6d818a94a537199a528"
+   },
+   {
+    "relpath": "pins/parity/banks/trna-archaea.exact.json",
+    "fields_removed": [
+     "box",
+     "load_at_start"
+    ],
+    "fields_rewritten": [],
+    "sha256_before": "9c8496299f18e096a33561bec87207282dad00172c26e72bb6d42078d401ece4",
+    "sha256_after": "cbfb3a69c47ddcd500d2f5f4025e2eab341309df420d1530b5a5aef7b3a86143"
+   },
+   {
+    "relpath": "pins/parity/banks/trna-bacteria.exact.json",
+    "fields_removed": [
+     "box",
+     "load_at_start"
+    ],
+    "fields_rewritten": [],
+    "sha256_before": "aceadf16a299d8fdf85005437fcf701242ef844ad54c37eea9c77e9d17e883bc",
+    "sha256_after": "dd409131499549517ee925c21663d2be6cd0233cfc1ee13eb1fe4045796db983"
+   },
+   {
+    "relpath": "pins/parity/banks/trna-crossdomain.exact.json",
+    "fields_removed": [
+     "box",
+     "load_at_start"
+    ],
+    "fields_rewritten": [],
+    "sha256_before": "d5e233eb2dbc8a6cafe8a407467d3788559a65fbf26175ddd6719fffb8ce2f54",
+    "sha256_after": "1ade34e8f199eae57d2659138d4487a42b3de6e40c23c644c90b6dd5900ca18c"
+   },
+   {
+    "relpath": "pins/parity/banks/trna-fungi.exact.json",
+    "fields_removed": [
+     "box",
+     "load_at_start"
+    ],
+    "fields_rewritten": [],
+    "sha256_before": "882a69b4ba1c6b085f8ae2bb80644dfd1c520250a220b5f733be4759097787a4",
+    "sha256_after": "bdc5cc85ba1067cc4a2115f5ae79448bc948f8310a7372b95eb86dc16b49efbc"
+   },
+   {
+    "relpath": "pins/parity/banks/trna-insects.exact.json",
+    "fields_removed": [
+     "box",
+     "load_at_start"
+    ],
+    "fields_rewritten": [],
+    "sha256_before": "7cfed1cd5bded5016099a65ed138feaf0d2f8dc734c5c76e474e82c388812515",
+    "sha256_after": "2d70550ea3b6fc27329b9a8ca5b6f90b6f580ac4d69b72735ca26dce997409a4"
+   },
+   {
+    "relpath": "pins/parity/banks/trna-plants.exact.json",
+    "fields_removed": [
+     "box",
+     "load_at_start"
+    ],
+    "fields_rewritten": [],
+    "sha256_before": "a6f064ab9063c3c005d511f1e204ac30a119d7c2bfdad1b8147bc3b4849b80b9",
+    "sha256_after": "871d9ba736852358e27c38e1fa8d7ac8a6199da915b889189d544cb1c00309a2"
+   },
+   {
+    "relpath": "pins/parity/banks/trna-primates.exact.json",
+    "fields_removed": [
+     "box",
+     "load_at_start"
+    ],
+    "fields_rewritten": [],
+    "sha256_before": "8a37b0651b21adf5b0f245a3fbeb8ba6c5b458b40dac8d5a71279f6118b4c052",
+    "sha256_after": "de4e32301cbe7d25a8c4e954745979f902437f400c3a8a09da748e56829a35e8"
+   },
+   {
+    "relpath": "pins/parity/banks/trna-vertebrates.exact.json",
+    "fields_removed": [
+     "box",
+     "load_at_start"
+    ],
+    "fields_rewritten": [],
+    "sha256_before": "0eb25f8a4ef9b4828facf03f9060c6d0f8b96f533c53a2e10592a29d81a4a163",
+    "sha256_after": "3fb3c440faeed73ac314ce18971107f7f1942c4e97ff406332861c5628c39649"
+   },
+   {
+    "relpath": "pins/parity/banks/trnaq-anchor-control.exact.json",
+    "fields_removed": [
+     "box",
+     "load_at_start"
+    ],
+    "fields_rewritten": [
+     "meta.source"
+    ],
+    "sha256_before": "86b527da27682405e826fbd557acdaca48b46cc359cea47e55f1620d873fd91b",
+    "sha256_after": "748269acb85e6d4503e3cae3c9624f653c60951992fbf41d4afa45f5d9124793"
+   }
+  ],
+  "reader_note": "no code in phyloexact/ or scripts/ reads the removed keys (parity.py reads box_path only)",
+  "script": "scripts/scrub_parity_banks.py",
+  "script_sha256": "8119f686d631cc20901872f30c05da50f8b408f92db5d73998fde2da807b1220",
+  "recheck": {
+   "generated_utc": "2026-09-14T17:11:37Z",
+   "mode": "scrub_parity_banks.check: the scrub re-run in memory on every shipped bank is a byte-for-byte no-op and no host name survives in any bank's text; every row's sha256_after == the shipped bytes",
+   "n_banks": 12,
+   "all_clean": true
+  }
+ }
+}

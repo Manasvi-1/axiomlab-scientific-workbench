@@ -1,0 +1,16 @@
+/.venv/
+/data/
+/reports/latest/
+/reports/ci/
+/dist/
+/build/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Do not ignore all build/ directories: upstream abacus stores source there.

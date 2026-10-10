@@ -1,0 +1,3890 @@
+[
+ {
+  "case": "trnaq_12-34",
+  "exact": -261.4030642,
+  "budget": 100000,
+  "seed": 1,
+  "methods": {
+   "HM": {
+    "logZ": -255.9166470147162,
+    "dev": 5.486417185283813,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -255.28826463406995,
+    "dev": 6.1147995659300705,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -261.23698808291715,
+    "dev": 0.1660761170828664,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -261.426174868868,
+    "dev": -0.02311066886795743,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -261.4035359280246,
+    "dev": -0.00047172802459272134,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -261.4036752785667,
+    "dev": -0.0006110785666919583,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -263.15678185370194,
+    "dev": -1.7537176537019263,
+    "evals": 333
+   },
+   "Laplace-IS": {
+    "logZ": -262.80897828927414,
+    "dev": -1.4059140892741198,
+    "evals": 80333
+   },
+   "NS-dynesty": {
+    "logZ": -261.26455234499133,
+    "dev": 0.13851185500868723,
+    "evals": 25760
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "trnaq_12-34",
+  "exact": -261.4030642,
+  "budget": 2500000,
+  "seed": 1,
+  "methods": {
+   "HM": {
+    "logZ": -256.4272400075368,
+    "dev": 4.975824192463222,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -255.22627239655014,
+    "dev": 6.176791803449873,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -261.3310182026774,
+    "dev": 0.0720459973226184,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -261.4000248706448,
+    "dev": 0.0030393293552037903,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -261.403832666771,
+    "dev": -0.0007684667709781934,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -261.4031314591646,
+    "dev": -6.725916460936787e-05,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -263.15678182453104,
+    "dev": -1.7537176245310206,
+    "evals": 356
+   },
+   "Laplace-IS": {
+    "logZ": -262.24302199315076,
+    "dev": -0.8399577931507451,
+    "evals": 2450356
+   },
+   "NS-dynesty": {
+    "logZ": -261.26455234499133,
+    "dev": 0.13851185500868723,
+    "evals": 25760
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "trnaq_12-34",
+  "exact": -261.4030642,
+  "budget": 100000,
+  "seed": 2,
+  "methods": {
+   "HM": {
+    "logZ": -256.1041179763344,
+    "dev": 5.2989462236656095,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -255.01234667642848,
+    "dev": 6.3907175235715385,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -261.305564104322,
+    "dev": 0.09750009567801499,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -261.4442415032651,
+    "dev": -0.04117730326510127,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -261.40075550923757,
+    "dev": 0.0023086907624474406,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -261.4035190343192,
+    "dev": -0.00045483431915727124,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -263.1567817461774,
+    "dev": -1.75371754617737,
+    "evals": 378
+   },
+   "Laplace-IS": {
+    "logZ": -262.6308897028839,
+    "dev": -1.2278255028838885,
+    "evals": 80378
+   },
+   "NS-dynesty": {
+    "logZ": -261.57492801989275,
+    "dev": -0.17186381989273514,
+    "evals": 27619
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "trnaq_12-34",
+  "exact": -261.4030642,
+  "budget": 2500000,
+  "seed": 2,
+  "methods": {
+   "HM": {
+    "logZ": -255.80123533573624,
+    "dev": 5.60182886426378,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -255.18999984784375,
+    "dev": 6.213064352156266,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -261.4140395651656,
+    "dev": -0.010975365165563744,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -261.3978812818355,
+    "dev": 0.005182918164507555,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -261.40257387702536,
+    "dev": 0.00049032297465601,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -261.40304473728435,
+    "dev": 1.9462715670215402e-05,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -263.1567818121582,
+    "dev": -1.7537176121581979,
+    "evals": 376
+   },
+   "Laplace-IS": {
+    "logZ": -262.64386557432323,
+    "dev": -1.2408013743232118,
+    "evals": 2450376
+   },
+   "NS-dynesty": {
+    "logZ": -261.57492801989275,
+    "dev": -0.17186381989273514,
+    "evals": 27619
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "trnaq_12-34",
+  "exact": -261.4030642,
+  "budget": 100000,
+  "seed": 3,
+  "methods": {
+   "HM": {
+    "logZ": -256.2181573404002,
+    "dev": 5.184906859599835,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -255.1802574030001,
+    "dev": 6.222806796999919,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -261.5761356306399,
+    "dev": -0.1730714306398795,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -261.41591491242457,
+    "dev": -0.012850712424551602,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -261.3992681931703,
+    "dev": 0.003796006829702492,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -261.4029637997927,
+    "dev": 0.00010040020731594268,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -263.1567818005524,
+    "dev": -1.7537176005523634,
+    "evals": 345
+   },
+   "Laplace-IS": {
+    "logZ": -262.68780596616006,
+    "dev": -1.2847417661600389,
+    "evals": 80345
+   },
+   "NS-dynesty": {
+    "logZ": -261.2333213807858,
+    "dev": 0.16974281921420697,
+    "evals": 26329
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "trnaq_12-34",
+  "exact": -261.4030642,
+  "budget": 2500000,
+  "seed": 3,
+  "methods": {
+   "HM": {
+    "logZ": -256.3281194192597,
+    "dev": 5.0749447807403385,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -255.24878711291598,
+    "dev": 6.15427708708404,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -261.4565206263975,
+    "dev": -0.05345642639747439,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -261.4011235613478,
+    "dev": 0.001940638652229154,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -261.40212584010317,
+    "dev": 0.0009383598968497608,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -261.40294587457146,
+    "dev": 0.00011832542855927386,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -263.1567818881415,
+    "dev": -1.753717688141478,
+    "evals": 367
+   },
+   "Laplace-IS": {
+    "logZ": -262.45079813596243,
+    "dev": -1.0477339359624125,
+    "evals": 2450367
+   },
+   "NS-dynesty": {
+    "logZ": -261.2333213807858,
+    "dev": 0.16974281921420697,
+    "evals": 26329
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "trnaq_12-34",
+  "exact": -261.4030642,
+  "budget": 100000,
+  "seed": 4,
+  "methods": {
+   "HM": {
+    "logZ": -255.57623415311343,
+    "dev": 5.826830046886585,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -254.96800534769437,
+    "dev": 6.4350588523056445,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -261.40168392672695,
+    "dev": 0.0013802732730709977,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -261.22594396290873,
+    "dev": 0.17712023709128744,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -261.4033783766264,
+    "dev": -0.0003141766263752288,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -261.40221247053324,
+    "dev": 0.0008517294667740316,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -263.1567818424484,
+    "dev": -1.7537176424484073,
+    "evals": 366
+   },
+   "Laplace-IS": {
+    "logZ": -262.7227573876088,
+    "dev": -1.3196931876087774,
+    "evals": 80366
+   },
+   "NS-dynesty": {
+    "logZ": -261.33043015093705,
+    "dev": 0.07263404906296955,
+    "evals": 26372
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "trnaq_12-34",
+  "exact": -261.4030642,
+  "budget": 2500000,
+  "seed": 4,
+  "methods": {
+   "HM": {
+    "logZ": -259.6365346494449,
+    "dev": 1.7665295505551057,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -255.36654816731942,
+    "dev": 6.036516032680595,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -261.3845062285464,
+    "dev": 0.018557971453617483,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -261.40173132703376,
+    "dev": 0.0013328729662589467,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -261.4022474330739,
+    "dev": 0.0008167669261069932,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -261.4032211448308,
+    "dev": -0.00015694483079187194,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -263.15678182521305,
+    "dev": -1.753717625213028,
+    "evals": 332
+   },
+   "Laplace-IS": {
+    "logZ": -262.4905946144147,
+    "dev": -1.0875304144146867,
+    "evals": 2450332
+   },
+   "NS-dynesty": {
+    "logZ": -261.33043015093705,
+    "dev": 0.07263404906296955,
+    "evals": 26372
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "trnaq_13-24",
+  "exact": -275.9398267,
+  "budget": 100000,
+  "seed": 1,
+  "methods": {
+   "HM": {
+    "logZ": -271.50543585837227,
+    "dev": 4.43439084162776,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -270.6427115303874,
+    "dev": 5.297115169612653,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -276.08993301813535,
+    "dev": -0.15010631813532882,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -275.90519515716437,
+    "dev": 0.03463154283565473,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -275.92989638667194,
+    "dev": 0.00993031332808414,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -275.9433483571267,
+    "dev": -0.0035216571266687424,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -276.90649229006414,
+    "dev": -0.9666655900641103,
+    "evals": 377
+   },
+   "Laplace-IS": {
+    "logZ": -276.7344456795147,
+    "dev": -0.7946189795146665,
+    "evals": 80377
+   },
+   "NS-dynesty": {
+    "logZ": -275.9872847356846,
+    "dev": -0.047458035684599054,
+    "evals": 24130
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "trnaq_13-24",
+  "exact": -275.9398267,
+  "budget": 2500000,
+  "seed": 1,
+  "methods": {
+   "HM": {
+    "logZ": -271.9331563309088,
+    "dev": 4.006670369091239,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -270.70271330619914,
+    "dev": 5.2371133938008825,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -275.9480436722246,
+    "dev": -0.00821697222460216,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -275.9398992098789,
+    "dev": -7.250987886209259e-05,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -275.93999749830147,
+    "dev": -0.0001707983014398451,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -275.9394154839045,
+    "dev": 0.0004112160955287436,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -276.90649242636044,
+    "dev": -0.9666657263604179,
+    "evals": 383
+   },
+   "Laplace-IS": {
+    "logZ": -276.8463040708415,
+    "dev": -0.9064773708414577,
+    "evals": 2450383
+   },
+   "NS-dynesty": {
+    "logZ": -275.9872847356846,
+    "dev": -0.047458035684599054,
+    "evals": 24130
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "trnaq_13-24",
+  "exact": -275.9398267,
+  "budget": 100000,
+  "seed": 2,
+  "methods": {
+   "HM": {
+    "logZ": -271.9260622104146,
+    "dev": 4.013764489585412,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -271.03782354993973,
+    "dev": 4.902003150060295,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -275.9416363989653,
+    "dev": -0.001809698965246298,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -276.0019233147211,
+    "dev": -0.062096614721099286,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -275.9495307039196,
+    "dev": -0.009704003919580373,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -275.94280699260986,
+    "dev": -0.002980292609834123,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -276.90649219490103,
+    "dev": -0.9666654949010081,
+    "evals": 345
+   },
+   "Laplace-IS": {
+    "logZ": -276.95883998994714,
+    "dev": -1.019013289947111,
+    "evals": 80345
+   },
+   "NS-dynesty": {
+    "logZ": -275.87733418860046,
+    "dev": 0.062492511399568684,
+    "evals": 24103
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "trnaq_13-24",
+  "exact": -275.9398267,
+  "budget": 2500000,
+  "seed": 2,
+  "methods": {
+   "HM": {
+    "logZ": -271.86726449565646,
+    "dev": 4.072562204343569,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -270.9172558835911,
+    "dev": 5.022570816408916,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -275.94189810885416,
+    "dev": -0.0020714088541353703,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -275.94164465110765,
+    "dev": -0.001817951107625504,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -275.9393886258188,
+    "dev": 0.0004380741812042288,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -275.94032795397936,
+    "dev": -0.0005012539793369797,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -276.9064930165555,
+    "dev": -0.966666316555461,
+    "evals": 360
+   },
+   "Laplace-IS": {
+    "logZ": -276.83530831373395,
+    "dev": -0.8954816137339208,
+    "evals": 2450360
+   },
+   "NS-dynesty": {
+    "logZ": -275.87733418860046,
+    "dev": 0.062492511399568684,
+    "evals": 24103
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "trnaq_13-24",
+  "exact": -275.9398267,
+  "budget": 100000,
+  "seed": 3,
+  "methods": {
+   "HM": {
+    "logZ": -271.67430376321835,
+    "dev": 4.265522936781679,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -270.75621891658943,
+    "dev": 5.183607783410594,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -275.8443804022246,
+    "dev": 0.09544629777542468,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -276.0524501061162,
+    "dev": -0.11262340611619948,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -275.9439071074043,
+    "dev": -0.004080407404273956,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -275.9394580765055,
+    "dev": 0.0003686234945234901,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -276.9064928155859,
+    "dev": -0.9666661155858947,
+    "evals": 362
+   },
+   "Laplace-IS": {
+    "logZ": -276.92801720487745,
+    "dev": -0.9881905048774229,
+    "evals": 80362
+   },
+   "NS-dynesty": {
+    "logZ": -275.9134599879204,
+    "dev": 0.02636671207960717,
+    "evals": 24066
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "trnaq_13-24",
+  "exact": -275.9398267,
+  "budget": 2500000,
+  "seed": 3,
+  "methods": {
+   "HM": {
+    "logZ": -271.6648234788148,
+    "dev": 4.275003221185216,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -270.8667231727144,
+    "dev": 5.073103527285639,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -275.9337703459983,
+    "dev": 0.006056354001714226,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -275.9432162925353,
+    "dev": -0.0033895925352567247,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -275.94016683754234,
+    "dev": -0.00034013754230954873,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -275.93976172213775,
+    "dev": 6.497786228010227e-05,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -276.9064924705026,
+    "dev": -0.9666657705025727,
+    "evals": 359
+   },
+   "Laplace-IS": {
+    "logZ": -276.77835223178056,
+    "dev": -0.8385255317805331,
+    "evals": 2450359
+   },
+   "NS-dynesty": {
+    "logZ": -275.9134599879204,
+    "dev": 0.02636671207960717,
+    "evals": 24066
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "trnaq_13-24",
+  "exact": -275.9398267,
+  "budget": 100000,
+  "seed": 4,
+  "methods": {
+   "HM": {
+    "logZ": -271.23196897686586,
+    "dev": 4.707857723134168,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -270.69180285025243,
+    "dev": 5.248023849747597,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -276.1719082697447,
+    "dev": -0.23208156974465055,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -275.9264039789931,
+    "dev": 0.013422721006918437,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -275.9266078295135,
+    "dev": 0.013218870486525702,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -275.93909365865255,
+    "dev": 0.0007330413474733177,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -276.9064927779682,
+    "dev": -0.9666660779681706,
+    "evals": 341
+   },
+   "Laplace-IS": {
+    "logZ": -276.4742610348869,
+    "dev": -0.5344343348868961,
+    "evals": 80341
+   },
+   "NS-dynesty": {
+    "logZ": -275.9760485879613,
+    "dev": -0.03622188796128967,
+    "evals": 24737
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "trnaq_13-24",
+  "exact": -275.9398267,
+  "budget": 2500000,
+  "seed": 4,
+  "methods": {
+   "HM": {
+    "logZ": -272.26238755848766,
+    "dev": 3.677439141512366,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -270.81811486596337,
+    "dev": 5.12171183403666,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -275.97469647949356,
+    "dev": -0.034869779493533315,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -275.9431990234906,
+    "dev": -0.0033723234905664867,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -275.9388034004898,
+    "dev": 0.0010232995102228415,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -275.93983249427794,
+    "dev": -5.794277910808887e-06,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -276.906491762955,
+    "dev": -0.9666650629549736,
+    "evals": 384
+   },
+   "Laplace-IS": {
+    "logZ": -276.7569035808435,
+    "dev": -0.8170768808435014,
+    "evals": 2450384
+   },
+   "NS-dynesty": {
+    "logZ": -275.9760485879613,
+    "dev": -0.03622188796128967,
+    "evals": 24737
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "trnaq_14-23",
+  "exact": -276.9593357,
+  "budget": 100000,
+  "seed": 1,
+  "methods": {
+   "HM": {
+    "logZ": -271.73237615865406,
+    "dev": 5.226959541345934,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -270.5123036062488,
+    "dev": 6.447032093751204,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -277.1654817118138,
+    "dev": -0.2061460118138143,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -276.91377451201856,
+    "dev": 0.04556118798143416,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -276.9560121417257,
+    "dev": 0.0033235582743031955,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -276.9611075502047,
+    "dev": -0.0017718502047046059,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -278.0560761342512,
+    "dev": -1.0967404342512168,
+    "evals": 391
+   },
+   "Laplace-IS": {
+    "logZ": -277.9779398330935,
+    "dev": -1.018604133093504,
+    "evals": 80391
+   },
+   "NS-dynesty": {
+    "logZ": -277.0945679010537,
+    "dev": -0.13523220105372502,
+    "evals": 27430
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "trnaq_14-23",
+  "exact": -276.9593357,
+  "budget": 2500000,
+  "seed": 1,
+  "methods": {
+   "HM": {
+    "logZ": -271.4813428808678,
+    "dev": 5.477992819132169,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -270.6049464216611,
+    "dev": 6.354389278338886,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -277.0124885116818,
+    "dev": -0.053152811681798084,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -276.9535095128635,
+    "dev": 0.005826187136506178,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -276.9601261653521,
+    "dev": -0.000790465352110914,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -276.95919351576254,
+    "dev": 0.0001421842374611515,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -278.05607713710776,
+    "dev": -1.0967414371077666,
+    "evals": 364
+   },
+   "Laplace-IS": {
+    "logZ": -278.09217135359313,
+    "dev": -1.1328356535931334,
+    "evals": 2450364
+   },
+   "NS-dynesty": {
+    "logZ": -277.0945679010537,
+    "dev": -0.13523220105372502,
+    "evals": 27430
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "trnaq_14-23",
+  "exact": -276.9593357,
+  "budget": 100000,
+  "seed": 2,
+  "methods": {
+   "HM": {
+    "logZ": -272.2587509411559,
+    "dev": 4.700584758844116,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -270.7641783531157,
+    "dev": 6.195157346884287,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -276.97822578237685,
+    "dev": -0.0188900823768563,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -276.99822906999987,
+    "dev": -0.03889336999986881,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -276.9682252789311,
+    "dev": -0.008889578931075448,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -276.96144618272695,
+    "dev": -0.0021104827269482485,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -278.05607631190543,
+    "dev": -1.0967406119054317,
+    "evals": 358
+   },
+   "Laplace-IS": {
+    "logZ": -278.2194098465097,
+    "dev": -1.2600741465096803,
+    "evals": 80358
+   },
+   "NS-dynesty": {
+    "logZ": -276.97558669514467,
+    "dev": -0.016250995144673652,
+    "evals": 26590
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "trnaq_14-23",
+  "exact": -276.9593357,
+  "budget": 2500000,
+  "seed": 2,
+  "methods": {
+   "HM": {
+    "logZ": -272.01657371072906,
+    "dev": 4.9427619892709345,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -270.7725791978938,
+    "dev": 6.1867565021062205,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -277.0002721361577,
+    "dev": -0.0409364361577218,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -276.95975866982843,
+    "dev": -0.000422969828434816,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -276.9578424712434,
+    "dev": 0.0014932287566011837,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -276.95968942662114,
+    "dev": -0.00035372662114241393,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -278.05607686677877,
+    "dev": -1.09674116677877,
+    "evals": 368
+   },
+   "Laplace-IS": {
+    "logZ": -278.0885406020141,
+    "dev": -1.1292049020141235,
+    "evals": 2450368
+   },
+   "NS-dynesty": {
+    "logZ": -276.97558669514467,
+    "dev": -0.016250995144673652,
+    "evals": 26590
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "trnaq_14-23",
+  "exact": -276.9593357,
+  "budget": 100000,
+  "seed": 3,
+  "methods": {
+   "HM": {
+    "logZ": -271.03200709292344,
+    "dev": 5.927328607076561,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -270.493104523564,
+    "dev": 6.466231176435997,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -276.7268168417261,
+    "dev": 0.23251885827392016,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -277.03630332167444,
+    "dev": -0.07696762167444149,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -276.94685847872836,
+    "dev": 0.012477221271637973,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -276.96014924326767,
+    "dev": -0.0008135432676681376,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -278.056076679498,
+    "dev": -1.0967409794980085,
+    "evals": 357
+   },
+   "Laplace-IS": {
+    "logZ": -278.17679403274775,
+    "dev": -1.2174583327477535,
+    "evals": 80357
+   },
+   "NS-dynesty": {
+    "logZ": -276.99668729286935,
+    "dev": -0.03735159286935641,
+    "evals": 27170
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "trnaq_14-23",
+  "exact": -276.9593357,
+  "budget": 2500000,
+  "seed": 3,
+  "methods": {
+   "HM": {
+    "logZ": -271.4795976986404,
+    "dev": 5.4797380013595784,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -270.705874509293,
+    "dev": 6.253461190707014,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -276.91159793678685,
+    "dev": 0.047737763213149265,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -276.96510713214406,
+    "dev": -0.005771432144058508,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -276.95861972819046,
+    "dev": 0.0007159718095408607,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -276.9593353324884,
+    "dev": 3.675115749501856e-07,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -278.05607724886846,
+    "dev": -1.096741548868465,
+    "evals": 348
+   },
+   "Laplace-IS": {
+    "logZ": -278.0540638652161,
+    "dev": -1.094728165216111,
+    "evals": 2450348
+   },
+   "NS-dynesty": {
+    "logZ": -276.99668729286935,
+    "dev": -0.03735159286935641,
+    "evals": 27170
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "trnaq_14-23",
+  "exact": -276.9593357,
+  "budget": 100000,
+  "seed": 4,
+  "methods": {
+   "HM": {
+    "logZ": -272.6888892810675,
+    "dev": 4.270446418932522,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -270.5816254666254,
+    "dev": 6.377710233374614,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -277.5139848831659,
+    "dev": -0.5546491831659068,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -277.00545258793153,
+    "dev": -0.04611688793153235,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -276.9540806365615,
+    "dev": 0.005255063438482921,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -276.9597686981366,
+    "dev": -0.0004329981366026914,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -278.056077421317,
+    "dev": -1.0967417213170165,
+    "evals": 363
+   },
+   "Laplace-IS": {
+    "logZ": -277.7929602861993,
+    "dev": -0.8336245861992779,
+    "evals": 80363
+   },
+   "NS-dynesty": {
+    "logZ": -276.99158335701725,
+    "dev": -0.032247657017251186,
+    "evals": 26115
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "trnaq_14-23",
+  "exact": -276.9593357,
+  "budget": 2500000,
+  "seed": 4,
+  "methods": {
+   "HM": {
+    "logZ": -272.655160874012,
+    "dev": 4.304174825988014,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -270.7700012113233,
+    "dev": 6.189334488676707,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -277.0105903951658,
+    "dev": -0.051254695165823705,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -276.953375606814,
+    "dev": 0.005960093185990445,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -276.961805862642,
+    "dev": -0.002470162641998286,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -276.9593309692084,
+    "dev": 4.730791602014506e-06,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -278.0560758822337,
+    "dev": -1.0967401822337024,
+    "evals": 338
+   },
+   "Laplace-IS": {
+    "logZ": -278.0276928944923,
+    "dev": -1.0683571944923074,
+    "evals": 2450338
+   },
+   "NS-dynesty": {
+    "logZ": -276.99158335701725,
+    "dev": -0.032247657017251186,
+    "evals": 26115
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheQ_12-34",
+  "exact": -161.93798030991047,
+  "budget": 100000,
+  "seed": 1,
+  "methods": {
+   "HM": {
+    "logZ": -153.54592510079326,
+    "dev": 8.392055209117217,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -152.59637336464334,
+    "dev": 9.34160694526713,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -162.9437309305399,
+    "dev": -1.005750620629442,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -161.58399549943545,
+    "dev": 0.3539848104750263,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -161.9323972403217,
+    "dev": 0.0055830695887664206,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -161.93801221764707,
+    "dev": -3.1907736598668635e-05,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -163.48413168893302,
+    "dev": -1.5461513790225467,
+    "evals": 411
+   },
+   "Laplace-IS": {
+    "logZ": -162.9325331324952,
+    "dev": -0.9945528225847227,
+    "evals": 80411
+   },
+   "NS-dynesty": {
+    "logZ": -161.605939788553,
+    "dev": 0.3320405213574702,
+    "evals": 34120
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheQ_12-34",
+  "exact": -161.93798030991047,
+  "budget": 2500000,
+  "seed": 1,
+  "methods": {
+   "HM": {
+    "logZ": -153.62211801491105,
+    "dev": 8.31586229499942,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -152.5732258436733,
+    "dev": 9.364754466237173,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -161.8757411367422,
+    "dev": 0.06223917316827965,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -161.6434114269017,
+    "dev": 0.2945688830087647,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -161.9382763322155,
+    "dev": -0.00029602230503655846,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -161.93797298300956,
+    "dev": 7.3269009135401575e-06,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -163.48413183895977,
+    "dev": -1.5461515290492969,
+    "evals": 370
+   },
+   "Laplace-IS": {
+    "logZ": -162.9866021656687,
+    "dev": -1.0486218557582276,
+    "evals": 2450370
+   },
+   "NS-dynesty": {
+    "logZ": -161.605939788553,
+    "dev": 0.3320405213574702,
+    "evals": 34120
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheQ_12-34",
+  "exact": -161.93798030991047,
+  "budget": 100000,
+  "seed": 2,
+  "methods": {
+   "HM": {
+    "logZ": -153.5607142715484,
+    "dev": 8.37726603836208,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -152.59273709605984,
+    "dev": 9.345243213850637,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -164.3854839157555,
+    "dev": -2.4475036058450144,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -163.14248314805386,
+    "dev": -1.2045028381433838,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -161.93930418209234,
+    "dev": -0.001323872181870911,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -161.93797153978218,
+    "dev": 8.770128289370405e-06,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -163.48413196849154,
+    "dev": -1.546151658581067,
+    "evals": 374
+   },
+   "Laplace-IS": {
+    "logZ": -163.1129974757965,
+    "dev": -1.1750171658860324,
+    "evals": 80374
+   },
+   "NS-dynesty": {
+    "logZ": -161.66054918457453,
+    "dev": 0.27743112533593717,
+    "evals": 35302
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheQ_12-34",
+  "exact": -161.93798030991047,
+  "budget": 2500000,
+  "seed": 2,
+  "methods": {
+   "HM": {
+    "logZ": -153.74945866666008,
+    "dev": 8.188521643250397,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -152.6089276212531,
+    "dev": 9.329052688657384,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -161.67474432659128,
+    "dev": 0.2632359833191913,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -161.87831198248534,
+    "dev": 0.059668327425129064,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -161.9376763142584,
+    "dev": 0.000303995652075173,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -161.93797592614533,
+    "dev": 4.3837651446665404e-06,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -163.4841316882863,
+    "dev": -1.5461513783758392,
+    "evals": 364
+   },
+   "Laplace-IS": {
+    "logZ": -163.05316770900978,
+    "dev": -1.1151873990993124,
+    "evals": 2450364
+   },
+   "NS-dynesty": {
+    "logZ": -161.66054918457453,
+    "dev": 0.27743112533593717,
+    "evals": 35302
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheQ_12-34",
+  "exact": -161.93798030991047,
+  "budget": 100000,
+  "seed": 3,
+  "methods": {
+   "HM": {
+    "logZ": -153.26018944391166,
+    "dev": 8.677790865998816,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -152.5038046644875,
+    "dev": 9.434175645422982,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -162.3759568938486,
+    "dev": -0.43797658393813776,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -162.7376728027142,
+    "dev": -0.7996924928037288,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -161.93079181965504,
+    "dev": 0.007188490255430224,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -161.93788158409703,
+    "dev": 9.872581344438913e-05,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -163.48413188759423,
+    "dev": -1.5461515776837587,
+    "evals": 362
+   },
+   "Laplace-IS": {
+    "logZ": -163.15508985053543,
+    "dev": -1.2171095406249606,
+    "evals": 80362
+   },
+   "NS-dynesty": {
+    "logZ": -162.19568444790218,
+    "dev": -0.2577041379917091,
+    "evals": 33860
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheQ_12-34",
+  "exact": -161.93798030991047,
+  "budget": 2500000,
+  "seed": 3,
+  "methods": {
+   "HM": {
+    "logZ": -155.4851528355356,
+    "dev": 6.452827474374885,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -152.6155554739246,
+    "dev": 9.322424835985885,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -162.23232838823344,
+    "dev": -0.29434807832296883,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -162.2498967525824,
+    "dev": -0.3119164426719294,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -161.93746850945263,
+    "dev": 0.000511800457843492,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -161.93797788500905,
+    "dev": 2.424901424546988e-06,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -163.48413180851506,
+    "dev": -1.546151498604587,
+    "evals": 373
+   },
+   "Laplace-IS": {
+    "logZ": -162.88024705519317,
+    "dev": -0.9422667452826943,
+    "evals": 2450373
+   },
+   "NS-dynesty": {
+    "logZ": -162.19568444790218,
+    "dev": -0.2577041379917091,
+    "evals": 33860
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheQ_12-34",
+  "exact": -161.93798030991047,
+  "budget": 100000,
+  "seed": 4,
+  "methods": {
+   "HM": {
+    "logZ": -154.57104952037616,
+    "dev": 7.366930789534308,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -152.57607695299185,
+    "dev": 9.361903356918617,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -163.92790120531765,
+    "dev": -1.989920895407181,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -162.72231102894528,
+    "dev": -0.7843307190348128,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -161.93616759257827,
+    "dev": 0.001812717332200009,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -161.9380482536112,
+    "dev": -6.794370074203471e-05,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -163.48413170183048,
+    "dev": -1.5461513919200058,
+    "evals": 355
+   },
+   "Laplace-IS": {
+    "logZ": -162.87975534879968,
+    "dev": -0.9417750388892046,
+    "evals": 80355
+   },
+   "NS-dynesty": {
+    "logZ": -162.01780557551356,
+    "dev": -0.07982526560309111,
+    "evals": 35323
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheQ_12-34",
+  "exact": -161.93798030991047,
+  "budget": 2500000,
+  "seed": 4,
+  "methods": {
+   "HM": {
+    "logZ": -154.48130740729806,
+    "dev": 7.456672902612411,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -152.57949348295006,
+    "dev": 9.358486826960416,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -162.07477322864605,
+    "dev": -0.13679291873557986,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -161.98207734806624,
+    "dev": -0.04409703815576904,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -161.9385225937336,
+    "dev": -0.0005422838231368132,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -161.93797851029052,
+    "dev": 1.7996199517256173e-06,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -163.48413176432615,
+    "dev": -1.5461514544156785,
+    "evals": 361
+   },
+   "Laplace-IS": {
+    "logZ": -163.00902327320455,
+    "dev": -1.071042963294076,
+    "evals": 2450361
+   },
+   "NS-dynesty": {
+    "logZ": -162.01780557551356,
+    "dev": -0.07982526560309111,
+    "evals": 35323
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheQ_13-24",
+  "exact": -161.9366608915647,
+  "budget": 100000,
+  "seed": 1,
+  "methods": {
+   "HM": {
+    "logZ": -152.7467290755172,
+    "dev": 9.189931816047505,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -152.11328131808955,
+    "dev": 9.823379573475165,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -161.22259439506362,
+    "dev": 0.7140664965010899,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -162.3213029367672,
+    "dev": -0.38464204520249723,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -161.93706364831272,
+    "dev": -0.00040275674800227534,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -161.93670195847446,
+    "dev": -4.106690974481353e-05,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -163.4842407111146,
+    "dev": -1.5475798195498953,
+    "evals": 394
+   },
+   "Laplace-IS": {
+    "logZ": -162.95202784339506,
+    "dev": -1.0153669518303445,
+    "evals": 80394
+   },
+   "NS-dynesty": {
+    "logZ": -161.77050361914246,
+    "dev": 0.16615727242225375,
+    "evals": 35065
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheQ_13-24",
+  "exact": -161.9366608915647,
+  "budget": 2500000,
+  "seed": 1,
+  "methods": {
+   "HM": {
+    "logZ": -153.35898853362983,
+    "dev": 8.577672357934887,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -152.31637858462489,
+    "dev": 9.620282306939828,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -161.858011978384,
+    "dev": 0.07864891318070022,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -161.96718403744023,
+    "dev": -0.030523145875520186,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -161.93682055650515,
+    "dev": -0.00015966494044050705,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -161.9366502005775,
+    "dev": 1.0690987210182357e-05,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -163.48424065098226,
+    "dev": -1.5475797594175447,
+    "evals": 374
+   },
+   "Laplace-IS": {
+    "logZ": -162.92990974929336,
+    "dev": -0.9932488577286449,
+    "evals": 2450374
+   },
+   "NS-dynesty": {
+    "logZ": -161.77050361914246,
+    "dev": 0.16615727242225375,
+    "evals": 35065
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheQ_13-24",
+  "exact": -161.9366608915647,
+  "budget": 100000,
+  "seed": 2,
+  "methods": {
+   "HM": {
+    "logZ": -153.5583089796655,
+    "dev": 8.378351911899216,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -152.48037760856784,
+    "dev": 9.456283282996878,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -164.1634105074228,
+    "dev": -2.226749615858097,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -163.42562285548655,
+    "dev": -1.488961963921838,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -161.93987763156096,
+    "dev": -0.0032167399962474974,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -161.93666067782192,
+    "dev": 2.1374279413066688e-07,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -163.48424049884213,
+    "dev": -1.547579607277413,
+    "evals": 403
+   },
+   "Laplace-IS": {
+    "logZ": -163.20793406024768,
+    "dev": -1.271273168682967,
+    "evals": 80403
+   },
+   "NS-dynesty": {
+    "logZ": -161.5820444964896,
+    "dev": 0.3546163950751122,
+    "evals": 34958
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheQ_13-24",
+  "exact": -161.9366608915647,
+  "budget": 2500000,
+  "seed": 2,
+  "methods": {
+   "HM": {
+    "logZ": -153.95816108592157,
+    "dev": 7.978499805643139,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -152.45912076060745,
+    "dev": 9.477540130957266,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -162.071569239268,
+    "dev": -0.13490834770328775,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -161.40730499710924,
+    "dev": 0.5293558944554775,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -161.93590521286234,
+    "dev": 0.0007556787023759171,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -161.936658684697,
+    "dev": 2.2068677196784847e-06,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -163.48424100064787,
+    "dev": -1.5475801090831567,
+    "evals": 363
+   },
+   "Laplace-IS": {
+    "logZ": -163.04426078965204,
+    "dev": -1.1075998980873294,
+    "evals": 2450363
+   },
+   "NS-dynesty": {
+    "logZ": -161.5820444964896,
+    "dev": 0.3546163950751122,
+    "evals": 34958
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheQ_13-24",
+  "exact": -161.9366608915647,
+  "budget": 100000,
+  "seed": 3,
+  "methods": {
+   "HM": {
+    "logZ": -153.07033487515142,
+    "dev": 8.866326016413296,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -152.41734898364774,
+    "dev": 9.519311907916972,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -162.27745515419213,
+    "dev": -0.3407942626274121,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -161.7342704637631,
+    "dev": 0.20239042780161753,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -161.92937642378268,
+    "dev": 0.007284467782028514,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -161.93660152964907,
+    "dev": 5.936191564615001e-05,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -163.48424034541293,
+    "dev": -1.5475794538482148,
+    "evals": 343
+   },
+   "Laplace-IS": {
+    "logZ": -163.14047031325154,
+    "dev": -1.2038094216868274,
+    "evals": 80343
+   },
+   "NS-dynesty": {
+    "logZ": -161.93089074733874,
+    "dev": 0.005770144225976992,
+    "evals": 34988
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheQ_13-24",
+  "exact": -161.9366608915647,
+  "budget": 2500000,
+  "seed": 3,
+  "methods": {
+   "HM": {
+    "logZ": -154.69465060817697,
+    "dev": 7.242010283387742,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -152.48514073692087,
+    "dev": 9.451520154643845,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -162.69034143930872,
+    "dev": -0.7536805477440112,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -162.1055605104579,
+    "dev": -0.16889961889319238,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -161.93568292080417,
+    "dev": 0.000977970760544622,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -161.93666108289477,
+    "dev": -1.9133005935145775e-07,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -163.48424071510283,
+    "dev": -1.5475798235381149,
+    "evals": 389
+   },
+   "Laplace-IS": {
+    "logZ": -162.91458771267096,
+    "dev": -0.9779268211062515,
+    "evals": 2450389
+   },
+   "NS-dynesty": {
+    "logZ": -161.93089074733874,
+    "dev": 0.005770144225976992,
+    "evals": 34988
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheQ_13-24",
+  "exact": -161.9366608915647,
+  "budget": 100000,
+  "seed": 4,
+  "methods": {
+   "HM": {
+    "logZ": -154.08578853211208,
+    "dev": 7.850872359452637,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -152.40831696051157,
+    "dev": 9.528343931053143,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -162.7479789542247,
+    "dev": -0.8113180626599785,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -161.464354047262,
+    "dev": 0.47230684430272163,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -161.9357416627271,
+    "dev": 0.0009192288376027591,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -161.93669910955455,
+    "dev": -3.82179898394952e-05,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -163.48424042318535,
+    "dev": -1.5475795316206415,
+    "evals": 402
+   },
+   "Laplace-IS": {
+    "logZ": -162.90954920782013,
+    "dev": -0.9728883162554212,
+    "evals": 80402
+   },
+   "NS-dynesty": {
+    "logZ": -162.04890494472087,
+    "dev": -0.11224405315616082,
+    "evals": 34012
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheQ_13-24",
+  "exact": -161.9366608915647,
+  "budget": 2500000,
+  "seed": 4,
+  "methods": {
+   "HM": {
+    "logZ": -154.37124543319652,
+    "dev": 7.565415458368193,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -152.32392814344576,
+    "dev": 9.612732748118958,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -161.93945137492648,
+    "dev": -0.002790483361764018,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -161.89452266669747,
+    "dev": 0.04213822486724439,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -161.9360941217931,
+    "dev": 0.000566769771609188,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -161.93665899533627,
+    "dev": 1.8962284400458884e-06,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -163.48424063443565,
+    "dev": -1.547579742870937,
+    "evals": 362
+   },
+   "Laplace-IS": {
+    "logZ": -163.01837469557668,
+    "dev": -1.0817138040119687,
+    "evals": 2450362
+   },
+   "NS-dynesty": {
+    "logZ": -162.04890494472087,
+    "dev": -0.11224405315616082,
+    "evals": 34012
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheQ_14-23",
+  "exact": -161.93798030991047,
+  "budget": 100000,
+  "seed": 1,
+  "methods": {
+   "HM": {
+    "logZ": -153.13485013389422,
+    "dev": 8.803130176016253,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -152.38900720332805,
+    "dev": 9.548973106582423,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -163.3199071386422,
+    "dev": -1.3819268287317357,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -164.055213450336,
+    "dev": -2.117233140425526,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -161.93747854130083,
+    "dev": 0.0005017686096380203,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -161.9380172083224,
+    "dev": -3.68984119347715e-05,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -163.48413163907796,
+    "dev": -1.5461513291674862,
+    "evals": 354
+   },
+   "Laplace-IS": {
+    "logZ": -162.89307733965262,
+    "dev": -0.9550970297421486,
+    "evals": 80354
+   },
+   "NS-dynesty": {
+    "logZ": -161.77508103185923,
+    "dev": 0.16289927805124194,
+    "evals": 36918
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheQ_14-23",
+  "exact": -161.93798030991047,
+  "budget": 2500000,
+  "seed": 1,
+  "methods": {
+   "HM": {
+    "logZ": -154.0806877508387,
+    "dev": 7.857292559071766,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -152.49161174968384,
+    "dev": 9.446368560226631,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -162.27576090219878,
+    "dev": -0.33778059228831125,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -161.7894630946701,
+    "dev": 0.14851721524036066,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -161.9380969128715,
+    "dev": -0.00011660296101467793,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -161.93798014763314,
+    "dev": 1.622773311282799e-07,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -163.48413181339964,
+    "dev": -1.5461515034891704,
+    "evals": 379
+   },
+   "Laplace-IS": {
+    "logZ": -162.99605661541733,
+    "dev": -1.0580763055068587,
+    "evals": 2450379
+   },
+   "NS-dynesty": {
+    "logZ": -161.77508103185923,
+    "dev": 0.16289927805124194,
+    "evals": 36918
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheQ_14-23",
+  "exact": -161.93798030991047,
+  "budget": 100000,
+  "seed": 2,
+  "methods": {
+   "HM": {
+    "logZ": -153.4331392111407,
+    "dev": 8.50484109876976,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -152.5616692716428,
+    "dev": 9.376311038267659,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -162.11729274807143,
+    "dev": -0.17931243816096298,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -162.52143621904887,
+    "dev": -0.5834559091383937,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -161.93727538869078,
+    "dev": 0.0007049212196932331,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -161.93794385186087,
+    "dev": 3.645804960683563e-05,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -163.48413188017355,
+    "dev": -1.5461515702630777,
+    "evals": 370
+   },
+   "Laplace-IS": {
+    "logZ": -162.92963304053296,
+    "dev": -0.9916527306224907,
+    "evals": 80370
+   },
+   "NS-dynesty": {
+    "logZ": -161.69517203246141,
+    "dev": 0.24280827744905764,
+    "evals": 35454
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheQ_14-23",
+  "exact": -161.93798030991047,
+  "budget": 2500000,
+  "seed": 2,
+  "methods": {
+   "HM": {
+    "logZ": -153.65799652513817,
+    "dev": 8.279983784772298,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -152.61457127097475,
+    "dev": 9.323409038935722,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -161.90875608054915,
+    "dev": 0.02922422936131852,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -161.95529696057406,
+    "dev": -0.017316650663588007,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -161.93780709408003,
+    "dev": 0.0001732158304434961,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -161.937969258684,
+    "dev": 1.1051226465497166e-05,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -163.4841317881977,
+    "dev": -1.5461514782872143,
+    "evals": 364
+   },
+   "Laplace-IS": {
+    "logZ": -163.02655727395634,
+    "dev": -1.0885769640458705,
+    "evals": 2450364
+   },
+   "NS-dynesty": {
+    "logZ": -161.69517203246141,
+    "dev": 0.24280827744905764,
+    "evals": 35454
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheQ_14-23",
+  "exact": -161.93798030991047,
+  "budget": 100000,
+  "seed": 3,
+  "methods": {
+   "HM": {
+    "logZ": -153.8393377872661,
+    "dev": 8.098642522644383,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -152.84926374702607,
+    "dev": 9.0887165628844,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -164.66587515772025,
+    "dev": -2.727894847809779,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -162.26997970842805,
+    "dev": -0.3319993985175813,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -161.931545326661,
+    "dev": 0.006434983249477,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -161.9378145020387,
+    "dev": 0.00016580787178099854,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -163.48413166577546,
+    "dev": -1.5461513558649926,
+    "evals": 385
+   },
+   "Laplace-IS": {
+    "logZ": -163.13204943192818,
+    "dev": -1.1940691220177087,
+    "evals": 80385
+   },
+   "NS-dynesty": {
+    "logZ": -161.86432182547344,
+    "dev": 0.07365848443703271,
+    "evals": 36110
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheQ_14-23",
+  "exact": -161.93798030991047,
+  "budget": 2500000,
+  "seed": 3,
+  "methods": {
+   "HM": {
+    "logZ": -156.1309838277881,
+    "dev": 5.806996482122372,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -152.89411969744862,
+    "dev": 9.043860612461856,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -162.33527964091707,
+    "dev": -0.3972993310065931,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -162.05057211388362,
+    "dev": -0.11259180397314594,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -161.9372002244179,
+    "dev": 0.000780085492579019,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -161.93798479298474,
+    "dev": -4.4830742638168886e-06,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -163.48413224506695,
+    "dev": -1.5461519351564732,
+    "evals": 384
+   },
+   "Laplace-IS": {
+    "logZ": -162.87723378013382,
+    "dev": -0.939253470223349,
+    "evals": 2450384
+   },
+   "NS-dynesty": {
+    "logZ": -161.86432182547344,
+    "dev": 0.07365848443703271,
+    "evals": 36110
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheQ_14-23",
+  "exact": -161.93798030991047,
+  "budget": 100000,
+  "seed": 4,
+  "methods": {
+   "HM": {
+    "logZ": -154.52475843091372,
+    "dev": 7.413221878996751,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -152.5104910503316,
+    "dev": 9.427489259578863,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -164.8799887462835,
+    "dev": -2.9420084363730155,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -162.8284077464175,
+    "dev": -0.890427436507025,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -161.93709069025283,
+    "dev": 0.0008896196576415605,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -161.9378550574016,
+    "dev": 0.0001252525088659695,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -163.4841319275183,
+    "dev": -1.5461516176078192,
+    "evals": 367
+   },
+   "Laplace-IS": {
+    "logZ": -162.81814988976515,
+    "dev": -0.8801695798546803,
+    "evals": 80367
+   },
+   "NS-dynesty": {
+    "logZ": -161.69661850433337,
+    "dev": 0.24136180557709963,
+    "evals": 36186
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheQ_14-23",
+  "exact": -161.93798030991047,
+  "budget": 2500000,
+  "seed": 4,
+  "methods": {
+   "HM": {
+    "logZ": -153.94771084706895,
+    "dev": 7.990269462841525,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -152.5401229591111,
+    "dev": 9.39785735079937,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -162.05819071788,
+    "dev": -0.1202104079695232,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -161.61017635407433,
+    "dev": 0.32780395583614563,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -161.93857927306533,
+    "dev": -0.0005989631548573016,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -161.93797773812943,
+    "dev": 2.5717810387959616e-06,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -163.48413185371675,
+    "dev": -1.5461515438062747,
+    "evals": 370
+   },
+   "Laplace-IS": {
+    "logZ": -162.98495888290364,
+    "dev": -1.0469785729931687,
+    "evals": 2450370
+   },
+   "NS-dynesty": {
+    "logZ": -161.69661850433337,
+    "dev": 0.24136180557709963,
+    "evals": 36186
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheT_12-45-3",
+  "exact": -189.64511654838483,
+  "budget": 100000,
+  "seed": 1,
+  "methods": {
+   "HM": {
+    "logZ": -178.35964411303428,
+    "dev": 11.285472435350556,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -177.5932406430707,
+    "dev": 12.051875905314148,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -193.36845127976662,
+    "dev": -3.723334731381783,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -196.2301686906145,
+    "dev": -6.585052142229671,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -189.64460673521788,
+    "dev": 0.0005098131669569739,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -189.6452106918904,
+    "dev": -9.414350557790385e-05,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -191.38574738870813,
+    "dev": -1.7406308403232913,
+    "evals": 585
+   },
+   "Laplace-IS": {
+    "logZ": -190.79841714234206,
+    "dev": -1.1533005939572263,
+    "evals": 80585
+   },
+   "NS-dynesty": {
+    "logZ": -189.53126885623027,
+    "dev": 0.11384769215456458,
+    "evals": 59345
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheT_12-45-3",
+  "exact": -189.64511654838483,
+  "budget": 2500000,
+  "seed": 1,
+  "methods": {
+   "HM": {
+    "logZ": -178.7004652276779,
+    "dev": 10.944651320706924,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -177.72070801106008,
+    "dev": 11.924408537324751,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -190.1780082607404,
+    "dev": -0.5328917123555641,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -190.78702547117075,
+    "dev": -1.141908922785916,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -189.64435666356096,
+    "dev": 0.0007598848238785649,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -189.64512156562338,
+    "dev": -5.017238549953618e-06,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -191.38574771541593,
+    "dev": -1.740631167031097,
+    "evals": 652
+   },
+   "Laplace-IS": {
+    "logZ": -190.47550928723498,
+    "dev": -0.8303927388501506,
+    "evals": 2450652
+   },
+   "NS-dynesty": {
+    "logZ": -189.53126885623027,
+    "dev": 0.11384769215456458,
+    "evals": 59345
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheT_12-45-3",
+  "exact": -189.64511654838483,
+  "budget": 100000,
+  "seed": 2,
+  "methods": {
+   "HM": {
+    "logZ": -179.67624230752293,
+    "dev": 9.968874240861908,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -177.88374433609584,
+    "dev": 11.76137221228899,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -192.5363715762239,
+    "dev": -2.8912550278390654,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -196.26848719969652,
+    "dev": -6.623370651311689,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -189.64330145205406,
+    "dev": 0.0018150963307732582,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -189.6448221455403,
+    "dev": 0.00029440284453130516,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -191.38574769013348,
+    "dev": -1.7406311417486506,
+    "evals": 607
+   },
+   "Laplace-IS": {
+    "logZ": -190.53219999807192,
+    "dev": -0.8870834496870827,
+    "evals": 80607
+   },
+   "NS-dynesty": {
+    "logZ": -189.83881698769773,
+    "dev": -0.1937004393128916,
+    "evals": 56580
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheT_12-45-3",
+  "exact": -189.64511654838483,
+  "budget": 2500000,
+  "seed": 2,
+  "methods": {
+   "HM": {
+    "logZ": -179.0008388020488,
+    "dev": 10.64427774633603,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -177.95423565122144,
+    "dev": 11.690880897163396,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -189.70670030506068,
+    "dev": -0.06158375667584437,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -192.2272614153913,
+    "dev": -2.5821448670064626,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -189.64540957111097,
+    "dev": -0.00029302272614017966,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -189.64512705791986,
+    "dev": -1.0509535030678308e-05,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -191.38574730330635,
+    "dev": -1.7406307549215114,
+    "evals": 596
+   },
+   "Laplace-IS": {
+    "logZ": -190.10158841844273,
+    "dev": -0.45647187005789647,
+    "evals": 2450596
+   },
+   "NS-dynesty": {
+    "logZ": -189.83881698769773,
+    "dev": -0.1937004393128916,
+    "evals": 56580
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheT_12-45-3",
+  "exact": -189.64511654838483,
+  "budget": 100000,
+  "seed": 3,
+  "methods": {
+   "HM": {
+    "logZ": -184.18533009006424,
+    "dev": 5.459786458320593,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -178.09878006780247,
+    "dev": 11.546336480582369,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -196.04248556954002,
+    "dev": -6.3973690211551855,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -195.4174977999955,
+    "dev": -5.772381251610653,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -189.64212123380744,
+    "dev": 0.002995314577390218,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -189.64537598108956,
+    "dev": -0.00025943270472339464,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -191.3857472638349,
+    "dev": -1.7406307154500666,
+    "evals": 806
+   },
+   "Laplace-IS": {
+    "logZ": -190.4924947043794,
+    "dev": -0.8473781559945621,
+    "evals": 80806
+   },
+   "NS-dynesty": {
+    "logZ": -189.5320416473583,
+    "dev": 0.11307490102652196,
+    "evals": 59005
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheT_12-45-3",
+  "exact": -189.64511654838483,
+  "budget": 2500000,
+  "seed": 3,
+  "methods": {
+   "HM": {
+    "logZ": -178.65668656454426,
+    "dev": 10.988429983840575,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -177.63228163303882,
+    "dev": 12.01283491534602,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -189.84333400697142,
+    "dev": -0.19821745858658346,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -190.17969641482716,
+    "dev": -0.5345798664423285,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -189.6452542458451,
+    "dev": -0.00013769746027492147,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -189.64512274641785,
+    "dev": -6.1980330201549805e-06,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -191.38574749130925,
+    "dev": -1.7406309429244118,
+    "evals": 609
+   },
+   "Laplace-IS": {
+    "logZ": -190.6960346395515,
+    "dev": -1.0509180911666647,
+    "evals": 2450609
+   },
+   "NS-dynesty": {
+    "logZ": -189.5320416473583,
+    "dev": 0.11307490102652196,
+    "evals": 59005
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheT_12-45-3",
+  "exact": -189.64511654838483,
+  "budget": 100000,
+  "seed": 4,
+  "methods": {
+   "HM": {
+    "logZ": -179.0059771296283,
+    "dev": 10.639139418756542,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -177.74497417576202,
+    "dev": 11.90014237262281,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -196.46450867452953,
+    "dev": -6.819392126144692,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -196.99509957009957,
+    "dev": -7.349983021714735,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -189.6439177501405,
+    "dev": 0.001198798244331556,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -189.64455493819568,
+    "dev": 0.0005616101891519065,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -191.3857474368093,
+    "dev": -1.7406308884244766,
+    "evals": 631
+   },
+   "Laplace-IS": {
+    "logZ": -190.939814606094,
+    "dev": -1.2946980577091551,
+    "evals": 80631
+   },
+   "NS-dynesty": {
+    "logZ": -189.79160140477154,
+    "dev": -0.1464848563867065,
+    "evals": 57901
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheT_12-45-3",
+  "exact": -189.64511654838483,
+  "budget": 2500000,
+  "seed": 4,
+  "methods": {
+   "HM": {
+    "logZ": -179.50224241608174,
+    "dev": 10.142874132303092,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -177.80352151938928,
+    "dev": 11.841595028995556,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -191.463875886732,
+    "dev": -1.8187593383471778,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -189.42957208637375,
+    "dev": 0.21554446201108135,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -189.64377904520637,
+    "dev": 0.0013375031784619296,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -189.64513799680623,
+    "dev": -2.1448421392733508e-05,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -191.38574758575672,
+    "dev": -1.7406310373718838,
+    "evals": 658
+   },
+   "Laplace-IS": {
+    "logZ": -190.7508995894346,
+    "dev": -1.1057830410497616,
+    "evals": 2450658
+   },
+   "NS-dynesty": {
+    "logZ": -189.79160140477154,
+    "dev": -0.1464848563867065,
+    "evals": 57901
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheT_23-45-1",
+  "exact": -189.64511654838483,
+  "budget": 100000,
+  "seed": 1,
+  "methods": {
+   "HM": {
+    "logZ": -178.6380895967368,
+    "dev": 11.007026951648044,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -177.72152072691551,
+    "dev": 11.92359582146932,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -193.11682131159043,
+    "dev": -3.4717047632055937,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -196.45356569407576,
+    "dev": -6.808449145690929,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -189.64480898520407,
+    "dev": 0.00030756318076896605,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -189.64547058740905,
+    "dev": -0.00035403902421649036,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -191.38574767276526,
+    "dev": -1.7406311243804282,
+    "evals": 715
+   },
+   "Laplace-IS": {
+    "logZ": -190.8443202129668,
+    "dev": -1.1992036645819724,
+    "evals": 80715
+   },
+   "NS-dynesty": {
+    "logZ": -189.37237514912852,
+    "dev": 0.2727413992563186,
+    "evals": 55784
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheT_23-45-1",
+  "exact": -189.64511654838483,
+  "budget": 2500000,
+  "seed": 1,
+  "methods": {
+   "HM": {
+    "logZ": -179.04710803248486,
+    "dev": 10.598008515899977,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -177.88878134048804,
+    "dev": 11.756335207896797,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -190.7736941020774,
+    "dev": -1.1285775536925655,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -190.676055064558,
+    "dev": -1.0309385161731655,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -189.64499929140962,
+    "dev": 0.000117256975215696,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -189.64513129780042,
+    "dev": -1.4749415583992231e-05,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -191.38574747777832,
+    "dev": -1.7406309293934896,
+    "evals": 675
+   },
+   "Laplace-IS": {
+    "logZ": -190.56878414687168,
+    "dev": -0.9236675984868441,
+    "evals": 2450675
+   },
+   "NS-dynesty": {
+    "logZ": -189.37237514912852,
+    "dev": 0.2727413992563186,
+    "evals": 55784
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheT_23-45-1",
+  "exact": -189.64511654838483,
+  "budget": 100000,
+  "seed": 2,
+  "methods": {
+   "HM": {
+    "logZ": -178.81123015353344,
+    "dev": 10.83388639485139,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -177.73343044974757,
+    "dev": 11.911686098637261,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -192.77719592476498,
+    "dev": -3.1320793763801476,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -195.29957340661605,
+    "dev": -5.654456858231214,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -189.64374825520522,
+    "dev": 0.0013682931796097364,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -189.64511954893646,
+    "dev": -3.000551629384063e-06,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -191.38574740544067,
+    "dev": -1.7406308570558338,
+    "evals": 604
+   },
+   "Laplace-IS": {
+    "logZ": -190.6511111077175,
+    "dev": -1.0059945593326631,
+    "evals": 80604
+   },
+   "NS-dynesty": {
+    "logZ": -189.30133447055826,
+    "dev": 0.34378207782657455,
+    "evals": 55774
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheT_23-45-1",
+  "exact": -189.64511654838483,
+  "budget": 2500000,
+  "seed": 2,
+  "methods": {
+   "HM": {
+    "logZ": -182.7551085757732,
+    "dev": 6.890007972611642,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -177.98949504026484,
+    "dev": 11.655621508119992,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -192.23890951966177,
+    "dev": -2.5937929712769403,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -192.6551567679287,
+    "dev": -3.0100402195438676,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -189.64554812412314,
+    "dev": -0.0004315757383039909,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -189.64513255463675,
+    "dev": -1.6006251911449e-05,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -191.3857474756289,
+    "dev": -1.7406309272440694,
+    "evals": 643
+   },
+   "Laplace-IS": {
+    "logZ": -189.81993548289006,
+    "dev": -0.17481893450522534,
+    "evals": 2450643
+   },
+   "NS-dynesty": {
+    "logZ": -189.30133447055826,
+    "dev": 0.34378207782657455,
+    "evals": 55774
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheT_23-45-1",
+  "exact": -189.64511654838483,
+  "budget": 100000,
+  "seed": 3,
+  "methods": {
+   "HM": {
+    "logZ": -180.0789741367787,
+    "dev": 9.566142411606137,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -177.94240197038664,
+    "dev": 11.702714577998194,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -195.37777954662002,
+    "dev": -5.732662998235185,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -194.28209400412695,
+    "dev": -4.636977455742112,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -189.64342750579885,
+    "dev": 0.0016890425859799052,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -189.64538622704774,
+    "dev": -0.0002696786629030612,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -191.38574717858782,
+    "dev": -1.7406306302029861,
+    "evals": 670
+   },
+   "Laplace-IS": {
+    "logZ": -190.48083372661452,
+    "dev": -0.8357171782296859,
+    "evals": 80670
+   },
+   "NS-dynesty": {
+    "logZ": -189.5895364462872,
+    "dev": 0.055580102097621875,
+    "evals": 55792
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheT_23-45-1",
+  "exact": -189.64511654838483,
+  "budget": 2500000,
+  "seed": 3,
+  "methods": {
+   "HM": {
+    "logZ": -179.4397656883623,
+    "dev": 10.205350860022548,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -177.70836283379396,
+    "dev": 11.936753714590878,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -190.47152706192418,
+    "dev": -0.8264105135393436,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -191.74730340060637,
+    "dev": -2.1021868522215357,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -189.64566600769348,
+    "dev": -0.0005494593086439181,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -189.64511243672365,
+    "dev": 4.1116611839697725e-06,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -191.38574780142113,
+    "dev": -1.7406312530362982,
+    "evals": 642
+   },
+   "Laplace-IS": {
+    "logZ": -190.7266313524784,
+    "dev": -1.0815148040935583,
+    "evals": 2450642
+   },
+   "NS-dynesty": {
+    "logZ": -189.5895364462872,
+    "dev": 0.055580102097621875,
+    "evals": 55792
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheT_23-45-1",
+  "exact": -189.64511654838483,
+  "budget": 100000,
+  "seed": 4,
+  "methods": {
+   "HM": {
+    "logZ": -178.52696025504858,
+    "dev": 11.118156293336256,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -177.80051071282094,
+    "dev": 11.844605835563897,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -194.23141813557427,
+    "dev": -4.586301587189439,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -195.47876937326177,
+    "dev": -5.8336528248769355,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -189.6471687233243,
+    "dev": -0.0020521749394788458,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -189.64460248648976,
+    "dev": 0.0005140618950747466,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -191.38574738834382,
+    "dev": -1.7406308399589818,
+    "evals": 693
+   },
+   "Laplace-IS": {
+    "logZ": -190.96188198146197,
+    "dev": -1.316765433077137,
+    "evals": 80693
+   },
+   "NS-dynesty": {
+    "logZ": -189.7140849245834,
+    "dev": -0.0689683761985691,
+    "evals": 59583
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheT_23-45-1",
+  "exact": -189.64511654838483,
+  "budget": 2500000,
+  "seed": 4,
+  "methods": {
+   "HM": {
+    "logZ": -179.08713302736845,
+    "dev": 10.557983521016382,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -177.62351163130364,
+    "dev": 12.021604917081191,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -190.5298032413063,
+    "dev": -0.8846866929214627,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -190.48333511897397,
+    "dev": -0.8382185705891345,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -189.64400135450916,
+    "dev": 0.0011151938756768232,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -189.64514055939034,
+    "dev": -2.4011005507418304e-05,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -191.3857475095087,
+    "dev": -1.7406309611238555,
+    "evals": 609
+   },
+   "Laplace-IS": {
+    "logZ": -190.73215294660227,
+    "dev": -1.0870363982174354,
+    "evals": 2450609
+   },
+   "NS-dynesty": {
+    "logZ": -189.7140849245834,
+    "dev": -0.0689683761985691,
+    "evals": 59583
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheT_13-45-2",
+  "exact": -190.20764980142448,
+  "budget": 100000,
+  "seed": 1,
+  "methods": {
+   "HM": {
+    "logZ": -179.16258368713738,
+    "dev": 11.045066114287096,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -177.90472390968745,
+    "dev": 12.302925891737033,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -194.350287831721,
+    "dev": -4.142638030296524,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -197.63154993122396,
+    "dev": -7.4239001297994776,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -190.20721109744434,
+    "dev": 0.0004387039801372339,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -190.20789997041808,
+    "dev": -0.00025016899360252864,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -191.83148395943357,
+    "dev": -1.623834158009089,
+    "evals": 599
+   },
+   "Laplace-IS": {
+    "logZ": -191.40383063018825,
+    "dev": -1.1961808287637723,
+    "evals": 80599
+   },
+   "NS-dynesty": {
+    "logZ": -190.30030155968714,
+    "dev": -0.09265175826266159,
+    "evals": 55312
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheT_13-45-2",
+  "exact": -190.20764980142448,
+  "budget": 2500000,
+  "seed": 1,
+  "methods": {
+   "HM": {
+    "logZ": -179.03973293638154,
+    "dev": 11.16791686504294,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -177.89886366128684,
+    "dev": 12.308786140137641,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -191.20946152626152,
+    "dev": -1.0018117248370402,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -191.51792756802843,
+    "dev": -1.3102777666039458,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -190.2086266184241,
+    "dev": -0.000976816999610719,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -190.2076564434358,
+    "dev": -6.642011328494846e-06,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -191.8314842073108,
+    "dev": -1.6238344058863277,
+    "evals": 642
+   },
+   "Laplace-IS": {
+    "logZ": -191.09529623985813,
+    "dev": -0.8876464384336487,
+    "evals": 2450642
+   },
+   "NS-dynesty": {
+    "logZ": -190.30030155968714,
+    "dev": -0.09265175826266159,
+    "evals": 55312
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheT_13-45-2",
+  "exact": -190.20764980142448,
+  "budget": 100000,
+  "seed": 2,
+  "methods": {
+   "HM": {
+    "logZ": -179.55258187117067,
+    "dev": 10.655067930253807,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -177.75250414029705,
+    "dev": 12.455145661127432,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -192.86829317398914,
+    "dev": -2.660643372564664,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -194.872783215082,
+    "dev": -4.665133413657514,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -190.20505408728147,
+    "dev": 0.0025957141430126285,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -190.2075714985319,
+    "dev": 7.830289257526601e-05,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -191.8314839285337,
+    "dev": -1.6238341271092054,
+    "evals": 617
+   },
+   "Laplace-IS": {
+    "logZ": -190.9508795777304,
+    "dev": -0.7432297763059239,
+    "evals": 80617
+   },
+   "NS-dynesty": {
+    "logZ": -190.02413422062293,
+    "dev": 0.18351558080155428,
+    "evals": 64352
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheT_13-45-2",
+  "exact": -190.20764980142448,
+  "budget": 2500000,
+  "seed": 2,
+  "methods": {
+   "HM": {
+    "logZ": -179.9253867488511,
+    "dev": 10.28226305257337,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -177.99697658642543,
+    "dev": 12.210673214999048,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -190.39519366870064,
+    "dev": -0.1875438672761618,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -192.95773867337238,
+    "dev": -2.750088871947895,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -190.20734480218158,
+    "dev": 0.0003049992428998394,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -190.20765443997934,
+    "dev": -4.638554855773691e-06,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -191.83148372220006,
+    "dev": -1.6238339207755814,
+    "evals": 557
+   },
+   "Laplace-IS": {
+    "logZ": -191.28358385354127,
+    "dev": -1.0759340521167928,
+    "evals": 2450557
+   },
+   "NS-dynesty": {
+    "logZ": -190.02413422062293,
+    "dev": 0.18351558080155428,
+    "evals": 64352
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheT_13-45-2",
+  "exact": -190.20764980142448,
+  "budget": 100000,
+  "seed": 3,
+  "methods": {
+   "HM": {
+    "logZ": -183.5948845693256,
+    "dev": 6.612765232098894,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -178.4823386665188,
+    "dev": 11.725311134905667,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -197.21180249958945,
+    "dev": -7.004152698164972,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -195.04705475093743,
+    "dev": -4.839404949512954,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -190.2023301315229,
+    "dev": 0.005319669901581392,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -190.20766968525302,
+    "dev": -1.988382854278825e-05,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -191.83148370555335,
+    "dev": -1.6238339041288725,
+    "evals": 620
+   },
+   "Laplace-IS": {
+    "logZ": -191.33383544333822,
+    "dev": -1.126185641913736,
+    "evals": 80620
+   },
+   "NS-dynesty": {
+    "logZ": -190.26649931057202,
+    "dev": -0.05884950914753517,
+    "evals": 59737
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheT_13-45-2",
+  "exact": -190.20764980142448,
+  "budget": 2500000,
+  "seed": 3,
+  "methods": {
+   "HM": {
+    "logZ": -180.6150921617542,
+    "dev": 9.592557639670275,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -177.9473550569985,
+    "dev": 12.260294744425977,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -191.23693114039202,
+    "dev": -1.029281338967536,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -190.3692189662092,
+    "dev": -0.16156916478470862,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -190.20700988627692,
+    "dev": 0.0006399151475591225,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -190.20765337359742,
+    "dev": -3.57217294322254e-06,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -191.831483908978,
+    "dev": -1.623834107553506,
+    "evals": 617
+   },
+   "Laplace-IS": {
+    "logZ": -191.2769386613746,
+    "dev": -1.0692888599501202,
+    "evals": 2450617
+   },
+   "NS-dynesty": {
+    "logZ": -190.26649931057202,
+    "dev": -0.05884950914753517,
+    "evals": 59737
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheT_13-45-2",
+  "exact": -190.20764980142448,
+  "budget": 100000,
+  "seed": 4,
+  "methods": {
+   "HM": {
+    "logZ": -180.08667635835783,
+    "dev": 10.120973443066646,
+    "evals": 100000
+   },
+   "sHM": {
+    "logZ": -177.8729029376988,
+    "dev": 12.334746863725684,
+    "evals": 100000
+   },
+   "prior-MC": {
+    "logZ": -199.77057732254048,
+    "dev": -9.562927521115995,
+    "evals": 100000
+   },
+   "prior-QMC": {
+    "logZ": -193.24409188499868,
+    "dev": -3.036442083574201,
+    "evals": 100000
+   },
+   "beta-IS-MC": {
+    "logZ": -190.20574923065527,
+    "dev": 0.001900570769208798,
+    "evals": 100000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -190.20759230344316,
+    "dev": 5.7497981316601e-05,
+    "evals": 100000
+   },
+   "Laplace": {
+    "logZ": -191.83148401988302,
+    "dev": -1.6238342184585406,
+    "evals": 566
+   },
+   "Laplace-IS": {
+    "logZ": -191.34341896698945,
+    "dev": -1.135769165564966,
+    "evals": 80566
+   },
+   "NS-dynesty": {
+    "logZ": -190.33004781414002,
+    "dev": -0.12239801271553574,
+    "evals": 62064
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ },
+ {
+  "case": "pheT_13-45-2",
+  "exact": -190.20764980142448,
+  "budget": 2500000,
+  "seed": 4,
+  "methods": {
+   "HM": {
+    "logZ": -179.86678299835592,
+    "dev": 10.340866803068565,
+    "evals": 200000
+   },
+   "sHM": {
+    "logZ": -177.90896503873307,
+    "dev": 12.298684762691408,
+    "evals": 200000
+   },
+   "prior-MC": {
+    "logZ": -191.0782707409764,
+    "dev": -0.8706209395519124,
+    "evals": 2500000
+   },
+   "prior-QMC": {
+    "logZ": -191.58039202795663,
+    "dev": -1.3727422265321536,
+    "evals": 2500000
+   },
+   "beta-IS-MC": {
+    "logZ": -190.2076958110957,
+    "dev": -4.600967122314614e-05,
+    "evals": 2500000
+   },
+   "beta-RQMC-IS": {
+    "logZ": -190.2076651159783,
+    "dev": -1.5314553820644505e-05,
+    "evals": 2500000
+   },
+   "Laplace": {
+    "logZ": -191.8314836895602,
+    "dev": -1.6238338881357208,
+    "evals": 641
+   },
+   "Laplace-IS": {
+    "logZ": -191.21808154006766,
+    "dev": -1.0104317386431774,
+    "evals": 2450641
+   },
+   "NS-dynesty": {
+    "logZ": -190.33004781414002,
+    "dev": -0.12239801271553574,
+    "evals": 62064
+   }
+  },
+  "disclosures": "HM/sHM sample and NS maxcall capped at 200k evals (sequential-Python bound); Laplace family is a textbook implementation (NM mode + FD Hessian) \u2014 implementation-quality caveat applies"
+ }
+]

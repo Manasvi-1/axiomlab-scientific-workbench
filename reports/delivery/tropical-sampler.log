@@ -1,0 +1,41 @@
+tropical_sampler selftest: base 4 cones, I^tr = 25/16; refined 7 cones, I^tr = 25/16; tiling 500/500 exact x2 — PASS
+[1791580571.221] === stage=sanity point=1 n=10 prec=160 procs=4 pid=630 nice=0 ===
+[1791580571.229] SANITY engine=plain: 52 subcones x cpp=2 = 104 tasks; n=10 prec=160 procs=4 pts=520000 engine=plain load=4
+[1791580571.643] SANITY engine=plain: 3/104 chunks 0.4s proj_total=15s rate=3.55e+04pts/s
+[1791580571.854] SANITY engine=plain: 6/104 chunks 0.6s proj_total=11s rate=4.74e+04pts/s
+[1791580571.991] SANITY engine=plain: 9/104 chunks 0.8s proj_total=9s rate=5.84e+04pts/s
+[1791580572.121] SANITY engine=plain: 12/104 chunks 0.9s proj_total=8s rate=6.66e+04pts/s
+[1791580572.286] SANITY engine=plain: 15/104 chunks 1.1s proj_total=7s rate=7.04e+04pts/s
+[1791580572.490] SANITY engine=plain: 18/104 chunks 1.3s proj_total=7s rate=7.09e+04pts/s
+[1791580572.613] SANITY engine=plain: 21/104 chunks 1.4s proj_total=7s rate=7.54e+04pts/s
+[1791580572.799] SANITY engine=plain: 24/104 chunks 1.6s proj_total=7s rate=7.6e+04pts/s
+[1791580572.925] SANITY engine=plain: 27/104 chunks 1.7s proj_total=7s rate=7.92e+04pts/s
+[1791580573.126] SANITY engine=plain: 30/104 chunks 1.9s proj_total=7s rate=7.87e+04pts/s
+[1791580573.259] SANITY engine=plain: 33/104 chunks 2.0s proj_total=6s rate=8.1e+04pts/s
+[1791580573.442] SANITY engine=plain: 36/104 chunks 2.2s proj_total=6s rate=8.1e+04pts/s
+[1791580573.658] SANITY engine=plain: 39/104 chunks 2.4s proj_total=6s rate=8e+04pts/s
+[1791580573.775] SANITY engine=plain: 42/104 chunks 2.6s proj_total=6s rate=8.22e+04pts/s
+[1791580573.978] SANITY engine=plain: 45/104 chunks 2.8s proj_total=6s rate=8.16e+04pts/s
+[1791580574.140] SANITY engine=plain: 48/104 chunks 2.9s proj_total=6s rate=8.22e+04pts/s
+[1791580574.327] SANITY engine=plain: 51/104 chunks 3.1s proj_total=6s rate=8.21e+04pts/s
+[1791580574.526] SANITY engine=plain: 54/104 chunks 3.3s proj_total=6s rate=8.17e+04pts/s
+[1791580574.703] SANITY engine=plain: 57/104 chunks 3.5s proj_total=6s rate=8.18e+04pts/s
+[1791580574.951] SANITY engine=plain: 60/104 chunks 3.7s proj_total=6s rate=8.04e+04pts/s
+[1791580575.100] SANITY engine=plain: 63/104 chunks 3.9s proj_total=6s rate=8.12e+04pts/s
+[1791580575.228] SANITY engine=plain: 66/104 chunks 4.0s proj_total=6s rate=8.24e+04pts/s
+[1791580575.472] SANITY engine=plain: 69/104 chunks 4.3s proj_total=6s rate=8.12e+04pts/s
+[1791580575.667] SANITY engine=plain: 72/104 chunks 4.4s proj_total=6s rate=8.1e+04pts/s
+[1791580575.856] SANITY engine=plain: 75/104 chunks 4.6s proj_total=6s rate=8.09e+04pts/s
+[1791580575.988] SANITY engine=plain: 78/104 chunks 4.8s proj_total=6s rate=8.18e+04pts/s
+[1791580576.180] SANITY engine=plain: 81/104 chunks 5.0s proj_total=6s rate=8.17e+04pts/s
+[1791580576.410] SANITY engine=plain: 84/104 chunks 5.2s proj_total=6s rate=8.09e+04pts/s
+[1791580576.638] SANITY engine=plain: 87/104 chunks 5.4s proj_total=6s rate=8.03e+04pts/s
+[1791580576.658] SANITY engine=plain: 90/104 chunks 5.4s proj_total=6s rate=8.28e+04pts/s
+[1791580576.888] SANITY engine=plain: 93/104 chunks 5.7s proj_total=6s rate=8.2e+04pts/s
+[1791580577.097] SANITY engine=plain: 96/104 chunks 5.9s proj_total=6s rate=8.17e+04pts/s
+[1791580577.286] SANITY engine=plain: 99/104 chunks 6.1s proj_total=6s rate=8.16e+04pts/s
+[1791580577.386] SANITY engine=plain: 102/104 chunks 6.2s proj_total=6s rate=8.27e+04pts/s
+[1791580577.524] SANITY engine=plain: 104/104 chunks 6.3s proj_total=6s rate=8.25e+04pts/s
+[1791580577.554] SANITY engine=plain: value=0.127399414826922828643207977258924035788138193190426365330865050009670492805e3 wall=6.33s (8.21e+04 pts/s)
+[1791580577.569] SANITY: rel-vs-pilot-n10=1.49e-45 gate<1e-38: PASS
+{"rel": 1.494719309022744e-45, "gate": "PASS"}

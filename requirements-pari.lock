@@ -1,0 +1,4 @@
+# Optional cypari2 bridge. Exact wheels tested with CPython 3.12 on Linux x86_64.
+# Requires a separate PARI/GP executable for all abacus and frobenius-boundary controls.
+cypari2==2.2.4 --hash=sha256:d73ff3eaa67ceba6ffd4388f21755c062a6a841c9587dd397a823d113b40d321
+cysignals==1.12.6 --hash=sha256:26a79edceeee7d74609b0cc73b4c3d93301e488dca28b166b3667049a2ee559c

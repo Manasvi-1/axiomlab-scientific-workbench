@@ -1,0 +1,116 @@
+[
+ {
+  "case": "k2p12a",
+  "source": "k2p12a.data.nex",
+  "exact": -51.3948271474517,
+  "tree": "((t1,t2),t3,t4)"
+ },
+ {
+  "case": "k2p12b",
+  "source": "k2p12b.data.nex",
+  "exact": -51.3886732088296,
+  "tree": "((t1,t2),t3,t4)"
+ },
+ {
+  "case": "k2p12c",
+  "source": "k2p12c.data.nex",
+  "exact": -61.301423448996445,
+  "tree": "((t1,t2),t3,t4)"
+ },
+ {
+  "case": "k2p16a",
+  "source": "k2p16a.data.nex",
+  "exact": -71.60691878019261,
+  "tree": "((t1,t2),t3,t4)"
+ },
+ {
+  "case": "k2p16b",
+  "source": "k2p16b.data.nex",
+  "exact": -70.63050702190263,
+  "tree": "((t1,t2),t3,t4)"
+ },
+ {
+  "case": "k2p16c",
+  "source": "k2p16c.data.nex",
+  "exact": -71.74385139312035,
+  "tree": "((t1,t2),t3,t4)"
+ },
+ {
+  "case": "k2p20a",
+  "source": "k2p20a.data.nex",
+  "exact": -78.69036593639221,
+  "tree": "((t1,t2),t3,t4)"
+ },
+ {
+  "case": "k2p20b",
+  "source": "k2p20b.data.nex",
+  "exact": -73.0697887679001,
+  "tree": "((t1,t2),t3,t4)"
+ },
+ {
+  "case": "k2p20c",
+  "source": "k2p20c.data.nex",
+  "exact": -82.37351365760941,
+  "tree": "((t1,t2),t3,t4)"
+ },
+ {
+  "case": "k2p24a",
+  "source": "k2p24a.data.nex",
+  "exact": -89.0447360380867,
+  "tree": "((t1,t2),t3,t4)"
+ },
+ {
+  "case": "k2p24b",
+  "source": "k2p24b.data.nex",
+  "exact": -84.33315043290679,
+  "tree": "((t1,t2),t3,t4)"
+ },
+ {
+  "case": "k2p24c",
+  "source": "k2p24c.data.nex",
+  "exact": -99.94827099204521,
+  "tree": "((t1,t2),t3,t4)"
+ },
+ {
+  "case": "k2p28a",
+  "source": "k2p28a.data.nex",
+  "exact": -92.55800120145095,
+  "tree": "((t1,t2),t3,t4)"
+ },
+ {
+  "case": "k2p28b",
+  "source": "k2p28b.data.nex",
+  "exact": -99.45947318210759,
+  "tree": "((t1,t2),t3,t4)"
+ },
+ {
+  "case": "k2p28c",
+  "source": "k2p28c.data.nex",
+  "exact": -112.00897502733203,
+  "tree": "((t1,t2),t3,t4)"
+ },
+ {
+  "case": "k2p32a",
+  "source": "k2p32a.data.nex",
+  "exact": -103.23152814958839,
+  "tree": "((t1,t2),t3,t4)"
+ },
+ {
+  "case": "k2p32b",
+  "source": "k2p32b.data.nex",
+  "exact": -111.48558717457101,
+  "tree": "((t1,t2),t3,t4)"
+ },
+ {
+  "case": "k2p32c",
+  "source": "k2p32c.data.nex",
+  "exact": -134.50726110428715,
+  "tree": "((t1,t2),t3,t4)"
+ },
+ {
+  "case": "k2p34b",
+  "source": "k2p34b.data.nex",
+  "exact": -129.2251004625359,
+  "tree": "((t1,t2),t3,t4)"
+ }
+]

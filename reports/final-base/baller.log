@@ -1,0 +1,22 @@
+PASS  L1 vendor pins integrity  [0.0s]  22/22 pins ok
+PASS  L2 tampered scratch copy refuses (mutation control)  [0.0s]  verify + load both refuse with the named error
+PASS  L3 poisoned vendor .pyc has NO effect  [0.0s]  poisoned cache ignored AND purged; source bytes rule
+PASS  L4 alias identity + foreign-shadow refusal  [0.1s]  4 aliases home-verified + dps_lint member in-package; planted shadow refused
+PASS  L5 march truth case + mutation-tested (3 mutants)  [0.3s]  pristine PASS + mutants caught 3/3
+PASS  L6 posq VERIFY through the alias (eras-protocol battery, banked seed)  [0.0s]  SKIP (named): POSQ-KERNEL-UNAVAILABLE: no runnable posq_kernel binary beside the source (not built yet, or FLINT shared-library / CPU architecture mismatch); cc: rc=1 /tmp/axiomlab
+PASS  L7 contract: wayfinder tests + mc Clopper-Pearson cross-check  [0.7s]  wayfinder 7 tests green; quantile_ci == exact Clopper-Pearson to 1e-12
+PASS  L8 tripwire halts, never averages  [0.0s]  agreement passes; both halt paths fire; selector deterministic
+PASS  L9 mutation harness selftest  [0.1s]  pristine passes, mutant 1/1, vacuous gate flagged, in-place refused
+PASS  L10 hygiene: lints on fixtures + runtime helpers  [0.0s]  4 lints flag bad + pass clean; ftrim/RadiusWatch/bridge all behave
+PASS  L11 kklt engines load + exact-helper sanity  [0.0s]  3 engines loaded pinned; fr2arb containment + cxq |z| bounds exact
+PASS  L12 integrity guards (pollution-restore, spec-spoof refusal)  [0.1s]  pollution-restore, spec-spoof refusal, 8-thread identity, pin-tamper refusal, typed missing-file, unpinned-extra: all hold
+PASS  L13 minted checks (precision-honest dual, NaN/zero refusals)  [0.0s]  precision-honest dual, NaN/zero/complex, kwargs sampling, mutation typing, 4 lint guards, zero-mid halt, ftrim, ctx_guard: all hold
+PASS  L14 tripwire + sampling guards (ball-reject, constant-key)  [0.7s]  ball-reject, constant-key, inf-mid, iv-ftrim, 3 lint guards, self-lint clean, load-fatal typing, mc contract, dep-swap/bare-name/path probes, widened sweep: all hold
+PASS  L15 quad.integral_certified (acb_calc leg)  [0.0s]  pi>=50d; sqrt-flag misuse detectable; near-pole 45d+; input-prec footgun gated
+PASS  L16 certify.block_krawczyk (block-arrow Krawczyk + PD)  [0.0s]  planted zero certified+contained; displaced/fat refuse named; sign-flip mutants 2/2 caught; starved prec refuses; PD + saddle + scalar-cholesky cross-check; typed contract; anisotr
+PASS  L17 front door run/solve/render (Muller gates + deviation)  [0.0s]  x30 6.0056486887714 +/- ~1e-5 certified+contained; x100 [mid-stream->100 +/- inf] marked (the deviation); float control = bare 100.0; solve 30->240 dps certifies 6.0000000160995649
+PASS  L18 front door MUTATION CONTROLS (render/solve/deviation/escalation)  [0.3s]  pristine PASS + mutants caught 4/4
+PASS  L19 purity-scan member (planted 3-class smoke)  [0.0s]  3 planted classes classified ({'DEC-STRING': 1, 'PURE-CONV': 1, 'MPF-OF-FLOAT': 1})
+PASS  L20 vendored fold members: certlane pytest + ling/lgf import+probe  [3.7s]  certlane 26 passed in 1.04s; ling 9 modules import, N=318; valmono selftest PASS: null loop -> identity, 71 steps, 2.4s, prec 160, max entr
+PASS  L21 dps_lint member: selftest + `-m baller.hygiene lint` exit codes  [0.1s]  selftest 11 pass/0 fail; -m baller.hygiene lint planted->1 fixed->0; API 1/0; member identity holds
+OVERALL PASS (21 legs, 6s)

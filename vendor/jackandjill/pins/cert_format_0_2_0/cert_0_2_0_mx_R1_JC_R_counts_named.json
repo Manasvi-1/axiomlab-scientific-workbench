@@ -1,0 +1,92 @@
+{
+ "register": "R1",
+ "model": "JC+R (r=2 integer rate classes, ladder 1..2, Dirichlet(1,..,1) weights)",
+ "prior": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization) x mixture weights (w_1..w_r) ~ Dirichlet(1,..,1) (uniform on the simplex; proper, volume 1)",
+ "dataset_sha256": "fc24713e4fb398d577d01a95bab756548857c8c45f21a46987e986c19be0c56a",
+ "taxa": [
+  "hu",
+  "ch",
+  "go",
+  "or"
+ ],
+ "topology": "12|34",
+ "dataset": {
+  "kind": "counts_raw",
+  "N_used": 5,
+  "dropped_columns": 0
+ },
+ "suite_version": "phyloexact-0.2.0",
+ "capability_snapshot": {
+  "python": "3.12.3",
+  "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+  "cores_logical": 96,
+  "cgroup_quota_cores": 4,
+  "flint": true,
+  "flint_error": null,
+  "torch": false,
+  "cuda": false,
+  "gpu_mem_gb": null,
+  "numpy": true,
+  "scipy": true,
+  "numba": false,
+  "cores": 4
+ },
+ "wall_seconds": 0.15,
+ "r0_precheck": {
+  "available": true,
+  "wall_seconds": 0.001,
+  "raw": {
+   "order": 1,
+   "n_generators": 0,
+   "forced_ties": [],
+   "n_orbits": 3
+  },
+  "folded_k2p": {
+   "order": 4,
+   "n_generators": 2,
+   "forced_ties": [],
+   "n_orbits": 3
+  },
+  "folded": {
+   "order": 8,
+   "n_generators": 3,
+   "forced_ties": [
+    [
+     "13|24",
+     "14|23"
+    ]
+   ],
+   "n_orbits": 2
+  },
+  "applicable_registers": [
+   "raw (any leaf-exchangeable model)",
+   "folded_k2p (ts/tv-preserving base symmetry: K2P class, JC69 included)",
+   "folded (base-symmetric models: JC/Neyman)"
+  ],
+  "forced_ties_involving_topology": []
+ },
+ "value": {
+  "num": "12687458706006191454377",
+  "den": "99975469231019056517338890240000"
+ },
+ "denominator_bound": {
+  "bound": "den(Z) | 256^5 * lcm(1..11)^5 * (6)!/(1)! (JC+R rationality lemma bound)",
+  "divides": true
+ },
+ "engine": {
+  "pin": "jcr_engine",
+  "path": "pins/phylo_jcr_engine/engine.py",
+  "sha256": "7902f001711cd9ab5b0837b83385b1603b2c5c1f7dce6c0caa247018953c6d73",
+  "lane": "phylo_jcr_engine/engine.py",
+  "mode": "jcr-micro (integer-rate mixture, r=2, ladder 1..2)",
+  "entry": "jcr_evidence",
+  "stats": {
+   "N": 5,
+   "R": 2,
+   "support": 46243
+  }
+ },
+ "notes": [
+  "exact micro engine (integer-rate mixture, ladder 1..2, Dirichlet(1,..,1) weights); N=5 <= 8, r=2 <= 2"
+ ]
+}

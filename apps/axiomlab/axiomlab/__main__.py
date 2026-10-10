@@ -1,0 +1,34 @@
+import argparse
+import json
+from pathlib import Path
+import sys
+from .runtime import execute,read_json,replay
+from .server import serve
+from .store import Store
+
+
+def main():
+    parser=argparse.ArgumentParser(prog='axiomlab')
+    sub=parser.add_subparsers(dest='command',required=True)
+    web=sub.add_parser('serve');web.add_argument('--port',type=int,default=8765);web.add_argument('--db',default='axiomlab-data.sqlite3')
+    run=sub.add_parser('run');run.add_argument('file');run.add_argument('--out');run.add_argument('--timeout',type=float,default=8)
+    verify=sub.add_parser('replay');verify.add_argument('file')
+    audit=sub.add_parser('audit');audit.add_argument('--db',default='axiomlab-data.sqlite3')
+    args=parser.parse_args()
+    try:
+        if args.command=='serve':serve(args.port,args.db);return 0
+        if args.command=='run':
+            spec=read_json(Path(args.file).read_text())
+            report=execute(spec,args.timeout);result={'request':spec,'report':report}
+            code=0 if report['status']=='VERIFIED' else 1
+        elif args.command=='replay':result=replay(read_json(Path(args.file).read_text()));code=0 if result['reproduced'] else 1
+        else:result=Store(args.db).audit();code=0 if result['ok'] else 1
+        text=json.dumps(result,indent=2,allow_nan=False)
+        if getattr(args,'out',None):Path(args.out).write_text(text+'\n')
+        else:print(text)
+        return code
+    except (ValueError,OSError) as exc:
+        print(json.dumps({'error':str(exc)}),file=sys.stderr);return 2
+
+
+if __name__=='__main__':raise SystemExit(main())

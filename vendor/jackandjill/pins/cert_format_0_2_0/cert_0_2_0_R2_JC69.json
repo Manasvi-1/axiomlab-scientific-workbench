@@ -1,0 +1,95 @@
+{
+ "register": "R2",
+ "model": "JC69",
+ "prior": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization; equals Exp(4/3) branch-length prior)",
+ "dataset_sha256": "8c5c759834399136ca247da97a10c752ab00817fb54eac4eced1480d941b3b48",
+ "taxa": [
+  "t1",
+  "t2",
+  "t3",
+  "t4"
+ ],
+ "topology": "12|34",
+ "dataset": {
+  "kind": "counts_raw",
+  "N_used": 12,
+  "dropped_columns": 0
+ },
+ "suite_version": "phyloexact-0.2.0",
+ "capability_snapshot": {
+  "python": "3.12.3",
+  "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+  "cores_logical": 96,
+  "cgroup_quota_cores": null,
+  "flint": true,
+  "flint_error": null,
+  "torch": true,
+  "cuda": false,
+  "gpu_mem_gb": null,
+  "numpy": true,
+  "scipy": true,
+  "numba": true,
+  "cores": 96
+ },
+ "wall_seconds": 0.393,
+ "r0_precheck": {
+  "available": true,
+  "wall_seconds": 0.001,
+  "raw": {
+   "order": 1,
+   "n_generators": 0,
+   "forced_ties": [],
+   "n_orbits": 3
+  },
+  "folded_k2p": {
+   "order": 4,
+   "n_generators": 2,
+   "forced_ties": [],
+   "n_orbits": 3
+  },
+  "folded": {
+   "order": 4,
+   "n_generators": 2,
+   "forced_ties": [],
+   "n_orbits": 3
+  },
+  "applicable_registers": [
+   "raw (any leaf-exchangeable model)",
+   "folded_k2p (ts/tv-preserving base symmetry: K2P class, JC69 included)",
+   "folded (base-symmetric models: JC/Neyman)"
+  ],
+  "forced_ties_involving_topology": []
+ },
+ "enclosure": {
+  "Z_lo": "1227588028166284028222537266238127263883145759472105/14134776518227074636666380005943348126619871175004951664972849610340958208",
+  "Z_hi": "1227588028166284028222537266238127266289539991160343/14134776518227074636666380005943348126619871175004951664972849610340958208",
+  "Z_mid": "292679793397494322829851452407390419265351981/3369993333393829974333376885877453834204643052817571560137951281152",
+  "Z_rad": "1203197115844119/14134776518227074636666380005943348126619871175004951664972849610340958208",
+  "endpoint_encoding": "exact rationals num/den (dyadic-assembled)",
+  "logZ_enclosure": "[-50.79787384188136796068688789422404250 +/- 3.38e-36]",
+  "logZ_lo_float": -50.79787384188137,
+  "logZ_hi_float": -50.79787384188137
+ },
+ "rigor_doc": {
+  "path": "pins/phylo_r2_enclosure/RIGOR.md",
+  "sha256": "7144c2adbf36e97560e5d2e5679e266b3448e5c7fab5c3477c5ff0b77214832e"
+ },
+ "node_count": {
+  "gl_nodes_per_axis": 7,
+  "total_grid_points": 16807
+ },
+ "prec_bits": 128,
+ "engine": {
+  "pin": "r2_enclosure",
+  "path": "pins/phylo_r2_enclosure/enclosure.py",
+  "sha256": "3bd1c4581b7af9b9682254801f7daea967eebe73515463e1621882c3c2ea848b",
+  "lane": "phylo_r2_enclosure/enclosure.py",
+  "stage": "stage-1 tensor-GL (certified)",
+  "entry": "jc_enclosure"
+ },
+ "one_sided": false,
+ "method": "tensor Gauss-Legendre, exact for per-axis degree <= 2n-1; arb balls throughout; exact fmpq interval assembly",
+ "notes": [
+  "stage-1 tensor-GL: two-sided certified enclosure (polynomial integrand, exact quadrature identity)"
+ ]
+}

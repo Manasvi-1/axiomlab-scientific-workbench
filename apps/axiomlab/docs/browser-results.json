@@ -1,0 +1,33 @@
+{
+  "preset_results": [
+    {
+      "preset": "integral",
+      "status": "VERIFIED"
+    },
+    {
+      "preset": "linear",
+      "status": "VERIFIED"
+    },
+    {
+      "preset": "fit",
+      "status": "VERIFIED"
+    },
+    {
+      "preset": "root",
+      "status": "VERIFIED"
+    },
+    {
+      "preset": "reject",
+      "status": "REJECTED"
+    },
+    {
+      "preset": "leak",
+      "status": "PROVENANCE_ERROR"
+    }
+  ],
+  "replay": true,
+  "download": true,
+  "audit": true,
+  "mobile_overflow": false,
+  "page_errors": []
+}

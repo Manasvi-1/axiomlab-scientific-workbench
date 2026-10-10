@@ -1,0 +1,1968 @@
+{
+ "producer": {
+  "script": "scripts/k3st_measure.py",
+  "script_sha256": "9964b01f4a91ffcebd7d7a036e4c5daeadc0ccdefa4a9a94e009dc04386020f0",
+  "package_git_head": "5379bd828d8ae9f41ddc5508abc0baa7d8273e89",
+  "package_git_tree": "84647513e0ffa70810161c13b5f23f9ff3286299",
+  "package_git_branch": "integrate/upgrades-v2",
+  "package_git_toplevel": "<repository toplevel on the producing host>",
+  "package_relpath_in_repo": "tools/jackandjill",
+  "package_git_dirty": false,
+  "package_git_status": [],
+  "engine_pins": {
+   "k3st_engine": {
+    "relpath": "pins/phylo_k3st_engine/engine.py",
+    "sha256": "e1a0dfd3bbbaa0b1d51047069f989a62b703a72790d7781fca2b506204baac1e"
+   }
+  },
+  "python": "3.12.3",
+  "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+  "cores_logical": 96,
+  "launch": "k3st_measure.py --out K3ST_MEASURE_n6.json --nmax 6",
+  "started_utc": "2026-09-07T19:25:30Z",
+  "seed": 20260907,
+  "draws_per_N": 5,
+  "nmax": 6,
+  "seconds_budget": 30.0,
+  "engine": "pins/phylo_k3st_engine/engine.py",
+  "finished_utc": "2026-09-07T19:28:52Z"
+ },
+ "rows": [
+  {
+   "N": 1,
+   "composition": "one-class",
+   "domain": "rect",
+   "support": 16,
+   "wall_s": 0.0,
+   "bound_divides": true,
+   "Z": {
+    "num": "103",
+    "den": "4096"
+   },
+   "classes": [
+    "AAAA"
+   ],
+   "counts": {
+    "AAAA": 1
+   }
+  },
+  {
+   "N": 1,
+   "composition": "one-class",
+   "domain": "phys",
+   "support": 16,
+   "wall_s": 0.0,
+   "bound_divides": true,
+   "Z": {
+    "num": "93187",
+    "den": "5159780352"
+   },
+   "classes": [
+    "AAAA"
+   ],
+   "counts": {
+    "AAAA": 1
+   }
+  },
+  {
+   "N": 1,
+   "composition": "distinct-0",
+   "domain": "rect",
+   "support": 16,
+   "wall_s": 0.0,
+   "bound_divides": true,
+   "Z": {
+    "num": "9",
+    "den": "4096"
+   },
+   "classes": [
+    "AGTA"
+   ],
+   "counts": {
+    "AGTA": 1
+   }
+  },
+  {
+   "N": 1,
+   "composition": "distinct-0",
+   "domain": "phys",
+   "support": 16,
+   "wall_s": 0.0,
+   "bound_divides": true,
+   "Z": {
+    "num": "4225",
+    "den": "1719926784"
+   },
+   "classes": [
+    "AGTA"
+   ],
+   "counts": {
+    "AGTA": 1
+   }
+  },
+  {
+   "N": 1,
+   "composition": "distinct-1",
+   "domain": "rect",
+   "support": 16,
+   "wall_s": 0.0,
+   "bound_divides": true,
+   "Z": {
+    "num": "9",
+    "den": "4096"
+   },
+   "classes": [
+    "AGCA"
+   ],
+   "counts": {
+    "AGCA": 1
+   }
+  },
+  {
+   "N": 1,
+   "composition": "distinct-1",
+   "domain": "phys",
+   "support": 16,
+   "wall_s": 0.0,
+   "bound_divides": true,
+   "Z": {
+    "num": "4225",
+    "den": "1719926784"
+   },
+   "classes": [
+    "AGCA"
+   ],
+   "counts": {
+    "AGCA": 1
+   }
+  },
+  {
+   "N": 1,
+   "composition": "distinct-2",
+   "domain": "rect",
+   "support": 16,
+   "wall_s": 0.0,
+   "bound_divides": true,
+   "Z": {
+    "num": "9",
+    "den": "4096"
+   },
+   "classes": [
+    "ATGA"
+   ],
+   "counts": {
+    "ATGA": 1
+   }
+  },
+  {
+   "N": 1,
+   "composition": "distinct-2",
+   "domain": "phys",
+   "support": 16,
+   "wall_s": 0.0,
+   "bound_divides": true,
+   "Z": {
+    "num": "4225",
+    "den": "1719926784"
+   },
+   "classes": [
+    "ATGA"
+   ],
+   "counts": {
+    "ATGA": 1
+   }
+  },
+  {
+   "N": 1,
+   "composition": "distinct-3",
+   "domain": "rect",
+   "support": 16,
+   "wall_s": 0.0,
+   "bound_divides": true,
+   "Z": {
+    "num": "15",
+    "den": "4096"
+   },
+   "classes": [
+    "AGCC"
+   ],
+   "counts": {
+    "AGCC": 1
+   }
+  },
+  {
+   "N": 1,
+   "composition": "distinct-3",
+   "domain": "phys",
+   "support": 16,
+   "wall_s": 0.0,
+   "bound_divides": true,
+   "Z": {
+    "num": "58825",
+    "den": "15479341056"
+   },
+   "classes": [
+    "AGCC"
+   ],
+   "counts": {
+    "AGCC": 1
+   }
+  },
+  {
+   "N": 1,
+   "composition": "distinct-4",
+   "domain": "rect",
+   "support": 16,
+   "wall_s": 0.0,
+   "bound_divides": true,
+   "Z": {
+    "num": "15",
+    "den": "4096"
+   },
+   "classes": [
+    "AGTT"
+   ],
+   "counts": {
+    "AGTT": 1
+   }
+  },
+  {
+   "N": 1,
+   "composition": "distinct-4",
+   "domain": "phys",
+   "support": 16,
+   "wall_s": 0.0,
+   "bound_divides": true,
+   "Z": {
+    "num": "58825",
+    "den": "15479341056"
+   },
+   "classes": [
+    "AGTT"
+   ],
+   "counts": {
+    "AGTT": 1
+   }
+  },
+  {
+   "N": 1,
+   "composition": "two-class",
+   "domain": "rect",
+   "support": 16,
+   "wall_s": 0.0,
+   "bound_divides": true,
+   "Z": {
+    "num": "9",
+    "den": "4096"
+   },
+   "classes": [
+    "ATCA"
+   ],
+   "counts": {
+    "ATCA": 1
+   }
+  },
+  {
+   "N": 1,
+   "composition": "two-class",
+   "domain": "phys",
+   "support": 16,
+   "wall_s": 0.0,
+   "bound_divides": true,
+   "Z": {
+    "num": "4225",
+    "den": "1719926784"
+   },
+   "classes": [
+    "ATCA"
+   ],
+   "counts": {
+    "ATCA": 1
+   }
+  },
+  {
+   "N": 2,
+   "composition": "one-class",
+   "domain": "rect",
+   "support": 136,
+   "wall_s": 0.001,
+   "bound_divides": true,
+   "Z": {
+    "num": "508637",
+    "den": "679477248"
+   },
+   "classes": [
+    "AAAA"
+   ],
+   "counts": {
+    "AAAA": 2
+   }
+  },
+  {
+   "N": 2,
+   "composition": "one-class",
+   "domain": "phys",
+   "support": 136,
+   "wall_s": 0.001,
+   "bound_divides": true,
+   "Z": {
+    "num": "3888655",
+    "den": "9393093476352"
+   },
+   "classes": [
+    "AAAA"
+   ],
+   "counts": {
+    "AAAA": 2
+   }
+  },
+  {
+   "N": 2,
+   "composition": "distinct-0",
+   "domain": "rect",
+   "support": 256,
+   "wall_s": 0.001,
+   "bound_divides": true,
+   "Z": {
+    "num": "10037",
+    "den": "679477248"
+   },
+   "classes": [
+    "AATT",
+    "AGTG"
+   ],
+   "counts": {
+    "AATT": 1,
+    "AGTG": 1
+   }
+  },
+  {
+   "N": 2,
+   "composition": "distinct-0",
+   "domain": "phys",
+   "support": 256,
+   "wall_s": 0.001,
+   "bound_divides": true,
+   "Z": {
+    "num": "5487235",
+    "den": "338151365148672"
+   },
+   "classes": [
+    "AATT",
+    "AGTG"
+   ],
+   "counts": {
+    "AATT": 1,
+    "AGTG": 1
+   }
+  },
+  {
+   "N": 2,
+   "composition": "distinct-1",
+   "domain": "rect",
+   "support": 256,
+   "wall_s": 0.001,
+   "bound_divides": true,
+   "Z": {
+    "num": "49133",
+    "den": "4076863488"
+   },
+   "classes": [
+    "AGGG",
+    "ACTA"
+   ],
+   "counts": {
+    "AGGG": 1,
+    "ACTA": 1
+   }
+  },
+  {
+   "N": 2,
+   "composition": "distinct-1",
+   "domain": "phys",
+   "support": 256,
+   "wall_s": 0.001,
+   "bound_divides": true,
+   "Z": {
+    "num": "195515",
+    "den": "14089640214528"
+   },
+   "classes": [
+    "AGGG",
+    "ACTA"
+   ],
+   "counts": {
+    "AGGG": 1,
+    "ACTA": 1
+   }
+  },
+  {
+   "N": 2,
+   "composition": "distinct-2",
+   "domain": "rect",
+   "support": 232,
+   "wall_s": 0.001,
+   "bound_divides": true,
+   "Z": {
+    "num": "35953",
+    "den": "4076863488"
+   },
+   "classes": [
+    "ACGA",
+    "ACTT"
+   ],
+   "counts": {
+    "ACGA": 1,
+    "ACTT": 1
+   }
+  },
+  {
+   "N": 2,
+   "composition": "distinct-2",
+   "domain": "phys",
+   "support": 232,
+   "wall_s": 0.001,
+   "bound_divides": true,
+   "Z": {
+    "num": "184525",
+    "den": "18786186952704"
+   },
+   "classes": [
+    "ACGA",
+    "ACTT"
+   ],
+   "counts": {
+    "ACGA": 1,
+    "ACTT": 1
+   }
+  },
+  {
+   "N": 2,
+   "composition": "distinct-3",
+   "domain": "rect",
+   "support": 232,
+   "wall_s": 0.001,
+   "bound_divides": true,
+   "Z": {
+    "num": "12793",
+    "den": "1019215872"
+   },
+   "classes": [
+    "AAAG",
+    "AGTC"
+   ],
+   "counts": {
+    "AAAG": 1,
+    "AGTC": 1
+   }
+  },
+  {
+   "N": 2,
+   "composition": "distinct-3",
+   "domain": "phys",
+   "support": 232,
+   "wall_s": 0.001,
+   "bound_divides": true,
+   "Z": {
+    "num": "705191",
+    "den": "56358560858112"
+   },
+   "classes": [
+    "AAAG",
+    "AGTC"
+   ],
+   "counts": {
+    "AAAG": 1,
+    "AGTC": 1
+   }
+  },
+  {
+   "N": 2,
+   "composition": "distinct-4",
+   "domain": "rect",
+   "support": 256,
+   "wall_s": 0.001,
+   "bound_divides": true,
+   "Z": {
+    "num": "13015",
+    "den": "1019215872"
+   },
+   "classes": [
+    "AAGT",
+    "ACTT"
+   ],
+   "counts": {
+    "AAGT": 1,
+    "ACTT": 1
+   }
+  },
+  {
+   "N": 2,
+   "composition": "distinct-4",
+   "domain": "phys",
+   "support": 256,
+   "wall_s": 0.001,
+   "bound_divides": true,
+   "Z": {
+    "num": "7114237",
+    "den": "507227047723008"
+   },
+   "classes": [
+    "AAGT",
+    "ACTT"
+   ],
+   "counts": {
+    "AAGT": 1,
+    "ACTT": 1
+   }
+  },
+  {
+   "N": 2,
+   "composition": "two-class",
+   "domain": "rect",
+   "support": 232,
+   "wall_s": 0.001,
+   "bound_divides": true,
+   "Z": {
+    "num": "46957",
+    "den": "1019215872"
+   },
+   "classes": [
+    "AAGA",
+    "AATT"
+   ],
+   "counts": {
+    "AAGA": 1,
+    "AATT": 1
+   }
+  },
+  {
+   "N": 2,
+   "composition": "two-class",
+   "domain": "phys",
+   "support": 232,
+   "wall_s": 0.001,
+   "bound_divides": true,
+   "Z": {
+    "num": "2332583",
+    "den": "56358560858112"
+   },
+   "classes": [
+    "AAGA",
+    "AATT"
+   ],
+   "counts": {
+    "AAGA": 1,
+    "AATT": 1
+   }
+  },
+  {
+   "N": 3,
+   "composition": "one-class",
+   "domain": "rect",
+   "support": 800,
+   "wall_s": 0.004,
+   "bound_divides": true,
+   "Z": {
+    "num": "48439481",
+    "den": "1855425871872"
+   },
+   "classes": [
+    "AAAA"
+   ],
+   "counts": {
+    "AAAA": 3
+   }
+  },
+  {
+   "N": 3,
+   "composition": "one-class",
+   "domain": "phys",
+   "support": 800,
+   "wall_s": 0.004,
+   "bound_divides": true,
+   "Z": {
+    "num": "6622110521220991",
+    "den": "563585608581120000000000"
+   },
+   "classes": [
+    "AAAA"
+   ],
+   "counts": {
+    "AAAA": 3
+   }
+  },
+  {
+   "N": 3,
+   "composition": "distinct-0",
+   "domain": "rect",
+   "support": 3680,
+   "wall_s": 0.014,
+   "bound_divides": true,
+   "Z": {
+    "num": "5892187",
+    "den": "33397665693696"
+   },
+   "classes": [
+    "AAAA",
+    "AAGT",
+    "AGGC"
+   ],
+   "counts": {
+    "AAAA": 1,
+    "AAGT": 1,
+    "AGGC": 1
+   }
+  },
+  {
+   "N": 3,
+   "composition": "distinct-0",
+   "domain": "phys",
+   "support": 3680,
+   "wall_s": 0.016,
+   "bound_divides": true,
+   "Z": {
+    "num": "1406313111967477",
+    "den": "9017369737297920000000000"
+   },
+   "classes": [
+    "AAAA",
+    "AAGT",
+    "AGGC"
+   ],
+   "counts": {
+    "AAAA": 1,
+    "AAGT": 1,
+    "AGGC": 1
+   }
+  },
+  {
+   "N": 3,
+   "composition": "distinct-1",
+   "domain": "rect",
+   "support": 3280,
+   "wall_s": 0.022,
+   "bound_divides": true,
+   "Z": {
+    "num": "2885395",
+    "den": "33397665693696"
+   },
+   "classes": [
+    "AATG",
+    "ATAA",
+    "ATAC"
+   ],
+   "counts": {
+    "AATG": 1,
+    "ATAA": 1,
+    "ATAC": 1
+   }
+  },
+  {
+   "N": 3,
+   "composition": "distinct-1",
+   "domain": "phys",
+   "support": 3280,
+   "wall_s": 0.032,
+   "bound_divides": true,
+   "Z": {
+    "num": "5051070380346557",
+    "den": "81156327635681280000000000"
+   },
+   "classes": [
+    "AATG",
+    "ATAA",
+    "ATAC"
+   ],
+   "counts": {
+    "AATG": 1,
+    "ATAA": 1,
+    "ATAC": 1
+   }
+  },
+  {
+   "N": 3,
+   "composition": "distinct-2",
+   "domain": "rect",
+   "support": 3280,
+   "wall_s": 0.018,
+   "bound_divides": true,
+   "Z": {
+    "num": "47231",
+    "den": "1043677052928"
+   },
+   "classes": [
+    "AAAT",
+    "AATC",
+    "ACAG"
+   ],
+   "counts": {
+    "AAAT": 1,
+    "AATC": 1,
+    "ACAG": 1
+   }
+  },
+  {
+   "N": 3,
+   "composition": "distinct-2",
+   "domain": "phys",
+   "support": 3280,
+   "wall_s": 0.02,
+   "bound_divides": true,
+   "Z": {
+    "num": "94992195726239",
+    "den": "1623126552713625600000000"
+   },
+   "classes": [
+    "AAAT",
+    "AATC",
+    "ACAG"
+   ],
+   "counts": {
+    "AAAT": 1,
+    "AATC": 1,
+    "ACAG": 1
+   }
+  },
+  {
+   "N": 3,
+   "composition": "distinct-3",
+   "domain": "rect",
+   "support": 3280,
+   "wall_s": 0.012,
+   "bound_divides": true,
+   "Z": {
+    "num": "1339709",
+    "den": "33397665693696"
+   },
+   "classes": [
+    "AACT",
+    "AATA",
+    "AGCT"
+   ],
+   "counts": {
+    "AACT": 1,
+    "AATA": 1,
+    "AGCT": 1
+   }
+  },
+  {
+   "N": 3,
+   "composition": "distinct-3",
+   "domain": "phys",
+   "support": 3280,
+   "wall_s": 0.016,
+   "bound_divides": true,
+   "Z": {
+    "num": "52859941193381",
+    "den": "1082084368475750400000000"
+   },
+   "classes": [
+    "AACT",
+    "AATA",
+    "AGCT"
+   ],
+   "counts": {
+    "AACT": 1,
+    "AATA": 1,
+    "AGCT": 1
+   }
+  },
+  {
+   "N": 3,
+   "composition": "distinct-4",
+   "domain": "rect",
+   "support": 3280,
+   "wall_s": 0.018,
+   "bound_divides": true,
+   "Z": {
+    "num": "503171",
+    "den": "33397665693696"
+   },
+   "classes": [
+    "AGGA",
+    "AGTA",
+    "ACCT"
+   ],
+   "counts": {
+    "AGGA": 1,
+    "AGTA": 1,
+    "ACCT": 1
+   }
+  },
+  {
+   "N": 3,
+   "composition": "distinct-4",
+   "domain": "phys",
+   "support": 3280,
+   "wall_s": 0.016,
+   "bound_divides": true,
+   "Z": {
+    "num": "65949464118853",
+    "den": "3246253105427251200000000"
+   },
+   "classes": [
+    "AGGA",
+    "AGTA",
+    "ACCT"
+   ],
+   "counts": {
+    "AGGA": 1,
+    "AGTA": 1,
+    "ACCT": 1
+   }
+  },
+  {
+   "N": 3,
+   "composition": "two-class",
+   "domain": "rect",
+   "support": 2176,
+   "wall_s": 0.009,
+   "bound_divides": true,
+   "Z": {
+    "num": "125401",
+    "den": "2087354105856"
+   },
+   "classes": [
+    "AAGG",
+    "ACCG"
+   ],
+   "counts": {
+    "AAGG": 1,
+    "ACCG": 2
+   }
+  },
+  {
+   "N": 3,
+   "composition": "two-class",
+   "domain": "phys",
+   "support": 2176,
+   "wall_s": 0.01,
+   "bound_divides": true,
+   "Z": {
+    "num": "642881320164097",
+    "den": "13526054605946880000000000"
+   },
+   "classes": [
+    "AAGG",
+    "ACCG"
+   ],
+   "counts": {
+    "AAGG": 1,
+    "ACCG": 2
+   }
+  },
+  {
+   "N": 4,
+   "composition": "one-class",
+   "domain": "rect",
+   "support": 3611,
+   "wall_s": 0.018,
+   "bound_divides": true,
+   "Z": {
+    "num": "23753265032107",
+    "den": "22543424343244800000"
+   },
+   "classes": [
+    "AAAA"
+   ],
+   "counts": {
+    "AAAA": 4
+   }
+  },
+  {
+   "N": 4,
+   "composition": "one-class",
+   "domain": "phys",
+   "support": 3611,
+   "wall_s": 0.018,
+   "bound_divides": true,
+   "Z": {
+    "num": "98123545378663",
+    "den": "240463192994611200000000"
+   },
+   "classes": [
+    "AAAA"
+   ],
+   "counts": {
+    "AAAA": 4
+   }
+  },
+  {
+   "N": 4,
+   "composition": "distinct-0",
+   "domain": "rect",
+   "support": 49984,
+   "wall_s": 0.277,
+   "bound_divides": true,
+   "Z": {
+    "num": "3604615469",
+    "den": "40578163817840640000"
+   },
+   "classes": [
+    "AATA",
+    "ACAT",
+    "ACGG",
+    "ATTC"
+   ],
+   "counts": {
+    "AATA": 1,
+    "ACAT": 1,
+    "ACGG": 1,
+    "ATTC": 1
+   }
+  },
+  {
+   "N": 4,
+   "composition": "distinct-0",
+   "domain": "phys",
+   "support": 49984,
+   "wall_s": 0.184,
+   "bound_divides": true,
+   "Z": {
+    "num": "21113959423123",
+    "den": "162312655271362560000000000"
+   },
+   "classes": [
+    "AATA",
+    "ACAT",
+    "ACGG",
+    "ATTC"
+   ],
+   "counts": {
+    "AATA": 1,
+    "ACAT": 1,
+    "ACGG": 1,
+    "ATTC": 1
+   }
+  },
+  {
+   "N": 4,
+   "composition": "distinct-1",
+   "domain": "rect",
+   "support": 32580,
+   "wall_s": 0.119,
+   "bound_divides": true,
+   "Z": {
+    "num": "124299523499",
+    "den": "3246253105427251200000"
+   },
+   "classes": [
+    "AGGC",
+    "AGTA",
+    "ATAT",
+    "ATCA"
+   ],
+   "counts": {
+    "AGGC": 1,
+    "AGTA": 1,
+    "ATAT": 1,
+    "ATCA": 1
+   }
+  },
+  {
+   "N": 4,
+   "composition": "distinct-1",
+   "domain": "phys",
+   "support": 32580,
+   "wall_s": 0.123,
+   "bound_divides": true,
+   "Z": {
+    "num": "9208698495049",
+    "den": "162312655271362560000000000"
+   },
+   "classes": [
+    "AGGC",
+    "AGTA",
+    "ATAT",
+    "ATCA"
+   ],
+   "counts": {
+    "AGGC": 1,
+    "AGTA": 1,
+    "ATAT": 1,
+    "ATCA": 1
+   }
+  },
+  {
+   "N": 4,
+   "composition": "distinct-2",
+   "domain": "rect",
+   "support": 47296,
+   "wall_s": 0.139,
+   "bound_divides": true,
+   "Z": {
+    "num": "490302542963",
+    "den": "1623126552713625600000"
+   },
+   "classes": [
+    "AAAA",
+    "AGCT",
+    "ACAC",
+    "ACCA"
+   ],
+   "counts": {
+    "AAAA": 1,
+    "AGCT": 1,
+    "ACAC": 1,
+    "ACCA": 1
+   }
+  },
+  {
+   "N": 4,
+   "composition": "distinct-2",
+   "domain": "phys",
+   "support": 47296,
+   "wall_s": 0.157,
+   "bound_divides": true,
+   "Z": {
+    "num": "24336850142159",
+    "den": "81156327635681280000000000"
+   },
+   "classes": [
+    "AAAA",
+    "AGCT",
+    "ACAC",
+    "ACCA"
+   ],
+   "counts": {
+    "AAAA": 1,
+    "AGCT": 1,
+    "ACAC": 1,
+    "ACCA": 1
+   }
+  },
+  {
+   "N": 4,
+   "composition": "distinct-3",
+   "domain": "rect",
+   "support": 39524,
+   "wall_s": 0.134,
+   "bound_divides": true,
+   "Z": {
+    "num": "249178489099",
+    "den": "3246253105427251200000"
+   },
+   "classes": [
+    "AATC",
+    "ACTA",
+    "ACTG",
+    "ACTT"
+   ],
+   "counts": {
+    "AATC": 1,
+    "ACTA": 1,
+    "ACTG": 1,
+    "ACTT": 1
+   }
+  },
+  {
+   "N": 4,
+   "composition": "distinct-3",
+   "domain": "phys",
+   "support": 39524,
+   "wall_s": 0.17,
+   "bound_divides": true,
+   "Z": {
+    "num": "14427989844931",
+    "den": "162312655271362560000000000"
+   },
+   "classes": [
+    "AATC",
+    "ACTA",
+    "ACTG",
+    "ACTT"
+   ],
+   "counts": {
+    "AATC": 1,
+    "ACTA": 1,
+    "ACTG": 1,
+    "ACTT": 1
+   }
+  },
+  {
+   "N": 4,
+   "composition": "distinct-4",
+   "domain": "rect",
+   "support": 38320,
+   "wall_s": 0.107,
+   "bound_divides": true,
+   "Z": {
+    "num": "294105137401",
+    "den": "162312655271362560000"
+   },
+   "classes": [
+    "AAAA",
+    "AACA",
+    "AACT",
+    "ATCA"
+   ],
+   "counts": {
+    "AAAA": 1,
+    "AACA": 1,
+    "AACT": 1,
+    "ATCA": 1
+   }
+  },
+  {
+   "N": 4,
+   "composition": "distinct-4",
+   "domain": "phys",
+   "support": 38320,
+   "wall_s": 0.174,
+   "bound_divides": true,
+   "Z": {
+    "num": "51870843821",
+    "den": "44530220924928000000000"
+   },
+   "classes": [
+    "AAAA",
+    "AACA",
+    "AACT",
+    "ATCA"
+   ],
+   "counts": {
+    "AAAA": 1,
+    "AACA": 1,
+    "AACT": 1,
+    "ATCA": 1
+   }
+  },
+  {
+   "N": 4,
+   "composition": "two-class",
+   "domain": "rect",
+   "support": 18139,
+   "wall_s": 0.073,
+   "bound_divides": true,
+   "Z": {
+    "num": "7239776713",
+    "den": "15028949562163200000"
+   },
+   "classes": [
+    "ACGC",
+    "ATTT"
+   ],
+   "counts": {
+    "ACGC": 2,
+    "ATTT": 2
+   }
+  },
+  {
+   "N": 4,
+   "composition": "two-class",
+   "domain": "phys",
+   "support": 18139,
+   "wall_s": 0.052,
+   "bound_divides": true,
+   "Z": {
+    "num": "8088942094189",
+    "den": "27052109211893760000000000"
+   },
+   "classes": [
+    "ACGC",
+    "ATTT"
+   ],
+   "counts": {
+    "ACGC": 2,
+    "ATTT": 2
+   }
+  },
+  {
+   "N": 5,
+   "composition": "one-class",
+   "domain": "rect",
+   "support": 13328,
+   "wall_s": 0.071,
+   "bound_divides": true,
+   "Z": {
+    "num": "2392832663113153",
+    "den": "49246861925296373760000"
+   },
+   "classes": [
+    "AAAA"
+   ],
+   "counts": {
+    "AAAA": 5
+   }
+  },
+  {
+   "N": 5,
+   "composition": "one-class",
+   "domain": "phys",
+   "support": 13328,
+   "wall_s": 0.071,
+   "bound_divides": true,
+   "Z": {
+    "num": "23677281945606572396495119",
+    "den": "1391101958481671257665306624000000000"
+   },
+   "classes": [
+    "AAAA"
+   ],
+   "counts": {
+    "AAAA": 5
+   }
+  },
+  {
+   "N": 5,
+   "composition": "distinct-0",
+   "domain": "rect",
+   "support": 453552,
+   "wall_s": 1.74,
+   "bound_divides": true,
+   "Z": {
+    "num": "5507349301823",
+    "den": "8864435146553347276800000"
+   },
+   "classes": [
+    "AAGA",
+    "AATT",
+    "AGGA",
+    "AGGT",
+    "ACCT"
+   ],
+   "counts": {
+    "AAGA": 1,
+    "AATT": 1,
+    "AGGA": 1,
+    "AGGT": 1,
+    "ACCT": 1
+   }
+  },
+  {
+   "N": 5,
+   "composition": "distinct-0",
+   "domain": "phys",
+   "support": 453552,
+   "wall_s": 1.684,
+   "bound_divides": true,
+   "Z": {
+    "num": "101081418355830131983",
+    "den": "136271212259429021159050444800000000"
+   },
+   "classes": [
+    "AAGA",
+    "AATT",
+    "AGGA",
+    "AGGT",
+    "ACCT"
+   ],
+   "counts": {
+    "AAGA": 1,
+    "AATT": 1,
+    "AGGA": 1,
+    "AGGT": 1,
+    "ACCT": 1
+   }
+  },
+  {
+   "N": 5,
+   "composition": "distinct-1",
+   "domain": "rect",
+   "support": 591504,
+   "wall_s": 2.347,
+   "bound_divides": true,
+   "Z": {
+    "num": "5690327115223",
+    "den": "13296652719830020915200000"
+   },
+   "classes": [
+    "AAAT",
+    "AATG",
+    "AGAG",
+    "AGCC",
+    "ATCC"
+   ],
+   "counts": {
+    "AAAT": 1,
+    "AATG": 1,
+    "AGAG": 1,
+    "AGCC": 1,
+    "ATCC": 1
+   }
+  },
+  {
+   "N": 5,
+   "composition": "distinct-1",
+   "domain": "phys",
+   "support": 591504,
+   "wall_s": 2.002,
+   "bound_divides": true,
+   "Z": {
+    "num": "40117248449536914864473",
+    "den": "50079670505340165275951038464000000000"
+   },
+   "classes": [
+    "AAAT",
+    "AATG",
+    "AGAG",
+    "AGCC",
+    "ATCC"
+   ],
+   "counts": {
+    "AAAT": 1,
+    "AATG": 1,
+    "AGAG": 1,
+    "AGCC": 1,
+    "ATCC": 1
+   }
+  },
+  {
+   "N": 5,
+   "composition": "distinct-2",
+   "domain": "rect",
+   "support": 596704,
+   "wall_s": 2.325,
+   "bound_divides": true,
+   "Z": {
+    "num": "6001911491729",
+    "den": "26593305439660041830400000"
+   },
+   "classes": [
+    "AACC",
+    "AGGA",
+    "ACCA",
+    "ACCG",
+    "ATCC"
+   ],
+   "counts": {
+    "AACC": 1,
+    "AGGA": 1,
+    "ACCA": 1,
+    "ACCG": 1,
+    "ATCC": 1
+   }
+  },
+  {
+   "N": 5,
+   "composition": "distinct-2",
+   "domain": "phys",
+   "support": 596704,
+   "wall_s": 2.452,
+   "bound_divides": true,
+   "Z": {
+    "num": "85130663476726382406011",
+    "den": "166932235017800550919836794880000000000"
+   },
+   "classes": [
+    "AACC",
+    "AGGA",
+    "ACCA",
+    "ACCG",
+    "ATCC"
+   ],
+   "counts": {
+    "AACC": 1,
+    "AGGA": 1,
+    "ACCA": 1,
+    "ACCG": 1,
+    "ATCC": 1
+   }
+  },
+  {
+   "N": 5,
+   "composition": "distinct-3",
+   "domain": "rect",
+   "support": 309424,
+   "wall_s": 1.186,
+   "bound_divides": true,
+   "Z": {
+    "num": "3211342483867",
+    "den": "13296652719830020915200000"
+   },
+   "classes": [
+    "AAGC",
+    "ACAC",
+    "ACGA",
+    "ACTA",
+    "ACTG"
+   ],
+   "counts": {
+    "AAGC": 1,
+    "ACAC": 1,
+    "ACGA": 1,
+    "ACTA": 1,
+    "ACTG": 1
+   }
+  },
+  {
+   "N": 5,
+   "composition": "distinct-3",
+   "domain": "phys",
+   "support": 309424,
+   "wall_s": 1.223,
+   "bound_divides": true,
+   "Z": {
+    "num": "61455258475038354788381",
+    "den": "250398352526700826379755192320000000000"
+   },
+   "classes": [
+    "AAGC",
+    "ACAC",
+    "ACGA",
+    "ACTA",
+    "ACTG"
+   ],
+   "counts": {
+    "AAGC": 1,
+    "ACAC": 1,
+    "ACGA": 1,
+    "ACTA": 1,
+    "ACTG": 1
+   }
+  },
+  {
+   "N": 5,
+   "composition": "distinct-4",
+   "domain": "rect",
+   "support": 577248,
+   "wall_s": 2.266,
+   "bound_divides": true,
+   "Z": {
+    "num": "1689462387229",
+    "den": "5318661087932008366080000"
+   },
+   "classes": [
+    "AAAG",
+    "ACAC",
+    "ACTC",
+    "ATGC",
+    "ATTT"
+   ],
+   "counts": {
+    "AAAG": 1,
+    "ACAC": 1,
+    "ACTC": 1,
+    "ATGC": 1,
+    "ATTT": 1
+   }
+  },
+  {
+   "N": 5,
+   "composition": "distinct-4",
+   "domain": "phys",
+   "support": 577248,
+   "wall_s": 2.214,
+   "bound_divides": true,
+   "Z": {
+    "num": "246677047101219032123417",
+    "den": "500796705053401652759510384640000000000"
+   },
+   "classes": [
+    "AAAG",
+    "ACAC",
+    "ACTC",
+    "ATGC",
+    "ATTT"
+   ],
+   "counts": {
+    "AAAG": 1,
+    "ACAC": 1,
+    "ACTC": 1,
+    "ATGC": 1,
+    "ATTT": 1
+   }
+  },
+  {
+   "N": 5,
+   "composition": "two-class",
+   "domain": "rect",
+   "support": 55584,
+   "wall_s": 0.228,
+   "bound_divides": true,
+   "Z": {
+    "num": "10576195685621",
+    "den": "123117154813240934400000"
+   },
+   "classes": [
+    "AACC",
+    "AGAA"
+   ],
+   "counts": {
+    "AACC": 3,
+    "AGAA": 2
+   }
+  },
+  {
+   "N": 5,
+   "composition": "two-class",
+   "domain": "phys",
+   "support": 55584,
+   "wall_s": 0.223,
+   "bound_divides": true,
+   "Z": {
+    "num": "381764545127450376784841",
+    "den": "13911019584816712576653066240000000000"
+   },
+   "classes": [
+    "AACC",
+    "AGAA"
+   ],
+   "counts": {
+    "AACC": 3,
+    "AGAA": 2
+   }
+  },
+  {
+   "N": 5,
+   "composition": "gate-corner",
+   "domain": "rect",
+   "support": 650240,
+   "wall_s": 2.283,
+   "bound_divides": true,
+   "Z": {
+    "num": "1091393928517",
+    "den": "8864435146553347276800000"
+   },
+   "classes": [
+    "AAGT",
+    "AGAT",
+    "ACAG",
+    "ACTT",
+    "ATTA"
+   ],
+   "counts": {
+    "AAGT": 1,
+    "AGAT": 1,
+    "ACAG": 1,
+    "ACTT": 1,
+    "ATTA": 1
+   }
+  },
+  {
+   "N": 5,
+   "composition": "gate-corner",
+   "domain": "phys",
+   "support": 650240,
+   "wall_s": 2.571,
+   "bound_divides": true,
+   "Z": {
+    "num": "183119745707560380353",
+    "den": "681356061297145105795252224000000000"
+   },
+   "classes": [
+    "AAGT",
+    "AGAT",
+    "ACAG",
+    "ACTT",
+    "ATTA"
+   ],
+   "counts": {
+    "AAGT": 1,
+    "AGAT": 1,
+    "ACAG": 1,
+    "ACTT": 1,
+    "ATTA": 1
+   }
+  },
+  {
+   "N": 6,
+   "composition": "one-class",
+   "domain": "rect",
+   "support": 42048,
+   "wall_s": 0.246,
+   "bound_divides": true,
+   "Z": {
+    "num": "781176807492024334699291",
+    "den": "308934386743242002487689871360000"
+   },
+   "classes": [
+    "AAAA"
+   ],
+   "counts": {
+    "AAAA": 6
+   }
+  },
+  {
+   "N": 6,
+   "composition": "one-class",
+   "domain": "phys",
+   "support": 42048,
+   "wall_s": 0.245,
+   "bound_divides": true,
+   "Z": {
+    "num": "317044904131914383548197076559",
+    "den": "379776748836108312562147011141304320000000"
+   },
+   "classes": [
+    "AAAA"
+   ],
+   "counts": {
+    "AAAA": 6
+   }
+  },
+  {
+   "N": 6,
+   "composition": "distinct-0",
+   "domain": "rect",
+   "support": 4419488,
+   "wall_s": 19.102,
+   "bound_divides": true,
+   "Z": {
+    "num": "664164055215624403",
+    "den": "794402708768336577825488240640000"
+   },
+   "classes": [
+    "AAGG",
+    "AGAA",
+    "AGGC",
+    "ACGC",
+    "ACTA",
+    "ATTG"
+   ],
+   "counts": {
+    "AAGG": 1,
+    "AGAA": 1,
+    "AGGC": 1,
+    "ACGC": 1,
+    "ACTA": 1,
+    "ATTG": 1
+   }
+  },
+  {
+   "N": 6,
+   "composition": "distinct-0",
+   "domain": "phys",
+   "support": 4419488,
+   "wall_s": 18.706,
+   "bound_divides": true,
+   "Z": {
+    "num": "234565006865079001352535559",
+    "den": "149537094854217648071345385636888576000000000"
+   },
+   "classes": [
+    "AAGG",
+    "AGAA",
+    "AGGC",
+    "ACGC",
+    "ACTA",
+    "ATTG"
+   ],
+   "counts": {
+    "AAGG": 1,
+    "AGAA": 1,
+    "AGGC": 1,
+    "ACGC": 1,
+    "ACTA": 1,
+    "ATTG": 1
+   }
+  },
+  {
+   "N": 6,
+   "composition": "distinct-1",
+   "domain": "rect",
+   "support": 4349200,
+   "wall_s": 18.732,
+   "bound_divides": true,
+   "Z": {
+    "num": "1059378065066653081",
+    "den": "556081896137835604477841768448000"
+   },
+   "classes": [
+    "AAAA",
+    "AGTT",
+    "ACGG",
+    "ACGT",
+    "ACTA",
+    "ATGC"
+   ],
+   "counts": {
+    "AAAA": 1,
+    "AGTT": 1,
+    "ACGG": 1,
+    "ACGT": 1,
+    "ACTA": 1,
+    "ATGC": 1
+   }
+  },
+  {
+   "N": 6,
+   "composition": "distinct-1",
+   "domain": "phys",
+   "support": 4349200,
+   "wall_s": 18.159,
+   "bound_divides": true,
+   "Z": {
+    "num": "328734206199992886768851903",
+    "den": "119629675883374118457076308509510860800000000"
+   },
+   "classes": [
+    "AAAA",
+    "AGTT",
+    "ACGG",
+    "ACGT",
+    "ACTA",
+    "ATGC"
+   ],
+   "counts": {
+    "AAAA": 1,
+    "AGTT": 1,
+    "ACGG": 1,
+    "ACGT": 1,
+    "ACTA": 1,
+    "ATGC": 1
+   }
+  },
+  {
+   "N": 6,
+   "composition": "distinct-2",
+   "domain": "rect",
+   "support": 2534664,
+   "wall_s": 11.281,
+   "bound_divides": true,
+   "Z": {
+    "num": "440598569045266339",
+    "den": "347551185086147252798651105280000"
+   },
+   "classes": [
+    "AGAA",
+    "AGCA",
+    "ATGA",
+    "ATCA",
+    "ATCC",
+    "ATTC"
+   ],
+   "counts": {
+    "AGAA": 1,
+    "AGCA": 1,
+    "ATGA": 1,
+    "ATCA": 1,
+    "ATCC": 1,
+    "ATTC": 1
+   }
+  },
+  {
+   "N": 6,
+   "composition": "distinct-2",
+   "domain": "phys",
+   "support": 2534664,
+   "wall_s": 11.925,
+   "bound_divides": true,
+   "Z": {
+    "num": "148481241694471254562874357",
+    "den": "119629675883374118457076308509510860800000000"
+   },
+   "classes": [
+    "AGAA",
+    "AGCA",
+    "ATGA",
+    "ATCA",
+    "ATCC",
+    "ATTC"
+   ],
+   "counts": {
+    "AGAA": 1,
+    "AGCA": 1,
+    "ATGA": 1,
+    "ATCA": 1,
+    "ATCC": 1,
+    "ATTC": 1
+   }
+  },
+  {
+   "N": 6,
+   "composition": "distinct-3",
+   "domain": "rect",
+   "support": 3584224,
+   "wall_s": 16.055,
+   "bound_divides": true,
+   "Z": {
+    "num": "178093215975529092409",
+    "den": "13902047403445890111946044211200000"
+   },
+   "classes": [
+    "AAAA",
+    "AAAG",
+    "AACC",
+    "AGCA",
+    "ATGG",
+    "ATCA"
+   ],
+   "counts": {
+    "AAAA": 1,
+    "AAAG": 1,
+    "AACC": 1,
+    "AGCA": 1,
+    "ATGG": 1,
+    "ATCA": 1
+   }
+  },
+  {
+   "N": 6,
+   "composition": "distinct-3",
+   "domain": "phys",
+   "support": 3584224,
+   "wall_s": 16.524,
+   "bound_divides": true,
+   "Z": {
+    "num": "8516541232095015997133089453",
+    "den": "598148379416870592285381542547554304000000000"
+   },
+   "classes": [
+    "AAAA",
+    "AAAG",
+    "AACC",
+    "AGCA",
+    "ATGG",
+    "ATCA"
+   ],
+   "counts": {
+    "AAAA": 1,
+    "AAAG": 1,
+    "AACC": 1,
+    "AGCA": 1,
+    "ATGG": 1,
+    "ATCA": 1
+   }
+  },
+  {
+   "N": 6,
+   "composition": "distinct-4",
+   "domain": "rect",
+   "support": 4475388,
+   "wall_s": 19.613,
+   "bound_divides": true,
+   "Z": {
+    "num": "10099900678450803901",
+    "den": "9268031602297260074630696140800000"
+   },
+   "classes": [
+    "AAGC",
+    "AGGG",
+    "ACCA",
+    "ATGC",
+    "ATGT",
+    "ATTT"
+   ],
+   "counts": {
+    "AAGC": 1,
+    "AGGG": 1,
+    "ACCA": 1,
+    "ATGC": 1,
+    "ATGT": 1,
+    "ATTT": 1
+   }
+  },
+  {
+   "N": 6,
+   "composition": "distinct-4",
+   "domain": "phys",
+   "support": 4475388,
+   "wall_s": 19.017,
+   "bound_divides": true,
+   "Z": {
+    "num": "27027233839702735856844833",
+    "den": "13292186209263790939675145389945651200000000"
+   },
+   "classes": [
+    "AAGC",
+    "AGGG",
+    "ACCA",
+    "ATGC",
+    "ATGT",
+    "ATTT"
+   ],
+   "counts": {
+    "AAGC": 1,
+    "AGGG": 1,
+    "ACCA": 1,
+    "ATGC": 1,
+    "ATGT": 1,
+    "ATTT": 1
+   }
+  },
+  {
+   "N": 6,
+   "composition": "two-class",
+   "domain": "rect",
+   "support": 564368,
+   "wall_s": 2.402,
+   "bound_divides": true,
+   "Z": {
+    "num": "9858677490469161917",
+    "den": "88266967640926286425054248960000"
+   },
+   "classes": [
+    "AAGA",
+    "ACGG"
+   ],
+   "counts": {
+    "AAGA": 3,
+    "ACGG": 3
+   }
+  },
+  {
+   "N": 6,
+   "composition": "two-class",
+   "domain": "phys",
+   "support": 564368,
+   "wall_s": 2.459,
+   "bound_divides": true,
+   "Z": {
+    "num": "3066018010525267393921963",
+    "den": "132921862092637909396751453899456512000000"
+   },
+   "classes": [
+    "AAGA",
+    "ACGG"
+   ],
+   "counts": {
+    "AAGA": 3,
+    "ACGG": 3
+   }
+  }
+ ],
+ "summary_by_N": {
+  "1": {
+   "max_wall_s": 0.0,
+   "min_wall_s": 0.0,
+   "max_support": 16,
+   "n_calls": 14,
+   "all_bounds_divide": true,
+   "all_within_budget": true
+  },
+  "2": {
+   "max_wall_s": 0.001,
+   "min_wall_s": 0.001,
+   "max_support": 256,
+   "n_calls": 14,
+   "all_bounds_divide": true,
+   "all_within_budget": true
+  },
+  "3": {
+   "max_wall_s": 0.032,
+   "min_wall_s": 0.004,
+   "max_support": 3680,
+   "n_calls": 14,
+   "all_bounds_divide": true,
+   "all_within_budget": true
+  },
+  "4": {
+   "max_wall_s": 0.277,
+   "min_wall_s": 0.018,
+   "max_support": 49984,
+   "n_calls": 14,
+   "all_bounds_divide": true,
+   "all_within_budget": true
+  },
+  "5": {
+   "max_wall_s": 2.571,
+   "min_wall_s": 0.071,
+   "max_support": 650240,
+   "n_calls": 16,
+   "all_bounds_divide": true,
+   "all_within_budget": true
+  },
+  "6": {
+   "max_wall_s": 19.613,
+   "min_wall_s": 0.245,
+   "max_support": 4475388,
+   "n_calls": 14,
+   "all_bounds_divide": true,
+   "all_within_budget": true
+  }
+ },
+ "fence_N_max": 6,
+ "fence_rule": "the largest N such that every composition at every N' <= N completed within seconds_budget per call"
+}

@@ -1,0 +1,6 @@
+[eichler] readying the julia project (first run may download and precompile packages — this can take minutes) ...
+[run_s0.py] [OK] sign-convention-single-site-Q6
+[run_s0.py] VERDICT: S0-PASS 7/7 wall: {'elapsed_s': 0.037, 'rss_gb': 0.0428}
+[run_s3.py] [OK] N5-conjugated-complex-structure
+[run_s3.py] VERDICT: S3-PASS | BATTERY-PASS(11/11, B5 RUNS+PASS) | 22/22 | wall: {'elapsed_s': 31.755, 'rss_gb': 0.1031}
+abacus selftest PASS (S0 7/7 + S3 full battery)

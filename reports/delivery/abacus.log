@@ -1,0 +1,1 @@
+ABACUS-REFUSAL: python module `cypari2` is not installed — the S0 sanity run and the battery's PARI cross-paths import it (pip install cypari2; see GUIDE.md Dependencies).

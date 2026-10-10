@@ -1,0 +1,12 @@
+CMakeFiles/
+CMakeCache.txt
+Makefile
+cmake_install.cmake
+install_manifest.txt
+install.m
+bin/
+lib/
+libsearch.*
+install.in.txt.bak
+*.o
+cmake/cmake_uninstall.cmake

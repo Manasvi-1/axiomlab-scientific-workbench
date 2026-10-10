@@ -1,0 +1,9 @@
+# run by-products: the battery writes its warrant into the caller's cwd,
+# never into the package tree
+VALIDATION_REPORT.json
+PAPER_PARITY_RESULTS.json
+__pycache__/
+# editable-install metadata setuptools may write into the source directory
+# while it builds (the in-tree backend removes it again, and --tree-sha
+# excludes it): a by-product, never part of the tree
+*.egg-info/

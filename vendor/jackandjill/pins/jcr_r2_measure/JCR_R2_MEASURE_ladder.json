@@ -1,0 +1,2053 @@
+{
+ "producer": {
+  "script": "scripts/jcr_r2_measure.py",
+  "script_sha256": "3540e893a69ad42244fbf2113d12a9ef886dd6745bddc72aa9d5b47ec9722fe9",
+  "package_git_head": "c39ab7e0dff63f0255d8ea04147e86139154768f",
+  "package_git_tree": "fa1126674df885e71488d842d16b13ea24fbdf40",
+  "head_rebind": {
+   "from": "779cdd394417862b36999b7c74e354f5b3f16fd7",
+   "to": "c39ab7e0dff63f0255d8ea04147e86139154768f",
+   "tree": "fa1126674df885e71488d842d16b13ea24fbdf40",
+   "why": "the producing history was rewritten after the record shipped (commit messages only: the tree of every commit is unchanged); the head re-bound to the commit of the same tree in the delivered history"
+  },
+  "package_git_branch": "integrate/upgrades-v2",
+  "package_git_toplevel": "<repository toplevel on the producing host>",
+  "package_relpath_in_repo": "tools/jackandjill",
+  "package_git_dirty": false,
+  "package_git_status": [],
+  "engine": {
+   "path": "phyloexact/lanes/jcr_r2.py",
+   "sha256": "76f5c7745db18a4860d0355a8dc48d4abca8dcae63341e2dc01b498a5622ad69"
+  },
+  "rigor_doc": {
+   "path": "phyloexact/lanes/RIGOR_JCR_R2.md",
+   "sha256": "30c6f134cbd2a28777dcd581bd4372beba12072cf19767b73f362b888d61a0be"
+  },
+  "exact_micro_engine_sha256": "7902f001711cd9ab5b0837b83385b1603b2c5c1f7dce6c0caa247018953c6d73",
+  "fixture": {
+   "path": "pins/phylo_gkz/realdata/trnaq_quartet.fasta",
+   "sha256": "46ce802d24b35e4a5967e0524170491ade916904fc66e9c07e40430e755cab4c"
+  },
+  "python": "3.12.3",
+  "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+  "python_flint": "0.8.0",
+  "cores_logical": 96,
+  "launch": "jcr_r2_measure.py --legs 14:1,30:1,68:1,8:2,12:2,16:2,20:2,24:2,30:2,8:3,12:3,16:3,6:4,8:4 --procs 32 --out JCR_R2_MEASURE_ladder.json",
+  "started_utc": "2026-09-08T02:49:00Z",
+  "script_rebind": {
+   "from": "0c97094b5b87090d03cf6ca5ee0b4603cb186e11c110a3516dc4f11109a748c1",
+   "to": "3540e893a69ad42244fbf2113d12a9ef886dd6745bddc72aa9d5b47ec9722fe9",
+   "unchanged_outside": [
+    "_git",
+    "git_info"
+   ],
+   "why": "the measurement script's git-identity helpers (_git, git_info) were re-routed through scripts/_producer's isolated plumbing reader after this receipt was measured; the measurement code -- every function that produced a value in this receipt -- is byte-for-byte the code at the producing head (gate V36 holds the two sources equal outside the named functions)"
+  }
+ },
+ "finished_utc": "2026-09-08T02:52:23Z",
+ "legs": [
+  {
+   "N": 14,
+   "r": 1,
+   "dataset_sha256": "ab2c65d4274548dd5abed6d99299b3a3ddd71b703eebb40baba5361e14acc295",
+   "procs": 32,
+   "gl_nodes_per_axis": 8,
+   "outer_stick_nodes": [],
+   "grid_points": 32768,
+   "classes": 7,
+   "wall_s": 0.08,
+   "lane_wall_s": 0.072,
+   "register": "R2",
+   "one_sided": false,
+   "logZ_enclosure": "[-67.40332680173923579707199993119165729 +/- 2.53e-36]",
+   "logZ_lo_float": -67.40332680173923,
+   "logZ_hi_float": -67.40332680173923,
+   "rel_width": 2.5834473373177678e-36,
+   "Z_lo": "5060296235696325114454092635823722970720005635080419/948568795032094272909893509191171341133987714380927500611236528192824358010355712",
+   "Z_hi": "5060296235696325114454092635823722983793014471229213/948568795032094272909893509191171341133987714380927500611236528192824358010355712",
+   "exact_micro": {
+    "contained": true,
+    "wall_s": 1.43,
+    "Z": "219173626509090498592077696649/41084800793670110177708642171041383739890647786795827200000"
+   },
+   "verify": {
+    "ok": true,
+    "n_performed": 22,
+    "wall_s": 1.59,
+    "containment": "pass"
+   },
+   "finished_utc": "2026-09-08T02:49:03Z"
+  },
+  {
+   "N": 30,
+   "r": 1,
+   "dataset_sha256": "98f53affaa2681c9354d47a17bf8350dac04e0034a8ee60d639736142dcc5697",
+   "procs": 32,
+   "gl_nodes_per_axis": 16,
+   "outer_stick_nodes": [],
+   "grid_points": 1048576,
+   "classes": 8,
+   "wall_s": 0.45,
+   "lane_wall_s": 0.45,
+   "register": "R2",
+   "one_sided": false,
+   "logZ_enclosure": "[-137.27755055384121403125917408173428460 +/- 4.95e-36]",
+   "logZ_lo_float": -137.2775505538412,
+   "logZ_hi_float": -137.2775505538412,
+   "rel_width": 6.0423118505139e-36,
+   "Z_lo": "6512016377886588587746716260322076065605436502010773346282418215303/2707685248164858261307045101702230179137145581421695874189921465443966120903931272499975005961073806735733604454495675614232576",
+   "Z_hi": "6512016377886588587746716260322076104953070232855508415782307489401/2707685248164858261307045101702230179137145581421695874189921465443966120903931272499975005961073806735733604454495675614232576",
+   "exact_micro": {
+    "contained": null,
+    "skipped": "N=30 > measured envelope N <= 14 for r=1 rate classes (seconds-scale fence of the measured cost grid; the stretched lattice reaches (r*N+1)^5 per-edge points with no collapse)"
+   },
+   "verify": {
+    "ok": true,
+    "n_performed": 21,
+    "wall_s": 19.2,
+    "containment": "pass"
+   },
+   "finished_utc": "2026-09-08T02:49:23Z"
+  },
+  {
+   "N": 68,
+   "r": 1,
+   "dataset_sha256": "825982082dce20d8cafe517bab6140ff0895412756c400fdb3d9200b53438d1f",
+   "procs": 32,
+   "gl_nodes_per_axis": 35,
+   "outer_stick_nodes": [],
+   "grid_points": 52521875,
+   "classes": 8,
+   "wall_s": 19.65,
+   "lane_wall_s": 19.65,
+   "register": "R2",
+   "one_sided": false,
+   "logZ_enclosure": "[-261.4030641503473659081437165404568962 +/- 4.60e-35]",
+   "logZ_lo_float": -261.4030641503474,
+   "logZ_hi_float": -261.4030641503474,
+   "rel_width": 1.7558884412949787e-35,
+   "Z_lo": "6959192869107979843588958031012658704730515336321614487124512503874063593341798805/2335969596222563951944279862118549158345332995711262684456546569164428885610842821891027359394494156686664862501680336543072616817344224255105362595697773664385021273272455654442431586430261133312",
+   "Z_hi": "6959192869107979843588958031012658826926178532413027154115105636662941130818500203/2335969596222563951944279862118549158345332995711262684456546569164428885610842821891027359394494156686664862501680336543072616817344224255105362595697773664385021273272455654442431586430261133312",
+   "exact_micro": {
+    "contained": null,
+    "skipped": "N=68 > measured envelope N <= 14 for r=1 rate classes (seconds-scale fence of the measured cost grid; the stretched lattice reaches (r*N+1)^5 per-edge points with no collapse)"
+   },
+   "verify": {
+    "ok": true,
+    "n_performed": 20,
+    "wall_s": 0.0,
+    "containment": "skipped"
+   },
+   "finished_utc": "2026-09-08T02:49:42Z"
+  },
+  {
+   "N": 8,
+   "r": 2,
+   "dataset_sha256": "b78a13e45e02a58c3bad4af52d1be133f0ff5202fd9c859ceb85536ba8121e9f",
+   "procs": 32,
+   "gl_nodes_per_axis": 9,
+   "outer_stick_nodes": [],
+   "grid_points": 59049,
+   "classes": 5,
+   "wall_s": 0.05,
+   "lane_wall_s": 0.047,
+   "register": "R2",
+   "one_sided": false,
+   "logZ_enclosure": "[-36.57477917529346538449234344169482098 +/- 5.81e-36]",
+   "logZ_lo_float": -36.57477917529347,
+   "logZ_hi_float": -36.57477917529347,
+   "rel_width": 7.022922164205047e-36,
+   "Z_lo": "109987739844358796752890414499937922945166555493589/842498333348457493583344221469363458551160763204392890034487820288",
+   "Z_hi": "109987739844358796752890414499937923717601891437355/842498333348457493583344221469363458551160763204392890034487820288",
+   "exact_micro": {
+    "contained": true,
+    "wall_s": 4.8,
+    "Z": "2909045296331885523845965449574450786117/22283081889517403290636285428045347104637916807168000000"
+   },
+   "verify": {
+    "ok": true,
+    "n_performed": 22,
+    "wall_s": 4.91,
+    "containment": "pass"
+   },
+   "finished_utc": "2026-09-08T02:49:52Z"
+  },
+  {
+   "N": 12,
+   "r": 2,
+   "dataset_sha256": "9cb27e05b815615236b9e3868944e49fb83d1ffe2f276e560518e4f85133975c",
+   "procs": 32,
+   "gl_nodes_per_axis": 13,
+   "outer_stick_nodes": [],
+   "grid_points": 371293,
+   "classes": 7,
+   "wall_s": 0.36,
+   "lane_wall_s": 0.358,
+   "register": "R2",
+   "one_sided": false,
+   "logZ_enclosure": "[-57.6600549050977845133512815457055668 +/- 5.85e-35]",
+   "logZ_lo_float": -57.660054905097795,
+   "logZ_hi_float": -57.660054905097795,
+   "rel_width": 3.8349895728500384e-35,
+   "Z_lo": "82229045449406914200808824223378104884989532898515/904625697166532776746648320380374280103671755200316906558262375061821325312",
+   "Z_hi": "82229045449406914200808824223378108038464851737389/904625697166532776746648320380374280103671755200316906558262375061821325312",
+   "exact_micro": {
+    "contained": null,
+    "skipped": "N=12 > measured envelope N <= 8 for r=2 rate classes (seconds-scale fence of the measured cost grid; the stretched lattice reaches (r*N+1)^5 per-edge points with no collapse)"
+   },
+   "verify": {
+    "ok": true,
+    "n_performed": 21,
+    "wall_s": 0.65,
+    "containment": "skipped"
+   },
+   "finished_utc": "2026-09-08T02:49:53Z"
+  },
+  {
+   "N": 16,
+   "r": 2,
+   "dataset_sha256": "cb970afa351f6108b8b7283ed8d37a2a581fbca5eeff97b2b0cd094529178302",
+   "procs": 32,
+   "gl_nodes_per_axis": 17,
+   "outer_stick_nodes": [],
+   "grid_points": 1419857,
+   "classes": 7,
+   "wall_s": 1.21,
+   "lane_wall_s": 1.205,
+   "register": "R2",
+   "one_sided": false,
+   "logZ_enclosure": "[-74.054646101843413324895310163843769 +/- 2.06e-34]",
+   "logZ_lo_float": -74.0546461018434,
+   "logZ_hi_float": -74.0546461018434,
+   "rel_width": 1.6199665502433863e-34,
+   "Z_lo": "107143199620161984284645747769301434417199089749891243/15541351137805832567355695254588151253139254712417116170014499277911234281641667985408",
+   "Z_hi": "107143199620161984284645747769301451774039036821120853/15541351137805832567355695254588151253139254712417116170014499277911234281641667985408",
+   "exact_micro": {
+    "contained": null,
+    "skipped": "N=16 > measured envelope N <= 8 for r=2 rate classes (seconds-scale fence of the measured cost grid; the stretched lattice reaches (r*N+1)^5 per-edge points with no collapse)"
+   },
+   "verify": {
+    "ok": true,
+    "n_performed": 20,
+    "wall_s": 0.0,
+    "containment": "skipped"
+   },
+   "finished_utc": "2026-09-08T02:49:54Z"
+  },
+  {
+   "N": 20,
+   "r": 2,
+   "dataset_sha256": "f29f64a4caccb029d215f34ff5955bbc05355f183c7166c6521855b427faed59",
+   "procs": 32,
+   "gl_nodes_per_axis": 21,
+   "outer_stick_nodes": [],
+   "grid_points": 4084101,
+   "classes": 7,
+   "wall_s": 3.61,
+   "lane_wall_s": 3.612,
+   "register": "R2",
+   "one_sided": false,
+   "logZ_enclosure": "[-93.354029429009883183078653312676921 +/- 2.26e-34]",
+   "logZ_lo_float": -93.3540294290099,
+   "logZ_hi_float": -93.3540294290099,
+   "rel_width": 4.396119576029671e-34,
+   "Z_lo": "489270188778529245707075940468413260679988672881538320353/17087896287367280659160173649356416916821636178853222159576332862577757806245124400183696695492608",
+   "Z_hi": "489270188778529245707075940468413475769014158584043423775/17087896287367280659160173649356416916821636178853222159576332862577757806245124400183696695492608",
+   "exact_micro": {
+    "contained": null,
+    "skipped": "N=20 > measured envelope N <= 8 for r=2 rate classes (seconds-scale fence of the measured cost grid; the stretched lattice reaches (r*N+1)^5 per-edge points with no collapse)"
+   },
+   "verify": {
+    "ok": true,
+    "n_performed": 20,
+    "wall_s": 0.0,
+    "containment": "skipped"
+   },
+   "finished_utc": "2026-09-08T02:49:58Z"
+  },
+  {
+   "N": 24,
+   "r": 2,
+   "dataset_sha256": "f235d5d0cdb57d28dea900c94c345f6484e2eeea3b7e7c101d1e5c1bebdc4460",
+   "procs": 32,
+   "gl_nodes_per_axis": 25,
+   "outer_stick_nodes": [],
+   "grid_points": 9765625,
+   "classes": 8,
+   "wall_s": 10.34,
+   "lane_wall_s": 10.337,
+   "register": "R2",
+   "one_sided": false,
+   "logZ_enclosure": "[-113.59878461738929714680234552680106 +/- 5.75e-33]",
+   "logZ_lo_float": -113.5987846173893,
+   "logZ_hi_float": -113.5987846173893,
+   "rel_width": 1.8761775445921884e-33,
+   "Z_lo": "111115101016280732803297262779365798201259254113081417733114615/2404907604760405225358828131112281116032698930082119547604265954848982041717359046106827774346003151904701415424",
+   "Z_hi": "111115101016280732803297262779366006672916645951641548488596105/2404907604760405225358828131112281116032698930082119547604265954848982041717359046106827774346003151904701415424",
+   "exact_micro": {
+    "contained": null,
+    "skipped": "N=24 > measured envelope N <= 8 for r=2 rate classes (seconds-scale fence of the measured cost grid; the stretched lattice reaches (r*N+1)^5 per-edge points with no collapse)"
+   },
+   "verify": {
+    "ok": true,
+    "n_performed": 20,
+    "wall_s": 0.0,
+    "containment": "skipped"
+   },
+   "finished_utc": "2026-09-08T02:50:08Z"
+  },
+  {
+   "N": 30,
+   "r": 2,
+   "dataset_sha256": "98f53affaa2681c9354d47a17bf8350dac04e0034a8ee60d639736142dcc5697",
+   "procs": 32,
+   "gl_nodes_per_axis": 31,
+   "outer_stick_nodes": [],
+   "grid_points": 28629151,
+   "classes": 8,
+   "wall_s": 36.85,
+   "lane_wall_s": 36.847,
+   "register": "R2",
+   "one_sided": false,
+   "logZ_enclosure": "[-138.22814242700615577796715969399445 +/- 9.53e-33]",
+   "logZ_lo_float": -138.22814242700616,
+   "logZ_hi_float": -138.22814242700616,
+   "rel_width": 9.531524372808882e-33,
+   "Z_lo": "80543158674847903441490567992473110342482026827516812363344743892969/86645927941275464361825443254471365732388658605494267974077486894206915868925800719999200190754361815543475342543861619655442432",
+   "Z_hi": "80543158674847903441490567992473878041561999153416433333099811200855/86645927941275464361825443254471365732388658605494267974077486894206915868925800719999200190754361815543475342543861619655442432",
+   "exact_micro": {
+    "contained": null,
+    "skipped": "N=30 > measured envelope N <= 8 for r=2 rate classes (seconds-scale fence of the measured cost grid; the stretched lattice reaches (r*N+1)^5 per-edge points with no collapse)"
+   },
+   "verify": {
+    "ok": true,
+    "n_performed": 20,
+    "wall_s": 0.0,
+    "containment": "skipped"
+   },
+   "finished_utc": "2026-09-08T02:50:45Z"
+  },
+  {
+   "N": 8,
+   "r": 3,
+   "dataset_sha256": "b78a13e45e02a58c3bad4af52d1be133f0ff5202fd9c859ceb85536ba8121e9f",
+   "procs": 32,
+   "gl_nodes_per_axis": 13,
+   "outer_stick_nodes": [
+    5
+   ],
+   "grid_points": 1856465,
+   "classes": 5,
+   "wall_s": 1.0,
+   "lane_wall_s": 0.997,
+   "register": "R2",
+   "one_sided": false,
+   "logZ_enclosure": "[-37.15968679161099321803075929312480532 +/- 4.62e-36]",
+   "logZ_lo_float": -37.15968679161098,
+   "logZ_hi_float": -37.15968679161098,
+   "rel_width": 3.706024923449728e-36,
+   "Z_lo": "490243805194162030666614198747621691707462770745881/6739986666787659948666753771754907668409286105635143120275902562304",
+   "Z_hi": "490243805194162030666614198747621693524318531362279/6739986666787659948666753771754907668409286105635143120275902562304",
+   "exact_micro": {
+    "contained": null,
+    "skipped": "r=3 > measured envelope r <= 2 (the mixture-core cost is measured dense-cap-tracking, steepening with the rate-class count \u2014 ~n^8.2 at r=4; no exact register exists beyond r=2)"
+   },
+   "verify": {
+    "ok": true,
+    "n_performed": 20,
+    "wall_s": 0.0,
+    "containment": "skipped"
+   },
+   "finished_utc": "2026-09-08T02:50:46Z"
+  },
+  {
+   "N": 12,
+   "r": 3,
+   "dataset_sha256": "9cb27e05b815615236b9e3868944e49fb83d1ffe2f276e560518e4f85133975c",
+   "procs": 32,
+   "gl_nodes_per_axis": 19,
+   "outer_stick_nodes": [
+    7
+   ],
+   "grid_points": 17332693,
+   "classes": 7,
+   "wall_s": 10.97,
+   "lane_wall_s": 10.97,
+   "register": "R2",
+   "one_sided": false,
+   "logZ_enclosure": "[-58.23849526488860330407658557945932180 +/- 4.16e-36]",
+   "logZ_lo_float": -58.2384952648886,
+   "logZ_hi_float": -58.2384952648886,
+   "rel_width": 8.199224525819666e-36,
+   "Z_lo": "1475576638339341063900726817182715740249721875429953/28948022309329048855892746252171976963317496166410141009864396001978282409984",
+   "Z_hi": "1475576638339341063900726817182715752348306038228415/28948022309329048855892746252171976963317496166410141009864396001978282409984",
+   "exact_micro": {
+    "contained": null,
+    "skipped": "r=3 > measured envelope r <= 2 (the mixture-core cost is measured dense-cap-tracking, steepening with the rate-class count \u2014 ~n^8.2 at r=4; no exact register exists beyond r=2)"
+   },
+   "verify": {
+    "ok": true,
+    "n_performed": 20,
+    "wall_s": 0.0,
+    "containment": "skipped"
+   },
+   "finished_utc": "2026-09-08T02:50:57Z"
+  },
+  {
+   "N": 16,
+   "r": 3,
+   "dataset_sha256": "cb970afa351f6108b8b7283ed8d37a2a581fbca5eeff97b2b0cd094529178302",
+   "procs": 32,
+   "gl_nodes_per_axis": 25,
+   "outer_stick_nodes": [
+    9
+   ],
+   "grid_points": 87890625,
+   "classes": 7,
+   "wall_s": 64.63,
+   "lane_wall_s": 64.627,
+   "register": "R2",
+   "one_sided": false,
+   "logZ_enclosure": "[-74.72795457747637915260718346120279349 +/- 9.62e-36]",
+   "logZ_lo_float": -74.72795457747638,
+   "logZ_hi_float": -74.72795457747638,
+   "rel_width": 1.5873178851078503e-35,
+   "Z_lo": "13989120827640803162934451285370219083326428283087920105/3978585891278293137243057985174566720803649206378781739523711815145275976100267004264448",
+   "Z_hi": "13989120827640803162934451285370219305378245149577733143/3978585891278293137243057985174566720803649206378781739523711815145275976100267004264448",
+   "exact_micro": {
+    "contained": null,
+    "skipped": "r=3 > measured envelope r <= 2 (the mixture-core cost is measured dense-cap-tracking, steepening with the rate-class count \u2014 ~n^8.2 at r=4; no exact register exists beyond r=2)"
+   },
+   "verify": {
+    "ok": true,
+    "n_performed": 20,
+    "wall_s": 0.0,
+    "containment": "skipped"
+   },
+   "finished_utc": "2026-09-08T02:52:02Z"
+  },
+  {
+   "N": 6,
+   "r": 4,
+   "dataset_sha256": "7f15db405c246e482a297202868ef950378965b6141192d77819954488e2c9a8",
+   "procs": 32,
+   "gl_nodes_per_axis": 13,
+   "outer_stick_nodes": [
+    5,
+    4
+   ],
+   "grid_points": 7425860,
+   "classes": 4,
+   "wall_s": 2.83,
+   "lane_wall_s": 2.831,
+   "register": "R2",
+   "one_sided": false,
+   "logZ_enclosure": "[-26.41130824437024125062662158352642495 +/- 1.36e-36]",
+   "logZ_lo_float": -26.41130824437026,
+   "logZ_hi_float": -26.41130824437026,
+   "rel_width": 2.6482504911329237e-36,
+   "Z_lo": "174126022918493081873757342921781128576699480159475/51422017416287688817342786954917203280710495801049370729644032",
+   "Z_hi": "174126022918493081873757342921781129037828805872397/51422017416287688817342786954917203280710495801049370729644032",
+   "exact_micro": {
+    "contained": null,
+    "skipped": "r=4 > measured envelope r <= 2 (the mixture-core cost is measured dense-cap-tracking, steepening with the rate-class count \u2014 ~n^8.2 at r=4; no exact register exists beyond r=2)"
+   },
+   "verify": {
+    "ok": true,
+    "n_performed": 20,
+    "wall_s": 0.0,
+    "containment": "skipped"
+   },
+   "finished_utc": "2026-09-08T02:52:04Z"
+  },
+  {
+   "N": 8,
+   "r": 4,
+   "dataset_sha256": "b78a13e45e02a58c3bad4af52d1be133f0ff5202fd9c859ceb85536ba8121e9f",
+   "procs": 32,
+   "gl_nodes_per_axis": 17,
+   "outer_stick_nodes": [
+    6,
+    5
+   ],
+   "grid_points": 42595710,
+   "classes": 5,
+   "wall_s": 18.7,
+   "lane_wall_s": 18.701,
+   "register": "R2",
+   "one_sided": false,
+   "logZ_enclosure": "[-37.64561681935972562945739555595721325 +/- 6.54e-36]",
+   "logZ_lo_float": -37.64561681935972,
+   "logZ_hi_float": -37.64561681935972,
+   "rel_width": 4.068679096916413e-36,
+   "Z_lo": "301561145897137957806172325683839077339064476079205/6739986666787659948666753771754907668409286105635143120275902562304",
+   "Z_hi": "301561145897137957806172325683839078566020006833051/6739986666787659948666753771754907668409286105635143120275902562304",
+   "exact_micro": {
+    "contained": null,
+    "skipped": "r=4 > measured envelope r <= 2 (the mixture-core cost is measured dense-cap-tracking, steepening with the rate-class count \u2014 ~n^8.2 at r=4; no exact register exists beyond r=2)"
+   },
+   "verify": {
+    "ok": true,
+    "n_performed": 20,
+    "wall_s": 0.0,
+    "containment": "skipped"
+   },
+   "finished_utc": "2026-09-08T02:52:23Z"
+  }
+ ],
+ "certificates": {
+  "N14_r1": {
+   "register": "R2",
+   "model": "JC+R (r=1 integer rate classes, ladder 1..1, Dirichlet(1,..,1) weights)",
+   "prior": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization) x mixture weights (w_1..w_r) ~ Dirichlet(1,..,1) (uniform on the simplex; proper, volume 1)",
+   "dataset_sha256": "ab2c65d4274548dd5abed6d99299b3a3ddd71b703eebb40baba5361e14acc295",
+   "taxa": [
+    "V00711.1/3842-3772",
+    "X14848.1/3820-3750",
+    "X52392.1/5172-5102",
+    "M10217.1/5909-5841"
+   ],
+   "topology": "12|34",
+   "dataset": {
+    "kind": "sequences",
+    "N_used": 14,
+    "dropped_columns": 0
+   },
+   "suite_version": "phyloexact-0.2.0",
+   "capability_snapshot": {
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "cores_logical": 96,
+    "cgroup_quota_cores": 48,
+    "flint": true,
+    "flint_error": null,
+    "torch": true,
+    "cuda": false,
+    "gpu_mem_gb": null,
+    "numpy": true,
+    "scipy": true,
+    "numba": true,
+    "cores": 48
+   },
+   "wall_seconds": 0.077,
+   "r0_precheck": {
+    "available": true,
+    "wall_seconds": 0.001,
+    "raw": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded_k2p": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "applicable_registers": [
+     "raw (any leaf-exchangeable model)",
+     "folded_k2p (ts/tv-preserving base symmetry: K2P class, JC69 included)",
+     "folded (base-symmetric models: JC/Neyman)"
+    ],
+    "forced_ties_involving_topology": []
+   },
+   "enclosure": {
+    "Z_lo": "5060296235696325114454092635823722970720005635080419/948568795032094272909893509191171341133987714380927500611236528192824358010355712",
+    "Z_hi": "5060296235696325114454092635823722983793014471229213/948568795032094272909893509191171341133987714380927500611236528192824358010355712",
+    "Z_mid": "4825874553390812982992260585616801240211973241/904625697166532776746648320380374280103671755200316906558262375061821325312",
+    "Z_rad": "6536504418074397/948568795032094272909893509191171341133987714380927500611236528192824358010355712",
+    "endpoint_encoding": "exact rationals num/den (dyadic-assembled)",
+    "logZ_enclosure": "[-67.40332680173923579707199993119165729 +/- 2.53e-36]",
+    "logZ_lo_float": -67.40332680173923,
+    "logZ_hi_float": -67.40332680173923
+   },
+   "rigor_doc": {
+    "path": "phyloexact/lanes/RIGOR_JCR_R2.md",
+    "sha256": "30c6f134cbd2a28777dcd581bd4372beba12072cf19767b73f362b888d61a0be"
+   },
+   "node_count": {
+    "gl_nodes_per_axis": 8,
+    "outer_stick_nodes": [],
+    "total_grid_points": 32768
+   },
+   "prec_bits": 128,
+   "engine": {
+    "path": "phyloexact/lanes/jcr_r2.py",
+    "sha256": "76f5c7745db18a4860d0355a8dc48d4abca8dcae63341e2dc01b498a5622ad69",
+    "lane": "phyloexact/lanes/jcr_r2.py",
+    "mode": "jcr-r2 (integer-rate mixture, r=1, ladder 1..1; tensor-GL x exact weight integral)",
+    "stage": "stage-1 tensor-GL over the branch cube x exact weight integral (certified)",
+    "stats": {
+     "N": 14,
+     "R": 1,
+     "gl_nodes": 8,
+     "outer_stick_nodes": [],
+     "grid_points": 32768,
+     "classes": 7,
+     "wall_s": 0.072,
+     "class_sha256": "d4119b482c88241ccda134127cb1efed2b5c9ace62b06b9df04a188bf38c282a"
+    }
+   },
+   "one_sided": false,
+   "method": "tensor Gauss-Legendre over the 5 branch variables (n = ceil((1N+1)/2) = 8 nodes per axis, exact for per-axis degree <= 2n-1 >= 1N) x the Dirichlet(1,..,1) weight integral in stick-breaking coordinates (outer sticks by certified GL, the last stick integrated exactly in arb_poly); arb balls throughout; exact fmpq interval assembly",
+   "notes": [
+    "JC+R enclosure lane: tensor-GL over the branch cube x exact weight integral (polynomial integrand, exact quadrature identity, arb balls); the label ('R2' two-sided or 'R2-one-sided') follows the measured lower endpoint; N=14, r=1: grid ceil((1*14+1)/2)^5 = 8^5 = 3.28e+04 certified points <= cutoff 2.54e+09",
+    "two-sided: the certified lower endpoint is positive"
+   ]
+  },
+  "N30_r1": {
+   "register": "R2",
+   "model": "JC+R (r=1 integer rate classes, ladder 1..1, Dirichlet(1,..,1) weights)",
+   "prior": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization) x mixture weights (w_1..w_r) ~ Dirichlet(1,..,1) (uniform on the simplex; proper, volume 1)",
+   "dataset_sha256": "98f53affaa2681c9354d47a17bf8350dac04e0034a8ee60d639736142dcc5697",
+   "taxa": [
+    "V00711.1/3842-3772",
+    "X14848.1/3820-3750",
+    "X52392.1/5172-5102",
+    "M10217.1/5909-5841"
+   ],
+   "topology": "12|34",
+   "dataset": {
+    "kind": "sequences",
+    "N_used": 30,
+    "dropped_columns": 0
+   },
+   "suite_version": "phyloexact-0.2.0",
+   "capability_snapshot": {
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "cores_logical": 96,
+    "cgroup_quota_cores": 48,
+    "flint": true,
+    "flint_error": null,
+    "torch": true,
+    "cuda": false,
+    "gpu_mem_gb": null,
+    "numpy": true,
+    "scipy": true,
+    "numba": true,
+    "cores": 48
+   },
+   "wall_seconds": 0.454,
+   "r0_precheck": {
+    "available": true,
+    "wall_seconds": 0.003,
+    "raw": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded_k2p": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "applicable_registers": [
+     "raw (any leaf-exchangeable model)",
+     "folded_k2p (ts/tv-preserving base symmetry: K2P class, JC69 included)",
+     "folded (base-symmetric models: JC/Neyman)"
+    ],
+    "forced_ties_involving_topology": []
+   },
+   "enclosure": {
+    "Z_lo": "6512016377886588587746716260322076065605436502010773346282418215303/2707685248164858261307045101702230179137145581421695874189921465443966120903931272499975005961073806735733604454495675614232576",
+    "Z_hi": "6512016377886588587746716260322076104953070232855508415782307489401/2707685248164858261307045101702230179137145581421695874189921465443966120903931272499975005961073806735733604454495675614232576",
+    "Z_mid": "12420685535214593101018364449161674662168986067644387971939779/5164499756173817179311838344006023748659411585658447025661318713081295244033682389259290706560275662871806343945494986752",
+    "Z_rad": "19673816865422367534749944637049/2707685248164858261307045101702230179137145581421695874189921465443966120903931272499975005961073806735733604454495675614232576",
+    "endpoint_encoding": "exact rationals num/den (dyadic-assembled)",
+    "logZ_enclosure": "[-137.27755055384121403125917408173428460 +/- 4.95e-36]",
+    "logZ_lo_float": -137.2775505538412,
+    "logZ_hi_float": -137.2775505538412
+   },
+   "rigor_doc": {
+    "path": "phyloexact/lanes/RIGOR_JCR_R2.md",
+    "sha256": "30c6f134cbd2a28777dcd581bd4372beba12072cf19767b73f362b888d61a0be"
+   },
+   "node_count": {
+    "gl_nodes_per_axis": 16,
+    "outer_stick_nodes": [],
+    "total_grid_points": 1048576
+   },
+   "prec_bits": 128,
+   "engine": {
+    "path": "phyloexact/lanes/jcr_r2.py",
+    "sha256": "76f5c7745db18a4860d0355a8dc48d4abca8dcae63341e2dc01b498a5622ad69",
+    "lane": "phyloexact/lanes/jcr_r2.py",
+    "mode": "jcr-r2 (integer-rate mixture, r=1, ladder 1..1; tensor-GL x exact weight integral)",
+    "stage": "stage-1 tensor-GL over the branch cube x exact weight integral (certified)",
+    "stats": {
+     "N": 30,
+     "R": 1,
+     "gl_nodes": 16,
+     "outer_stick_nodes": [],
+     "grid_points": 1048576,
+     "classes": 8,
+     "wall_s": 0.45,
+     "class_sha256": "44d72148255e8209ccfd07f65a6442638a368e403c389106d59b68be352e3741"
+    }
+   },
+   "one_sided": false,
+   "method": "tensor Gauss-Legendre over the 5 branch variables (n = ceil((1N+1)/2) = 16 nodes per axis, exact for per-axis degree <= 2n-1 >= 1N) x the Dirichlet(1,..,1) weight integral in stick-breaking coordinates (outer sticks by certified GL, the last stick integrated exactly in arb_poly); arb balls throughout; exact fmpq interval assembly",
+   "notes": [
+    "JC+R enclosure lane: tensor-GL over the branch cube x exact weight integral (polynomial integrand, exact quadrature identity, arb balls); the label ('R2' two-sided or 'R2-one-sided') follows the measured lower endpoint; N=30, r=1: grid ceil((1*30+1)/2)^5 = 16^5 = 1.05e+06 certified points <= cutoff 2.54e+09",
+    "two-sided: the certified lower endpoint is positive"
+   ]
+  },
+  "N68_r1": {
+   "register": "R2",
+   "model": "JC+R (r=1 integer rate classes, ladder 1..1, Dirichlet(1,..,1) weights)",
+   "prior": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization) x mixture weights (w_1..w_r) ~ Dirichlet(1,..,1) (uniform on the simplex; proper, volume 1)",
+   "dataset_sha256": "825982082dce20d8cafe517bab6140ff0895412756c400fdb3d9200b53438d1f",
+   "taxa": [
+    "V00711.1/3842-3772",
+    "X14848.1/3820-3750",
+    "X52392.1/5172-5102",
+    "M10217.1/5909-5841"
+   ],
+   "topology": "12|34",
+   "dataset": {
+    "kind": "sequences",
+    "N_used": 68,
+    "dropped_columns": 0
+   },
+   "suite_version": "phyloexact-0.2.0",
+   "capability_snapshot": {
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "cores_logical": 96,
+    "cgroup_quota_cores": 48,
+    "flint": true,
+    "flint_error": null,
+    "torch": true,
+    "cuda": false,
+    "gpu_mem_gb": null,
+    "numpy": true,
+    "scipy": true,
+    "numba": true,
+    "cores": 48
+   },
+   "wall_seconds": 19.653,
+   "r0_precheck": {
+    "available": true,
+    "wall_seconds": 0.002,
+    "raw": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded_k2p": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "applicable_registers": [
+     "raw (any leaf-exchangeable model)",
+     "folded_k2p (ts/tv-preserving base symmetry: K2P class, JC69 included)",
+     "folded (base-symmetric models: JC/Neyman)"
+    ],
+    "forced_ties_involving_topology": []
+   },
+   "enclosure": {
+    "Z_lo": "6959192869107979843588958031012658704730515336321614487124512503874063593341798805/2335969596222563951944279862118549158345332995711262684456546569164428885610842821891027359394494156686664862501680336543072616817344224255105362595697773664385021273272455654442431586430261133312",
+    "Z_hi": "6959192869107979843588958031012658826926178532413027154115105636662941130818500203/2335969596222563951944279862118549158345332995711262684456546569164428885610842821891027359394494156686664862501680336543072616817344224255105362595697773664385021273272455654442431586430261133312",
+    "Z_mid": "26547214008743209242206413387346873343766582238644870073775516778062829445191/8911016831293350036408538292383381493932086928219843614412485386522021810954448020519360959604241015192660760885926576778688876408936402340337229140082449586429677098359892480630613656731648",
+    "Z_rad": "61097831598045706333495296566394438768738350699/2335969596222563951944279862118549158345332995711262684456546569164428885610842821891027359394494156686664862501680336543072616817344224255105362595697773664385021273272455654442431586430261133312",
+    "endpoint_encoding": "exact rationals num/den (dyadic-assembled)",
+    "logZ_enclosure": "[-261.4030641503473659081437165404568962 +/- 4.60e-35]",
+    "logZ_lo_float": -261.4030641503474,
+    "logZ_hi_float": -261.4030641503474
+   },
+   "rigor_doc": {
+    "path": "phyloexact/lanes/RIGOR_JCR_R2.md",
+    "sha256": "30c6f134cbd2a28777dcd581bd4372beba12072cf19767b73f362b888d61a0be"
+   },
+   "node_count": {
+    "gl_nodes_per_axis": 35,
+    "outer_stick_nodes": [],
+    "total_grid_points": 52521875
+   },
+   "prec_bits": 128,
+   "engine": {
+    "path": "phyloexact/lanes/jcr_r2.py",
+    "sha256": "76f5c7745db18a4860d0355a8dc48d4abca8dcae63341e2dc01b498a5622ad69",
+    "lane": "phyloexact/lanes/jcr_r2.py",
+    "mode": "jcr-r2 (integer-rate mixture, r=1, ladder 1..1; tensor-GL x exact weight integral)",
+    "stage": "stage-1 tensor-GL over the branch cube x exact weight integral (certified)",
+    "stats": {
+     "N": 68,
+     "R": 1,
+     "gl_nodes": 35,
+     "outer_stick_nodes": [],
+     "grid_points": 52521875,
+     "classes": 8,
+     "wall_s": 19.65,
+     "class_sha256": "4c0333d1f992195c42bd2832bb0b74e48e37a6683d6e49f7ef4410b662722651"
+    }
+   },
+   "one_sided": false,
+   "method": "tensor Gauss-Legendre over the 5 branch variables (n = ceil((1N+1)/2) = 35 nodes per axis, exact for per-axis degree <= 2n-1 >= 1N) x the Dirichlet(1,..,1) weight integral in stick-breaking coordinates (outer sticks by certified GL, the last stick integrated exactly in arb_poly); arb balls throughout; exact fmpq interval assembly",
+   "notes": [
+    "JC+R enclosure lane: tensor-GL over the branch cube x exact weight integral (polynomial integrand, exact quadrature identity, arb balls); the label ('R2' two-sided or 'R2-one-sided') follows the measured lower endpoint; N=68, r=1: grid ceil((1*68+1)/2)^5 = 35^5 = 5.25e+07 certified points <= cutoff 2.54e+09",
+    "two-sided: the certified lower endpoint is positive"
+   ]
+  },
+  "N8_r2": {
+   "register": "R2",
+   "model": "JC+R (r=2 integer rate classes, ladder 1..2, Dirichlet(1,..,1) weights)",
+   "prior": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization) x mixture weights (w_1..w_r) ~ Dirichlet(1,..,1) (uniform on the simplex; proper, volume 1)",
+   "dataset_sha256": "b78a13e45e02a58c3bad4af52d1be133f0ff5202fd9c859ceb85536ba8121e9f",
+   "taxa": [
+    "V00711.1/3842-3772",
+    "X14848.1/3820-3750",
+    "X52392.1/5172-5102",
+    "M10217.1/5909-5841"
+   ],
+   "topology": "12|34",
+   "dataset": {
+    "kind": "sequences",
+    "N_used": 8,
+    "dropped_columns": 0
+   },
+   "suite_version": "phyloexact-0.2.0",
+   "capability_snapshot": {
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "cores_logical": 96,
+    "cgroup_quota_cores": 48,
+    "flint": true,
+    "flint_error": null,
+    "torch": true,
+    "cuda": false,
+    "gpu_mem_gb": null,
+    "numpy": true,
+    "scipy": true,
+    "numba": true,
+    "cores": 48
+   },
+   "wall_seconds": 0.05,
+   "r0_precheck": {
+    "available": true,
+    "wall_seconds": 0.001,
+    "raw": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded_k2p": {
+     "order": 2,
+     "n_generators": 1,
+     "forced_ties": [
+      [
+       "13|24",
+       "14|23"
+      ]
+     ],
+     "n_orbits": 2
+    },
+    "folded": {
+     "order": 2,
+     "n_generators": 1,
+     "forced_ties": [
+      [
+       "13|24",
+       "14|23"
+      ]
+     ],
+     "n_orbits": 2
+    },
+    "applicable_registers": [
+     "raw (any leaf-exchangeable model)",
+     "folded_k2p (ts/tv-preserving base symmetry: K2P class, JC69 included)",
+     "folded (base-symmetric models: JC/Neyman)"
+    ],
+    "forced_ties_involving_topology": []
+   },
+   "enclosure": {
+    "Z_lo": "109987739844358796752890414499937922945166555493589/842498333348457493583344221469363458551160763204392890034487820288",
+    "Z_hi": "109987739844358796752890414499937923717601891437355/842498333348457493583344221469363458551160763204392890034487820288",
+    "Z_mid": "13111560326142167657958318531505813995764759/100433627766186892221372630771322662657637687111424552206336",
+    "Z_rad": "386217667971883/842498333348457493583344221469363458551160763204392890034487820288",
+    "endpoint_encoding": "exact rationals num/den (dyadic-assembled)",
+    "logZ_enclosure": "[-36.57477917529346538449234344169482098 +/- 5.81e-36]",
+    "logZ_lo_float": -36.57477917529347,
+    "logZ_hi_float": -36.57477917529347
+   },
+   "rigor_doc": {
+    "path": "phyloexact/lanes/RIGOR_JCR_R2.md",
+    "sha256": "30c6f134cbd2a28777dcd581bd4372beba12072cf19767b73f362b888d61a0be"
+   },
+   "node_count": {
+    "gl_nodes_per_axis": 9,
+    "outer_stick_nodes": [],
+    "total_grid_points": 59049
+   },
+   "prec_bits": 128,
+   "engine": {
+    "path": "phyloexact/lanes/jcr_r2.py",
+    "sha256": "76f5c7745db18a4860d0355a8dc48d4abca8dcae63341e2dc01b498a5622ad69",
+    "lane": "phyloexact/lanes/jcr_r2.py",
+    "mode": "jcr-r2 (integer-rate mixture, r=2, ladder 1..2; tensor-GL x exact weight integral)",
+    "stage": "stage-1 tensor-GL over the branch cube x exact weight integral (certified)",
+    "stats": {
+     "N": 8,
+     "R": 2,
+     "gl_nodes": 9,
+     "outer_stick_nodes": [],
+     "grid_points": 59049,
+     "classes": 5,
+     "wall_s": 0.047,
+     "class_sha256": "05a7c53bbfe632078dc6ba6db0779effbd4acdcff67b7d28dcc1669bf50dc976"
+    }
+   },
+   "one_sided": false,
+   "method": "tensor Gauss-Legendre over the 5 branch variables (n = ceil((2N+1)/2) = 9 nodes per axis, exact for per-axis degree <= 2n-1 >= 2N) x the Dirichlet(1,..,1) weight integral in stick-breaking coordinates (outer sticks by certified GL, the last stick integrated exactly in arb_poly); arb balls throughout; exact fmpq interval assembly",
+   "notes": [
+    "JC+R enclosure lane: tensor-GL over the branch cube x exact weight integral (polynomial integrand, exact quadrature identity, arb balls); the label ('R2' two-sided or 'R2-one-sided') follows the measured lower endpoint; N=8, r=2: grid ceil((2*8+1)/2)^5 = 9^5 = 5.90e+04 certified points <= cutoff 2.54e+09",
+    "two-sided: the certified lower endpoint is positive"
+   ]
+  },
+  "N12_r2": {
+   "register": "R2",
+   "model": "JC+R (r=2 integer rate classes, ladder 1..2, Dirichlet(1,..,1) weights)",
+   "prior": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization) x mixture weights (w_1..w_r) ~ Dirichlet(1,..,1) (uniform on the simplex; proper, volume 1)",
+   "dataset_sha256": "9cb27e05b815615236b9e3868944e49fb83d1ffe2f276e560518e4f85133975c",
+   "taxa": [
+    "V00711.1/3842-3772",
+    "X14848.1/3820-3750",
+    "X52392.1/5172-5102",
+    "M10217.1/5909-5841"
+   ],
+   "topology": "12|34",
+   "dataset": {
+    "kind": "sequences",
+    "N_used": 12,
+    "dropped_columns": 0
+   },
+   "suite_version": "phyloexact-0.2.0",
+   "capability_snapshot": {
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "cores_logical": 96,
+    "cgroup_quota_cores": 48,
+    "flint": true,
+    "flint_error": null,
+    "torch": true,
+    "cuda": false,
+    "gpu_mem_gb": null,
+    "numpy": true,
+    "scipy": true,
+    "numba": true,
+    "cores": 48
+   },
+   "wall_seconds": 0.359,
+   "r0_precheck": {
+    "available": true,
+    "wall_seconds": 0.001,
+    "raw": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded_k2p": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "applicable_registers": [
+     "raw (any leaf-exchangeable model)",
+     "folded_k2p (ts/tv-preserving base symmetry: K2P class, JC69 included)",
+     "folded (base-symmetric models: JC/Neyman)"
+    ],
+    "forced_ties_involving_topology": []
+   },
+   "enclosure": {
+    "Z_lo": "82229045449406914200808824223378104884989532898515/904625697166532776746648320380374280103671755200316906558262375061821325312",
+    "Z_hi": "82229045449406914200808824223378108038464851737389/904625697166532776746648320380374280103671755200316906558262375061821325312",
+    "Z_mid": "1254715659323225619519177615713166907680163457/13803492693581127574869511724554050904902217944340773110325048447598592",
+    "Z_rad": "1576737659419437/904625697166532776746648320380374280103671755200316906558262375061821325312",
+    "endpoint_encoding": "exact rationals num/den (dyadic-assembled)",
+    "logZ_enclosure": "[-57.6600549050977845133512815457055668 +/- 5.85e-35]",
+    "logZ_lo_float": -57.660054905097795,
+    "logZ_hi_float": -57.660054905097795
+   },
+   "rigor_doc": {
+    "path": "phyloexact/lanes/RIGOR_JCR_R2.md",
+    "sha256": "30c6f134cbd2a28777dcd581bd4372beba12072cf19767b73f362b888d61a0be"
+   },
+   "node_count": {
+    "gl_nodes_per_axis": 13,
+    "outer_stick_nodes": [],
+    "total_grid_points": 371293
+   },
+   "prec_bits": 128,
+   "engine": {
+    "path": "phyloexact/lanes/jcr_r2.py",
+    "sha256": "76f5c7745db18a4860d0355a8dc48d4abca8dcae63341e2dc01b498a5622ad69",
+    "lane": "phyloexact/lanes/jcr_r2.py",
+    "mode": "jcr-r2 (integer-rate mixture, r=2, ladder 1..2; tensor-GL x exact weight integral)",
+    "stage": "stage-1 tensor-GL over the branch cube x exact weight integral (certified)",
+    "stats": {
+     "N": 12,
+     "R": 2,
+     "gl_nodes": 13,
+     "outer_stick_nodes": [],
+     "grid_points": 371293,
+     "classes": 7,
+     "wall_s": 0.358,
+     "class_sha256": "5fb68b9e0af9423ceb3137df65f364ecc80f79cd50eb0046079831bf37dfb190"
+    }
+   },
+   "one_sided": false,
+   "method": "tensor Gauss-Legendre over the 5 branch variables (n = ceil((2N+1)/2) = 13 nodes per axis, exact for per-axis degree <= 2n-1 >= 2N) x the Dirichlet(1,..,1) weight integral in stick-breaking coordinates (outer sticks by certified GL, the last stick integrated exactly in arb_poly); arb balls throughout; exact fmpq interval assembly",
+   "notes": [
+    "JC+R enclosure lane: tensor-GL over the branch cube x exact weight integral (polynomial integrand, exact quadrature identity, arb balls); the label ('R2' two-sided or 'R2-one-sided') follows the measured lower endpoint; N=12, r=2: grid ceil((2*12+1)/2)^5 = 13^5 = 3.71e+05 certified points <= cutoff 2.54e+09",
+    "two-sided: the certified lower endpoint is positive"
+   ]
+  },
+  "N16_r2": {
+   "register": "R2",
+   "model": "JC+R (r=2 integer rate classes, ladder 1..2, Dirichlet(1,..,1) weights)",
+   "prior": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization) x mixture weights (w_1..w_r) ~ Dirichlet(1,..,1) (uniform on the simplex; proper, volume 1)",
+   "dataset_sha256": "cb970afa351f6108b8b7283ed8d37a2a581fbca5eeff97b2b0cd094529178302",
+   "taxa": [
+    "V00711.1/3842-3772",
+    "X14848.1/3820-3750",
+    "X52392.1/5172-5102",
+    "M10217.1/5909-5841"
+   ],
+   "topology": "12|34",
+   "dataset": {
+    "kind": "sequences",
+    "N_used": 16,
+    "dropped_columns": 0
+   },
+   "suite_version": "phyloexact-0.2.0",
+   "capability_snapshot": {
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "cores_logical": 96,
+    "cgroup_quota_cores": 48,
+    "flint": true,
+    "flint_error": null,
+    "torch": true,
+    "cuda": false,
+    "gpu_mem_gb": null,
+    "numpy": true,
+    "scipy": true,
+    "numba": true,
+    "cores": 48
+   },
+   "wall_seconds": 1.206,
+   "r0_precheck": {
+    "available": true,
+    "wall_seconds": 0.001,
+    "raw": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded_k2p": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "applicable_registers": [
+     "raw (any leaf-exchangeable model)",
+     "folded_k2p (ts/tv-preserving base symmetry: K2P class, JC69 included)",
+     "folded (base-symmetric models: JC/Neyman)"
+    ],
+    "forced_ties_involving_topology": []
+   },
+   "enclosure": {
+    "Z_lo": "107143199620161984284645747769301434417199089749891243/15541351137805832567355695254588151253139254712417116170014499277911234281641667985408",
+    "Z_hi": "107143199620161984284645747769301451774039036821120853/15541351137805832567355695254588151253139254712417116170014499277911234281641667985408",
+    "Z_mid": "13079003859883054722246795381994805065383186436219/1897137590064188545819787018382342682267975428761855001222473056385648716020711424",
+    "Z_rad": "8678419973535614805/15541351137805832567355695254588151253139254712417116170014499277911234281641667985408",
+    "endpoint_encoding": "exact rationals num/den (dyadic-assembled)",
+    "logZ_enclosure": "[-74.054646101843413324895310163843769 +/- 2.06e-34]",
+    "logZ_lo_float": -74.0546461018434,
+    "logZ_hi_float": -74.0546461018434
+   },
+   "rigor_doc": {
+    "path": "phyloexact/lanes/RIGOR_JCR_R2.md",
+    "sha256": "30c6f134cbd2a28777dcd581bd4372beba12072cf19767b73f362b888d61a0be"
+   },
+   "node_count": {
+    "gl_nodes_per_axis": 17,
+    "outer_stick_nodes": [],
+    "total_grid_points": 1419857
+   },
+   "prec_bits": 128,
+   "engine": {
+    "path": "phyloexact/lanes/jcr_r2.py",
+    "sha256": "76f5c7745db18a4860d0355a8dc48d4abca8dcae63341e2dc01b498a5622ad69",
+    "lane": "phyloexact/lanes/jcr_r2.py",
+    "mode": "jcr-r2 (integer-rate mixture, r=2, ladder 1..2; tensor-GL x exact weight integral)",
+    "stage": "stage-1 tensor-GL over the branch cube x exact weight integral (certified)",
+    "stats": {
+     "N": 16,
+     "R": 2,
+     "gl_nodes": 17,
+     "outer_stick_nodes": [],
+     "grid_points": 1419857,
+     "classes": 7,
+     "wall_s": 1.205,
+     "class_sha256": "96924351c7d60eb938ae29f3b6dedc9098f0638553ec60060fab6eccca77ea84"
+    }
+   },
+   "one_sided": false,
+   "method": "tensor Gauss-Legendre over the 5 branch variables (n = ceil((2N+1)/2) = 17 nodes per axis, exact for per-axis degree <= 2n-1 >= 2N) x the Dirichlet(1,..,1) weight integral in stick-breaking coordinates (outer sticks by certified GL, the last stick integrated exactly in arb_poly); arb balls throughout; exact fmpq interval assembly",
+   "notes": [
+    "JC+R enclosure lane: tensor-GL over the branch cube x exact weight integral (polynomial integrand, exact quadrature identity, arb balls); the label ('R2' two-sided or 'R2-one-sided') follows the measured lower endpoint; N=16, r=2: grid ceil((2*16+1)/2)^5 = 17^5 = 1.42e+06 certified points <= cutoff 2.54e+09",
+    "two-sided: the certified lower endpoint is positive"
+   ]
+  },
+  "N20_r2": {
+   "register": "R2",
+   "model": "JC+R (r=2 integer rate classes, ladder 1..2, Dirichlet(1,..,1) weights)",
+   "prior": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization) x mixture weights (w_1..w_r) ~ Dirichlet(1,..,1) (uniform on the simplex; proper, volume 1)",
+   "dataset_sha256": "f29f64a4caccb029d215f34ff5955bbc05355f183c7166c6521855b427faed59",
+   "taxa": [
+    "V00711.1/3842-3772",
+    "X14848.1/3820-3750",
+    "X52392.1/5172-5102",
+    "M10217.1/5909-5841"
+   ],
+   "topology": "12|34",
+   "dataset": {
+    "kind": "sequences",
+    "N_used": 20,
+    "dropped_columns": 0
+   },
+   "suite_version": "phyloexact-0.2.0",
+   "capability_snapshot": {
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "cores_logical": 96,
+    "cgroup_quota_cores": 48,
+    "flint": true,
+    "flint_error": null,
+    "torch": true,
+    "cuda": false,
+    "gpu_mem_gb": null,
+    "numpy": true,
+    "scipy": true,
+    "numba": true,
+    "cores": 48
+   },
+   "wall_seconds": 3.614,
+   "r0_precheck": {
+    "available": true,
+    "wall_seconds": 0.001,
+    "raw": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded_k2p": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "applicable_registers": [
+     "raw (any leaf-exchangeable model)",
+     "folded_k2p (ts/tv-preserving base symmetry: K2P class, JC69 included)",
+     "folded (base-symmetric models: JC/Neyman)"
+    ],
+    "forced_ties_involving_topology": []
+   },
+   "enclosure": {
+    "Z_lo": "489270188778529245707075940468413260679988672881538320353/17087896287367280659160173649356416916821636178853222159576332862577757806245124400183696695492608",
+    "Z_hi": "489270188778529245707075940468413475769014158584043423775/17087896287367280659160173649356416916821636178853222159576332862577757806245124400183696695492608",
+    "Z_mid": "238901459364516233255408174056842464953369831900776793/8343699359066055009355553539724812947666814540455674882605631280555545803830627148527195652096",
+    "Z_rad": "107544512742851252551711/17087896287367280659160173649356416916821636178853222159576332862577757806245124400183696695492608",
+    "endpoint_encoding": "exact rationals num/den (dyadic-assembled)",
+    "logZ_enclosure": "[-93.354029429009883183078653312676921 +/- 2.26e-34]",
+    "logZ_lo_float": -93.3540294290099,
+    "logZ_hi_float": -93.3540294290099
+   },
+   "rigor_doc": {
+    "path": "phyloexact/lanes/RIGOR_JCR_R2.md",
+    "sha256": "30c6f134cbd2a28777dcd581bd4372beba12072cf19767b73f362b888d61a0be"
+   },
+   "node_count": {
+    "gl_nodes_per_axis": 21,
+    "outer_stick_nodes": [],
+    "total_grid_points": 4084101
+   },
+   "prec_bits": 128,
+   "engine": {
+    "path": "phyloexact/lanes/jcr_r2.py",
+    "sha256": "76f5c7745db18a4860d0355a8dc48d4abca8dcae63341e2dc01b498a5622ad69",
+    "lane": "phyloexact/lanes/jcr_r2.py",
+    "mode": "jcr-r2 (integer-rate mixture, r=2, ladder 1..2; tensor-GL x exact weight integral)",
+    "stage": "stage-1 tensor-GL over the branch cube x exact weight integral (certified)",
+    "stats": {
+     "N": 20,
+     "R": 2,
+     "gl_nodes": 21,
+     "outer_stick_nodes": [],
+     "grid_points": 4084101,
+     "classes": 7,
+     "wall_s": 3.612,
+     "class_sha256": "c2e02ff7a18a2a5e26f01ec51fc8e4f60c4dbb5c6a41694f51ebe8659d5cc67f"
+    }
+   },
+   "one_sided": false,
+   "method": "tensor Gauss-Legendre over the 5 branch variables (n = ceil((2N+1)/2) = 21 nodes per axis, exact for per-axis degree <= 2n-1 >= 2N) x the Dirichlet(1,..,1) weight integral in stick-breaking coordinates (outer sticks by certified GL, the last stick integrated exactly in arb_poly); arb balls throughout; exact fmpq interval assembly",
+   "notes": [
+    "JC+R enclosure lane: tensor-GL over the branch cube x exact weight integral (polynomial integrand, exact quadrature identity, arb balls); the label ('R2' two-sided or 'R2-one-sided') follows the measured lower endpoint; N=20, r=2: grid ceil((2*20+1)/2)^5 = 21^5 = 4.08e+06 certified points <= cutoff 2.54e+09",
+    "two-sided: the certified lower endpoint is positive"
+   ]
+  },
+  "N24_r2": {
+   "register": "R2",
+   "model": "JC+R (r=2 integer rate classes, ladder 1..2, Dirichlet(1,..,1) weights)",
+   "prior": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization) x mixture weights (w_1..w_r) ~ Dirichlet(1,..,1) (uniform on the simplex; proper, volume 1)",
+   "dataset_sha256": "f235d5d0cdb57d28dea900c94c345f6484e2eeea3b7e7c101d1e5c1bebdc4460",
+   "taxa": [
+    "V00711.1/3842-3772",
+    "X14848.1/3820-3750",
+    "X52392.1/5172-5102",
+    "M10217.1/5909-5841"
+   ],
+   "topology": "12|34",
+   "dataset": {
+    "kind": "sequences",
+    "N_used": 24,
+    "dropped_columns": 0
+   },
+   "suite_version": "phyloexact-0.2.0",
+   "capability_snapshot": {
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "cores_logical": 96,
+    "cgroup_quota_cores": 48,
+    "flint": true,
+    "flint_error": null,
+    "torch": true,
+    "cuda": false,
+    "gpu_mem_gb": null,
+    "numpy": true,
+    "scipy": true,
+    "numba": true,
+    "cores": 48
+   },
+   "wall_seconds": 10.339,
+   "r0_precheck": {
+    "available": true,
+    "wall_seconds": 0.001,
+    "raw": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded_k2p": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "applicable_registers": [
+     "raw (any leaf-exchangeable model)",
+     "folded_k2p (ts/tv-preserving base symmetry: K2P class, JC69 included)",
+     "folded (base-symmetric models: JC/Neyman)"
+    ],
+    "forced_ties_involving_topology": []
+   },
+   "enclosure": {
+    "Z_lo": "111115101016280732803297262779365798201259254113081417733114615/2404907604760405225358828131112281116032698930082119547604265954848982041717359046106827774346003151904701415424",
+    "Z_hi": "111115101016280732803297262779366006672916645951641548488596105/2404907604760405225358828131112281116032698930082119547604265954848982041717359046106827774346003151904701415424",
+    "Z_mid": "1736173453379386450051519730927592225579499219255648173607115/37576681324381331646231689548629392438010920782533117931316655544515344401833735095419183974156299248510959616",
+    "Z_rad": "104235828695919280065377740745/2404907604760405225358828131112281116032698930082119547604265954848982041717359046106827774346003151904701415424",
+    "endpoint_encoding": "exact rationals num/den (dyadic-assembled)",
+    "logZ_enclosure": "[-113.59878461738929714680234552680106 +/- 5.75e-33]",
+    "logZ_lo_float": -113.5987846173893,
+    "logZ_hi_float": -113.5987846173893
+   },
+   "rigor_doc": {
+    "path": "phyloexact/lanes/RIGOR_JCR_R2.md",
+    "sha256": "30c6f134cbd2a28777dcd581bd4372beba12072cf19767b73f362b888d61a0be"
+   },
+   "node_count": {
+    "gl_nodes_per_axis": 25,
+    "outer_stick_nodes": [],
+    "total_grid_points": 9765625
+   },
+   "prec_bits": 128,
+   "engine": {
+    "path": "phyloexact/lanes/jcr_r2.py",
+    "sha256": "76f5c7745db18a4860d0355a8dc48d4abca8dcae63341e2dc01b498a5622ad69",
+    "lane": "phyloexact/lanes/jcr_r2.py",
+    "mode": "jcr-r2 (integer-rate mixture, r=2, ladder 1..2; tensor-GL x exact weight integral)",
+    "stage": "stage-1 tensor-GL over the branch cube x exact weight integral (certified)",
+    "stats": {
+     "N": 24,
+     "R": 2,
+     "gl_nodes": 25,
+     "outer_stick_nodes": [],
+     "grid_points": 9765625,
+     "classes": 8,
+     "wall_s": 10.337,
+     "class_sha256": "06ce6910ad45a1da332b233faccec6de13e190a53742711db81fdddb5cc5f637"
+    }
+   },
+   "one_sided": false,
+   "method": "tensor Gauss-Legendre over the 5 branch variables (n = ceil((2N+1)/2) = 25 nodes per axis, exact for per-axis degree <= 2n-1 >= 2N) x the Dirichlet(1,..,1) weight integral in stick-breaking coordinates (outer sticks by certified GL, the last stick integrated exactly in arb_poly); arb balls throughout; exact fmpq interval assembly",
+   "notes": [
+    "JC+R enclosure lane: tensor-GL over the branch cube x exact weight integral (polynomial integrand, exact quadrature identity, arb balls); the label ('R2' two-sided or 'R2-one-sided') follows the measured lower endpoint; N=24, r=2: grid ceil((2*24+1)/2)^5 = 25^5 = 9.77e+06 certified points <= cutoff 2.54e+09",
+    "two-sided: the certified lower endpoint is positive"
+   ]
+  },
+  "N30_r2": {
+   "register": "R2",
+   "model": "JC+R (r=2 integer rate classes, ladder 1..2, Dirichlet(1,..,1) weights)",
+   "prior": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization) x mixture weights (w_1..w_r) ~ Dirichlet(1,..,1) (uniform on the simplex; proper, volume 1)",
+   "dataset_sha256": "98f53affaa2681c9354d47a17bf8350dac04e0034a8ee60d639736142dcc5697",
+   "taxa": [
+    "V00711.1/3842-3772",
+    "X14848.1/3820-3750",
+    "X52392.1/5172-5102",
+    "M10217.1/5909-5841"
+   ],
+   "topology": "12|34",
+   "dataset": {
+    "kind": "sequences",
+    "N_used": 30,
+    "dropped_columns": 0
+   },
+   "suite_version": "phyloexact-0.2.0",
+   "capability_snapshot": {
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "cores_logical": 96,
+    "cgroup_quota_cores": 48,
+    "flint": true,
+    "flint_error": null,
+    "torch": true,
+    "cuda": false,
+    "gpu_mem_gb": null,
+    "numpy": true,
+    "scipy": true,
+    "numba": true,
+    "cores": 48
+   },
+   "wall_seconds": 36.849,
+   "r0_precheck": {
+    "available": true,
+    "wall_seconds": 0.001,
+    "raw": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded_k2p": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "applicable_registers": [
+     "raw (any leaf-exchangeable model)",
+     "folded_k2p (ts/tv-preserving base symmetry: K2P class, JC69 included)",
+     "folded (base-symmetric models: JC/Neyman)"
+    ],
+    "forced_ties_involving_topology": []
+   },
+   "enclosure": {
+    "Z_lo": "80543158674847903441490567992473110342482026827516812363344743892969/86645927941275464361825443254471365732388658605494267974077486894206915868925800719999200190754361815543475342543861619655442432",
+    "Z_hi": "80543158674847903441490567992473878041561999153416433333099811200855/86645927941275464361825443254471365732388658605494267974077486894206915868925800719999200190754361815543475342543861619655442432",
+    "Z_mid": "2516973708588996982546580249764796693500687905952081964006946173341/2707685248164858261307045101702230179137145581421695874189921465443966120903931272499975005961073806735733604454495675614232576",
+    "Z_rad": "383849539986162949810484877533653943/86645927941275464361825443254471365732388658605494267974077486894206915868925800719999200190754361815543475342543861619655442432",
+    "endpoint_encoding": "exact rationals num/den (dyadic-assembled)",
+    "logZ_enclosure": "[-138.22814242700615577796715969399445 +/- 9.53e-33]",
+    "logZ_lo_float": -138.22814242700616,
+    "logZ_hi_float": -138.22814242700616
+   },
+   "rigor_doc": {
+    "path": "phyloexact/lanes/RIGOR_JCR_R2.md",
+    "sha256": "30c6f134cbd2a28777dcd581bd4372beba12072cf19767b73f362b888d61a0be"
+   },
+   "node_count": {
+    "gl_nodes_per_axis": 31,
+    "outer_stick_nodes": [],
+    "total_grid_points": 28629151
+   },
+   "prec_bits": 128,
+   "engine": {
+    "path": "phyloexact/lanes/jcr_r2.py",
+    "sha256": "76f5c7745db18a4860d0355a8dc48d4abca8dcae63341e2dc01b498a5622ad69",
+    "lane": "phyloexact/lanes/jcr_r2.py",
+    "mode": "jcr-r2 (integer-rate mixture, r=2, ladder 1..2; tensor-GL x exact weight integral)",
+    "stage": "stage-1 tensor-GL over the branch cube x exact weight integral (certified)",
+    "stats": {
+     "N": 30,
+     "R": 2,
+     "gl_nodes": 31,
+     "outer_stick_nodes": [],
+     "grid_points": 28629151,
+     "classes": 8,
+     "wall_s": 36.847,
+     "class_sha256": "44d72148255e8209ccfd07f65a6442638a368e403c389106d59b68be352e3741"
+    }
+   },
+   "one_sided": false,
+   "method": "tensor Gauss-Legendre over the 5 branch variables (n = ceil((2N+1)/2) = 31 nodes per axis, exact for per-axis degree <= 2n-1 >= 2N) x the Dirichlet(1,..,1) weight integral in stick-breaking coordinates (outer sticks by certified GL, the last stick integrated exactly in arb_poly); arb balls throughout; exact fmpq interval assembly",
+   "notes": [
+    "JC+R enclosure lane: tensor-GL over the branch cube x exact weight integral (polynomial integrand, exact quadrature identity, arb balls); the label ('R2' two-sided or 'R2-one-sided') follows the measured lower endpoint; N=30, r=2: grid ceil((2*30+1)/2)^5 = 31^5 = 2.86e+07 certified points <= cutoff 2.54e+09",
+    "two-sided: the certified lower endpoint is positive"
+   ]
+  },
+  "N8_r3": {
+   "register": "R2",
+   "model": "JC+R (r=3 integer rate classes, ladder 1..3, Dirichlet(1,..,1) weights)",
+   "prior": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization) x mixture weights (w_1..w_r) ~ Dirichlet(1,..,1) (uniform on the simplex; proper, volume 1)",
+   "dataset_sha256": "b78a13e45e02a58c3bad4af52d1be133f0ff5202fd9c859ceb85536ba8121e9f",
+   "taxa": [
+    "V00711.1/3842-3772",
+    "X14848.1/3820-3750",
+    "X52392.1/5172-5102",
+    "M10217.1/5909-5841"
+   ],
+   "topology": "12|34",
+   "dataset": {
+    "kind": "sequences",
+    "N_used": 8,
+    "dropped_columns": 0
+   },
+   "suite_version": "phyloexact-0.2.0",
+   "capability_snapshot": {
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "cores_logical": 96,
+    "cgroup_quota_cores": 48,
+    "flint": true,
+    "flint_error": null,
+    "torch": true,
+    "cuda": false,
+    "gpu_mem_gb": null,
+    "numpy": true,
+    "scipy": true,
+    "numba": true,
+    "cores": 48
+   },
+   "wall_seconds": 0.999,
+   "r0_precheck": {
+    "available": true,
+    "wall_seconds": 0.001,
+    "raw": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded_k2p": {
+     "order": 2,
+     "n_generators": 1,
+     "forced_ties": [
+      [
+       "13|24",
+       "14|23"
+      ]
+     ],
+     "n_orbits": 2
+    },
+    "folded": {
+     "order": 2,
+     "n_generators": 1,
+     "forced_ties": [
+      [
+       "13|24",
+       "14|23"
+      ]
+     ],
+     "n_orbits": 2
+    },
+    "applicable_registers": [
+     "raw (any leaf-exchangeable model)",
+     "folded_k2p (ts/tv-preserving base symmetry: K2P class, JC69 included)",
+     "folded (base-symmetric models: JC/Neyman)"
+    ],
+    "forced_ties_involving_topology": []
+   },
+   "enclosure": {
+    "Z_lo": "490243805194162030666614198747621691707462770745881/6739986666787659948666753771754907668409286105635143120275902562304",
+    "Z_hi": "490243805194162030666614198747621693524318531362279/6739986666787659948666753771754907668409286105635143120275902562304",
+    "Z_mid": "58441615723867658456160330623104774071680385/803469022129495137770981046170581301261101496891396417650688",
+    "Z_rad": "908427880308199/6739986666787659948666753771754907668409286105635143120275902562304",
+    "endpoint_encoding": "exact rationals num/den (dyadic-assembled)",
+    "logZ_enclosure": "[-37.15968679161099321803075929312480532 +/- 4.62e-36]",
+    "logZ_lo_float": -37.15968679161098,
+    "logZ_hi_float": -37.15968679161098
+   },
+   "rigor_doc": {
+    "path": "phyloexact/lanes/RIGOR_JCR_R2.md",
+    "sha256": "30c6f134cbd2a28777dcd581bd4372beba12072cf19767b73f362b888d61a0be"
+   },
+   "node_count": {
+    "gl_nodes_per_axis": 13,
+    "outer_stick_nodes": [
+     5
+    ],
+    "total_grid_points": 1856465
+   },
+   "prec_bits": 128,
+   "engine": {
+    "path": "phyloexact/lanes/jcr_r2.py",
+    "sha256": "76f5c7745db18a4860d0355a8dc48d4abca8dcae63341e2dc01b498a5622ad69",
+    "lane": "phyloexact/lanes/jcr_r2.py",
+    "mode": "jcr-r2 (integer-rate mixture, r=3, ladder 1..3; tensor-GL x exact weight integral)",
+    "stage": "stage-1 tensor-GL over the branch cube x exact weight integral (certified)",
+    "stats": {
+     "N": 8,
+     "R": 3,
+     "gl_nodes": 13,
+     "outer_stick_nodes": [
+      5
+     ],
+     "grid_points": 1856465,
+     "classes": 5,
+     "wall_s": 0.997,
+     "class_sha256": "05a7c53bbfe632078dc6ba6db0779effbd4acdcff67b7d28dcc1669bf50dc976"
+    }
+   },
+   "one_sided": false,
+   "method": "tensor Gauss-Legendre over the 5 branch variables (n = ceil((3N+1)/2) = 13 nodes per axis, exact for per-axis degree <= 2n-1 >= 3N) x the Dirichlet(1,..,1) weight integral in stick-breaking coordinates (outer sticks by certified GL, the last stick integrated exactly in arb_poly); arb balls throughout; exact fmpq interval assembly",
+   "notes": [
+    "JC+R enclosure lane: tensor-GL over the branch cube x exact weight integral (polynomial integrand, exact quadrature identity, arb balls); the label ('R2' two-sided or 'R2-one-sided') follows the measured lower endpoint; N=8, r=3: grid ceil((3*8+1)/2)^5 = 13^5 x 5 (outer weight sticks) = 1.86e+06 certified points <= cutoff 2.54e+09",
+    "two-sided: the certified lower endpoint is positive"
+   ]
+  },
+  "N12_r3": {
+   "register": "R2",
+   "model": "JC+R (r=3 integer rate classes, ladder 1..3, Dirichlet(1,..,1) weights)",
+   "prior": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization) x mixture weights (w_1..w_r) ~ Dirichlet(1,..,1) (uniform on the simplex; proper, volume 1)",
+   "dataset_sha256": "9cb27e05b815615236b9e3868944e49fb83d1ffe2f276e560518e4f85133975c",
+   "taxa": [
+    "V00711.1/3842-3772",
+    "X14848.1/3820-3750",
+    "X52392.1/5172-5102",
+    "M10217.1/5909-5841"
+   ],
+   "topology": "12|34",
+   "dataset": {
+    "kind": "sequences",
+    "N_used": 12,
+    "dropped_columns": 0
+   },
+   "suite_version": "phyloexact-0.2.0",
+   "capability_snapshot": {
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "cores_logical": 96,
+    "cgroup_quota_cores": 48,
+    "flint": true,
+    "flint_error": null,
+    "torch": true,
+    "cuda": false,
+    "gpu_mem_gb": null,
+    "numpy": true,
+    "scipy": true,
+    "numba": true,
+    "cores": 48
+   },
+   "wall_seconds": 10.971,
+   "r0_precheck": {
+    "available": true,
+    "wall_seconds": 0.001,
+    "raw": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded_k2p": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "applicable_registers": [
+     "raw (any leaf-exchangeable model)",
+     "folded_k2p (ts/tv-preserving base symmetry: K2P class, JC69 included)",
+     "folded (base-symmetric models: JC/Neyman)"
+    ],
+    "forced_ties_involving_topology": []
+   },
+   "enclosure": {
+    "Z_lo": "1475576638339341063900726817182715740249721875429953/28948022309329048855892746252171976963317496166410141009864396001978282409984",
+    "Z_hi": "1475576638339341063900726817182715752348306038228415/28948022309329048855892746252171976963317496166410141009864396001978282409984",
+    "Z_mid": "22515512669972855589305523943828060093673919019/441711766194596082395824375185729628956870974218904739530401550323154944",
+    "Z_rad": "6049292081399231/28948022309329048855892746252171976963317496166410141009864396001978282409984",
+    "endpoint_encoding": "exact rationals num/den (dyadic-assembled)",
+    "logZ_enclosure": "[-58.23849526488860330407658557945932180 +/- 4.16e-36]",
+    "logZ_lo_float": -58.2384952648886,
+    "logZ_hi_float": -58.2384952648886
+   },
+   "rigor_doc": {
+    "path": "phyloexact/lanes/RIGOR_JCR_R2.md",
+    "sha256": "30c6f134cbd2a28777dcd581bd4372beba12072cf19767b73f362b888d61a0be"
+   },
+   "node_count": {
+    "gl_nodes_per_axis": 19,
+    "outer_stick_nodes": [
+     7
+    ],
+    "total_grid_points": 17332693
+   },
+   "prec_bits": 128,
+   "engine": {
+    "path": "phyloexact/lanes/jcr_r2.py",
+    "sha256": "76f5c7745db18a4860d0355a8dc48d4abca8dcae63341e2dc01b498a5622ad69",
+    "lane": "phyloexact/lanes/jcr_r2.py",
+    "mode": "jcr-r2 (integer-rate mixture, r=3, ladder 1..3; tensor-GL x exact weight integral)",
+    "stage": "stage-1 tensor-GL over the branch cube x exact weight integral (certified)",
+    "stats": {
+     "N": 12,
+     "R": 3,
+     "gl_nodes": 19,
+     "outer_stick_nodes": [
+      7
+     ],
+     "grid_points": 17332693,
+     "classes": 7,
+     "wall_s": 10.97,
+     "class_sha256": "5fb68b9e0af9423ceb3137df65f364ecc80f79cd50eb0046079831bf37dfb190"
+    }
+   },
+   "one_sided": false,
+   "method": "tensor Gauss-Legendre over the 5 branch variables (n = ceil((3N+1)/2) = 19 nodes per axis, exact for per-axis degree <= 2n-1 >= 3N) x the Dirichlet(1,..,1) weight integral in stick-breaking coordinates (outer sticks by certified GL, the last stick integrated exactly in arb_poly); arb balls throughout; exact fmpq interval assembly",
+   "notes": [
+    "JC+R enclosure lane: tensor-GL over the branch cube x exact weight integral (polynomial integrand, exact quadrature identity, arb balls); the label ('R2' two-sided or 'R2-one-sided') follows the measured lower endpoint; N=12, r=3: grid ceil((3*12+1)/2)^5 = 19^5 x 7 (outer weight sticks) = 1.73e+07 certified points <= cutoff 2.54e+09",
+    "two-sided: the certified lower endpoint is positive"
+   ]
+  },
+  "N16_r3": {
+   "register": "R2",
+   "model": "JC+R (r=3 integer rate classes, ladder 1..3, Dirichlet(1,..,1) weights)",
+   "prior": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization) x mixture weights (w_1..w_r) ~ Dirichlet(1,..,1) (uniform on the simplex; proper, volume 1)",
+   "dataset_sha256": "cb970afa351f6108b8b7283ed8d37a2a581fbca5eeff97b2b0cd094529178302",
+   "taxa": [
+    "V00711.1/3842-3772",
+    "X14848.1/3820-3750",
+    "X52392.1/5172-5102",
+    "M10217.1/5909-5841"
+   ],
+   "topology": "12|34",
+   "dataset": {
+    "kind": "sequences",
+    "N_used": 16,
+    "dropped_columns": 0
+   },
+   "suite_version": "phyloexact-0.2.0",
+   "capability_snapshot": {
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "cores_logical": 96,
+    "cgroup_quota_cores": 48,
+    "flint": true,
+    "flint_error": null,
+    "torch": true,
+    "cuda": false,
+    "gpu_mem_gb": null,
+    "numpy": true,
+    "scipy": true,
+    "numba": true,
+    "cores": 48
+   },
+   "wall_seconds": 64.628,
+   "r0_precheck": {
+    "available": true,
+    "wall_seconds": 0.001,
+    "raw": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded_k2p": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "applicable_registers": [
+     "raw (any leaf-exchangeable model)",
+     "folded_k2p (ts/tv-preserving base symmetry: K2P class, JC69 included)",
+     "folded (base-symmetric models: JC/Neyman)"
+    ],
+    "forced_ties_involving_topology": []
+   },
+   "enclosure": {
+    "Z_lo": "13989120827640803162934451285370219083326428283087920105/3978585891278293137243057985174566720803649206378781739523711815145275976100267004264448",
+    "Z_hi": "13989120827640803162934451285370219305378245149577733143/3978585891278293137243057985174566720803649206378781739523711815145275976100267004264448",
+    "Z_mid": "426914087757592869962599221355292333812021994516993/121416805764108066932466369176469931665150427440758720078238275608681517825325531136",
+    "Z_rad": "111025908433244906519/3978585891278293137243057985174566720803649206378781739523711815145275976100267004264448",
+    "endpoint_encoding": "exact rationals num/den (dyadic-assembled)",
+    "logZ_enclosure": "[-74.72795457747637915260718346120279349 +/- 9.62e-36]",
+    "logZ_lo_float": -74.72795457747638,
+    "logZ_hi_float": -74.72795457747638
+   },
+   "rigor_doc": {
+    "path": "phyloexact/lanes/RIGOR_JCR_R2.md",
+    "sha256": "30c6f134cbd2a28777dcd581bd4372beba12072cf19767b73f362b888d61a0be"
+   },
+   "node_count": {
+    "gl_nodes_per_axis": 25,
+    "outer_stick_nodes": [
+     9
+    ],
+    "total_grid_points": 87890625
+   },
+   "prec_bits": 128,
+   "engine": {
+    "path": "phyloexact/lanes/jcr_r2.py",
+    "sha256": "76f5c7745db18a4860d0355a8dc48d4abca8dcae63341e2dc01b498a5622ad69",
+    "lane": "phyloexact/lanes/jcr_r2.py",
+    "mode": "jcr-r2 (integer-rate mixture, r=3, ladder 1..3; tensor-GL x exact weight integral)",
+    "stage": "stage-1 tensor-GL over the branch cube x exact weight integral (certified)",
+    "stats": {
+     "N": 16,
+     "R": 3,
+     "gl_nodes": 25,
+     "outer_stick_nodes": [
+      9
+     ],
+     "grid_points": 87890625,
+     "classes": 7,
+     "wall_s": 64.627,
+     "class_sha256": "96924351c7d60eb938ae29f3b6dedc9098f0638553ec60060fab6eccca77ea84"
+    }
+   },
+   "one_sided": false,
+   "method": "tensor Gauss-Legendre over the 5 branch variables (n = ceil((3N+1)/2) = 25 nodes per axis, exact for per-axis degree <= 2n-1 >= 3N) x the Dirichlet(1,..,1) weight integral in stick-breaking coordinates (outer sticks by certified GL, the last stick integrated exactly in arb_poly); arb balls throughout; exact fmpq interval assembly",
+   "notes": [
+    "JC+R enclosure lane: tensor-GL over the branch cube x exact weight integral (polynomial integrand, exact quadrature identity, arb balls); the label ('R2' two-sided or 'R2-one-sided') follows the measured lower endpoint; N=16, r=3: grid ceil((3*16+1)/2)^5 = 25^5 x 9 (outer weight sticks) = 8.79e+07 certified points <= cutoff 2.54e+09",
+    "two-sided: the certified lower endpoint is positive"
+   ]
+  },
+  "N6_r4": {
+   "register": "R2",
+   "model": "JC+R (r=4 integer rate classes, ladder 1..4, Dirichlet(1,..,1) weights)",
+   "prior": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization) x mixture weights (w_1..w_r) ~ Dirichlet(1,..,1) (uniform on the simplex; proper, volume 1)",
+   "dataset_sha256": "7f15db405c246e482a297202868ef950378965b6141192d77819954488e2c9a8",
+   "taxa": [
+    "V00711.1/3842-3772",
+    "X14848.1/3820-3750",
+    "X52392.1/5172-5102",
+    "M10217.1/5909-5841"
+   ],
+   "topology": "12|34",
+   "dataset": {
+    "kind": "sequences",
+    "N_used": 6,
+    "dropped_columns": 0
+   },
+   "suite_version": "phyloexact-0.2.0",
+   "capability_snapshot": {
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "cores_logical": 96,
+    "cgroup_quota_cores": 48,
+    "flint": true,
+    "flint_error": null,
+    "torch": true,
+    "cuda": false,
+    "gpu_mem_gb": null,
+    "numpy": true,
+    "scipy": true,
+    "numba": true,
+    "cores": 48
+   },
+   "wall_seconds": 2.833,
+   "r0_precheck": {
+    "available": true,
+    "wall_seconds": 0.001,
+    "raw": {
+     "order": 2,
+     "n_generators": 1,
+     "forced_ties": [
+      [
+       "13|24",
+       "14|23"
+      ]
+     ],
+     "n_orbits": 2
+    },
+    "folded_k2p": {
+     "order": 4,
+     "n_generators": 2,
+     "forced_ties": [
+      [
+       "13|24",
+       "14|23"
+      ]
+     ],
+     "n_orbits": 2
+    },
+    "folded": {
+     "order": 4,
+     "n_generators": 2,
+     "forced_ties": [
+      [
+       "13|24",
+       "14|23"
+      ]
+     ],
+     "n_orbits": 2
+    },
+    "applicable_registers": [
+     "raw (any leaf-exchangeable model)",
+     "folded_k2p (ts/tv-preserving base symmetry: K2P class, JC69 included)",
+     "folded (base-symmetric models: JC/Neyman)"
+    ],
+    "forced_ties_involving_topology": []
+   },
+   "enclosure": {
+    "Z_lo": "174126022918493081873757342921781128576699480159475/51422017416287688817342786954917203280710495801049370729644032",
+    "Z_hi": "174126022918493081873757342921781129037828805872397/51422017416287688817342786954917203280710495801049370729644032",
+    "Z_mid": "166059515875332910417325346872120980078949111/49039857307708443467467104868809893875799651909875269632",
+    "Z_rad": "230564662856461/51422017416287688817342786954917203280710495801049370729644032",
+    "endpoint_encoding": "exact rationals num/den (dyadic-assembled)",
+    "logZ_enclosure": "[-26.41130824437024125062662158352642495 +/- 1.36e-36]",
+    "logZ_lo_float": -26.41130824437026,
+    "logZ_hi_float": -26.41130824437026
+   },
+   "rigor_doc": {
+    "path": "phyloexact/lanes/RIGOR_JCR_R2.md",
+    "sha256": "30c6f134cbd2a28777dcd581bd4372beba12072cf19767b73f362b888d61a0be"
+   },
+   "node_count": {
+    "gl_nodes_per_axis": 13,
+    "outer_stick_nodes": [
+     5,
+     4
+    ],
+    "total_grid_points": 7425860
+   },
+   "prec_bits": 128,
+   "engine": {
+    "path": "phyloexact/lanes/jcr_r2.py",
+    "sha256": "76f5c7745db18a4860d0355a8dc48d4abca8dcae63341e2dc01b498a5622ad69",
+    "lane": "phyloexact/lanes/jcr_r2.py",
+    "mode": "jcr-r2 (integer-rate mixture, r=4, ladder 1..4; tensor-GL x exact weight integral)",
+    "stage": "stage-1 tensor-GL over the branch cube x exact weight integral (certified)",
+    "stats": {
+     "N": 6,
+     "R": 4,
+     "gl_nodes": 13,
+     "outer_stick_nodes": [
+      5,
+      4
+     ],
+     "grid_points": 7425860,
+     "classes": 4,
+     "wall_s": 2.831,
+     "class_sha256": "77a07bffafdd3cf49ee6ce4f1216878009d46fa867125a9ea2d71ed592df40ee"
+    }
+   },
+   "one_sided": false,
+   "method": "tensor Gauss-Legendre over the 5 branch variables (n = ceil((4N+1)/2) = 13 nodes per axis, exact for per-axis degree <= 2n-1 >= 4N) x the Dirichlet(1,..,1) weight integral in stick-breaking coordinates (outer sticks by certified GL, the last stick integrated exactly in arb_poly); arb balls throughout; exact fmpq interval assembly",
+   "notes": [
+    "JC+R enclosure lane: tensor-GL over the branch cube x exact weight integral (polynomial integrand, exact quadrature identity, arb balls); the label ('R2' two-sided or 'R2-one-sided') follows the measured lower endpoint; N=6, r=4: grid ceil((4*6+1)/2)^5 = 13^5 x 5 x 4 (outer weight sticks) = 7.43e+06 certified points <= cutoff 2.54e+09",
+    "two-sided: the certified lower endpoint is positive"
+   ]
+  },
+  "N8_r4": {
+   "register": "R2",
+   "model": "JC+R (r=4 integer rate classes, ladder 1..4, Dirichlet(1,..,1) weights)",
+   "prior": "per-edge uniform x_e ~ U(0,1) (JC x-parameterization) x mixture weights (w_1..w_r) ~ Dirichlet(1,..,1) (uniform on the simplex; proper, volume 1)",
+   "dataset_sha256": "b78a13e45e02a58c3bad4af52d1be133f0ff5202fd9c859ceb85536ba8121e9f",
+   "taxa": [
+    "V00711.1/3842-3772",
+    "X14848.1/3820-3750",
+    "X52392.1/5172-5102",
+    "M10217.1/5909-5841"
+   ],
+   "topology": "12|34",
+   "dataset": {
+    "kind": "sequences",
+    "N_used": 8,
+    "dropped_columns": 0
+   },
+   "suite_version": "phyloexact-0.2.0",
+   "capability_snapshot": {
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "cores_logical": 96,
+    "cgroup_quota_cores": 48,
+    "flint": true,
+    "flint_error": null,
+    "torch": true,
+    "cuda": false,
+    "gpu_mem_gb": null,
+    "numpy": true,
+    "scipy": true,
+    "numba": true,
+    "cores": 48
+   },
+   "wall_seconds": 18.702,
+   "r0_precheck": {
+    "available": true,
+    "wall_seconds": 0.001,
+    "raw": {
+     "order": 1,
+     "n_generators": 0,
+     "forced_ties": [],
+     "n_orbits": 3
+    },
+    "folded_k2p": {
+     "order": 2,
+     "n_generators": 1,
+     "forced_ties": [
+      [
+       "13|24",
+       "14|23"
+      ]
+     ],
+     "n_orbits": 2
+    },
+    "folded": {
+     "order": 2,
+     "n_generators": 1,
+     "forced_ties": [
+      [
+       "13|24",
+       "14|23"
+      ]
+     ],
+     "n_orbits": 2
+    },
+    "applicable_registers": [
+     "raw (any leaf-exchangeable model)",
+     "folded_k2p (ts/tv-preserving base symmetry: K2P class, JC69 included)",
+     "folded (base-symmetric models: JC/Neyman)"
+    ],
+    "forced_ties_involving_topology": []
+   },
+   "enclosure": {
+    "Z_lo": "301561145897137957806172325683839077339064476079205/6739986666787659948666753771754907668409286105635143120275902562304",
+    "Z_hi": "301561145897137957806172325683839078566020006833051/6739986666787659948666753771754907668409286105635143120275902562304",
+    "Z_mid": "71897779917034615947287637158355493057380257/1606938044258990275541962092341162602522202993782792835301376",
+    "Z_rad": "613477765376923/6739986666787659948666753771754907668409286105635143120275902562304",
+    "endpoint_encoding": "exact rationals num/den (dyadic-assembled)",
+    "logZ_enclosure": "[-37.64561681935972562945739555595721325 +/- 6.54e-36]",
+    "logZ_lo_float": -37.64561681935972,
+    "logZ_hi_float": -37.64561681935972
+   },
+   "rigor_doc": {
+    "path": "phyloexact/lanes/RIGOR_JCR_R2.md",
+    "sha256": "30c6f134cbd2a28777dcd581bd4372beba12072cf19767b73f362b888d61a0be"
+   },
+   "node_count": {
+    "gl_nodes_per_axis": 17,
+    "outer_stick_nodes": [
+     6,
+     5
+    ],
+    "total_grid_points": 42595710
+   },
+   "prec_bits": 128,
+   "engine": {
+    "path": "phyloexact/lanes/jcr_r2.py",
+    "sha256": "76f5c7745db18a4860d0355a8dc48d4abca8dcae63341e2dc01b498a5622ad69",
+    "lane": "phyloexact/lanes/jcr_r2.py",
+    "mode": "jcr-r2 (integer-rate mixture, r=4, ladder 1..4; tensor-GL x exact weight integral)",
+    "stage": "stage-1 tensor-GL over the branch cube x exact weight integral (certified)",
+    "stats": {
+     "N": 8,
+     "R": 4,
+     "gl_nodes": 17,
+     "outer_stick_nodes": [
+      6,
+      5
+     ],
+     "grid_points": 42595710,
+     "classes": 5,
+     "wall_s": 18.701,
+     "class_sha256": "05a7c53bbfe632078dc6ba6db0779effbd4acdcff67b7d28dcc1669bf50dc976"
+    }
+   },
+   "one_sided": false,
+   "method": "tensor Gauss-Legendre over the 5 branch variables (n = ceil((4N+1)/2) = 17 nodes per axis, exact for per-axis degree <= 2n-1 >= 4N) x the Dirichlet(1,..,1) weight integral in stick-breaking coordinates (outer sticks by certified GL, the last stick integrated exactly in arb_poly); arb balls throughout; exact fmpq interval assembly",
+   "notes": [
+    "JC+R enclosure lane: tensor-GL over the branch cube x exact weight integral (polynomial integrand, exact quadrature identity, arb balls); the label ('R2' two-sided or 'R2-one-sided') follows the measured lower endpoint; N=8, r=4: grid ceil((4*8+1)/2)^5 = 17^5 x 6 x 5 (outer weight sticks) = 4.26e+07 certified points <= cutoff 2.54e+09",
+    "two-sided: the certified lower endpoint is positive"
+   ]
+  }
+ }
+}

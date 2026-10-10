@@ -1,0 +1,4 @@
+[PASS] basisland rank (multi-prime agreement) {'rank': 3, 'pivot_symbols': ['b1', 'b2', 'b3'], 'n_rows': 5}
+[PASS] basisland solve lands the planted vector exactly {'x': [['2', '-3/7', '5']], 'exact_verified': [5]}
+[PASS] solve refuses rank deficit (exit 2, names the column) 
+OVERALL: PASS (smoke; sweep/harvest/shift_opt legs need a kira+FireFly stack)

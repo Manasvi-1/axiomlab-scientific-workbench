@@ -1,0 +1,7 @@
+smoke ok: harvest_ffsave_eta.py --help rc=0
+smoke ok: harvest_ffsave_2var.py --help rc=0
+smoke ok: control refuses fail-closed (CONFIG: COVERAGE unset — pass --coverage (or --config JSON / --base derivation); no silent defaults)
+control ok: reference grid PASS (6 cases; P*,Q* share (eta+2) at d=118/29 (s10))
+control ok: generic grid PASS (6 cases; P*,Q* share (eta+2) at d=4 (s10))
+control ok: small grid refused by name (rc=1)
+DATA GATE: no ff_save/ state supplied — the harvest-member gates run against a user-supplied FireFly ff_save/ reconstruction state and no public fixtures ship (see GUIDE.md INVOKE). The recon_symbolic_d synthetic control battery above is the data-free part.

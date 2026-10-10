@@ -1,0 +1,15 @@
+  [PASS] T1 exact d/dt(int) - id zero-remainder
+  [PASS] T2 spectral endpoint log(3/2) >=45d
+  [PASS] T3 nested iterated integral >=40d
+  [PASS] T4 Hermite multi-factor DE + value >=40d
+  [PASS] T5 radical d/dt exact + sqrt values (linear 50d, quartic 50d)
+  [PASS] T6 algebraic kernel int >=40d
+  [PASS] T7 branch continuation through detour >=45d
+  [PASS] T8 det-basis apparent-pole detection
+  [PASS] T9 toy closure: 6 nonzero (row,layer) containers
+  [PASS] T10 radical block strategy = CONJ(sqrt letter) -> TRI
+  [PASS] T11 exact DE certification 6/6 zero-remainder
+  [PASS] T12 held-out endpoint gate 6/6 >=40d (worst 60.1d)
+  [PASS] T13 boundary PSLQ closed all 3 boundaries rational
+  [PASS] T14 ratfit delegation (blind + known-Q) exact
+vopclose selftest: 14/14 PASS (1.0s)

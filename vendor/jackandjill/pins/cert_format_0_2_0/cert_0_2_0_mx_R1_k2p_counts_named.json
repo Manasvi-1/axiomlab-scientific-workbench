@@ -1,0 +1,94 @@
+{
+ "register": "R1",
+ "model": "K2P (mech domain)",
+ "prior": "(D-mech) per-edge UNNORMALIZED Lebesgue on {0<x<1, 0<y<sqrt(x)} (physical region; volume 2/3 per edge)",
+ "dataset_sha256": "fc24713e4fb398d577d01a95bab756548857c8c45f21a46987e986c19be0c56a",
+ "taxa": [
+  "hu",
+  "ch",
+  "go",
+  "or"
+ ],
+ "topology": "12|34",
+ "dataset": {
+  "kind": "counts_raw",
+  "N_used": 5,
+  "dropped_columns": 0
+ },
+ "suite_version": "phyloexact-0.2.0",
+ "capability_snapshot": {
+  "python": "3.12.3",
+  "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+  "cores_logical": 96,
+  "cgroup_quota_cores": 4,
+  "flint": true,
+  "flint_error": null,
+  "torch": false,
+  "cuda": false,
+  "gpu_mem_gb": null,
+  "numpy": true,
+  "scipy": true,
+  "numba": false,
+  "cores": 4
+ },
+ "wall_seconds": 0.006,
+ "r0_precheck": {
+  "available": true,
+  "wall_seconds": 0.001,
+  "raw": {
+   "order": 1,
+   "n_generators": 0,
+   "forced_ties": [],
+   "n_orbits": 3
+  },
+  "folded_k2p": {
+   "order": 4,
+   "n_generators": 2,
+   "forced_ties": [],
+   "n_orbits": 3
+  },
+  "folded": {
+   "order": 8,
+   "n_generators": 3,
+   "forced_ties": [
+    [
+     "13|24",
+     "14|23"
+    ]
+   ],
+   "n_orbits": 2
+  },
+  "applicable_registers": [
+   "raw (any leaf-exchangeable model)",
+   "folded_k2p (ts/tv-preserving base symmetry: K2P class, JC69 included)"
+  ],
+  "forced_ties_involving_topology": []
+ },
+ "value": {
+  "num": "547384620053744602742791",
+  "den": "65999966569205991723213049036800000"
+ },
+ "denominator_bound": {
+  "bound": "den(Z) | 256^5 * lcm(1..13)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+  "divides": true
+ },
+ "engine": {
+  "pin": "r1_engine",
+  "path": "pins/phylo_k2p_engine/engine.py",
+  "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+  "lane": "phylo_k2p_engine/engine.py",
+  "mode": "pair (staged 6-D collapsed contraction), domain mech",
+  "entry": "k2p_evidence",
+  "domain": "mech",
+  "stats": {
+   "N": 5,
+   "N_B": 4,
+   "m": 1,
+   "base_support": 1118,
+   "mixed_support": 16
+  }
+ },
+ "notes": [
+  "full pair-mode, domain=mech (mech default; rect is explicit opt-in); N=5 <= 40, m=1 <= 11, N_B=4 <= 24"
+ ]
+}

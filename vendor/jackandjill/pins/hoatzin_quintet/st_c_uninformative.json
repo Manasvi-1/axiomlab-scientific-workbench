@@ -1,0 +1,30 @@
+{
+  "L0_all_one": true,
+  "allgap_all_one": true,
+  "identical100": {
+    "box_evals": 3999,
+    "pairwise_overlap": true,
+    "verdict": {
+      "leader": "T02",
+      "status": "UNDECIDED",
+      "top_set": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15"
+      ],
+      "winner": null
+    }
+  }
+}

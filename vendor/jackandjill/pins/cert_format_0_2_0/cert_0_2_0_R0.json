@@ -1,0 +1,325 @@
+{
+ "register": "R0",
+ "model": "raw register: ANY leaf-exchangeable model (GTR, CAT, mixtures); folded_k2p register: ts/tv-symmetric models (K2P class, JC69 included); folded register: base-symmetric (JC/Neyman)",
+ "prior": "any iid branch prior",
+ "dataset_sha256": "8c5c759834399136ca247da97a10c752ab00817fb54eac4eced1480d941b3b48",
+ "taxa": [
+  "t1",
+  "t2",
+  "t3",
+  "t4"
+ ],
+ "topology": null,
+ "dataset": {
+  "kind": "counts_raw",
+  "N_used": 12,
+  "dropped_columns": 0
+ },
+ "suite_version": "phyloexact-0.2.0",
+ "capability_snapshot": {
+  "python": "3.12.3",
+  "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+  "cores_logical": 96,
+  "cgroup_quota_cores": 4,
+  "flint": true,
+  "flint_error": null,
+  "torch": false,
+  "cuda": false,
+  "gpu_mem_gb": null,
+  "numpy": true,
+  "scipy": true,
+  "numba": false,
+  "cores": 4
+ },
+ "wall_seconds": 0.004,
+ "stabilizer": {
+  "raw": {
+   "order": 1,
+   "generators": [],
+   "chain_orbit_sizes": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "order_identity": "|G| = prod(chain orbit sizes) = 1 * 1 * 1 * 1 = 1",
+   "nontrivial": [],
+   "elements_listed": true,
+   "elements_note": null,
+   "search_nodes": 0,
+   "base_group": "trivial (no base relabelling)",
+   "invariant": {
+    "description": "row state composition + multiset of 16-cell joint compositions with every other row",
+    "classes": [
+     [
+      "t1"
+     ],
+     [
+      "t2"
+     ],
+     [
+      "t3"
+     ],
+     [
+      "t4"
+     ]
+    ]
+   },
+   "register_statement": "forced ties hold under ANY leaf-exchangeable model (identical branch transition family, iid branch priors): GTR, CAT, mixtures included",
+   "orbits": [
+    [
+     "12|34"
+    ],
+    [
+     "13|24"
+    ],
+    [
+     "14|23"
+    ]
+   ],
+   "n_orbits": 3,
+   "orbit_stabilizer_identity": [
+    {
+     "orbit_size": 1,
+     "topology_stabilizer_order": 1,
+     "product": 1,
+     "holds": true
+    },
+    {
+     "orbit_size": 1,
+     "topology_stabilizer_order": 1,
+     "product": 1,
+     "holds": true
+    },
+    {
+     "orbit_size": 1,
+     "topology_stabilizer_order": 1,
+     "product": 1,
+     "holds": true
+    }
+   ],
+   "orbit_sizes_sum_to_total": true,
+   "forced_ties": []
+  },
+  "folded_k2p": {
+   "order": 4,
+   "generators": [
+    [
+     1,
+     0,
+     3,
+     2
+    ],
+    [
+     2,
+     3,
+     0,
+     1
+    ]
+   ],
+   "chain_orbit_sizes": [
+    4,
+    1,
+    1,
+    1
+   ],
+   "order_identity": "|G| = prod(chain orbit sizes) = 4 * 1 * 1 * 1 = 4",
+   "nontrivial": [
+    [
+     1,
+     0,
+     3,
+     2
+    ],
+    [
+     2,
+     3,
+     0,
+     1
+    ],
+    [
+     3,
+     2,
+     1,
+     0
+    ]
+   ],
+   "elements_listed": true,
+   "elements_note": null,
+   "search_nodes": 14,
+   "base_group": "D4: the ts/tv-preserving base relabellings (stabilizer of the partition {A,G}|{C,T} in S_4, order 8)",
+   "invariant": {
+    "description": "multiset of (same, transition, transversion) pair profiles with every other row",
+    "classes": [
+     [
+      "t1",
+      "t2",
+      "t3",
+      "t4"
+     ]
+    ]
+   },
+   "register_statement": "forced ties hold under models whose site likelihood is invariant under the ts/tv-preserving base relabellings D4 (K2P-class; JC69 included) with iid branch priors",
+   "orbits": [
+    [
+     "12|34"
+    ],
+    [
+     "13|24"
+    ],
+    [
+     "14|23"
+    ]
+   ],
+   "n_orbits": 3,
+   "orbit_stabilizer_identity": [
+    {
+     "orbit_size": 1,
+     "topology_stabilizer_order": 4,
+     "product": 4,
+     "holds": true
+    },
+    {
+     "orbit_size": 1,
+     "topology_stabilizer_order": 4,
+     "product": 4,
+     "holds": true
+    },
+    {
+     "orbit_size": 1,
+     "topology_stabilizer_order": 4,
+     "product": 4,
+     "holds": true
+    }
+   ],
+   "orbit_sizes_sum_to_total": true,
+   "forced_ties": []
+  },
+  "folded": {
+   "order": 4,
+   "generators": [
+    [
+     1,
+     0,
+     3,
+     2
+    ],
+    [
+     2,
+     3,
+     0,
+     1
+    ]
+   ],
+   "chain_orbit_sizes": [
+    4,
+    1,
+    1,
+    1
+   ],
+   "order_identity": "|G| = prod(chain orbit sizes) = 4 * 1 * 1 * 1 = 4",
+   "nontrivial": [
+    [
+     1,
+     0,
+     3,
+     2
+    ],
+    [
+     2,
+     3,
+     0,
+     1
+    ],
+    [
+     3,
+     2,
+     1,
+     0
+    ]
+   ],
+   "elements_listed": true,
+   "elements_note": null,
+   "search_nodes": 14,
+   "base_group": "S_4: all 24 base relabellings (per site)",
+   "invariant": {
+    "description": "multiset of agreement counts with every other row",
+    "classes": [
+     [
+      "t1",
+      "t2",
+      "t3",
+      "t4"
+     ]
+    ]
+   },
+   "register_statement": "forced ties hold under base-symmetric models (JC / Neyman-k) with iid branch priors",
+   "orbits": [
+    [
+     "12|34"
+    ],
+    [
+     "13|24"
+    ],
+    [
+     "14|23"
+    ]
+   ],
+   "n_orbits": 3,
+   "orbit_stabilizer_identity": [
+    {
+     "orbit_size": 1,
+     "topology_stabilizer_order": 4,
+     "product": 4,
+     "holds": true
+    },
+    {
+     "orbit_size": 1,
+     "topology_stabilizer_order": 4,
+     "product": 4,
+     "holds": true
+    },
+    {
+     "orbit_size": 1,
+     "topology_stabilizer_order": 4,
+     "product": 4,
+     "holds": true
+    }
+   ],
+   "orbit_sizes_sum_to_total": true,
+   "forced_ties": []
+  }
+ },
+ "n_taxa": 4,
+ "n_topologies": 3,
+ "action_convention": "a permutation is the tuple sigma with sigma[i] the row that becomes row i of the relabelled data ((p^sigma)[i] = p[sigma[i]]); it acts on a topology by relabelling leaf l as sigma[l]; every element listed fixes the register's pattern-class multiset",
+ "subgroup_chain_orders": [
+  1,
+  4,
+  4
+ ],
+ "subgroup_chain_holds": true,
+ "cross_check": {
+  "engine": "pins/phylo_bio/decidability.py (full S_n enumeration, n = 4, 5)",
+  "registers_compared": [
+   "raw",
+   "folded"
+  ],
+  "agrees": true,
+  "differences": []
+ },
+ "engine": {
+  "pin": "r0_general_lane",
+  "path": "phyloexact/lanes/r0_general.py",
+  "sha256": "77a52c3ca01c31f0acf09c791e0108184c02337c157f71f6e898e3b7a5a79391",
+  "lane": "phyloexact/lanes/r0_general.py",
+  "algorithm": "stabilizer chain by invariant refinement + partition backtracking; S_n never enumerated",
+  "pinned_cross_check": {
+   "pin": "r0_decidability",
+   "path": "pins/phylo_bio/decidability.py",
+   "sha256": "4b79b0ac44d4ad00bf65185b0ea1716c22bcd7bc63e1a8c8af21917ab35d7b51",
+   "lane": "phylo_bio/decidability.py",
+   "scope": "n = 4, 5 (full S_n enumeration)"
+  }
+ }
+}

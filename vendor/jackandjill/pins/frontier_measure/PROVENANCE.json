@@ -1,0 +1,183 @@
+{
+ "producer": {
+  "script": "scripts/ship_frontier_receipts.py",
+  "script_sha256": "83840bab46106f933d651046c44d23f06a269720e31705f96a49f8d6086e0cc1",
+  "package_git_head": "b3551aa7c87838d1b812fc5051f1c9a083210756",
+  "package_git_tree": "0b0602fbfa86521819ee63d7f86676490a40f882",
+  "package_git_dirty": false,
+  "generated_utc": "2026-09-17T19:54:13Z"
+ },
+ "rewrite_rule": "absolute paths under the producing package root rewritten to bundle-relative paths; the producer's repository toplevel and launch line reduced to record-relative content (every absolute token, the key=value form included); a producer host name removed; a dirty-tree receipt refused; every other byte of the receipt unchanged; no rooted path string and no rooted path fragment in the receipt text survives (scripts/ship_r2_receipts.py's reduce_launch and rooted_in_text)",
+ "receipts": [
+  {
+   "name": "FRONTIER_PILOTS.json",
+   "sha256_shipped": "7ca7071de35449f40c8af29c86e2bef15f8d9e29ca7135ab9482ced639b9f1db",
+   "sha256_received": "d5b75c93fbf12cc355605cb81332edf94c2528bbf87bd7c4c355e586eb06460f",
+   "producer": {
+    "script": "scripts/frontier_pilots.py",
+    "script_sha256": "f07dd78e61096c455941113b2e870f20193d443624d721955e626b7c234e2e13",
+    "package_git_state": "repo",
+    "package_git_head": "ea395a6e78d5e1dbe3c78eab2ddc46434e3bc96a",
+    "package_git_tree": "ae6a6db39bca363e099ed5fe318dd382cad49d49",
+    "package_git_branch": "HEAD",
+    "package_git_toplevel": "<repository toplevel on the producing host>",
+    "package_relpath_in_repo": "tools/jackandjill",
+    "package_git_dirty": false,
+    "package_git_status": [],
+    "engine_pins": {
+     "r3_estimator": {
+      "relpath": "pins/phylo_r3_package/certified_evidence/estimator.py",
+      "sha256": "57d0a8894aa8a55d9043d624bb7eb7c0c32e2f047a3eb28bc2c1d5befd942748"
+     },
+     "r3_calibration": {
+      "relpath": "pins/phylo_r3_package/certified_evidence/calibration.py",
+      "sha256": "7719c1107b68a84c6da46d0c1d37713b7cb074c4c99c08b86365fb2a3adc4057"
+     },
+     "trnaq_fasta": {
+      "relpath": "pins/phylo_gkz/realdata/trnaq_quartet.fasta",
+      "sha256": "46ce802d24b35e4a5967e0524170491ade916904fc66e9c07e40430e755cab4c"
+     }
+    },
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "cores_logical": 96,
+    "launch": "frontier_pilots.py --out FRONTIER_PILOTS.json",
+    "started_utc": "2026-09-17T19:15:23Z",
+    "capability_snapshot": {
+     "python": "3.12.3",
+     "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+     "cores_logical": 96,
+     "cgroup_quota_cores": 4,
+     "flint": true,
+     "flint_error": null,
+     "torch": false,
+     "cuda": false,
+     "gpu_mem_gb": null,
+     "numpy": true,
+     "scipy": true,
+     "numba": false,
+     "cores": 4,
+     "start_method": "fork",
+     "fork": true
+    },
+    "finished_utc": "2026-09-17T19:15:34Z"
+   },
+   "paths_rewritten": [
+    "pins/phylo_r3_package/certified_evidence",
+    "pins/phylo_r3_package/certified_evidence/data/calibration_v2/calibration.json",
+    "pins/phylo_r3_package/certified_evidence/estimator.py",
+    "producer.launch (absolute tokens -> basenames, the key=value form included)",
+    "producer.package_git_toplevel"
+   ]
+  },
+  {
+   "name": "JC_CPU_MEASURE.json",
+   "sha256_shipped": "d6908d37b00ed32c36915b6b0c8850d3a5b0c5d1627dcba47e0461cdfa8f702b",
+   "sha256_received": "342230700275527699c003044889f03b1811b73907ecddf25bb89e44462ded19",
+   "producer": {
+    "script": "scripts/jc_cpu_measure.py",
+    "script_sha256": "a8fe7f33e027fc1b70210a464e5364fbf7751a20c683471d937d473f26191896",
+    "package_git_state": "repo",
+    "package_git_head": "ea395a6e78d5e1dbe3c78eab2ddc46434e3bc96a",
+    "package_git_tree": "ae6a6db39bca363e099ed5fe318dd382cad49d49",
+    "package_git_branch": "HEAD",
+    "package_git_toplevel": "<repository toplevel on the producing host>",
+    "package_relpath_in_repo": "tools/jackandjill",
+    "package_git_dirty": false,
+    "package_git_status": [],
+    "engine_pins": {
+     "r1_engine": {
+      "relpath": "pins/phylo_k2p_engine/engine.py",
+      "sha256": "18d044c929168a545b40c2fb74149dd7ab689e1cee8eb96ade905f5078427d2b"
+     },
+     "trnaq_fasta": {
+      "relpath": "pins/phylo_gkz/realdata/trnaq_quartet.fasta",
+      "sha256": "46ce802d24b35e4a5967e0524170491ade916904fc66e9c07e40430e755cab4c"
+     }
+    },
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "cores_logical": 96,
+    "launch": "jc_cpu_measure.py --out JC_CPU_MEASURE.json --seconds-budget 480 --workdir jc_cpu_measure_final",
+    "started_utc": "2026-09-17T19:15:23Z",
+    "seed": 20260917,
+    "n_grid": [
+     32,
+     48,
+     68,
+     100,
+     150
+    ],
+    "m_step": 5,
+    "seconds_budget": 480.0,
+    "cell_cap_s": 960.0,
+    "parallel_ladders": 6,
+    "engine": "pins/phylo_k2p_engine/engine.py (gate mode: the CPU exact JC69 lane)",
+    "threads_per_call": 1,
+    "finished_utc": "2026-09-17T19:40:02Z"
+   },
+   "paths_rewritten": [
+    "producer.launch (absolute tokens -> basenames, the key=value form included)",
+    "producer.package_git_toplevel"
+   ]
+  },
+  {
+   "name": "K3ST_MEASURE_n6.json",
+   "sha256_shipped": "943254cd1758d2141f0cd69b4072fdfe91355e131dffa38e7ff2f7d9fea667f2",
+   "sha256_received": "bcba20601e5f853babc5c09c06407a5c54f71a93a0917445e5f5b268c2b2a224",
+   "producer": {
+    "script": "scripts/k3st_measure.py",
+    "script_sha256": "9964b01f4a91ffcebd7d7a036e4c5daeadc0ccdefa4a9a94e009dc04386020f0",
+    "package_git_head": "5379bd828d8ae9f41ddc5508abc0baa7d8273e89",
+    "package_git_tree": "84647513e0ffa70810161c13b5f23f9ff3286299",
+    "package_git_branch": "integrate/upgrades-v2",
+    "package_git_toplevel": "<repository toplevel on the producing host>",
+    "package_relpath_in_repo": "tools/jackandjill",
+    "package_git_dirty": false,
+    "package_git_status": [],
+    "engine_pins": {
+     "k3st_engine": {
+      "relpath": "pins/phylo_k3st_engine/engine.py",
+      "sha256": "e1a0dfd3bbbaa0b1d51047069f989a62b703a72790d7781fca2b506204baac1e"
+     }
+    },
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "cores_logical": 96,
+    "launch": "k3st_measure.py --out K3ST_MEASURE_n6.json --nmax 6",
+    "started_utc": "2026-09-07T19:25:30Z",
+    "seed": 20260907,
+    "draws_per_N": 5,
+    "nmax": 6,
+    "seconds_budget": 30.0,
+    "engine": "pins/phylo_k3st_engine/engine.py",
+    "finished_utc": "2026-09-07T19:28:52Z"
+   },
+   "paths_rewritten": [
+    "producer.launch (absolute tokens -> basenames)",
+    "producer.package_git_toplevel"
+   ]
+  }
+ ],
+ "recheck": {
+  "from_provenance_sha256": "ff2b90930b86761637294a981a497c2cb5e9b413cf2d800ae9329902542787bb",
+  "text_scan": {
+   "FRONTIER_PILOTS.json": {
+    "sha256_shipped": "7ca7071de35449f40c8af29c86e2bef15f8d9e29ca7135ab9482ced639b9f1db",
+    "rooted_fragments_in_text": 0,
+    "rooted_strings": 0
+   },
+   "JC_CPU_MEASURE.json": {
+    "sha256_shipped": "d6908d37b00ed32c36915b6b0c8850d3a5b0c5d1627dcba47e0461cdfa8f702b",
+    "rooted_fragments_in_text": 0,
+    "rooted_strings": 0
+   },
+   "K3ST_MEASURE_n6.json": {
+    "sha256_shipped": "943254cd1758d2141f0cd69b4072fdfe91355e131dffa38e7ff2f7d9fea667f2",
+    "rooted_fragments_in_text": 0,
+    "rooted_strings": 0
+   }
+  },
+  "note": "rows carried verbatim from the previous PROVENANCE.json (its sha256 recorded); every shipped receipt's bytes re-hashed against its row and its whole text re-scanned with the text rule (rooted_in_text) and the string rule -- the counts recorded per receipt are the scan's, not typed"
+ }
+}

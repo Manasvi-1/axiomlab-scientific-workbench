@@ -1,0 +1,16 @@
+[box engine] box1l alphabet=['s', 't'] complete=True resolved=9/9 first_entry=['s', 't']
+  PASS
+[sunrise engine] sunrise2l alphabet=['m2', 's', '-m2 + s', '-4*m2 + s', '-9*m2 + s'] (need s-m2 and s-9*m2, no timeouts)
+  PASS
+[flush] on-disk output == in-memory result (/tmp/lb_selftest_xwanhaxp/box1l.json)
+  PASS
+[auditor] clean rc=0 (need 0); tally-lie rc=2 (need 2+SILENT DROP); legacy-vs-54-face-census rc=2 (need 2+SILENT DROP)
+  PASS
+[groebner] SKIP (neither msolve nor Singular installed -- install either to enable; escalation backend not exercised)
+[mixed engine] 2PM box U/F exact=True alphabet exact=True spurious-y refuted + y-+1 confirmed=True letter-loss guard=True (status resolved)
+  PASS
+[letter-loss (main engine)] box1l leading face without escalation: ['s', 't'] (resolved, need s AND t); self-annihilation face: ['y + 1', 'y - 1'] (resolved, need y-1 and y+1)
+  PASS
+[topbox topology] nonplanar(graph+apex)=True massive-4-ring=True massless-chain+externals=True loops=2
+  PASS
+fast battery PASS  (1.7s wall; K4 engine runs, the full pytest suites and the Julia engine suite are behind --full)

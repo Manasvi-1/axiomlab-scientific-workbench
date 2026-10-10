@@ -1,0 +1,6 @@
+.....sss..........                                                       [100%]
+============================= formglue named skips =============================
+SKIPPED tools/formglue/tests/test_form_oracle.py::test_knowns_two_precisions: no FORM binary found (form): install a float-capable FORM 5 or point FORM5_BIN at one (see GUIDE.md)
+SKIPPED tools/formglue/tests/test_form_oracle.py::test_tornheim_independent_cross_check: no FORM binary found (form): install a float-capable FORM 5 or point FORM5_BIN at one (see GUIDE.md)
+SKIPPED tools/formglue/tests/test_form_oracle.py::test_mutation_control: no FORM binary found (form): install a float-capable FORM 5 or point FORM5_BIN at one (see GUIDE.md)
+15 passed, 3 skipped in 0.45s

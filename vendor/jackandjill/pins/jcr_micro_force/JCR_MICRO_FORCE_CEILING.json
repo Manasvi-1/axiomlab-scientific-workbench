@@ -1,0 +1,92 @@
+{
+ "record": "the forced exact JC+R micro engine's ceiling: the cost recorded cell by cell at the ceiling lattice (verify.JCR_MICRO_FORCE_LATTICE_MAX == lattice_cap) for N = 1..N_max (verify.JCR_MICRO_FORCE_N_MAX == N_max); recompute=True forces the engine only inside these cells",
+ "lattice_cap": 10000000,
+ "N_max": 6,
+ "procs": 1,
+ "cells": [
+  {
+   "N": 1,
+   "r": 24,
+   "lattice_points": 9765625,
+   "wall_s": 0.012,
+   "Z_sha256": "a073cdda3d272313a8ca5c42917e2de4ef1fae5c5ccc8f80ce90a6262a78c443",
+   "Z_digits": 106,
+   "stamp": "2026-09-08T09:16:43.023401Z"
+  },
+  {
+   "N": 2,
+   "r": 12,
+   "lattice_points": 9765625,
+   "wall_s": 0.063,
+   "Z_sha256": "7ee48308a64a54e3779a60fb6a54abe30ec68d89c6e352d4cf41b7e9573182f5",
+   "Z_digits": 112,
+   "stamp": "2026-09-08T09:16:43.087060Z"
+  },
+  {
+   "N": 3,
+   "r": 8,
+   "lattice_points": 9765625,
+   "wall_s": 1.117,
+   "Z_sha256": "fa7a7a88dc8f97413db1a9efc1722d7984a852d26e89943fa4035ba2abee10c0",
+   "Z_digits": 116,
+   "stamp": "2026-09-08T09:16:44.211730Z"
+  },
+  {
+   "N": 4,
+   "r": 6,
+   "lattice_points": 9765625,
+   "wall_s": 10.118,
+   "Z_sha256": "53b0888b57beab0f3fc9f970479fa74ee1733b7a0d7e4288d5637c75585dcc92",
+   "Z_digits": 113,
+   "stamp": "2026-09-08T09:16:54.331039Z"
+  },
+  {
+   "N": 5,
+   "r": 4,
+   "lattice_points": 4084101,
+   "wall_s": 19.36,
+   "Z_sha256": "8f8a102b09e0b1f50b38987099c301a42818c7c36bbb359ece1596c223e6a8f0",
+   "Z_digits": 101,
+   "stamp": "2026-09-08T09:17:13.693969Z"
+  },
+  {
+   "N": 6,
+   "r": 4,
+   "lattice_points": 9765625,
+   "wall_s": 177.034,
+   "Z_sha256": "0fd86b013417cb01d2f695ff6866c338b3b8f1350030ebae64ff75fb4b1a9fa4",
+   "Z_digits": 123,
+   "stamp": "2026-09-08T09:20:10.730630Z"
+  }
+ ],
+ "corners_started": "2026-09-08T09:16:42.997522Z",
+ "corners_ended": "2026-09-08T09:20:10.732248Z",
+ "corners_wall_max_s": 177.034,
+ "ceiling_cell": {
+  "N": 6,
+  "r": 4,
+  "lattice_points": 9765625,
+  "wall_s": 114.063,
+  "procs": 1,
+  "Z_sha256": "0fd86b013417cb01d2f695ff6866c338b3b8f1350030ebae64ff75fb4b1a9fa4",
+  "Z_digits": 123,
+  "stamp": "2026-09-08T07:23:26.655951Z"
+ },
+ "sources": {
+  "ceiling_receipt_sha256_received": "45aeb90522ba4baaa805af2e59b9b389f703064c2b13b06ca8d4f7c03741f909",
+  "corners_receipt_sha256_received": "be02767bc5c21fd56da3108d614eb5957ce08f1c5596adb21647271378e4c79d"
+ },
+ "rewrite_rule": "every recorded fact of the two measurement receipts carried (the lattice cap, the N ceiling, the process count, and per cell N, r, lattice_points, wall_s, Z_sha256, Z_digits, stamp); the producing host's name removed; nothing else changed; the sha256 of each source receipt as received recorded; no rooted path string and no rooted path fragment in the record's text survives (scripts/ship_r2_receipts.py's rooted_in_text)",
+ "producer": {
+  "script": "scripts/ship_jcr_micro_force_ceiling.py",
+  "script_sha256": "8076df834cbf0f96977b448788b0b78ba7c7c5ae38afd2080bc71a552e4bdea7",
+  "package_git_head": "c8c88a8b99243fb2281647ce59d824a6a13128a0",
+  "package_git_tree": "6c763142921d8d4b1d8913f203a4bc3973a4c387",
+  "package_git_dirty": false,
+  "generated_utc": "2026-09-14T17:11:58Z"
+ },
+ "recheck": {
+  "from_record_sha256": "4849ed0237563d4288b23c7e03538394ac8b10af0d94cc4c93ef027cb944232d",
+  "note": "every cell re-checked against the cap arithmetic and the text re-scanned on the shipped bytes; the rows carried; the producer block re-emitted (this script, the head and tree of the recheck)"
+ }
+}

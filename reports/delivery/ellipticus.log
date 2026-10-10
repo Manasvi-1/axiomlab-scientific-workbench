@@ -1,0 +1,14 @@
+L2 cycle layer: {'period_vs_closed_form': 69.9, 'period_route': 'legendre_K', 'I0': 47.2, 'I1': 47.1, 'I2': 47.1} (bar 40) [PASS]  (0s)
+L3 pair contour Om/X1/X2: {'Om': 47.2, 'X1': 47.0, 'X2': 47.2} sign=1 (bar 40) [PASS]  (0s)
+L4 sunrise q-engine: {'row09': 100.2, 'row10': 99.8, 'row11': 99.8, 'equal_mass_control': 100} [PASS]  (1s)
+L5 ellred:
+    quartic A: m 31.321116526860465/30d F 60 E 60 Pi 61 [PASS]
+    quartic B: m 30.965007629806223/30d F 59 E 60 Pi 59 [PASS]
+    cubic E_alg_A (e1e2): m 30.260089988241788/30d J0..4 worst 39 (bar 30) [PASS]
+    cubic E_alg_B (e1e2): m 30.712802985186855/30d J0..4 worst 41 (bar 30) [PASS]
+    cubic Kasin_img_A (e2e3): m 30.260089988241788/30d J0..4 worst 41 (bar 30) [PASS]
+    cubic Kasin_img_B (e2e3): m 30.712802985186855/30d J0..4 worst 41 (bar 30) [PASS]
+    1r2c E2: m 39.84655124030728/39d J0..2 worst 60 Carlson-agree 61 J1_cert 8.32e-62 [PASS]
+L5 PASS  (1s)
+L1 march words: kernels worst 69.7d (bar 45), words worst 47.1d (bar 40) vs independent quadrature oracles, polyform pins EXACT [PASS]  (11s)
+BATTERY PASS  total 12.8s -> /tmp/tmp.guPVnloWUM

@@ -1,0 +1,3 @@
+reference: PASS (0.0s)
+smoke: SKIP (SageMath not on PATH ('sage'; install from https://www.sagemath.org or conda-forge, then `sage -pip install ore_algebra`; HOLONOMIC_SAGE overrides the executable))
+summary -> /tmp/tmp.bUvqdZR1Fn/holonomic_SUMMARY.json

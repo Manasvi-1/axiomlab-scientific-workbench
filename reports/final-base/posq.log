@@ -1,0 +1,8 @@
+[PASS] S1 exact surrogate sha256 pin (e6fc044cdd0dabfb..)
+[PASS] S1b ln Z = -25.97566273247789 vs pinned -25.97566273247789
+[SKIP] S2 kernel containment: POSQ-KERNEL-UNAVAILABLE: no runnable posq_kernel binary beside the source (not built yet, or FLINT shared-library / CPU architecture mismatch); cc: rc=1 /tmp/axiomlab-batteries-w8vcup7y/vendor/bootloops/tools/posq/posq_kernel.c:26:10: fatal error: flint/flint.h: No such file or directory
+   26 | #include <flint/flint.h>
+      |          ^~~~~~~~~~~~~~; gcc: rc=1 /tmp/axiomlab-batteries-w8vcup7y/vendor/bootloops/tools/posq/posq_kernel.c:26:10: fatal error: flint/flint.h: No such file or directory
+   26 | #include <flint/flint.h>
+      |          ^~~~~~~~~~~~~~ -- build it yourself (needs FLINT development headers): cc -O2 -o posq_kernel posq_kernel.c -lflint -lmpfr -lgmp -lm, then set POSQ_KERNEL to the result
+posq selftest: PASS

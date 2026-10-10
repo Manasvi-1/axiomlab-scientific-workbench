@@ -1,0 +1,334 @@
+{
+ "producer": {
+  "script": "scripts/jc_cpu_measure.py",
+  "script_sha256": "a8fe7f33e027fc1b70210a464e5364fbf7751a20c683471d937d473f26191896",
+  "package_git_state": "repo",
+  "package_git_head": "ea395a6e78d5e1dbe3c78eab2ddc46434e3bc96a",
+  "package_git_tree": "ae6a6db39bca363e099ed5fe318dd382cad49d49",
+  "package_git_branch": "HEAD",
+  "package_git_toplevel": "<repository toplevel on the producing host>",
+  "package_relpath_in_repo": "tools/jackandjill",
+  "package_git_dirty": false,
+  "package_git_status": [],
+  "engine_pins": {
+   "r1_engine": {
+    "relpath": "pins/phylo_k2p_engine/engine.py",
+    "sha256": "18d044c929168a545b40c2fb74149dd7ab689e1cee8eb96ade905f5078427d2b"
+   },
+   "trnaq_fasta": {
+    "relpath": "pins/phylo_gkz/realdata/trnaq_quartet.fasta",
+    "sha256": "46ce802d24b35e4a5967e0524170491ade916904fc66e9c07e40430e755cab4c"
+   }
+  },
+  "python": "3.12.3",
+  "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+  "cores_logical": 96,
+  "launch": "jc_cpu_measure.py --out JC_CPU_MEASURE.json --seconds-budget 480 --workdir jc_cpu_measure_final",
+  "started_utc": "2026-09-17T19:15:23Z",
+  "seed": 20260917,
+  "n_grid": [
+   32,
+   48,
+   68,
+   100,
+   150
+  ],
+  "m_step": 5,
+  "seconds_budget": 480.0,
+  "cell_cap_s": 960.0,
+  "parallel_ladders": 6,
+  "engine": "pins/phylo_k2p_engine/engine.py (gate mode: the CPU exact JC69 lane)",
+  "threads_per_call": 1,
+  "finished_utc": "2026-09-17T19:40:02Z"
+ },
+ "rows": [
+  {
+   "case": "trnaq (pinned tRNA-Gln quartet, natural)",
+   "N": 68,
+   "m": 25,
+   "register": "R1",
+   "wall_s": 294.86,
+   "timed_out": false,
+   "Z_sha256": "dc152446ba03393c1e0ed02e9cbad945cd077ed3ce57b1c039f0003cc1f2e517",
+   "dataset_sha256": "825982082dce20d8cafe517bab6140ff0895412756c400fdb3d9200b53438d1f"
+  },
+  {
+   "case": "sat_N32_m5",
+   "N": 32,
+   "m": 5,
+   "register": "R1",
+   "wall_s": 0.56,
+   "timed_out": false,
+   "Z_sha256": "a622bc7672890a6b98231802a39cc80c8063081a85c03694e8f481ab968ddccb",
+   "dataset_sha256": "7af161f253088246e268f4f26f19c4d352f0c090bacab65c6d9c94a157a7966f"
+  },
+  {
+   "case": "sat_N32_m10",
+   "N": 32,
+   "m": 10,
+   "register": "R1",
+   "wall_s": 1.77,
+   "timed_out": false,
+   "Z_sha256": "bfde081b87493072d97ef35c6672d1f56f6fb734887a01eaba5a2735f3216a0b",
+   "dataset_sha256": "fce59279da23455c5416ab5a64d06297a456efd73fbbd3ad4f48417f13188e61"
+  },
+  {
+   "case": "sat_N32_m15",
+   "N": 32,
+   "m": 15,
+   "register": "R1",
+   "wall_s": 13.7,
+   "timed_out": false,
+   "Z_sha256": "e8ee01c07db9160771e8b0e8b995cc96ae63d3c896109e16fcfa61a6a946e3bf",
+   "dataset_sha256": "cf0f13ffaac5f9cf12a652368225510a56d39621c72b56bfffd795a9feb166c7"
+  },
+  {
+   "case": "sat_N32_m20",
+   "N": 32,
+   "m": 20,
+   "register": "R1",
+   "wall_s": 74.64,
+   "timed_out": false,
+   "Z_sha256": "88a17ee32981bf554c8cb9e6f974007515a09378040ba5fe4db5ef5ebfd5fc1a",
+   "dataset_sha256": "b5c788906c1e41a948853137df9d84bccb07a5e6cf650fdcd2bf49b2c65b6235"
+  },
+  {
+   "case": "sat_N32_m25",
+   "N": 32,
+   "m": 25,
+   "register": "R1",
+   "wall_s": 252.74,
+   "timed_out": false,
+   "Z_sha256": "5d58b2e1d071d191bd49f4cb05f9be131b08b7728982ff0bdbfc0d64dbc764ce",
+   "dataset_sha256": "9649a9b50f28aa5ac9ece37940aff9b36f7d964b247e5f4294f3757942b722bd"
+  },
+  {
+   "case": "sat_N32_m30",
+   "N": 32,
+   "m": 30,
+   "register": "R1",
+   "wall_s": 670.37,
+   "timed_out": false,
+   "Z_sha256": "c86c7d6b05c24b69ae5e8427e7b8b2f5cdb06053d91cdc2fa06bb9984e44defb",
+   "dataset_sha256": "6a0cc4ea3357e3e012dab5937dcd30ffe331a8918d34b5aae71a47410693d574"
+  },
+  {
+   "case": "sat_N48_m5",
+   "N": 48,
+   "m": 5,
+   "register": "R1",
+   "wall_s": 2.5,
+   "timed_out": false,
+   "Z_sha256": "e1fc8b0d93664b2100d8c2ab1a614764e5ce493fa7e34f4cdbebbcf3a2dad527",
+   "dataset_sha256": "ad1cc0298653c631bb2d870295f096e38c15140840944c34c91d9612a353e182"
+  },
+  {
+   "case": "sat_N48_m10",
+   "N": 48,
+   "m": 10,
+   "register": "R1",
+   "wall_s": 5.48,
+   "timed_out": false,
+   "Z_sha256": "6c6a37ac6bbb18972dabc7fc8256063878748a053c585a190c2b8a2b13e03478",
+   "dataset_sha256": "d2a5e112685de9092541cdef4e5a2887540d50236b67c66dd874950cc714939f"
+  },
+  {
+   "case": "sat_N48_m15",
+   "N": 48,
+   "m": 15,
+   "register": "R1",
+   "wall_s": 18.8,
+   "timed_out": false,
+   "Z_sha256": "a1d5d3b8345c101b70d7d6017bf0d86fd80f0689e78a2bd36994d8c6889df136",
+   "dataset_sha256": "7fcbb7e651ea263db34cda39ffdef62ff5644a9ced777de9863bb03df362bceb"
+  },
+  {
+   "case": "sat_N48_m20",
+   "N": 48,
+   "m": 20,
+   "register": "R1",
+   "wall_s": 86.23,
+   "timed_out": false,
+   "Z_sha256": "d991634fd880ecac8ae65654679e413725ba6968aec9a4b83b0e5ed79f50ec38",
+   "dataset_sha256": "64d716768208fd86eaf5e293e0422ba4f7076e7b88c773f682d5429807f7e667"
+  },
+  {
+   "case": "sat_N48_m25",
+   "N": 48,
+   "m": 25,
+   "register": "R1",
+   "wall_s": 232.86,
+   "timed_out": false,
+   "Z_sha256": "4fe167b1ffcf6b4dde2c29949b19cc889ab82012f25462c3630222dab37441e7",
+   "dataset_sha256": "a0978830242d3f05e283c23eac5b56a0090b34cffc9f4a07eec8d6953fe4f2b0"
+  },
+  {
+   "case": "sat_N48_m30",
+   "N": 48,
+   "m": 30,
+   "register": "R1",
+   "wall_s": 773.77,
+   "timed_out": false,
+   "Z_sha256": "d5f27f72231b9dd4d56e3862fec2fbe9b4f430697c0469da33f0d9da760459fe",
+   "dataset_sha256": "4e91cd5fe48b5e24404e5fcb609f42e6d75a19878e40962bdd3dd29e6e9232ae"
+  },
+  {
+   "case": "sat_N68_m5",
+   "N": 68,
+   "m": 5,
+   "register": "R1",
+   "wall_s": 11.63,
+   "timed_out": false,
+   "Z_sha256": "e9754d64080a3912700bc2d0aa6ae24c2fcd78ef97cd4e3afbcc40c02836c4d9",
+   "dataset_sha256": "4c4108a657dc58ba43029773b461d807740e1075775dfaaa68545fdf529dfacf"
+  },
+  {
+   "case": "sat_N68_m10",
+   "N": 68,
+   "m": 10,
+   "register": "R1",
+   "wall_s": 14.65,
+   "timed_out": false,
+   "Z_sha256": "a90aa9f3dc16a5aa83ed4a8d41a51f055fe55c011d425961928e3be00d2931b0",
+   "dataset_sha256": "bfe88aabda960f831049cf4eb2411b1cd64018a8f9f98b14edc1bd57431c3b27"
+  },
+  {
+   "case": "sat_N68_m15",
+   "N": 68,
+   "m": 15,
+   "register": "R1",
+   "wall_s": 35.85,
+   "timed_out": false,
+   "Z_sha256": "52536dede36b1681a8a29e3ceda532846f9f208b2eea49a72ef18eae37534c1f",
+   "dataset_sha256": "680becd6eea5441532632e97968387ce9953d881c33c63b193be181624350804"
+  },
+  {
+   "case": "sat_N68_m20",
+   "N": 68,
+   "m": 20,
+   "register": "R1",
+   "wall_s": 137.25,
+   "timed_out": false,
+   "Z_sha256": "042f4b1ba7da41f040292857a5492276816b8b7f7ddaa4fc21cec79ccc5a9ca3",
+   "dataset_sha256": "043d00e517d228174d169c70aca53e10e4049a8346517fc29caaf60f76a101f9"
+  },
+  {
+   "case": "sat_N68_m25",
+   "N": 68,
+   "m": 25,
+   "register": "R1",
+   "wall_s": 382.93,
+   "timed_out": false,
+   "Z_sha256": "85844a7f9f09f5f476b1b1d51c6c4c40802901b7533224d7f6e18d1446f579d7",
+   "dataset_sha256": "440e745890bb32fba8009c74929949aff2b58322cf9067e1ddecb79052d284cf"
+  },
+  {
+   "case": "sat_N68_m30",
+   "N": 68,
+   "m": 30,
+   "register": "R1",
+   "wall_s": 896.43,
+   "timed_out": false,
+   "Z_sha256": "8fa30cf877c922f01c743cd810fc352e0d100356882ab06d20260ea40e4e7180",
+   "dataset_sha256": "1a17c7371cbca61d1f462c01890e6860920498f63efa80cbdf771bfcbfcc7852"
+  },
+  {
+   "case": "sat_N100_m5",
+   "N": 100,
+   "m": 5,
+   "register": "R1",
+   "wall_s": 66.08,
+   "timed_out": false,
+   "Z_sha256": "9d5f6504a117b4d13ee540f16f84014c70003ceff1115a19a278356c26c40c9c",
+   "dataset_sha256": "42f726f8d26fe5342ed44df50d75e9cc1ce35c8abe86ce59a06d3361a74b2228"
+  },
+  {
+   "case": "sat_N100_m10",
+   "N": 100,
+   "m": 10,
+   "register": "R1",
+   "wall_s": 80.77,
+   "timed_out": false,
+   "Z_sha256": "8ee53d709507efee9910ef3bea4dc6dbdd27f2883006e2b7f9c02f7c955f52d1",
+   "dataset_sha256": "2fd72f8cfd1fa8bab2eddadf0a83c5e7894ef21e89a081bf6e5b025b5f071820"
+  },
+  {
+   "case": "sat_N100_m15",
+   "N": 100,
+   "m": 15,
+   "register": "R1",
+   "wall_s": 123.6,
+   "timed_out": false,
+   "Z_sha256": "5ad3d599d59b009d69fe189607c44eb53a54e04bc3a589ece8252bc2f623777f",
+   "dataset_sha256": "31af4034a6ecb9e9da4b76a56a992d39fe520720dea3f32163fc9608bfbb8762"
+  },
+  {
+   "case": "sat_N100_m20",
+   "N": 100,
+   "m": 20,
+   "register": "R1",
+   "wall_s": 321.15,
+   "timed_out": false,
+   "Z_sha256": "720475b139c997ebe8b01d40f5bd54977de7c2b872fd932103549157ab3dbf4e",
+   "dataset_sha256": "fbb229764d5c7cd9e1bb8bd0c2ab4dec71f68573d198ecb998632072051bdca9"
+  },
+  {
+   "case": "sat_N100_m25",
+   "N": 100,
+   "m": 25,
+   "register": "R1",
+   "wall_s": 760.94,
+   "timed_out": false,
+   "Z_sha256": "575516689ab2f951064fb7ddc481ab905362647923d56adcf485e035dfdba2f7",
+   "dataset_sha256": "1188af10d403f077c84cabecda0c17523f57ccf756812a5be013e47c540aa3fb"
+  },
+  {
+   "case": "sat_N150_m5",
+   "N": 150,
+   "m": 5,
+   "register": "R1",
+   "wall_s": 341.2,
+   "timed_out": false,
+   "Z_sha256": "1cec3a133c7ee116ec50e8e3de2ebb1c4c1ec702e8357c172db27657730fceb9",
+   "dataset_sha256": "08b96973fc22fb596961747062e60225c6f3f0e6f25f3f000109c8807d1ed7a2"
+  },
+  {
+   "case": "sat_N150_m10",
+   "N": 150,
+   "m": 10,
+   "register": "R1",
+   "wall_s": 402.95,
+   "timed_out": false,
+   "Z_sha256": "bd7c2819b9893ae2b82949f6d129ed5a0886c6d1ea3fa9a30868bfa469758228",
+   "dataset_sha256": "951a2d78f9eb4f05510016d19f7706b5dc72d81a9f9db711bc06ccbfa4a307c2"
+  },
+  {
+   "case": "sat_N150_m15",
+   "N": 150,
+   "m": 15,
+   "register": "R1",
+   "wall_s": 728.69,
+   "timed_out": false,
+   "Z_sha256": "1967e787905dc069803fc89ee0954f0c4313732c25135270335c6a9adf3b2857",
+   "dataset_sha256": "3e141886884fab8e8e86eab5f2c48d9759fe8a44cd02d7057c8e9593738face8"
+  }
+ ],
+ "fence_m_max_by_N": {
+  "32": 25,
+  "48": 25,
+  "68": 25,
+  "100": 20,
+  "150": 10
+ },
+ "fence_rule": "per grid N, the largest measured m at that N whose wall and every smaller measured m's wall is at most seconds_budget per call (saturated synthetic quartets: a divergent representative of the cell, a natural alignment of the same N and m costing about as much -- the trnaq row beside the (68, 25) cell; a cell killed at the cap counts as beyond the budget); a request (N, m) is inside the auto envelope when m <= m_max(N') for the smallest grid N' >= N",
+ "trnaq_row": {
+  "case": "trnaq (pinned tRNA-Gln quartet, natural)",
+  "N": 68,
+  "m": 25,
+  "register": "R1",
+  "wall_s": 294.86,
+  "timed_out": false,
+  "Z_sha256": "dc152446ba03393c1e0ed02e9cbad945cd077ed3ce57b1c039f0003cc1f2e517",
+  "dataset_sha256": "825982082dce20d8cafe517bab6140ff0895412756c400fdb3d9200b53438d1f"
+ }
+}

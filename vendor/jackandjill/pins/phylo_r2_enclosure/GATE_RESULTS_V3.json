@@ -1,0 +1,66 @@
+{
+ "written": "2026-07-11 14:28:00",
+ "files": [
+  "enclosure_v3.py",
+  "RIGOR_V3.md"
+ ],
+ "files_note": "inventory reduced to the shipped names; the record's inventory also named its gap ledger, three per-run result files and two crash-safe cell logs, which are not shipped (PROVENANCE.json keys the change)",
+ "gap1_centered_form_unit_check": {
+  "PASS": true,
+  "per_box_tightening_rad_v2_over_rad_v3": {
+   "mass h=1/64": 9.8,
+   "mass h=1/16": 136.6,
+   "u=1 face": 9.5,
+   "deep shell 2^-40": 10.2
+  },
+  "gtr_spectral_tightening": {
+   "mass_1/64": 5.4,
+   "u=1_face": 5.6,
+   "deep_shell_2^-40": 9.8
+  },
+  "validity": "brute 4^5 v3-subdivision interval contained in the single-box v3 interval on every test box"
+ },
+ "gap2_jc_calibration": {
+  "GATE_partition_identity": true,
+  "GATE_contains_exact_rational": true,
+  "width_nats": 0.046733174367602714,
+  "logZ_lo": -261.4257486014308,
+  "logZ_hi": -261.3790154270632,
+  "leaves": 6665764,
+  "budget": "a 15-minute pilot plus a 45-minute capped resume on 48 cores",
+  "v2_plateau_nats": 1.889,
+  "PLATEAU_BROKEN": true,
+  "slope_at_close_per_s": -0.00015,
+  "external_verification": "containment and width independently re-verified from the banked cell log"
+ },
+ "gap3_gtr_g4_pinned": {
+  "GATE_partition_identity": true,
+  "two_sided": false,
+  "width_nats": Infinity,
+  "logZ_lo": -Infinity,
+  "logZ_hi": -252.10507227984948,
+  "leaves": 3033883,
+  "budget": "a 15-minute pilot plus about 60 minutes on 64 cores; assembled from the banked cell log, 0 orphans dropped",
+  "v2_reference": "one-sided logZ_hi=-244.466 after 2.5h x 88c; v3 upper bound is 7.64 nats TIGHTER in ~1/3 the core-hours",
+  "GATE_width_le_1nat": false
+ },
+ "crash_safe_partition_logging_verification": {
+  "protocol": "children fsynced before parent tombstone; orphan children dropped on replay; root manifest; MANDATORY exact-Fraction volume identity at every assembly",
+  "live_sigkill_resume_gate": "PASS (jc_v3smoke)",
+  "torn_tail_orphan_drop": "PASS (512 orphans dropped, deficit 0)",
+  "all_banked_runs_gate": [
+   {
+    "passed": true,
+    "leaves": 6665764,
+    "deficit": "0",
+    "deficit_float": 0.0
+   },
+   {
+    "passed": true,
+    "leaves": 3033883,
+    "deficit": "0",
+    "deficit_float": 0.0
+   }
+  ]
+ }
+}

@@ -1,0 +1,1 @@
+{"tool":"fit_polynomial","degree":1,"train":[{"source":"fit-a","x":"0","y":"3"},{"source":"fit-b","x":"1","y":"5"}],"heldout":[{"source":"check-a","x":"2","y":"7"},{"source":"check-b","x":"3","y":"9"}],"parents":{}}

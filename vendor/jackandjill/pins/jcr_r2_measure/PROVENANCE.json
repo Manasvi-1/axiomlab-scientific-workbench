@@ -1,0 +1,87 @@
+{
+ "producer": {
+  "script": "scripts/ship_r2_receipts.py",
+  "script_sha256": "737339ff19797e3db831b053372cff2c50334f4ba7a70739fcafb6cbc5105d05",
+  "package_git_head": "ff3545dee9d1c81ee21cc887696a6278e194f21b",
+  "package_git_tree": "e5f024210d8ff38ed03418309296f57d826ae84f",
+  "package_git_dirty": false,
+  "generated_utc": "2026-09-14T17:11:55Z"
+ },
+ "rewrite_rule": "absolute paths under the producing package root rewritten to bundle-relative 'pins/...' or 'phyloexact/...' paths; the producer's repository toplevel and launch line reduced to record-relative content (every absolute token, the key=value form included); a producer host name removed; every other byte of the receipt unchanged; no rooted path string and no rooted path fragment in the receipt text survives -- asserted on every receipt shipped in the run, and on every row carried forward by re-scanning its shipped bytes (carried_forward.text_scan)",
+ "receipts": [
+  {
+   "name": "JCR_R2_MEASURE_ladder.json",
+   "sha256_shipped": "b7f1caff65fbbbd41d9ce591e0168a151b08839b813b7740993c5e03ebd5827c",
+   "sha256_received": "9fee73828d05b3e7bd8464d96da4fe0ab003ad6eaab6019d6c63e4f8d247ddb6",
+   "producer": {
+    "script": "scripts/jcr_r2_measure.py",
+    "script_sha256": "3540e893a69ad42244fbf2113d12a9ef886dd6745bddc72aa9d5b47ec9722fe9",
+    "package_git_head": "c39ab7e0dff63f0255d8ea04147e86139154768f",
+    "package_git_tree": "fa1126674df885e71488d842d16b13ea24fbdf40",
+    "head_rebind": {
+     "from": "779cdd394417862b36999b7c74e354f5b3f16fd7",
+     "to": "c39ab7e0dff63f0255d8ea04147e86139154768f",
+     "tree": "fa1126674df885e71488d842d16b13ea24fbdf40",
+     "why": "the producing history was rewritten after the record shipped (commit messages only: the tree of every commit is unchanged); the head re-bound to the commit of the same tree in the delivered history"
+    },
+    "package_git_branch": "integrate/upgrades-v2",
+    "package_git_toplevel": "<repository toplevel on the producing host>",
+    "package_relpath_in_repo": "tools/jackandjill",
+    "package_git_dirty": false,
+    "package_git_status": [],
+    "engine": {
+     "path": "phyloexact/lanes/jcr_r2.py",
+     "sha256": "76f5c7745db18a4860d0355a8dc48d4abca8dcae63341e2dc01b498a5622ad69"
+    },
+    "rigor_doc": {
+     "path": "phyloexact/lanes/RIGOR_JCR_R2.md",
+     "sha256": "30c6f134cbd2a28777dcd581bd4372beba12072cf19767b73f362b888d61a0be"
+    },
+    "exact_micro_engine_sha256": "7902f001711cd9ab5b0837b83385b1603b2c5c1f7dce6c0caa247018953c6d73",
+    "fixture": {
+     "path": "pins/phylo_gkz/realdata/trnaq_quartet.fasta",
+     "sha256": "46ce802d24b35e4a5967e0524170491ade916904fc66e9c07e40430e755cab4c"
+    },
+    "python": "3.12.3",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "python_flint": "0.8.0",
+    "cores_logical": 96,
+    "launch": "jcr_r2_measure.py --legs 14:1,30:1,68:1,8:2,12:2,16:2,20:2,24:2,30:2,8:3,12:3,16:3,6:4,8:4 --procs 32 --out JCR_R2_MEASURE_ladder.json",
+    "started_utc": "2026-09-08T02:49:00Z",
+    "script_rebind": {
+     "from": "0c97094b5b87090d03cf6ca5ee0b4603cb186e11c110a3516dc4f11109a748c1",
+     "to": "3540e893a69ad42244fbf2113d12a9ef886dd6745bddc72aa9d5b47ec9722fe9",
+     "unchanged_outside": [
+      "_git",
+      "git_info"
+     ],
+     "why": "the measurement script's git-identity helpers (_git, git_info) were re-routed through scripts/_producer's isolated plumbing reader after this receipt was measured; the measurement code -- every function that produced a value in this receipt -- is byte-for-byte the code at the producing head (gate V36 holds the two sources equal outside the named functions)"
+    }
+   },
+   "paths_rewritten": [
+    "phyloexact/lanes/RIGOR_JCR_R2.md",
+    "phyloexact/lanes/jcr_r2.py",
+    "producer.launch (absolute tokens -> basenames, the key=value form included)",
+    "producer.package_git_toplevel"
+   ],
+   "script_rebind": {
+    "sha256_shipped_before": "9507a2324444e3e78aab317ff65aacfab13a41b4e622d17cc2a434adc08ea713",
+    "why": "the measurement script's git-identity helpers (_git, git_info) were re-routed through scripts/_producer's isolated plumbing reader after this receipt was measured; the measurement code -- every function that produced a value in this receipt -- is byte-for-byte the code at the producing head (gate V36 holds the two sources equal outside the named functions)"
+   }
+  }
+ ],
+ "carried_forward": {
+  "names": [
+   "JCR_R2_MEASURE_ladder.json"
+  ],
+  "from_provenance_sha256": "29b78bcfe76211ff3d2876023831dc971b5bccc034d7155c20f2ac2976b8510d",
+  "text_scan": {
+   "JCR_R2_MEASURE_ladder.json": {
+    "sha256_shipped": "b7f1caff65fbbbd41d9ce591e0168a151b08839b813b7740993c5e03ebd5827c",
+    "rooted_fragments_in_text": 0,
+    "rooted_strings": 0
+   }
+  },
+  "note": "every row carried verbatim from the previous PROVENANCE.json (its sha256 recorded) by --recheck: no receipt re-shipped; every shipped receipt's bytes re-hashed against its row and its whole text re-scanned with the same text rule (rooted_in_text) and the string rule -- the counts are the scan's, not typed"
+ }
+}

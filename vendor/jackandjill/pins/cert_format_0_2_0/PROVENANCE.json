@@ -1,0 +1,1945 @@
+{
+ "calls": {
+  "model-comparison": "compare_models(ds, '12|34', models=('K2P', 'JC69'), register='R3', budget=2000, seed=1).certificate",
+  "R1 (JC69)": "evidence(ds, '12|34', model='JC69', register='R1').certificate",
+  "R1 (K2P)": "evidence(ds, '12|34', model='K2P', register='R1').certificate",
+  "R2 (stage-1 JC69)": "evidence(ds, '12|34', model='JC69', register='R2').certificate",
+  "adequacy-check (R2)": "check_adequacy(ds, '12|34', 'JC69', register='R2')",
+  "R2 (HKY85-free-kappa)": "evidence(ds, '12|34', model='HKY85-free-kappa', register='R2', minutes=0.3, procs=2, seed=5).certificate",
+  "model-grade": "grade_model(ds, evidence(ds, '12|34', model='K2P', register='R1'))"
+ },
+ "cwd_was_foreign": true,
+ "dataset": {
+  "counts": {
+   "AAAA": 3,
+   "AACC": 2,
+   "AATT": 1,
+   "ACAC": 1,
+   "AGCT": 1,
+   "CCCC": 2,
+   "GGTT": 1,
+   "TTTT": 1
+  },
+  "note": "the counts fixture gate V36 uses",
+  "sha256": "8c5c759834399136ca247da97a10c752ab00817fb54eac4eced1480d941b3b48",
+  "taxa": [
+   "t1",
+   "t2",
+   "t3",
+   "t4"
+  ]
+ },
+ "emitted_utc": "2026-09-11T11:38:04Z",
+ "emitting_package": {
+  "__version__": "0.2.0",
+  "git_head": "895f0bf8ef49329021aecac0bfac5e88122fd29c",
+  "git_tree": "84d4b6f5be354bf4efddd95bf51b88cc4635296d",
+  "git_worktree_clean": true,
+  "package_relpath": "tools/jackandjill",
+  "suite_version": "phyloexact-0.2.0",
+  "source": "a git archive of the recorded head -- the 0.2.0 RELEASE commit of the package -- unpacked in a scratch directory and put on PYTHONPATH (clean by construction; the archive carries no repository)"
+ },
+ "python": "3.12.3",
+ "fixtures": [
+  {
+   "branch": "model-comparison",
+   "file": "cert_0_2_0_model_comparison.json",
+   "kind": "model-comparison",
+   "register": "R3",
+   "sha256": "608eb17fea39fc4299bea477b397748076f214c24d2b254c28ffd7e6cb090a6a",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256_emitted": "71e24a783a81619a36eb0446ae8f566ae2d65f4207683812618b35cc1c9ca05c",
+   "paths_rewritten": [
+    "pins/phylo_r3_package/certified_evidence",
+    "pins/phylo_r3_package/certified_evidence/data/calibration_k2p_v1/calibration.json",
+    "pins/phylo_r3_package/certified_evidence/data/calibration_v1/calibration.json",
+    "pins/phylo_r3_package/certified_evidence/estimator.py"
+   ]
+  },
+  {
+   "branch": "model-grade",
+   "file": "cert_0_2_0_model_grade.json",
+   "kind": "model-grade",
+   "register": "R1",
+   "sha256": "725a615a82eea61ab26521c6668a92d3b2086b7acd14d6f3a981fca6de519284",
+   "suite_version": "phyloexact-0.2.0",
+   "note": "the K2P (D-mech) R1 model grade the 0.2.0 release emitted on the counts fixture: its gaps carry the model's UNNORMALISED prior mass (no meter.prior_normalisation; the headline exceeds the proper-prior gap by -ln (2/3)^5 / N); the format changed at 0.2.1 and the window refuses it by name",
+   "sha256_emitted": "b2dbfeb2809d6334042c8b38957c08d050f009c2fcc7833553262996c3f795ad",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  }
+ ],
+ "accepted_prior_pin_fixtures": [
+  {
+   "branch": "R1",
+   "file": "cert_0_2_0_R1_JC69.json",
+   "pin_key": "cert_0_2_0_R1_JC69",
+   "kind": null,
+   "register": "R1",
+   "model": "JC69",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "ba6221edb92135948be7fea649e021f5abfcae23e8bc61474496dd6b0d07cf31",
+   "expected": {
+    "engine_pin": "r1_engine",
+    "recorded_engine_sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "superseded": true
+   },
+   "note": "the exact JC69 quartet certificate the 0.2.0 release emitted under the previous K2P engine bytes (its sys.path fallbacks scrubbed since, a text-only change): its recorded engine sha is an ACCEPTED PRIOR PIN of r1_engine; gate V36 holds it to verify ok=True with the superseded-pin verdict on the identity row, and to the format window (inside it: the R1 format is unchanged)",
+   "sha256_emitted": "d80bdfe3d4c5e8ed064c5c9161f57df5b3f09d4d61d2ae178e11daacd0d992b3",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  },
+  {
+   "branch": "R1",
+   "file": "cert_0_2_0_R1_K2P.json",
+   "pin_key": "cert_0_2_0_R1_K2P",
+   "kind": null,
+   "register": "R1",
+   "model": "K2P (mech domain)",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "9c05dfb25bbd926771654f207874195add3aa23b8c633618c02a8343df576e9b",
+   "expected": {
+    "engine_pin": "r1_engine",
+    "recorded_engine_sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "superseded": true
+   },
+   "note": "the exact K2P pair certificate (mech domain) the 0.2.0 release emitted under the previous K2P engine bytes: the same accepted prior pin of r1_engine",
+   "sha256_emitted": "3b9b1095851b9c743345f104b4f185a470ea05cc8f2f51f9df13e0bab6ad2252",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  },
+  {
+   "branch": "R2",
+   "file": "cert_0_2_0_R2_JC69.json",
+   "pin_key": "cert_0_2_0_R2_JC69",
+   "kind": null,
+   "register": "R2",
+   "model": "JC69",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "d22e35336368b8b8cfe20b227187e58f6a7a121c13090998d3109b33a8c2bf0f",
+   "expected": {
+    "engine_pin": "r2_enclosure",
+    "recorded_engine_sha256": "3bd1c4581b7af9b9682254801f7daea967eebe73515463e1621882c3c2ea848b",
+    "superseded": false,
+    "rigor_pin": "r2_rigor",
+    "recorded_rigor_sha256": "7144c2adbf36e97560e5d2e5679e266b3448e5c7fab5c3477c5ff0b77214832e",
+    "rigor_superseded": true
+   },
+   "note": "the stage-1 JC69 enclosure the 0.2.0 release emitted under the previous RIGOR.md bytes (its notes scrubbed since, a text-only change): its recorded rigor_doc sha is an ACCEPTED PRIOR PIN of r2_rigor; the engine sha is the current pin (the stage-1 engine was not rewritten); gate V36 holds it to verify ok=True with the superseded-pin verdict on the rigor row, its exact endpoints reproduced under recompute=True",
+   "sha256_emitted": "99a754a8b3709ecacb993f0175018d2d7a0bc12fedb921654b459d57c7764153",
+   "paths_rewritten": [
+    "pins/phylo_r2_enclosure/RIGOR.md",
+    "pins/phylo_r2_enclosure/enclosure.py"
+   ]
+  },
+  {
+   "branch": "adequacy-check",
+   "file": "cert_0_2_0_adequacy_check_R2.json",
+   "pin_key": "cert_0_2_0_adequacy_check_R2",
+   "kind": "adequacy-check",
+   "register": "R2-adequacy",
+   "model": "JC69",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "636953369c5bae05096ec44ce22b69f7a5fa13ce067c7dc3821fc7ea9547ef05",
+   "expected": {
+    "legs_rigor_pin": "r2_rigor",
+    "recorded_rigor_sha256": "7144c2adbf36e97560e5d2e5679e266b3448e5c7fab5c3477c5ff0b77214832e",
+    "rigor_superseded": true,
+    "n_legs": 16
+   },
+   "note": "the R2-adequacy compound (sixteen stage-1 enclosures) the 0.2.0 release emitted under the previous RIGOR.md bytes: every leg's recorded rigor_doc sha the accepted prior pin of r2_rigor, the compound's aggregate row carrying the legs' superseded verdict; gate V36 holds it to verify ok=True",
+   "sha256_emitted": "2ca9a821d2e343196cf7fd4074db1b3fe4875342b24c1270e9c018099f145116",
+   "paths_rewritten": [
+    "pins/phylo_r2_enclosure/RIGOR.md",
+    "pins/phylo_r2_enclosure/enclosure.py"
+   ]
+  },
+  {
+   "branch": "R2",
+   "file": "cert_0_2_0_R2_free_kappa.json",
+   "pin_key": "cert_0_2_0_R2_free_kappa",
+   "kind": null,
+   "register": "R2-one-sided",
+   "model": "HKY85 with kappa FREE under kappa ~ LogNormal(mu=1.0, sigma=1.25) in ln-space (BEAST2 BEAUti default; the zoo's declared prior); pi = (1/4, 1/4, 1/4, 1/4) exact; no rate heterogeneity -- the R2 register certifies the integral over kappa and the five branch lengths",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "1e134c0762f3fa8933e378d2928194f97949038e09136421b684b5494ccdd49b",
+   "expected": {
+    "engine_pin": "free_r2_lane",
+    "recorded_engine_sha256": "a223a039fcce42e171236b552378f8995455a7a4e8c9fdf57d123bec9a90972d",
+    "superseded": true,
+    "strict": "never on any install by design: the free-kappa leg's R1 containment cross-check is the named skip at N = 4 (the exact-Z oracle's work ceiling), so strict=True refuses the honest leg; the fixture is held under recompute=True with the dataset instead"
+   },
+   "note": "the HKY85-free-kappa R2 certificate the 0.2.0 release emitted under the RELEASE bytes of the free-kappa lane (lanes/free_r2.py, sha256 a223a039...; superseded since by non-value code changes only -- pool widths, refusal keywords, the start-method read -- each an entry of the lane's PIN_HISTORY chain running release -> current): its recorded engine sha is an ACCEPTED PRIOR PIN of free_r2_lane; gate V36 holds it to verify ok=True (without the dataset, with it, after a JSON round trip, and under recompute=True where python-flint and the fork start method are present) with the superseded-pin verdict on the identity row, and to the format window (inside it: the R2 format is unchanged); this certificate was refused as 'not a shipped pin' before the chain was completed",
+   "emission": {
+    "emitted_utc": "2026-09-11T22:48:19Z",
+    "python": "3.12.3",
+    "interpreter": "a python-flint venv (flint True, start method fork)",
+    "emitting_package": {
+     "__version__": "0.2.0",
+     "git_head": "895f0bf8ef49329021aecac0bfac5e88122fd29c",
+     "git_tree": "84d4b6f5be354bf4efddd95bf51b88cc4635296d",
+     "git_worktree_clean": true,
+     "package_relpath": "tools/jackandjill",
+     "suite_version": "phyloexact-0.2.0",
+     "source": "a git archive of the recorded head -- the 0.2.0 RELEASE commit of the package -- unpacked in a scratch directory and put on PYTHONPATH (clean by construction; the archive carries no repository)"
+    },
+    "source": "a git archive of the recorded head (the 0.2.0 RELEASE commit) unpacked in a scratch directory and put on PYTHONPATH, the call made from a foreign cwd -- the same construction as the rows above, in a later session (this row's own emitted_utc)"
+   },
+   "sha256_emitted": "38fec0c580c8a508049d92d5ee5a2376a7d1e1611ee53bf62598d17dec332045",
+   "paths_rewritten": [
+    "phyloexact/lanes/RIGOR_FREE_KAPPA.md",
+    "phyloexact/lanes/free_r2.py",
+    "pins/phylo_r2_enclosure/enclosure_v3.py"
+   ]
+  }
+ ],
+ "note": "genuine phyloexact-0.2.0 certificates emitted by the RELEASE package through its own front door (a git archive of the release commit, clean by construction) from a foreign cwd: the model-comparison compound (the branch whose format changed at 0.2.1: gate V36 holds it to a version-gap refusal as the only failed check and reads its recorded headline against the law the window names) and five certificates of branches whose format did NOT change (the fifth, the HKY85-free-kappa R2 certificate under the release bytes of the free-kappa lane, added when that lane's accepted-prior-pin chain was completed; its own emission block dates it) but whose engine / rigor-document bytes were rewritten by a text-only scrub after the release (accepted_prior_pin_fixtures): gate V36 holds each to verify ok=True under this verifier -- inside the format window -- with the superseded-pin verdict named on the row that read the prior pin, and a control with the recorded sha zeroed refused by name",
+ "scrub": {
+  "rule": "absolute path strings under the producing package root (the segment before the pins directory in the fixture's own path strings; scripts/ship_r2_receipts.py relativize) rewritten to bundle-relative 'pins/...' / 'phyloexact/...' paths; every other byte of the fixture unchanged (emitted formatting kept); no rooted path string survives (asserted); the pin table re-generated from the shipped bytes",
+  "script": "scripts/scrub_cert_fixture_paths.py",
+  "script_sha256": "a858881900ea12b9dd096033e9dfac9f665a7b15316366ca0e853cb38308b635",
+  "rule_source": "scripts/ship_r2_receipts.py (relativize, _rooted_strings)",
+  "package_git_head_before_scrub": "ef80829f4a4493da0d5c05f1cbb0b7e6a4c2f5d0",
+  "package_git_tree_before_scrub": "387366ce75f88f0f3a8f3709562f3d495af96031",
+  "applied_utc": "2026-09-21T06:42:37Z",
+  "what": "the fixtures' recorded absolute paths (the producing checkout's engine / rigor / calibration / estimator-package paths) rewritten to bundle-relative form; sha256_emitted on each row is the sha256 of the bytes the previous package emitted, sha256 the sha256 of the shipped (scrubbed) bytes that the pin table records; emitting_package is the emitting head, untouched"
+ },
+ "previous_arithmetic_fixtures": [
+  {
+   "branch": "topology-sum",
+   "file": "cert_0_2_0_topology_sum_R3_N5_seed0.json",
+   "pin_key": "cert_0_2_0_topology_sum_R3_N5_seed0",
+   "kind": "topology-sum",
+   "register": "R3",
+   "model": "JC69",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "ec309f409079fa750a821fe54e83212be1fef19ca849a37cb64303cc43a9c55b",
+   "call": "evidence(ds, 'all', model='JC69', register='R3', budget=100000, seed=0).certificate",
+   "dataset": {
+    "N": 5,
+    "rows": {
+     "t1": "TTTGG",
+     "t2": "TATTC",
+     "t3": "ATTGG",
+     "t4": "TTGGT"
+    },
+    "sha256": "a565119fd72f61909ad467f430f9712f4af547c40c53ea58fa5276613b8dbceb",
+    "taxa": [
+     "t1",
+     "t2",
+     "t3",
+     "t4"
+    ]
+   },
+   "expected": {
+    "verifies": false,
+    "arithmetic": "0.2.0 float route: P(T) = pri_T * exp(lz_T - ln Z_total)",
+    "posterior_sum_float": 1.0000000000000018,
+    "refused_on": "the version window only: its three R3 legs predate the R3 format window (R3 read from 0.2.2); their aggregate rows are the only failed rows, one informational window row beside them; re-emit with the current package"
+   },
+   "note": "a JC69 R3 topology sum the 0.2.0 release emitted under its float-route arithmetic (each posterior through the rounded ln Z_total): its posteriors sum to 1 only within |ln Z_total| ulps and a dominant one can exceed 1 by as much; gate V36 holds it to the named version-window refusal under this verifier (its R3 legs predate the R3 format window; the compound's own rows do not fail), whose posterior envelope is derived for both shipped arithmetics",
+   "sha256_emitted": "33ff8fbd80225ac6a1ea0184feeac4922417607022e70f7663b5651e5e9da7e6",
+   "paths_rewritten": [
+    "pins/phylo_r3_package/certified_evidence",
+    "pins/phylo_r3_package/certified_evidence/data/calibration_v1/calibration.json",
+    "pins/phylo_r3_package/certified_evidence/estimator.py"
+   ]
+  },
+  {
+   "branch": "topology-sum",
+   "file": "cert_0_2_0_topology_sum_R3_N5_seed1.json",
+   "pin_key": "cert_0_2_0_topology_sum_R3_N5_seed1",
+   "kind": "topology-sum",
+   "register": "R3",
+   "model": "JC69",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "6d8b6aee17aac52705c33fbf6a1c2262f8c68c77380977e4b1c16323a1456992",
+   "call": "evidence(ds, 'all', model='JC69', register='R3', budget=100000, seed=1).certificate",
+   "dataset": {
+    "N": 5,
+    "rows": {
+     "t1": "TTTGG",
+     "t2": "TATTC",
+     "t3": "ATTGG",
+     "t4": "TTGGT"
+    },
+    "sha256": "a565119fd72f61909ad467f430f9712f4af547c40c53ea58fa5276613b8dbceb",
+    "taxa": [
+     "t1",
+     "t2",
+     "t3",
+     "t4"
+    ]
+   },
+   "expected": {
+    "verifies": false,
+    "arithmetic": "0.2.0 float route: P(T) = pri_T * exp(lz_T - ln Z_total)",
+    "posterior_sum_float": 1.0000000000000013,
+    "refused_on": "the version window only: its three R3 legs predate the R3 format window (R3 read from 0.2.2); their aggregate rows are the only failed rows, one informational window row beside them; re-emit with the current package"
+   },
+   "note": "a JC69 R3 topology sum the 0.2.0 release emitted under its float-route arithmetic (each posterior through the rounded ln Z_total): its posteriors sum to 1 only within |ln Z_total| ulps and a dominant one can exceed 1 by as much; gate V36 holds it to the named version-window refusal under this verifier (its R3 legs predate the R3 format window; the compound's own rows do not fail), whose posterior envelope is derived for both shipped arithmetics",
+   "sha256_emitted": "4c6a2baababb96570135c7d6a30aef38bdf0e601d033a5606c156af489cbf6d7",
+   "paths_rewritten": [
+    "pins/phylo_r3_package/certified_evidence",
+    "pins/phylo_r3_package/certified_evidence/data/calibration_v1/calibration.json",
+    "pins/phylo_r3_package/certified_evidence/estimator.py"
+   ]
+  },
+  {
+   "branch": "topology-sum",
+   "file": "cert_0_2_0_topology_sum_R3_N16_seed0.json",
+   "pin_key": "cert_0_2_0_topology_sum_R3_N16_seed0",
+   "kind": "topology-sum",
+   "register": "R3",
+   "model": "JC69",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "c4f64fa8e80344cedb9561d191e0e068112358f83addd530db38973498ddb5f4",
+   "call": "evidence(ds, 'all', model='JC69', register='R3', budget=100000, seed=0).certificate",
+   "dataset": {
+    "N": 16,
+    "rows": {
+     "t1": "GTGCAGTATTTCTCAG",
+     "t2": "GTGCAGTATATCTCAG",
+     "t3": "GTGCACTATTTCTCAG",
+     "t4": "GTGCACTATTTCTCAA"
+    },
+    "sha256": "302180e23bd05925d1b7f13a70b8488299391d5e8081f73430263b6c5eb08b80",
+    "taxa": [
+     "t1",
+     "t2",
+     "t3",
+     "t4"
+    ]
+   },
+   "expected": {
+    "verifies": false,
+    "arithmetic": "0.2.0 float route: P(T) = pri_T * exp(lz_T - ln Z_total)",
+    "posterior_sum_float": 1.0000000000000033,
+    "refused_on": "the version window only: its three R3 legs predate the R3 format window (R3 read from 0.2.2); their aggregate rows are the only failed rows, one informational window row beside them; re-emit with the current package"
+   },
+   "note": "a JC69 R3 topology sum the 0.2.0 release emitted under its float-route arithmetic (each posterior through the rounded ln Z_total): its posteriors sum to 1 only within |ln Z_total| ulps and a dominant one can exceed 1 by as much; gate V36 holds it to the named version-window refusal under this verifier (its R3 legs predate the R3 format window; the compound's own rows do not fail), whose posterior envelope is derived for both shipped arithmetics",
+   "sha256_emitted": "60e5400917804d09d05bd51e1bb375aceac4f0c9d365f3917cdd5dd4443cebef",
+   "paths_rewritten": [
+    "pins/phylo_r3_package/certified_evidence",
+    "pins/phylo_r3_package/certified_evidence/data/calibration_v1/calibration.json",
+    "pins/phylo_r3_package/certified_evidence/estimator.py"
+   ]
+  },
+  {
+   "branch": "topology-sum",
+   "file": "cert_0_2_0_topology_sum_R3_N16_seed1.json",
+   "pin_key": "cert_0_2_0_topology_sum_R3_N16_seed1",
+   "kind": "topology-sum",
+   "register": "R3",
+   "model": "JC69",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "f4287c10ada06fb197a16ad40283bfd4b28c4fc42940520a8ee28d277d8bac4e",
+   "call": "evidence(ds, 'all', model='JC69', register='R3', budget=100000, seed=1).certificate",
+   "dataset": {
+    "N": 16,
+    "rows": {
+     "t1": "GTGCAGTATTTCTCAG",
+     "t2": "GTGCAGTATATCTCAG",
+     "t3": "GTGCACTATTTCTCAG",
+     "t4": "GTGCACTATTTCTCAA"
+    },
+    "sha256": "302180e23bd05925d1b7f13a70b8488299391d5e8081f73430263b6c5eb08b80",
+    "taxa": [
+     "t1",
+     "t2",
+     "t3",
+     "t4"
+    ]
+   },
+   "expected": {
+    "verifies": false,
+    "arithmetic": "0.2.0 float route: P(T) = pri_T * exp(lz_T - ln Z_total)",
+    "posterior_sum_float": 0.9999999999999993,
+    "refused_on": "the version window only: its three R3 legs predate the R3 format window (R3 read from 0.2.2); their aggregate rows are the only failed rows, one informational window row beside them; re-emit with the current package"
+   },
+   "note": "a JC69 R3 topology sum the 0.2.0 release emitted under its float-route arithmetic (each posterior through the rounded ln Z_total): its posteriors sum to 1 only within |ln Z_total| ulps and a dominant one can exceed 1 by as much; gate V36 holds it to the named version-window refusal under this verifier (its R3 legs predate the R3 format window; the compound's own rows do not fail), whose posterior envelope is derived for both shipped arithmetics",
+   "sha256_emitted": "76611c38abc7a1f8ba013e6b77a00b36d0d98220f00dfb548f34a1c1b6182d8b",
+   "paths_rewritten": [
+    "pins/phylo_r3_package/certified_evidence",
+    "pins/phylo_r3_package/certified_evidence/data/calibration_v1/calibration.json",
+    "pins/phylo_r3_package/certified_evidence/estimator.py"
+   ]
+  },
+  {
+   "branch": "topology-sum",
+   "file": "cert_0_2_0_topology_sum_R3_N30_seed0.json",
+   "pin_key": "cert_0_2_0_topology_sum_R3_N30_seed0",
+   "kind": "topology-sum",
+   "register": "R3",
+   "model": "JC69",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "5d8049d71682934d432a5f3ee40053ca723663985aed3b33cd90f2c958762814",
+   "call": "evidence(ds, 'all', model='JC69', register='R3', budget=100000, seed=0).certificate",
+   "dataset": {
+    "N": 30,
+    "rows": {
+     "t1": "ATCCTTATCCACCAGGTGTAGTCACCTGTT",
+     "t2": "ATCCTTATCCACCAGGTGTAGTCAACTGTT",
+     "t3": "ATCCTTACCCACCAGCGGTAGTCAACTGTG",
+     "t4": "ACCATCAAGCACCTGGTATCTTACCCTCCC"
+    },
+    "sha256": "b352eb1496ee28924adcc4206c960c512b9883b875295fa0838486849917b218",
+    "taxa": [
+     "t1",
+     "t2",
+     "t3",
+     "t4"
+    ]
+   },
+   "expected": {
+    "verifies": false,
+    "arithmetic": "0.2.0 float route: P(T) = pri_T * exp(lz_T - ln Z_total)",
+    "posterior_sum_float": 1.0000000000000016,
+    "refused_on": "the version window only: its three R3 legs predate the R3 format window (R3 read from 0.2.2); their aggregate rows are the only failed rows, one informational window row beside them; re-emit with the current package"
+   },
+   "note": "a JC69 R3 topology sum the 0.2.0 release emitted under its float-route arithmetic (each posterior through the rounded ln Z_total): its posteriors sum to 1 only within |ln Z_total| ulps and a dominant one can exceed 1 by as much; gate V36 holds it to the named version-window refusal under this verifier (its R3 legs predate the R3 format window; the compound's own rows do not fail), whose posterior envelope is derived for both shipped arithmetics",
+   "sha256_emitted": "3a6a615732ccf6e0304510d3122985cffa45ee39738e34d46a85ef00a2ff825f",
+   "paths_rewritten": [
+    "pins/phylo_r3_package/certified_evidence",
+    "pins/phylo_r3_package/certified_evidence/data/calibration_v1/calibration.json",
+    "pins/phylo_r3_package/certified_evidence/estimator.py"
+   ]
+  },
+  {
+   "branch": "topology-sum",
+   "file": "cert_0_2_0_topology_sum_R3_N30_seed1.json",
+   "pin_key": "cert_0_2_0_topology_sum_R3_N30_seed1",
+   "kind": "topology-sum",
+   "register": "R3",
+   "model": "JC69",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "ed8e2f310f952026dc5455a3222040c336cde25c6428515f52c12dcbfeafedcd",
+   "call": "evidence(ds, 'all', model='JC69', register='R3', budget=100000, seed=1).certificate",
+   "dataset": {
+    "N": 30,
+    "rows": {
+     "t1": "ATCCTTATCCACCAGGTGTAGTCACCTGTT",
+     "t2": "ATCCTTATCCACCAGGTGTAGTCAACTGTT",
+     "t3": "ATCCTTACCCACCAGCGGTAGTCAACTGTG",
+     "t4": "ACCATCAAGCACCTGGTATCTTACCCTCCC"
+    },
+    "sha256": "b352eb1496ee28924adcc4206c960c512b9883b875295fa0838486849917b218",
+    "taxa": [
+     "t1",
+     "t2",
+     "t3",
+     "t4"
+    ]
+   },
+   "expected": {
+    "verifies": false,
+    "arithmetic": "0.2.0 float route: P(T) = pri_T * exp(lz_T - ln Z_total)",
+    "posterior_sum_float": 0.9999999999999974,
+    "refused_on": "the version window only: its three R3 legs predate the R3 format window (R3 read from 0.2.2); their aggregate rows are the only failed rows, one informational window row beside them; re-emit with the current package"
+   },
+   "note": "a JC69 R3 topology sum the 0.2.0 release emitted under its float-route arithmetic (each posterior through the rounded ln Z_total): its posteriors sum to 1 only within |ln Z_total| ulps and a dominant one can exceed 1 by as much; gate V36 holds it to the named version-window refusal under this verifier (its R3 legs predate the R3 format window; the compound's own rows do not fail), whose posterior envelope is derived for both shipped arithmetics",
+   "sha256_emitted": "634cd9c97032b523e7746238813bfa16d0fda3e99a2e76ec176ffdff846ce881",
+   "paths_rewritten": [
+    "pins/phylo_r3_package/certified_evidence",
+    "pins/phylo_r3_package/certified_evidence/data/calibration_v1/calibration.json",
+    "pins/phylo_r3_package/certified_evidence/estimator.py"
+   ]
+  },
+  {
+   "branch": "R2",
+   "file": "cert_0_2_0_R2_HKY85_F81_point_v1.json",
+   "pin_key": "cert_0_2_0_R2_HKY85_F81_point_v1",
+   "kind": null,
+   "register": "R2-one-sided",
+   "model": "HKY85 at the pinned point (kappa=1, pi=['3/10', '1/5', '3/10', '1/5']; no rate heterogeneity), pinned by the caller (no ML fit) -- the R2 register certifies Z at this exact point",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "d9e63c2a176fd40e3ffc377b988c82993c2a3225d8d5169b68ef186be1ce21b3",
+   "call": "evidence(ds, '12|34', model='HKY85', register='R2', pinned_point={'kappa': '1', 'pi': ['3/10','1/5','3/10','1/5']}, minutes=0.5, procs=2).certificate",
+   "dataset": {
+    "N": 12,
+    "counts": {
+     "AAAA": 3,
+     "AACC": 2,
+     "AATT": 1,
+     "ACAC": 1,
+     "AGCT": 1,
+     "CCCC": 2,
+     "GGTT": 1,
+     "TTTT": 1
+    },
+    "sha256": "8c5c759834399136ca247da97a10c752ab00817fb54eac4eced1480d941b3b48",
+    "taxa": [
+     "t1",
+     "t2",
+     "t3",
+     "t4"
+    ]
+   },
+   "expected": {
+    "verifies": true,
+    "box_path": "v1",
+    "spelling": "0.2.0: the v3 refusal note inside method"
+   },
+   "note": "the HKY85 R2 certificate at the F81 point (kappa = 1, pi = 3/10, 1/5, 3/10, 1/5) the 0.2.0 release emitted: its v3 box path refused by name (the point's spectrum is not certified simple) and the v1 engine ran; that release wrote the refusal note INSIDE the displayed method text, this one writes it in notes; gate V36 holds it to VERIFY ok=True (the displayed-texts row binds either spelling)",
+   "sha256_emitted": "e3832d21bfbab5e2d1e87520e671d03a4d4d8ce0128b391533ae237c73b00cdb",
+   "paths_rewritten": [
+    "pins/phylo_r2_enclosure/RIGOR.md",
+    "pins/phylo_r2_enclosure/enclosure.py"
+   ]
+  }
+ ],
+ "previous_arithmetic_emission": {
+  "emitted_utc": "2026-09-15T21:29:50Z",
+  "python": "3.12.3",
+  "emitting_package": {
+   "__version__": "0.2.0",
+   "suite_version": "phyloexact-0.2.0",
+   "git_head": "895f0bf8ef49329021aecac0bfac5e88122fd29c",
+   "git_tree": "84d4b6f5be354bf4efddd95bf51b88cc4635296d",
+   "source": "a git archive of the recorded head -- the 0.2.0 RELEASE commit of the package -- unpacked in a scratch directory and put on PYTHONPATH (clean by construction; the archive carries no repository)"
+  },
+  "note": "the previous_arithmetic_fixtures rows: certificates of branches whose ARITHMETIC or displayed SPELLING changed after 0.2.0 without a format change (the topology sum's float route; the stage-2 v1 fallback's refusal text placement); the stage-2 v1 certificate verifies under this release's verifier, and the six R3 topology sums are REFUSED BY NAME on the version window alone (their three R3 legs predate the R3 format window: the legs' aggregate rows carry the window refusal, no value row beside them) -- each row's expected block states which"
+ },
+ "release_kind_fixtures": [
+  {
+   "branch": "R3",
+   "file": "cert_0_2_0_R3_JC69.json",
+   "pin_key": "cert_0_2_0_R3_JC69",
+   "kind": null,
+   "register": "R3",
+   "model": "JC69",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "122cb3a56f7fd9ab90dc42841973897f4ad387bb413861a7d1a00756f6b73ddb",
+   "call": "evidence(ds, '12|34', model='JC69', register='R3', budget=20000, seed=0).certificate",
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 1,
+    "what": "the version-window row (the R3 format is read from 0.2.2: the estimator changed)"
+   },
+   "sha256_emitted": "a1040d6702a967f191e1d9aad64e67b886d558a8b38db0c419b43aba41ffee0d",
+   "paths_rewritten": [
+    "pins/phylo_r3_package/certified_evidence",
+    "pins/phylo_r3_package/certified_evidence/data/calibration_v1/calibration.json",
+    "pins/phylo_r3_package/certified_evidence/estimator.py"
+   ]
+  },
+  {
+   "branch": "R3",
+   "file": "cert_0_2_0_R3_K2P.json",
+   "pin_key": "cert_0_2_0_R3_K2P",
+   "kind": null,
+   "register": "R3",
+   "model": "K2P (mech domain; first-class R3 estimator rung, D4-orbit 36-class folded kernel)",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "e3fb05d550152b70e7ee11e72355730534f4c42483f53c71d876c23d26484acb",
+   "call": "evidence(ds, '12|34', model='K2P', register='R3', budget=100000, seed=0).certificate",
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 1,
+    "what": "the version-window row"
+   },
+   "sha256_emitted": "af3e37a91c381ec14efd66b2b25c6f0541346c31f0c704436bc5209de81a0289",
+   "paths_rewritten": [
+    "pins/phylo_r3_package/certified_evidence",
+    "pins/phylo_r3_package/certified_evidence/data/calibration_k2p_v1/calibration.json",
+    "pins/phylo_r3_package/certified_evidence/estimator.py"
+   ]
+  },
+  {
+   "branch": "adequacy-check",
+   "file": "cert_0_2_0_adequacy_check_R3_JC69.json",
+   "pin_key": "cert_0_2_0_adequacy_check_R3_JC69",
+   "kind": "adequacy-check",
+   "register": "R3-adequacy",
+   "model": "JC69",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "1e5637f2e25c0810e7794e283760320e27c5056f7cd213431fb93a2517bc7f5b",
+   "call": "check_adequacy(ds, '12|34', 'JC69', register='R3', budget=20000, seed=0)",
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies: inside the adequacy window; the discrepancy block is read under the field set it carries"
+   },
+   "sha256_emitted": "52cfc15de33ece8e11085aaabe967caf88a22fa64c056bad19700118dde0dbc6",
+   "paths_rewritten": [
+    "phyloexact/lanes/adequacy.py"
+   ]
+  },
+  {
+   "branch": "adequacy-check",
+   "file": "cert_0_2_0_adequacy_check_R1_JC69.json",
+   "pin_key": "cert_0_2_0_adequacy_check_R1_JC69",
+   "kind": "adequacy-check",
+   "register": "R1-adequacy",
+   "model": "JC69",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "7a4f1a9579215708912088eefbb0018b3d90c9114512f86535f3474aebb3299e",
+   "call": "check_adequacy(ds, '12|34', 'JC69', register='R1')",
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "5386986ce9ef1cc48381f99e8de254c8a9b42ea210a86d99bf7555437e7693b3",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  },
+  {
+   "branch": "prior-predictive",
+   "file": "cert_0_2_0_prior_predictive_JC69.json",
+   "pin_key": "cert_0_2_0_prior_predictive_JC69",
+   "kind": "prior-predictive",
+   "register": "R1-adequacy",
+   "model": "JC69",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "a0b161385c5dcd7e4da7b2b64a9a75af83d062906368aaf39c73360b540c53f6",
+   "call": "prior_predictive('JC69', '12|34')",
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies: module version jill-adequacy/v2 is admitted"
+   },
+   "sha256_emitted": "ad2372f0733a43498785cd316303252c3fdc0969efa972b7cb3c75c6ee26f7cb",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  },
+  {
+   "branch": "pail-marginal",
+   "file": "cert_0_2_0_pail_marginal_R1_JC69.json",
+   "pin_key": "cert_0_2_0_pail_marginal_R1_JC69",
+   "kind": "pail-marginal",
+   "register": "R1",
+   "model": "JC69",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "c96e099e07642ad1da9e67ecdddb76813ef1a9b2216544174ee63a8fb6009f0b",
+   "call": "pail_evidence(ds, model='JC69', register='R1').certificate",
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "abd7783db31083fdf5af4b775221a788cb7c8a56e67fd271738d3a9f4b0147e1",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  },
+  {
+   "branch": "pail-marginal",
+   "file": "cert_0_2_0_pail_marginal_R3_JC69.json",
+   "pin_key": "cert_0_2_0_pail_marginal_R3_JC69",
+   "kind": "pail-marginal",
+   "register": "R3",
+   "model": "JC69",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "e26359f0b1fb66bab58e277ae5e1e9ec7fa96edf4b8b42de2712e23422eca054",
+   "call": "pail_evidence(ds, model='JC69', register='R3', budget=20000, seed=0).certificate",
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 3,
+    "what": "its three R3 legs' aggregate rows, each carrying the leg's version-window refusal; the marginal's own error-bound rows are the window's informational row"
+   },
+   "sha256_emitted": "c83a47a97c43443854670569d83a80b251e20b52ea4c81b973ad83325e5ec5d0",
+   "paths_rewritten": [
+    "pins/phylo_r3_package/certified_evidence",
+    "pins/phylo_r3_package/certified_evidence/data/calibration_v1/calibration.json",
+    "pins/phylo_r3_package/certified_evidence/estimator.py"
+   ]
+  },
+  {
+   "branch": "pail-row",
+   "file": "cert_0_2_0_pail_row_R1.json",
+   "pin_key": "cert_0_2_0_pail_row_R1",
+   "kind": "pail-row",
+   "register": "R1",
+   "model": "JC69 vs K2P (mech domain) (PAIL row)",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "0086f47ac89405a8594fabba6d7810735be703cac521d62c081a1f8eca7b4f40",
+   "call": "pail_row(ds, models=('JC69', 'K2P'), register='R1').certificate",
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "4ae2ecb25e14315ed83bcebadce56b852e0d9ca0847eccebce35df2166256d8e",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  },
+  {
+   "branch": "R0",
+   "file": "cert_0_2_0_R0.json",
+   "pin_key": "cert_0_2_0_R0",
+   "kind": null,
+   "register": "R0",
+   "model": "raw register: ANY leaf-exchangeable model (GTR, CAT, mixtures); folded_k2p register: ts/tv-symmetric models (K2P class, JC69 included); folded register: base-symmetric (JC/Neyman)",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "cb3a87d7a33cfa29014b12f8aa93a5bcb1e52e3f36a1f8397819b14ceaeb213e",
+   "call": "decidability(ds).certificate",
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "4647c76ed5ce7cc901a7ab519f640a6bc110fec46db3e7cf3ded8fbcb47d124b",
+   "paths_rewritten": [
+    "phyloexact/lanes/r0_general.py",
+    "pins/phylo_bio/decidability.py"
+   ]
+  }
+ ],
+ "release_kind_emission": {
+  "emitted_utc": "2026-09-18T15:16:19Z",
+  "python": "3.12.3",
+  "cwd_was_foreign": true,
+  "emitting_package": {
+   "__version__": "0.2.0",
+   "suite_version": "phyloexact-0.2.0",
+   "git_head": "895f0bf8ef49329021aecac0bfac5e88122fd29c",
+   "git_tree": "84d4b6f5be354bf4efddd95bf51b88cc4635296d",
+   "git_worktree_clean": true,
+   "package_relpath": "tools/jackandjill",
+   "source": "a git archive of the recorded head -- the 0.2.0 RELEASE commit of the package -- unpacked in a scratch directory and put on PYTHONPATH (clean by construction; the archive carries no repository)"
+  },
+  "dataset": {
+   "counts": {
+    "AAAA": 3,
+    "AACC": 2,
+    "AATT": 1,
+    "ACAC": 1,
+    "AGCT": 1,
+    "CCCC": 2,
+    "GGTT": 1,
+    "TTTT": 1
+   },
+   "sha256": "8c5c759834399136ca247da97a10c752ab00817fb54eac4eced1480d941b3b48",
+   "taxa": [
+    "t1",
+    "t2",
+    "t3",
+    "t4"
+   ]
+  },
+  "note": "the release_kind_fixtures rows: genuine phyloexact-0.2.0 certificates of the KINDS the earlier rows of this record did not cover (single R3 points on the JC69 and K2P lanes, the labeled R3 and the exact R1 adequacy checks, the prior predictive, PAIL marginals over exact and over R3 legs, a PAIL row over exact legs, the R0 statement), emitted by the RELEASE package through its own front door on the counts fixture; each row records the failed-row count this package's verifier is held to on it (gate V36): 0 (verifies) or exactly the version-window refusal -- the certificate's own window row for a single R3 point, its R3 legs' aggregate rows for a compound -- never a value or tamper row beside it"
+ },
+ "release_matrix_fixtures": [
+  {
+   "id": "R1_JC69_xlet",
+   "branch": "R1",
+   "file": "cert_0_2_0_mx_R1_JC69_xlet.json",
+   "pin_key": "cert_0_2_0_mx_R1_JC69_xlet",
+   "kind": null,
+   "register": "R1",
+   "model": "JC69",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "00d9e3fa18e0a961156c1046ff659228bf105ffcb9295c388d402d37e2d4b366",
+   "call": "px.evidence(ds,'12|34','JC69',register='R1')",
+   "kind_note": "R1 exact, JC69",
+   "input": {
+    "kind": "rows (FASTA) with one non-IUPAC letter 'X' (0.2.0 read every row as nucleotide: that column dropped)",
+    "rows": {
+     "hu": "ACGTACGTACGTTGCAACGTAAGT",
+     "ch": "ACGTACGXACGTTGCATCGTAAGA",
+     "go": "ACGAACGTTCGTTGGAACGTATGT",
+     "or": "ACGATCGTACCTTGCAACCTAAGC"
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ],
+    "reading": "nucleotide (the release read every row as nucleotide letters; a column with a letter outside them dropped)"
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "3c4765e017a69b17c0aa9005b059e5ed770a1cd62100da7690a0e095c93ff0f0",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  },
+  {
+   "id": "R0_xlet",
+   "branch": "R0",
+   "file": "cert_0_2_0_mx_R0_xlet.json",
+   "pin_key": "cert_0_2_0_mx_R0_xlet",
+   "kind": null,
+   "register": "R0",
+   "model": "raw register: ANY leaf-exchangeable model (GTR, CAT, mixtures); folded_k2p regis",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "08a2f94813d9e57eb81fbd59e8575f4bc72501ec5f0669b4023b713bce9a8cea",
+   "call": "px.evidence(ds,'12|34','JC69',register='R0')",
+   "kind_note": "R0",
+   "input": {
+    "kind": "rows (FASTA) with one non-IUPAC letter 'X' (0.2.0 read every row as nucleotide: that column dropped)",
+    "rows": {
+     "hu": "ACGTACGTACGTTGCAACGTAAGT",
+     "ch": "ACGTACGXACGTTGCATCGTAAGA",
+     "go": "ACGAACGTTCGTTGGAACGTATGT",
+     "or": "ACGATCGTACCTTGCAACCTAAGC"
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ],
+    "reading": "nucleotide (the release read every row as nucleotide letters; a column with a letter outside them dropped)"
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "ea5e4025538731fa70a850cad583adb4644e02cd9a37f77b827df03c44572755",
+   "paths_rewritten": [
+    "phyloexact/lanes/r0_general.py",
+    "pins/phylo_bio/decidability.py"
+   ]
+  },
+  {
+   "id": "tsum_R1_JC69_xlet",
+   "branch": "topology-sum",
+   "file": "cert_0_2_0_mx_tsum_R1_JC69_xlet.json",
+   "pin_key": "cert_0_2_0_mx_tsum_R1_JC69_xlet",
+   "kind": "topology-sum",
+   "register": "R1",
+   "model": "JC69",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "dc7559a5ea1cd2f58dd90ad896714de20c25b6d56a8c1d4536c288371690cb07",
+   "call": "px.evidence(ds,'all','JC69',register='R1')",
+   "kind_note": "topology sum R1",
+   "input": {
+    "kind": "rows (FASTA) with one non-IUPAC letter 'X' (0.2.0 read every row as nucleotide: that column dropped)",
+    "rows": {
+     "hu": "ACGTACGTACGTTGCAACGTAAGT",
+     "ch": "ACGTACGXACGTTGCATCGTAAGA",
+     "go": "ACGAACGTTCGTTGGAACGTATGT",
+     "or": "ACGATCGTACCTTGCAACCTAAGC"
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ],
+    "reading": "nucleotide (the release read every row as nucleotide letters; a column with a letter outside them dropped)"
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "3eadaa2d96bf142d8bfc8bf3567acb4dd27ac54d44281965f09044b623b3fa17",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  },
+  {
+   "id": "adequacy_R1_xlet",
+   "branch": "adequacy-check",
+   "file": "cert_0_2_0_mx_adequacy_R1_xlet.json",
+   "pin_key": "cert_0_2_0_mx_adequacy_R1_xlet",
+   "kind": "adequacy-check",
+   "register": "R1-adequacy",
+   "model": "JC69",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "be519e843588a3725ca3945e501ae8eb9560d515868ae043958ff519d7ba2606",
+   "call": "px.check_adequacy(ds,'12|34','JC69','R1')",
+   "kind_note": "adequacy check, exact route",
+   "input": {
+    "kind": "rows (FASTA) with one non-IUPAC letter 'X' (0.2.0 read every row as nucleotide: that column dropped)",
+    "rows": {
+     "hu": "ACGTACGTACGTTGCAACGTAAGT",
+     "ch": "ACGTACGXACGTTGCATCGTAAGA",
+     "go": "ACGAACGTTCGTTGGAACGTATGT",
+     "or": "ACGATCGTACCTTGCAACCTAAGC"
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ],
+    "reading": "nucleotide (the release read every row as nucleotide letters; a column with a letter outside them dropped)"
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "08b20518f1b43ce5456945c3b996f1d4aefb800cb49f96a84abafb2b2e5e9a28",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  },
+  {
+   "id": "decidability_label_nuc",
+   "branch": "R0",
+   "file": "cert_0_2_0_mx_decidability_label_nuc.json",
+   "pin_key": "cert_0_2_0_mx_decidability_label_nuc",
+   "kind": null,
+   "register": "R0",
+   "model": "raw register: ANY leaf-exchangeable model (GTR, CAT, mixtures); folded_k2p regis",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "b64935ba84a70e1aa0130bed981f5206debb395f0db99a0b608cba96944cc490",
+   "call": "px.decidability(ds, 'window-7')",
+   "kind_note": "R0 via px.decidability WITH label",
+   "input": {
+    "kind": "rows (FASTA)",
+    "rows": {
+     "hu": "ACGTACGTACGTTGCAACGTAAGT",
+     "ch": "ACGTACGAACGTTGCATCGTAAGA",
+     "go": "ACGAACGTTCGTTGGAACGTATGT",
+     "or": "ACGATCGTACCTTGCAACCTAAGC"
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ],
+    "reading": "nucleotide (the release read every row as nucleotide letters; a column with a letter outside them dropped)"
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "a1395872a6fd64d34d64ea8e77344bcbf44683eb613fd14498c4e3a720340acb",
+   "paths_rewritten": [
+    "phyloexact/lanes/r0_general.py",
+    "pins/phylo_bio/decidability.py"
+   ]
+  },
+  {
+   "id": "decidability_label_counts_named",
+   "branch": "R0",
+   "file": "cert_0_2_0_mx_decidability_label_counts_named.json",
+   "pin_key": "cert_0_2_0_mx_decidability_label_counts_named",
+   "kind": null,
+   "register": "R0",
+   "model": "raw register: ANY leaf-exchangeable model (GTR, CAT, mixtures); folded_k2p regis",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "6d5e89b8a09c9c965971b635283830baf8df0d746caafd24bb017f8ab5c0fcf4",
+   "call": "px.decidability(ds, label='c12')",
+   "kind_note": "R0 via px.decidability WITH label on named counts",
+   "input": {
+    "kind": "counts (N=12) with NAMED taxa",
+    "counts": {
+     "AAAA": 3,
+     "AGCT": 1,
+     "AACC": 2,
+     "ACAC": 1,
+     "GGTT": 1,
+     "CCCC": 2,
+     "TTTT": 1,
+     "AATT": 1
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ]
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "d6ea71d7d48a726152f34e52d7314c170ddebccbd0a2f19d49d4faf71d64bd83",
+   "paths_rewritten": [
+    "phyloexact/lanes/r0_general.py",
+    "pins/phylo_bio/decidability.py"
+   ]
+  },
+  {
+   "id": "R1_JC69_counts_named",
+   "branch": "R1",
+   "file": "cert_0_2_0_mx_R1_JC69_counts_named.json",
+   "pin_key": "cert_0_2_0_mx_R1_JC69_counts_named",
+   "kind": null,
+   "register": "R1",
+   "model": "JC69",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "cd6354b8347859790ce4d248d64cd3049c43cdf0e235df0512d53eae5d30c54e",
+   "call": "px.evidence(ds,'12|34','JC69',register='R1')",
+   "kind_note": "R1 exact, JC69",
+   "input": {
+    "kind": "counts with NAMED taxa",
+    "counts": {
+     "AAAA": 3,
+     "AACC": 1,
+     "ACGT": 1
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ]
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "5251ecde21a71baee5f7435e443849146d796d36f8f26af3a24a45f9a76bd887",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  },
+  {
+   "id": "adequacy_R1_counts_mapping_named",
+   "branch": "adequacy-check",
+   "file": "cert_0_2_0_mx_adequacy_R1_counts_mapping_named.json",
+   "pin_key": "cert_0_2_0_mx_adequacy_R1_counts_mapping_named",
+   "kind": "adequacy-check",
+   "register": "R1-adequacy",
+   "model": "JC69",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "b212d8831f21b03467acb451a8f54d4dadc5572be48cb2d028cb855b97bb65fe",
+   "call": "px.check_adequacy(dict(COUNTS12),'12|34','JC69','R1',taxa=NAMES)",
+   "kind_note": "adequacy given a counts MAPPING with taxa=",
+   "input": null,
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "8edae4925b72b37a8459956e41fd04110193366521f4b617ac2aad9ef2ac28c1",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  },
+  {
+   "id": "grade_R1_counts_named",
+   "branch": "model-grade",
+   "file": "cert_0_2_0_mx_grade_R1_counts_named.json",
+   "pin_key": "cert_0_2_0_mx_grade_R1_counts_named",
+   "kind": "model-grade",
+   "register": "R1",
+   "model": "JC69 vs saturated ceiling (misspecification meter)",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "f80872c7070f988ee4e9bd559c5fdd03b1c3c180a47fa76e9bc5c22a0159907f",
+   "call": "px.grade_model(ds, px.evidence(ds,'12|34','JC69','R1'))",
+   "kind_note": "model grade on named counts",
+   "input": {
+    "kind": "counts (N=12) with NAMED taxa",
+    "counts": {
+     "AAAA": 3,
+     "AGCT": 1,
+     "AACC": 2,
+     "ACAC": 1,
+     "GGTT": 1,
+     "CCCC": 2,
+     "TTTT": 1,
+     "AATT": 1
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ]
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 1,
+    "what": "the version-window refusal only (its own window row for a single R3 point; a compound's per-leg aggregate rows carrying its R3 legs' window refusal)"
+   },
+   "sha256_emitted": "addf02708461c4044e1e0c4219a4989d2395e29c32e0a81753077d839ddeeb33",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  },
+  {
+   "id": "R1_k2p_counts_named",
+   "branch": "R1",
+   "file": "cert_0_2_0_mx_R1_k2p_counts_named.json",
+   "pin_key": "cert_0_2_0_mx_R1_k2p_counts_named",
+   "kind": null,
+   "register": "R1",
+   "model": "K2P (mech domain)",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "003bd63ae67506706cbdc76a77c888ecda5c5f628d21b2f50deda3be236dff5b",
+   "call": "px.evidence(ds,'12|34','k2p',register='R1')",
+   "kind_note": "R1 exact, model spelled 'k2p'",
+   "input": {
+    "kind": "counts with NAMED taxa",
+    "counts": {
+     "AAAA": 3,
+     "AACC": 1,
+     "ACGT": 1
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ]
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "c2fad8bf841e6a3972290ba473ae8910cc3740cbe08089e6ad140e9a163b17ec",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  },
+  {
+   "id": "R1_K2P-gate_counts_named",
+   "branch": "R1",
+   "file": "cert_0_2_0_mx_R1_K2P_gate_counts_named.json",
+   "pin_key": "cert_0_2_0_mx_R1_K2P_gate_counts_named",
+   "kind": null,
+   "register": "R1",
+   "model": "K2P-gate GATE-PROJECTION (b-marginal / JC-projection; ts/tv-blind; equals JC69 o",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "beae6287add5ae38bdbfc53896890a4518c092e35216e846e49bc89a5bc9d8ff",
+   "call": "px.evidence(ds,'12|34','K2P-gate',register='R1')",
+   "kind_note": "R1 exact, model spelled 'K2P-gate'",
+   "input": {
+    "kind": "counts with NAMED taxa",
+    "counts": {
+     "AAAA": 3,
+     "AACC": 1,
+     "ACGT": 1
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ]
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "19267d4ddac375b7493305b424358f372121598e59b4051083c35db658f99398",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  },
+  {
+   "id": "R1_K3ST-phys_counts_named",
+   "branch": "R1",
+   "file": "cert_0_2_0_mx_R1_K3ST_phys_counts_named.json",
+   "pin_key": "cert_0_2_0_mx_R1_K3ST_phys_counts_named",
+   "kind": null,
+   "register": "R1",
+   "model": "K3ST (phys domain; three substitution types alpha/beta/gamma, 64 translation cla",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "122548e8f2f1adf62b64b242213e9f3f403913a053c4143349051049e41889b0",
+   "call": "px.evidence(ds,'12|34','K3ST-phys',register='R1')",
+   "kind_note": "R1 exact, model spelled 'K3ST-phys'",
+   "input": {
+    "kind": "counts with NAMED taxa",
+    "counts": {
+     "AAAA": 3,
+     "AACC": 1,
+     "ACGT": 1
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ]
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "b54eb200af2e42ba71215cf5d5c48eaa4a9358f606f795e79ef67a925ae42eba",
+   "paths_rewritten": [
+    "pins/phylo_k3st_engine/engine.py"
+   ]
+  },
+  {
+   "id": "R1_K3ST-rect_counts_named",
+   "branch": "R1",
+   "file": "cert_0_2_0_mx_R1_K3ST_rect_counts_named.json",
+   "pin_key": "cert_0_2_0_mx_R1_K3ST_rect_counts_named",
+   "kind": null,
+   "register": "R1",
+   "model": "K3ST (rect domain; three substitution types alpha/beta/gamma, 64 translation cla",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "75cd5640a8d8f615f63f15d26551f11e10fe9aff5d9dc6ae9fd41ec952f07f22",
+   "call": "px.evidence(ds,'12|34','K3ST-rect',register='R1')",
+   "kind_note": "R1 exact, model spelled 'K3ST-rect'",
+   "input": {
+    "kind": "counts with NAMED taxa",
+    "counts": {
+     "AAAA": 3,
+     "AACC": 1,
+     "ACGT": 1
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ]
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "6b27d34fdc56b2a46e5db62c7f4f41c80f15763568f44c98b74dae34a1d55b34",
+   "paths_rewritten": [
+    "pins/phylo_k3st_engine/engine.py"
+   ]
+  },
+  {
+   "id": "R1_JC+R_counts_named",
+   "branch": "R1",
+   "file": "cert_0_2_0_mx_R1_JC_R_counts_named.json",
+   "pin_key": "cert_0_2_0_mx_R1_JC_R_counts_named",
+   "kind": null,
+   "register": "R1",
+   "model": "JC+R (r=2 integer rate classes, ladder 1..2, Dirichlet(1,..,1) weights)",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "db3c92892c323a97337973c44e6fcac72b3f985214a370baede8d26b7f04e9f8",
+   "call": "px.evidence(ds,'12|34','JC+R',register='R1')",
+   "kind_note": "R1 exact, model spelled 'JC+R'",
+   "input": {
+    "kind": "counts with NAMED taxa",
+    "counts": {
+     "AAAA": 3,
+     "AACC": 1,
+     "ACGT": 1
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ]
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "b0ab67a642bf0c38a1e28aa1882d760774d709afda4b56892e8a7764b1a94657",
+   "paths_rewritten": [
+    "pins/phylo_jcr_engine/engine.py"
+   ]
+  },
+  {
+   "id": "pail_row_R1_K3STphys_K3STrect",
+   "branch": "pail-row",
+   "file": "cert_0_2_0_mx_pail_row_R1_K3STphys_K3STrect.json",
+   "pin_key": "cert_0_2_0_mx_pail_row_R1_K3STphys_K3STrect",
+   "kind": "pail-row",
+   "register": "R1",
+   "model": "K3ST (phys domain; three substitution types alpha/beta/gamma, 64 translation cla",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "94ed52f5054cd2558f38d227acf85b4d3c1227e1077f61a2518d4df2db0cb3bd",
+   "call": "px.pail_row(ds,('K3ST-phys','K3ST-rect'),'R1')",
+   "kind_note": "PAIL row R1 ('K3ST-phys','K3ST-rect')",
+   "input": {
+    "kind": "counts with NAMED taxa",
+    "counts": {
+     "AAAA": 3,
+     "AACC": 1,
+     "ACGT": 1
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ]
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "81069536e58b1bffea8bbd75ff145a26c463bbf74cb59d4d08d2ab2787fa3533",
+   "paths_rewritten": [
+    "pins/phylo_k3st_engine/engine.py"
+   ]
+  },
+  {
+   "id": "pail_row_R1_k2p_K2Pgate",
+   "branch": "pail-row",
+   "file": "cert_0_2_0_mx_pail_row_R1_k2p_K2Pgate.json",
+   "pin_key": "cert_0_2_0_mx_pail_row_R1_k2p_K2Pgate",
+   "kind": "pail-row",
+   "register": "R1",
+   "model": "K2P (mech domain) vs K2P-gate GATE-PROJECTION (b-marginal / JC-projection; ts/tv",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "64bc166e6cdaad216f59469dcf658880065b72fb2b100743d3a1b87da354a6e3",
+   "call": "px.pail_row(ds,('k2p','K2P-gate'),'R1')",
+   "kind_note": "PAIL row R1 ('k2p','K2P-gate')",
+   "input": {
+    "kind": "counts (N=12) with NAMED taxa",
+    "counts": {
+     "AAAA": 3,
+     "AGCT": 1,
+     "AACC": 2,
+     "ACAC": 1,
+     "GGTT": 1,
+     "CCCC": 2,
+     "TTTT": 1,
+     "AATT": 1
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ]
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "1dccd50402422f154f61c322444afbc3198fb2344ed0386aeff9c286e5d6ce75",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  },
+  {
+   "id": "pail_marginal_R1_K3STphys",
+   "branch": "pail-marginal",
+   "file": "cert_0_2_0_mx_pail_marginal_R1_K3STphys.json",
+   "pin_key": "cert_0_2_0_mx_pail_marginal_R1_K3STphys",
+   "kind": "pail-marginal",
+   "register": "R1",
+   "model": "K3ST (phys domain; three substitution types alpha/beta/gamma, 64 translation cla",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "f8cf980dd4487fde3c71d20e530f78ab5a6e981cc54931f270f4b0bcc24ef681",
+   "call": "px.pail_evidence(ds,'K3ST-phys',register='R1')",
+   "kind_note": "PAIL marginal R1 'K3ST-phys'",
+   "input": {
+    "kind": "counts with NAMED taxa",
+    "counts": {
+     "AAAA": 3,
+     "AACC": 1,
+     "ACGT": 1
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ]
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "acac5c4f4b960fa6b898d6c8f77f10698b20f98d4716781a25519f877134ab32",
+   "paths_rewritten": [
+    "pins/phylo_k3st_engine/engine.py"
+   ]
+  },
+  {
+   "id": "cmp_models_R1_k2p_jc69",
+   "branch": "model-comparison",
+   "file": "cert_0_2_0_mx_cmp_models_R1_k2p_jc69.json",
+   "pin_key": "cert_0_2_0_mx_cmp_models_R1_k2p_jc69",
+   "kind": "model-comparison",
+   "register": "R1",
+   "model": "k2p vs JC69 (model comparison)",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "e060ded41c4ae095d0a3264a80a95191f84fd4985a91465fe11b4ea5668ce67f",
+   "call": "px.compare_models(ds,'12|34',('k2p','jc69'),register='R1')",
+   "kind_note": "model comparison R1 ('k2p','jc69')",
+   "input": {
+    "kind": "counts (N=12) with NAMED taxa",
+    "counts": {
+     "AAAA": 3,
+     "AGCT": 1,
+     "AACC": 2,
+     "ACAC": 1,
+     "GGTT": 1,
+     "CCCC": 2,
+     "TTTT": 1,
+     "AATT": 1
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ]
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 1,
+    "what": "the version-window refusal only (its own window row for a single R3 point; a compound's per-leg aggregate rows carrying its R3 legs' window refusal)"
+   },
+   "sha256_emitted": "d72d2ef85285caf33d09fe0387e56392b3c79d54ac25dc1faa5726c9d888f347",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  },
+  {
+   "id": "cmp_models_R1_K3STphys_K3STrect",
+   "branch": "model-comparison",
+   "file": "cert_0_2_0_mx_cmp_models_R1_K3STphys_K3STrect.json",
+   "pin_key": "cert_0_2_0_mx_cmp_models_R1_K3STphys_K3STrect",
+   "kind": "model-comparison",
+   "register": "R1",
+   "model": "K3ST-phys vs K3ST-rect (model comparison)",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "9c19a745c74b1a363837c8b797b07d4520e5ae506eb7c89a411f58951fb6d70f",
+   "call": "px.compare_models(ds,'12|34',('K3ST-phys','K3ST-rect'),register='R1')",
+   "kind_note": "model comparison R1 ('K3ST-phys','K3ST-rect')",
+   "input": {
+    "kind": "counts with NAMED taxa",
+    "counts": {
+     "AAAA": 3,
+     "AACC": 1,
+     "ACGT": 1
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ]
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 1,
+    "what": "the version-window refusal only (its own window row for a single R3 point; a compound's per-leg aggregate rows carrying its R3 legs' window refusal)"
+   },
+   "sha256_emitted": "c9ce90d4aab10a20ccc0ef728f5b6175435cc2213aca34cd889157200e67287e",
+   "paths_rewritten": [
+    "pins/phylo_k3st_engine/engine.py"
+   ]
+  },
+  {
+   "id": "R3_k2p_xlet",
+   "branch": "R3",
+   "file": "cert_0_2_0_mx_R3_k2p_xlet.json",
+   "pin_key": "cert_0_2_0_mx_R3_k2p_xlet",
+   "kind": null,
+   "register": "R3",
+   "model": "K2P (mech domain; first-class R3 estimator rung, D4-orbit 36-class folded kernel",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "1c8f5e90bed78af98ec8a380834ec12d8123c96a923a506ecbd773b47017150f",
+   "call": "px.evidence(ds,'12|34','k2p',register='R3',budget=3000,seed=1)",
+   "kind_note": "R3 'k2p' on the 'X' rows",
+   "input": {
+    "kind": "rows (FASTA) with one non-IUPAC letter 'X' (0.2.0 read every row as nucleotide: that column dropped)",
+    "rows": {
+     "hu": "ACGTACGTACGTTGCAACGTAAGT",
+     "ch": "ACGTACGXACGTTGCATCGTAAGA",
+     "go": "ACGAACGTTCGTTGGAACGTATGT",
+     "or": "ACGATCGTACCTTGCAACCTAAGC"
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ],
+    "reading": "nucleotide (the release read every row as nucleotide letters; a column with a letter outside them dropped)"
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 1,
+    "what": "the version-window refusal only (its own window row for a single R3 point; a compound's per-leg aggregate rows carrying its R3 legs' window refusal)"
+   },
+   "sha256_emitted": "707604ceede459f39f0a682a6ebec09b3bcfc362102c2ddeb6a15d7e1028f88e",
+   "paths_rewritten": [
+    "pins/phylo_r3_package/certified_evidence",
+    "pins/phylo_r3_package/certified_evidence/data/calibration_k2p_v1/calibration.json",
+    "pins/phylo_r3_package/certified_evidence/estimator.py"
+   ]
+  },
+  {
+   "id": "pail_row_R3_K2P_JC69_nuc",
+   "branch": "pail-row",
+   "file": "cert_0_2_0_mx_pail_row_R3_K2P_JC69_nuc.json",
+   "pin_key": "cert_0_2_0_mx_pail_row_R3_K2P_JC69_nuc",
+   "kind": "pail-row",
+   "register": "R3",
+   "model": "K2P (mech domain; first-class R3 estimator rung, D4-orbit 36-class folded kernel",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "bfa7e71b2d34630f34ce537c8c0cf1e827fbc4328905671a4399923debd8d776",
+   "call": "px.pail_row(ds,('K2P','JC69'),'R3',budget=3000,seed=1)",
+   "kind_note": "PAIL row R3 ('K2P','JC69')",
+   "input": {
+    "kind": "rows (FASTA)",
+    "rows": {
+     "hu": "ACGTACGTACGTTGCAACGTAAGT",
+     "ch": "ACGTACGAACGTTGCATCGTAAGA",
+     "go": "ACGAACGTTCGTTGGAACGTATGT",
+     "or": "ACGATCGTACCTTGCAACCTAAGC"
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ],
+    "reading": "nucleotide (the release read every row as nucleotide letters; a column with a letter outside them dropped)"
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 6,
+    "what": "the version-window refusal only (its own window row for a single R3 point; a compound's per-leg aggregate rows carrying its R3 legs' window refusal)"
+   },
+   "sha256_emitted": "ff514c6ca9f5250289834a74cfb63a090c93c5678741da51c613805b844e8105",
+   "paths_rewritten": [
+    "pins/phylo_r3_package/certified_evidence",
+    "pins/phylo_r3_package/certified_evidence/data/calibration_k2p_v1/calibration.json",
+    "pins/phylo_r3_package/certified_evidence/data/calibration_v1/calibration.json",
+    "pins/phylo_r3_package/certified_evidence/estimator.py"
+   ]
+  },
+  {
+   "id": "R2_HKY85_v1_nuc",
+   "branch": "R2-one-sided",
+   "file": "cert_0_2_0_mx_R2_HKY85_v1_nuc.json",
+   "pin_key": "cert_0_2_0_mx_R2_HKY85_v1_nuc",
+   "kind": null,
+   "register": "R2-one-sided",
+   "model": "HKY85 at the pinned point (kappa=3/50, pi=['311/1000', '43/200', '103/500', '67/",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "d9dfffae45bd7fc0cbba016fb04b83be7a661e7b374968982e324284c962761c",
+   "call": "px.evidence(ds,'12|34','HKY85',register='R2',box_path='v1',minutes=2)",
+   "kind_note": "R2 HKY85 at the ML point, v1 box path",
+   "input": {
+    "kind": "rows (FASTA)",
+    "rows": {
+     "hu": "ACGTACGTACGTTGCAACGTAAGT",
+     "ch": "ACGTACGAACGTTGCATCGTAAGA",
+     "go": "ACGAACGTTCGTTGGAACGTATGT",
+     "or": "ACGATCGTACCTTGCAACCTAAGC"
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ],
+    "reading": "nucleotide (the release read every row as nucleotide letters; a column with a letter outside them dropped)"
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "95077dbafc56a392db054d5f8fd783d45c2bf4c4cd7ece7166f441415507d2c6",
+   "paths_rewritten": [
+    "pins/phylo_r2_enclosure/RIGOR.md",
+    "pins/phylo_r2_enclosure/enclosure.py"
+   ]
+  },
+  {
+   "id": "R2_JC69_xlet",
+   "branch": "R2",
+   "file": "cert_0_2_0_mx_R2_JC69_xlet.json",
+   "pin_key": "cert_0_2_0_mx_R2_JC69_xlet",
+   "kind": null,
+   "register": "R2",
+   "model": "JC69",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "8a25e352ff660122c1de2fc8d36e3c54b7706110df236cf3c943c5a6687b36d6",
+   "call": "px.evidence(ds,'12|34','JC69',register='R2',prec=64)",
+   "kind_note": "R2 stage-1 enclosure JC69 on the 'X' rows",
+   "input": {
+    "kind": "rows (FASTA) with one non-IUPAC letter 'X' (0.2.0 read every row as nucleotide: that column dropped)",
+    "rows": {
+     "hu": "ACGTACGTACGTTGCAACGTAAGT",
+     "ch": "ACGTACGXACGTTGCATCGTAAGA",
+     "go": "ACGAACGTTCGTTGGAACGTATGT",
+     "or": "ACGATCGTACCTTGCAACCTAAGC"
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ],
+    "reading": "nucleotide (the release read every row as nucleotide letters; a column with a letter outside them dropped)"
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "ef473202f786eacbdc687d40e1bc973362e3f706d236b4df2a889af4f0faea5a",
+   "paths_rewritten": [
+    "pins/phylo_r2_enclosure/RIGOR.md",
+    "pins/phylo_r2_enclosure/enclosure.py"
+   ]
+  },
+  {
+   "id": "prior_predictive_k2p",
+   "branch": "prior-predictive",
+   "file": "cert_0_2_0_mx_prior_predictive_k2p.json",
+   "pin_key": "cert_0_2_0_mx_prior_predictive_k2p",
+   "kind": "prior-predictive",
+   "register": "R1-adequacy",
+   "model": "k2p",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "7a513285a3aaf1bb0329e71e118f9ab38b13a92cba2cd9622d15d0bdb9c882d6",
+   "call": "px.prior_predictive('k2p','13|24')",
+   "kind_note": "prior predictive, spelled 'k2p'",
+   "input": null,
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "039fe03f59e9e2dd9264cc3bcf57076442cc70634d6d2e86abf08bcf118895b1",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  },
+  {
+   "id": "SR4_R1_prot",
+   "branch": "R1",
+   "file": "cert_0_2_0_mx_SR4_R1_prot.json",
+   "pin_key": "cert_0_2_0_mx_SR4_R1_prot",
+   "kind": null,
+   "register": "R1",
+   "model": "JC-SR4",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "5c27a7d25805187515adf17783c40631a91164973e9a9b9ba889ba5254546067",
+   "call": "px.evidence(ds,'12|34','JC-SR4',register='R1')",
+   "kind_note": "R1 exact, JC-SR4 on protein rows",
+   "input": {
+    "kind": "rows",
+    "rows": {
+     "hu": "MKWVTFISLLFLFSSAYSRGVFRRDA",
+     "ch": "MKWVTFISLLFLFSSAYSRGVFRREA",
+     "go": "MKWVSFISLLLLFSSAYSRGVFRRDT",
+     "or": "MRWVTFVSLLFLFSSAYSKGVFRRDT"
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ],
+    "reading": "protein rows: the release RECODED them (SR4) under 'JC-SR4' (26 usable columns) and read them as nucleotide letters under 'JC69' (3 usable, 23 dropped); a compound's own block is that nucleotide-letter reading of the SUPPLIED rows"
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "88bf5dd6f5d3e24dd20ea46ecfe030defdcbfce68c150c05167eb17c7f16c611",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  },
+  {
+   "id": "SR4_tsum_R1_prot",
+   "branch": "topology-sum",
+   "file": "cert_0_2_0_mx_SR4_tsum_R1_prot.json",
+   "pin_key": "cert_0_2_0_mx_SR4_tsum_R1_prot",
+   "kind": "topology-sum",
+   "register": "R1",
+   "model": "JC-SR4",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "cf3cf72c4ce3536e271c61152d5ff953629103aa48dd27c486a5ac31611b54ca",
+   "call": "px.evidence(ds,'all','JC-SR4',register='R1')",
+   "kind_note": "R1 topology sum, JC-SR4 on protein rows (a compound over recoded legs)",
+   "input": {
+    "kind": "rows",
+    "rows": {
+     "hu": "MKWVTFISLLFLFSSAYSRGVFRRDA",
+     "ch": "MKWVTFISLLFLFSSAYSRGVFRREA",
+     "go": "MKWVSFISLLLLFSSAYSRGVFRRDT",
+     "or": "MRWVTFVSLLFLFSSAYSKGVFRRDT"
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ],
+    "reading": "protein rows: the release RECODED them (SR4) under 'JC-SR4' (26 usable columns) and read them as nucleotide letters under 'JC69' (3 usable, 23 dropped); a compound's own block is that nucleotide-letter reading of the SUPPLIED rows"
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "db14f9b8e26c34f58311b01c59429736b05e4192fce4897ba19e90a4ad7f1924",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  },
+  {
+   "id": "SR4_pail_marginal_R1_prot",
+   "branch": "pail-marginal",
+   "file": "cert_0_2_0_mx_SR4_pail_marginal_R1_prot.json",
+   "pin_key": "cert_0_2_0_mx_SR4_pail_marginal_R1_prot",
+   "kind": "pail-marginal",
+   "register": "R1",
+   "model": "JC-SR4",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "7260b2ff2e1bf116ea62c86255f41e0dfc61b8ba4bf26215c94686fcd1b45bea",
+   "call": "px.pail_evidence(ds,'JC-SR4',register='R1')",
+   "kind_note": "PAIL marginal R1, JC-SR4 on protein rows (a compound over recoded legs)",
+   "input": {
+    "kind": "rows",
+    "rows": {
+     "hu": "MKWVTFISLLFLFSSAYSRGVFRRDA",
+     "ch": "MKWVTFISLLFLFSSAYSRGVFRREA",
+     "go": "MKWVSFISLLLLFSSAYSRGVFRRDT",
+     "or": "MRWVTFVSLLFLFSSAYSKGVFRRDT"
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ],
+    "reading": "protein rows: the release RECODED them (SR4) under 'JC-SR4' (26 usable columns) and read them as nucleotide letters under 'JC69' (3 usable, 23 dropped); a compound's own block is that nucleotide-letter reading of the SUPPLIED rows"
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "72f4278824521944d4622a11aa6e1208bbfbadc294ef5cbedf28339b45cb2f01",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  },
+  {
+   "id": "SR4_pail_row_R1_JCSR4_JC69_prot",
+   "branch": "pail-row",
+   "file": "cert_0_2_0_mx_SR4_pail_row_R1_JCSR4_JC69_prot.json",
+   "pin_key": "cert_0_2_0_mx_SR4_pail_row_R1_JCSR4_JC69_prot",
+   "kind": "pail-row",
+   "register": "R1",
+   "model": "JC-SR4 vs JC69 (PAIL row)",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "ab6ab6ea9390858ee794494ac95d501d2c6d34f76e81ac83628e913c32964971",
+   "call": "px.pail_row(ds,('JC-SR4','JC69'),register='R1')",
+   "kind_note": "PAIL row R1 ('JC-SR4','JC69') on protein rows (recoded legs beside nucleotide-letter legs: the release served it)",
+   "input": {
+    "kind": "rows",
+    "rows": {
+     "hu": "MKWVTFISLLFLFSSAYSRGVFRRDA",
+     "ch": "MKWVTFISLLFLFSSAYSRGVFRREA",
+     "go": "MKWVSFISLLLLFSSAYSRGVFRRDT",
+     "or": "MRWVTFVSLLFLFSSAYSKGVFRRDT"
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ],
+    "reading": "protein rows: the release RECODED them (SR4) under 'JC-SR4' (26 usable columns) and read them as nucleotide letters under 'JC69' (3 usable, 23 dropped); a compound's own block is that nucleotide-letter reading of the SUPPLIED rows"
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "2bd9830a2c46dcf93b9ffe2d095603859cb73cb5c4ee840d394323d820010045",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  },
+  {
+   "id": "SR4_cmp_models_R1_JCSR4_JC69_prot",
+   "branch": "model-comparison",
+   "file": "cert_0_2_0_mx_SR4_cmp_models_R1_JCSR4_JC69_prot.json",
+   "pin_key": "cert_0_2_0_mx_SR4_cmp_models_R1_JCSR4_JC69_prot",
+   "kind": "model-comparison",
+   "register": "R1",
+   "model": "JC-SR4 vs JC69 (model comparison)",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "d18d372ca7fbd88fdb1754dda0a24df83ed5fef726365234b8fc0ffad0fa36a7",
+   "call": "px.compare_models(ds,'12|34',('JC-SR4','JC69'),register='R1')",
+   "kind_note": "model comparison R1 ('JC-SR4','JC69') on protein rows (the release served it)",
+   "input": {
+    "kind": "rows",
+    "rows": {
+     "hu": "MKWVTFISLLFLFSSAYSRGVFRRDA",
+     "ch": "MKWVTFISLLFLFSSAYSRGVFRREA",
+     "go": "MKWVSFISLLLLFSSAYSRGVFRRDT",
+     "or": "MRWVTFVSLLFLFSSAYSKGVFRRDT"
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ],
+    "reading": "protein rows: the release RECODED them (SR4) under 'JC-SR4' (26 usable columns) and read them as nucleotide letters under 'JC69' (3 usable, 23 dropped); a compound's own block is that nucleotide-letter reading of the SUPPLIED rows"
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 1,
+    "what": "the version-window refusal only (its own window row for a single R3 point; a compound's per-leg aggregate rows carrying its R3 legs' window refusal)"
+   },
+   "sha256_emitted": "15aff32e055eb6d8855c45ce2ea7989da77b206ef6a4b01bb20e57c4393ab260",
+   "paths_rewritten": [
+    "pins/phylo_k2p_engine/engine.py"
+   ]
+  },
+  {
+   "id": "SR4_R2_prot",
+   "branch": "R2",
+   "file": "cert_0_2_0_mx_SR4_R2_prot.json",
+   "pin_key": "cert_0_2_0_mx_SR4_R2_prot",
+   "kind": null,
+   "register": "R2",
+   "model": "JC-SR4",
+   "suite_version": "phyloexact-0.2.0",
+   "sha256": "7785e087670740566ea63b0b20e1295948d513ca7317fcbd493172db14274828",
+   "call": "px.evidence(ds,'12|34','JC-SR4',register='R2',minutes=3)",
+   "kind_note": "R2 stage-1 enclosure, JC-SR4 on protein rows",
+   "input": {
+    "kind": "rows",
+    "rows": {
+     "hu": "MKWVTFISLLFLFSSAYSRGVFRRDA",
+     "ch": "MKWVTFISLLFLFSSAYSRGVFRREA",
+     "go": "MKWVSFISLLLLFSSAYSRGVFRRDT",
+     "or": "MRWVTFVSLLFLFSSAYSKGVFRRDT"
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ],
+    "reading": "protein rows: the release RECODED them (SR4) under 'JC-SR4' (26 usable columns) and read them as nucleotide letters under 'JC69' (3 usable, 23 dropped); a compound's own block is that nucleotide-letter reading of the SUPPLIED rows"
+   },
+   "verified_under_its_own_package": true,
+   "expected_under_this_verifier": {
+    "failed_rows": 0,
+    "what": "verifies"
+   },
+   "sha256_emitted": "8af628099b785ac4785f05ad0c2ce3df08b75be78b8a5c4dc96f0844270ad6e5",
+   "paths_rewritten": [
+    "pins/phylo_r2_enclosure/RIGOR.md",
+    "pins/phylo_r2_enclosure/enclosure.py"
+   ]
+  }
+ ],
+ "release_matrix_emission": {
+  "emitting_package": {
+   "__version__": "0.2.0",
+   "suite_version": "phyloexact-0.2.0",
+   "git_head": "895f0bf8ef49329021aecac0bfac5e88122fd29c",
+   "git_tree": "84d4b6f5be354bf4efddd95bf51b88cc4635296d",
+   "package_relpath": "tools/jackandjill",
+   "source": "the 0.2.0 RELEASE tarball (jackandjill-2026-09-07.tar.gz, sha256 21f41864ba7cd4875ac257dfecdf81e7d4bdf7b71b36803234cdaffbe76b57f5) unpacked in a scratch directory and put on PYTHONPATH; its tree is byte-identical to a git archive of the recorded head (diff -r empty at emission time); the certificates were emitted through the release's own front door and are shipped as emitted (json indent=1), then path-scrubbed by scripts/scrub_cert_fixture_paths.py",
+   "release_tarball_sha256": "21f41864ba7cd4875ac257dfecdf81e7d4bdf7b71b36803234cdaffbe76b57f5"
+  },
+  "python": "3.12.3",
+  "flint": true,
+  "emitted_utc": "2026-09-20T13:01:14Z",
+  "inputs": {
+   "nuc": {
+    "kind": "rows (FASTA)",
+    "rows": {
+     "hu": "ACGTACGTACGTTGCAACGTAAGT",
+     "ch": "ACGTACGAACGTTGCATCGTAAGA",
+     "go": "ACGAACGTTCGTTGGAACGTATGT",
+     "or": "ACGATCGTACCTTGCAACCTAAGC"
+    },
+    "fasta_text": ">hu\nACGTACGTACGTTGCAACGTAAGT\n>ch\nACGTACGAACGTTGCATCGTAAGA\n>go\nACGAACGTTCGTTGGAACGTATGT\n>or\nACGATCGTACCTTGCAACCTAAGC\n"
+   },
+   "xlet": {
+    "kind": "rows (FASTA) with one non-IUPAC letter 'X' (0.2.0 read every row as nucleotide: that column dropped)",
+    "rows": {
+     "hu": "ACGTACGTACGTTGCAACGTAAGT",
+     "ch": "ACGTACGXACGTTGCATCGTAAGA",
+     "go": "ACGAACGTTCGTTGGAACGTATGT",
+     "or": "ACGATCGTACCTTGCAACCTAAGC"
+    },
+    "fasta_text": ">hu\nACGTACGTACGTTGCAACGTAAGT\n>ch\nACGTACGXACGTTGCATCGTAAGA\n>go\nACGAACGTTCGTTGGAACGTATGT\n>or\nACGATCGTACCTTGCAACCTAAGC\n"
+   },
+   "counts_named": {
+    "kind": "counts with NAMED taxa",
+    "counts": {
+     "AAAA": 3,
+     "AACC": 1,
+     "ACGT": 1
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ]
+   },
+   "counts12_named": {
+    "kind": "counts (N=12) with NAMED taxa",
+    "counts": {
+     "AAAA": 3,
+     "AGCT": 1,
+     "AACC": 2,
+     "ACAC": 1,
+     "GGTT": 1,
+     "CCCC": 2,
+     "TTTT": 1,
+     "AATT": 1
+    },
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ]
+   }
+  },
+  "selection": "one certificate per (kind x documented model spelling x input class) the release serves: R1 points under 'k2p', 'K2P-gate', 'K3ST-phys', 'K3ST-rect', 'JC+R' and JC69 on named counts and on a quartet with one non-IUPAC letter; R0 with and without a label; a topology sum, an exact adequacy check and a PAIL marginal on the 'X' rows; an adequacy check given a counts MAPPING with taxa=; a model grade on named counts; PAIL rows and model comparisons whose legs carry the release's own spellings ('K3ST-phys' beside 'K3ST-rect', 'k2p' beside 'K2P-gate' / 'jc69'); an R3 point and a PAIL row over R3 legs (refused on the window only); a stage-2 R2 certificate written on a direct box_path='v1' request and a stage-1 R2 on the 'X' rows; the prior predictive under 'k2p'",
+  "note": "the release_matrix_fixtures rows: each records the dataset the certificate was issued on (rows or counts + taxa, as the release read them) and the failed-row count this package's verifier is held to on it in every dataset= form (gate V36): 0 (verifies) or exactly the version-window refusal, never a value / binding / tamper row"
+ },
+ "release_matrix_emission_sr4": {
+  "emitting_package": {
+   "__version__": "0.2.0",
+   "suite_version": "phyloexact-0.2.0",
+   "git_head": "895f0bf8ef49329021aecac0bfac5e88122fd29c",
+   "git_tree": "84d4b6f5be354bf4efddd95bf51b88cc4635296d",
+   "package_relpath": "tools/jackandjill",
+   "source": "the 0.2.0 RELEASE tarball (jackandjill-2026-09-07.tar.gz, sha256 21f41864ba7cd4875ac257dfecdf81e7d4bdf7b71b36803234cdaffbe76b57f5) unpacked in a scratch directory and put on PYTHONPATH; its tree is byte-identical to a git archive of the recorded head (diff -r empty at emission time); the certificates were emitted through the release's own front door and are shipped as emitted (json indent=1), then path-scrubbed by scripts/scrub_cert_fixture_paths.py",
+   "release_tarball_sha256": "21f41864ba7cd4875ac257dfecdf81e7d4bdf7b71b36803234cdaffbe76b57f5"
+  },
+  "python": "3.12.3",
+  "flint": true,
+  "emitted_utc": "2026-09-21T06:40:57Z",
+  "inputs": {
+   "prot": {
+    "kind": "rows",
+    "rows": {
+     "hu": "MKWVTFISLLFLFSSAYSRGVFRRDA",
+     "ch": "MKWVTFISLLFLFSSAYSRGVFRREA",
+     "go": "MKWVSFISLLLLFSSAYSRGVFRRDT",
+     "or": "MRWVTFVSLLFLFSSAYSKGVFRRDT"
+    },
+    "note": "a protein quartet (26 columns): under 'JC-SR4' the release recoded the rows (26 usable columns); under 'JC69' it read them as nucleotide letters (3 usable columns, 23 dropped)"
+   }
+  },
+  "selection": "the JC-SR4 certificates on a PROTEIN quartet the earlier release matrix lacked: the R1 point and the R2 stage-1 point on the recoded rows, and the COMPOUNDS over recoded legs the release served -- the R1 topology sum, the PAIL marginal, the PAIL row ('JC-SR4','JC69') and the model comparison ('JC-SR4','JC69') (a recoded model beside the nucleotide-letter reading of the same rows: this package refuses to build those two, and verifies the release's leg by leg) -- each compound's own dataset block in the release's supplied-rows form",
+  "note": "these rows are APPENDED to release_matrix_fixtures (ids SR4_*); each records the protein rows and the failed-row count this package's verifier is held to on them in every dataset= form (gate V36): 0 for all six"
+ }
+}

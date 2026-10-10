@@ -1,0 +1,250 @@
+#! /bin/bash
+
+# abort on the first failing step so a failure is never reported as success
+set -e
+
+# installation path of dependencies
+prefix="/usr/local"
+# source directory of dependencies
+srcdir="/usr/local/src"
+# installation directory of Blade: the patched tree this script ships with
+# (the directory holding this script: CMakeLists.txt, src/, install.in.txt)
+bladedir=$(cd "$(dirname "$0")" && pwd)
+echo -e "\e[32m \n blade will be installed at \e[35m $bladedir \e[0m"
+
+# check whether blade is installed
+if [ -f "$bladedir/install_manifest.txt" ]; then
+  echo -e "\e[32m \n   blade is installed \e[0m"
+  exit
+else
+  :
+fi
+
+# check whether $bladedir is writable
+if mkdir "$bladedir/blade_check_user_privilege" 2>/dev/null; then
+  rm -rf "$bladedir/blade_check_user_privilege"
+else
+  echo -e "\e[31m please put this script under a folder that is writable. \e[0m"
+  exit 1
+fi
+
+# check whether fflow is installed and to reinstall fflow or not
+if [ -f $prefix/lib/libfflow.so ] && [ -f $prefix/include/fflow/graph.hh ] ; then
+  echo -e "\e[32m \n   FFLOW library detected! \e[0m"
+  echo -e "\e[39m \nIf FiniteFlow works well, no other dependencies are required. \nYou can Quit this script and follow instructions in README.md to install Blade\n or Continue this script to install Blade automatically(reinstall FFLOW). \e[0m" 
+  count=0;
+  while [ $count -le 1 ]
+  do
+    read -p 'Continue (Y/n): ' ys || { echo -e "\e[31m no answer (non-interactive shell), quitting without installing. \e[0m"; exit 1; }
+    case "$ys" in
+      "Y")
+        break
+	;;
+      "n")
+        exit
+        ;;
+      *)
+        count=$(($count+1))
+        ;;
+    esac
+  done
+
+  if [ $count -eq 2 ]; then
+    exit 1
+  else
+    :
+  fi
+fi
+
+# privilege check: run package commands directly when already root (e.g. in a
+# container), through sudo when sudo works without a password; otherwise say
+# what to run and fail - never continue (or report success) without privileges.
+if [ "$EUID" -eq 0 ]; then
+  asroot=""
+elif command -v sudo >/dev/null 2>&1 && sudo -n true 2>/dev/null; then
+  asroot="sudo"
+else
+  echo -e "\e[31m this script needs root privileges (apt and installs under $prefix). \e[0m"
+  echo -e "\e[31m please re-run it as root, e.g.: \e[0m"
+  echo -e "\e[31m   sudo ./auto_install \e[0m"
+  exit 1
+fi
+
+echo -e "\e[32m \n Start installation... \e[0m"
+
+# update or install basic packages
+echo -e "\e[32m \n   Update repositories... \e[0m"
+$asroot apt update
+
+echo -e "\e[32m \n   apt install language-pack-en \e[0m"
+$asroot apt install -y language-pack-en
+
+# function to check whether package is installed (based on apt-cache)
+pkg_exists_q() {
+  cacheLANG=$LANG
+  cacheLANGUAGE=$LANGUAGE
+  export LANG=en_US.UTF-8
+  export LANGUAGE=en_US
+  pkg_exists_q_flag=$(apt-cache policy $1 |grep none)
+  if [ "${pkg_exists_q_flag}" ]; then
+    pkg_exists_q_flag=0
+  else
+    pkg_exists_q_flag=1
+  fi
+  export LANG=$cacheLANG
+  export LANGUAGE=$cacheLANGUAGE
+  echo $pkg_exists_q_flag
+}
+
+# check whether gcc is installed(not necessarily the latest version)
+if [ $(pkg_exists_q gcc) -eq 1 ]; then
+  echo -e "\e[32m \n   gcc is installed \e[0m"
+else
+  echo -e "\e[32m \n   apt install gcc \e[0m"
+  $asroot apt install -y gcc
+fi
+
+# check whether g++ is installed(not necessarily the latest version)
+if [ $(pkg_exists_q g++) -eq 1 ]; then
+  echo -e "\e[32m \n   g++ is installed \e[0m"
+else
+  echo -e "\e[32m \n   apt install g++ \e[0m"
+  $asroot apt install -y g++
+fi
+
+echo -e "\e[32m \n   apt install make \e[0m"
+$asroot apt install -y make
+
+echo -e "\e[32m \n   apt install cmake \e[0m"
+$asroot apt install -y cmake
+
+echo -e "\e[32m \n   apt install m4 \e[0m"
+$asroot apt install -y m4
+
+echo -e "\e[32m \n   apt install uuid-dev \e[0m"
+$asroot apt install -y uuid-dev
+
+echo -e "\e[32m \n   apt install git \e[0m"
+$asroot apt install -y git
+
+echo -e "\e[32m \n   apt install unzip \e[0m"
+$asroot apt install -y unzip
+
+# wget and bzip2 are used below (source downloads; tar -j needs bzip2) but are
+# absent from minimal Ubuntu images, so install them explicitly.
+echo -e "\e[32m \n   apt install wget \e[0m"
+$asroot apt install -y wget
+
+echo -e "\e[32m \n   apt install bzip2 \e[0m"
+$asroot apt install -y bzip2
+
+# GMP
+if [ -f $prefix/lib/libgmp.so ] && [ -f $prefix/include/gmp.h ] ; then
+  echo -e "\e[32m \n   gmp is installed \e[0m"
+else
+  if [ -d $srcdir/gmp/gmp-6.3.0 ]; then
+    :
+  else
+    echo -e "\e[32m \n   Download gmp \e[0m"
+    $asroot mkdir -p $srcdir/gmp
+    cd $srcdir/gmp
+    $asroot wget https://gmplib.org/download/gmp/gmp-6.3.0.tar.bz2
+    $asroot tar -jxvf gmp-6.3.0.tar.bz2
+  fi
+
+  echo -e "\e[32m \n   Install gmp \e[0m"
+  cd $srcdir/gmp/gmp-6.3.0
+  $asroot ./configure
+  $asroot make
+  $asroot make check
+  $asroot make install
+fi
+
+# MPFR
+if [ -f $prefix/lib/libmpfr.so ] && [ -f $prefix/include/mpfr.h ] ; then
+  echo -e "\e[32m \n   mpfr is installed \e[0m"  
+else
+  if [ -d $srcdir/mpfr/mpfr-4.2.1 ]; then
+    :
+  else
+    echo -e "\e[32m \n   Download mpfr \e[0m"
+    $asroot mkdir -p $srcdir/mpfr
+    cd $srcdir/mpfr
+    $asroot wget https://www.mpfr.org/mpfr-4.2.1/mpfr-4.2.1.tar.gz
+    $asroot tar -xvf ./mpfr-4.2.1.tar.gz
+  fi
+
+  echo -e "\e[32m \n   Install mpfr \e[0m"
+  cd $srcdir/mpfr/mpfr-4.2.1
+  $asroot ./configure
+  $asroot make
+  $asroot make check
+  $asroot make install
+fi
+
+# FLINT
+if [ -f $prefix/lib/libflint.so ] && [ -f $prefix/include/flint/flint.h ] ; then
+  echo -e "\e[32m \n   flint is installed \e[0m"  
+else
+  if [ -d $srcdir/flint/flint-3.1.2 ]; then
+    :
+  else
+    echo -e "\e[32m \n   Download flint \e[0m"
+    $asroot mkdir $srcdir/flint
+    cd $srcdir/flint
+    $asroot wget https://www.flintlib.org/download/flint-3.1.2.tar.gz
+    $asroot tar -xvf ./flint-3.1.2.tar.gz
+  fi
+
+  echo -e "\e[32m \n   Install flint \e[0m"
+  cd $srcdir/flint/flint-3.1.2
+  $asroot ./configure
+  $asroot make
+  $asroot make check
+  $asroot make install
+fi
+
+# FFLOW
+# Pinned to a fixed commit so fresh installs are reproducible instead of
+# tracking master (whose API can drift).  b951bf7
+# ("Remove useless inclusion of Flint header file") is verified to
+# build against the GMP/MPFR/FLINT versions installed above and to link with
+# the Blade fflow_interface sources.  The unpacked directory keeps the name
+# finiteflow-master so downstream paths are unchanged.
+fflowcommit=b951bf7361643292ae3846383281e5f4626dad78
+if [ -f $prefix/lib/libfflow.so ] && [ -f $prefix/include/fflow/graph.hh ] && [ -f $srcdir/fflow/finiteflow-master/fflowmlink.so ] ; then
+  echo -e "\e[32m \n   fflow is installed \e[0m"
+else
+  if [ -d $srcdir/fflow/finiteflow-master ]; then
+    :
+  else
+    echo -e "\e[32m \n   Download fflow \e[0m"
+    $asroot mkdir -p $srcdir/fflow
+    cd $srcdir/fflow
+    $asroot wget -c -O finiteflow-$fflowcommit.zip https://github.com/peraro/finiteflow/archive/$fflowcommit.zip
+    $asroot unzip -o ./finiteflow-$fflowcommit.zip
+    $asroot mv finiteflow-$fflowcommit finiteflow-master
+  fi
+  
+  echo -e "\e[32m \n   Install fflow \e[0m"
+  cd $srcdir/fflow/finiteflow-master
+  $asroot cmake . 
+  $asroot make install
+fi
+
+# Blade
+# Builds the tree this script ships with (see PATCHES.md); upstream Blade is
+# not fetched.
+echo -e "\e[32m \n   Install blade \e[0m"
+cd "$bladedir"
+fflowmlink=$(echo $srcdir/fflow/finiteflow-master |sed 's/\//\\\//g')
+sed -i "s/\(DFFLOWMLINK_DIR=\).*/\1\"${fflowmlink}\"/g" install.in.txt
+cmake .
+make install
+
+if [ -f "install_manifest.txt" ]; then
+  echo -e "\e[32m \n Congratulations! Blade is installed successfully. \n refer to \e[35m $bladedir \e[0m"
+else
+  echo -e "\e[31m \n Error! install failed.\e[0m"
+  exit 1
+fi

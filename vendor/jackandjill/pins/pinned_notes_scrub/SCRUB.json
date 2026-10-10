@@ -1,0 +1,286 @@
+{
+ "record": "the pinned-notes scrub: the fleet citations, host-size and timing claims and live sibling / environment sys.path fallbacks scrubbed out of the vendored engine notes and engines under pins/; each file's sha before and after, each removed span by sha256 with its replacement and class; gate V36 holds every listed file's shipped bytes to sha256_after and this record to its ship script and head",
+ "rule": "fleet run-tree and sibling-tree citations replaced by a description of the record they named (not shipped) or by the bundle path of the shipped copy; host-size and timing claims of the producing runs removed; the live sibling and environment sys.path fallbacks of the vendored engines removed (the vendored directory ships every module imported); every other byte unchanged; the removed spans recorded by sha256 only; each pinned file re-pinned from the shipped bytes; the R2 vendoring record's RIGOR.md entry updated to the scrubbed sha",
+ "frozen_by_name": {
+  "pins/phylo_r2_enclosure/RIGOR_V3.md": "not scrubbed: its sha is the rigor_doc.sha256 of every leg of the shipped R2 measurement receipts; its remaining hit of the text rule is declared in gate V36's exemption table by name"
+ },
+ "files": [
+  {
+   "relpath": "pins/phylo_r2_enclosure/RIGOR.md",
+   "pin_key": "r2_rigor",
+   "sha256_before": "7144c2adbf36e97560e5d2e5679e266b3448e5c7fab5c3477c5ff0b77214832e",
+   "sha256_after": "9062be49afc5fcd7e45ac2b9b16e86fef7d42ad3763f19e111e4cfba051b37dd",
+   "rewrites": [
+    {
+     "removed_span_sha256": "d08291b07b4e669fde6dbfb5f9557e6d22d05211aafcd6b0cb0845da5391f653",
+     "removed_span_chars": 90,
+     "replacement": "pipeline (its exact-rational reference record, not shipped; two disjoint prime sets).",
+     "class": "sibling-tree citation of a reference record the package does not ship",
+     "applied": false,
+     "note": "already applied"
+    },
+    {
+     "removed_span_sha256": "5fd178fefb967b9591198f89d3320de5dea44152ab02e6bd478851fc38a0d0f9",
+     "removed_span_chars": 48,
+     "replacement": "**Result (prec=128):** all three trnaq",
+     "class": "host-size claim of the producing run",
+     "applied": false,
+     "note": "already applied"
+    },
+    {
+     "removed_span_sha256": "9d38eb871faec834300ff92d4c19e20ca788d29c6f19d8dbdbf3f26961e020a3",
+     "removed_span_chars": 65,
+     "replacement": "(12|34), 1.2e-35 (13|24), 6.6e-36 (14|23).",
+     "class": "timing claim of the producing run",
+     "applied": false,
+     "note": "already applied"
+    }
+   ]
+  },
+  {
+   "relpath": "pins/phylo_k2p_engine/ENGINE.md",
+   "pin_key": "r1_engine_md",
+   "sha256_before": "ee14409e972f8fd707727798881d48f9a82341acc740716e0928a5d1edc42225",
+   "sha256_after": "65cbef15afdebbb29eaebc6245ed501fdc0f507c62dfa2a4c4d02ea70635a57e",
+   "rewrites": [
+    {
+     "removed_span_sha256": "81b975436313e4322ac74fd2fc1a80d433ed2e45a91f22179ff8b0b68a844582",
+     "removed_span_chars": 75,
+     "replacement": "independent exact result cited below) are the ORIGIN-TREE gate records; they",
+     "class": "sibling-tree citation of a record the package does not ship",
+     "applied": false,
+     "note": "already applied"
+    },
+    {
+     "removed_span_sha256": "a05d16cc698bd9e3a3a9ef0247c64629b5d75da15049a1e03bcc6fcded5cc00f",
+     "removed_span_chars": 73,
+     "replacement": "usable sites, shipped at `pins/phylo_gkz/realdata/trnaq_quartet.fasta`. The",
+     "class": "sibling-tree citation of a shipped file, replaced by its bundle path",
+     "applied": false,
+     "note": "already applied"
+    },
+    {
+     "removed_span_sha256": "9aa5bf15e030e003c82f8dd338c1927c744c3e9cb9cce727743781aeacbc6d6c",
+     "removed_span_chars": 63,
+     "replacement": "(`pins/phylo_gkz/realdata/counts_trnaq_rf00005.json`). K2P split:",
+     "class": "sibling-tree citation of a shipped file, replaced by its bundle path",
+     "applied": false,
+     "note": "already applied"
+    },
+    {
+     "removed_span_sha256": "90a24da096b480c5a0ff531d1e4d070a55fc73bb191d99072cb9fcca23850061",
+     "removed_span_chars": 292,
+     "replacement": "modular/CRT arithmetic (its exact result record, not shipped)\n   byte-identically: 188-digit numerator and 302-digit denominator. Work:\n   3-D base 61,754 points + 5-D mixed cone 4.42M points in the array build;\n   6.0e8 madds in the contraction. This is a real-data N=68",
+     "class": "sibling-tree citation of a record the package does not ship; timing claim of the producing run",
+     "applied": false,
+     "note": "already applied"
+    }
+   ],
+   "changed_since_scrub": {
+    "sha256_now": "337652d04bc61a775daf3ee1c75b0b92ad79cc128f01d826197ba2ad6dd441d9",
+    "how": "the file changed after the scrub under supersessions recorded in the pin table's HISTORY for its key; the chain from sha256_after reaches sha256_now"
+   }
+  },
+  {
+   "relpath": "pins/phylo_r3_package/README.md",
+   "pin_key": null,
+   "sha256_before": "4406f51f80332bf324db12b138b206f692c51eaa771a11112f8422e5cf09fda4",
+   "sha256_after": "4406f51f80332bf324db12b138b206f692c51eaa771a11112f8422e5cf09fda4",
+   "rewrites": [
+    {
+     "removed_span_sha256": "bacd8f812e8e3a2b378a54b70dbb81f708bf6240616dd569fe6d36e50a1f710b",
+     "removed_span_chars": 59,
+     "replacement": "engine (`pins/phylo_k2p_engine`; normalized = Z*(3/2)^nedge).",
+     "class": "sibling-tree citation of a shipped directory, replaced by its bundle path",
+     "applied": false,
+     "note": "already applied"
+    },
+    {
+     "removed_span_sha256": "d82207f66c7958bdf0b1b34b4272b0bc416781a3798e7d51bb1fa27d3fc7faad",
+     "removed_span_chars": 71,
+     "replacement": "K2P engine at `pins/phylo_k2p_engine`, calibrated through N<=32) with the",
+     "class": "sibling-tree citation of a shipped directory, replaced by its bundle path",
+     "applied": false,
+     "note": "already applied"
+    }
+   ]
+  },
+  {
+   "relpath": "pins/phylo_k2p_engine/engine.py",
+   "pin_key": "r1_engine",
+   "sha256_before": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+   "sha256_after": "18d044c929168a545b40c2fb74149dd7ab689e1cee8eb96ade905f5078427d2b",
+   "rewrites": [
+    {
+     "removed_span_sha256": "c2ad6638537f0c0bb64b5a4597212e7d107c053ffd442737719acbd4399cbb6a",
+     "removed_span_chars": 944,
+     "replacement": "# x0 adversary machinery (common.py -- reused, cited): the vendored copy\n# next to this file (x0/), a pinned module of its own imported through the\n# pin layer's finder; no sibling tree and no environment override is\n# consulted (a pinned engine imports through the pin layer only).\n_HERE = os.path.dirname(os.path.abspath(__file__))\n_X0 = os.path.join(_HERE, \"x0\")\nif not os.path.isfile(os.path.join(_X0, \"common.py\")):\n    raise ImportError(\"engine.py: the vendored x0 machinery (x0/common.py beside this file) is absent\")\nif _X0 not in sys.path:\n    sys.path.insert(0, _X0)\n",
+     "class": "live sibling-tree and environment sys.path fallbacks of a pinned engine",
+     "applied": false,
+     "note": "already applied"
+    }
+   ]
+  },
+  {
+   "relpath": "pins/phylo_gpu/kit/core_spec.py",
+   "pin_key": "gpu_kit_core_spec",
+   "sha256_before": "f25fbcf9bbcc3e8c6ad37b0cfe71247a374702796725dbf7ec98139dea7289dd",
+   "sha256_after": "e3a582b1780c8d628a24afc749d9fecaada70b67ad8807bc06338ce45e5cb6b0",
+   "rewrites": [
+    {
+     "removed_span_sha256": "32287267bb98a2511c19554e7db5286f1d3a95aab3e12d28589a9485e5438936",
+     "removed_span_chars": 524,
+     "replacement": "HERE = os.path.dirname(os.path.abspath(__file__))\n# the kit directory (HERE) ships every module imported below; no sibling\n# tree and no environment override is consulted (the pin layer's finder\n# governs the kit)\nif HERE not in sys.path:\n    sys.path.insert(0, HERE)\n",
+     "class": "live sibling-tree and environment sys.path fallbacks of a pinned engine",
+     "applied": false,
+     "note": "already applied"
+    }
+   ]
+  },
+  {
+   "relpath": "pins/phylo_gpu/kit/core_mc.py",
+   "pin_key": "gpu_kit_core_mc",
+   "sha256_before": "a37b61af2399b704a0c34866d1f82ff77c9c32f4afe7c7602b317a016b7f11bb",
+   "sha256_after": "84292866f95ec2f13cae0e63d9df149aa0aca5c2d04e35626ffbb6133d662e29",
+   "rewrites": [
+    {
+     "removed_span_sha256": "dff97015b8128d65321ad3168e11436ca97d96cbfad1d7266467d567ae50f149",
+     "removed_span_chars": 469,
+     "replacement": "# the kit directory (inserted below) ships every module imported here; no\n# sibling tree and no environment override is consulted (the pin layer's\n# finder governs the kit)\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\n",
+     "class": "live sibling-tree and environment sys.path fallbacks of a pinned engine",
+     "applied": false,
+     "note": "already applied"
+    }
+   ]
+  },
+  {
+   "relpath": "pins/phylo_gpu/kit/w_spec.py",
+   "pin_key": "gpu_kit_w_spec",
+   "sha256_before": "32dd2e0769b5b55cf43c4b118f7c0b38211ed8c25c8642d769fb98d741a7a4f6",
+   "sha256_after": "d1b60efe4950b2d4a9269c5a64d36ae2ca972d742957924f27d07618150f00c4",
+   "rewrites": [
+    {
+     "removed_span_sha256": "c45631ff7aa5996999ef6e1a2f28b33497f767afe33a4b3f883690dd1d70b917",
+     "removed_span_chars": 109,
+     "replacement": "HERE = os.path.dirname(os.path.abspath(__file__))\nif HERE not in sys.path:\n    sys.path.insert(0, HERE)      # the kit directory ships fast_core; no sibling tree is consulted\n",
+     "class": "live sibling-tree sys.path fallback of a vendored kit module",
+     "applied": false,
+     "note": "already applied"
+    }
+   ]
+  },
+  {
+   "relpath": "pins/phylo_gpu/kit/parseval_engine.py",
+   "pin_key": "gpu_kit_parseval",
+   "sha256_before": "ac72f205f27d91866f03c0581dddfc98b22c1994fface3f7089b1ce687ca477f",
+   "sha256_after": "1a04e29a1f3e4e6437899e641adacbb27e36c5d5cf2a4e992efab6ee5ab9be95",
+   "rewrites": [
+    {
+     "removed_span_sha256": "782d74e156832d295c26eb6c91b807cc823bbd8e2fa4160820f51e6dc4fed655",
+     "removed_span_chars": 414,
+     "replacement": "# module resolution: the kit directory itself ships every module imported\n# below; no environment override is consulted.\n_HERE = os.path.dirname(os.path.abspath(__file__))\nif _HERE not in sys.path:\n    sys.path.insert(0, _HERE)\n",
+     "class": "live environment sys.path fallback of a pinned engine",
+     "applied": false,
+     "note": "already applied"
+    }
+   ]
+  },
+  {
+   "relpath": "pins/phylo_gpu/kit/b3_5d_smart.py",
+   "pin_key": "gpu_kit_b3_5d_smart",
+   "sha256_before": "5e0182db5f0dbe9e48ce34d559c6a52c055a03295fee02f441edc64dcd3946d6",
+   "sha256_after": "ff12cbb907d5c6e41e49c8d0a4cf8fa31eccaf60836f570680be800536e52034",
+   "rewrites": [
+    {
+     "removed_span_sha256": "782d74e156832d295c26eb6c91b807cc823bbd8e2fa4160820f51e6dc4fed655",
+     "removed_span_chars": 414,
+     "replacement": "# module resolution: the kit directory itself ships every module imported\n# below; no environment override is consulted.\n_HERE = os.path.dirname(os.path.abspath(__file__))\nif _HERE not in sys.path:\n    sys.path.insert(0, _HERE)\n",
+     "class": "live environment sys.path fallback of a vendored kit module",
+     "applied": false,
+     "note": "already applied"
+    }
+   ]
+  },
+  {
+   "relpath": "pins/phylo_gpu/kit/b3_recurrence.py",
+   "pin_key": "gpu_kit_b3_recurrence",
+   "sha256_before": "f21b889d64acff1d4be319086b5aef07e692514150c8e376e9bb5f28aba931ca",
+   "sha256_after": "7a86e273e479e7ad293c288186c07bc64a400ef7b6587f24bfb99f2aa5bf1a63",
+   "rewrites": [
+    {
+     "removed_span_sha256": "782d74e156832d295c26eb6c91b807cc823bbd8e2fa4160820f51e6dc4fed655",
+     "removed_span_chars": 414,
+     "replacement": "# module resolution: the kit directory itself ships every module imported\n# below; no environment override is consulted.\n_HERE = os.path.dirname(os.path.abspath(__file__))\nif _HERE not in sys.path:\n    sys.path.insert(0, _HERE)\n",
+     "class": "live environment sys.path fallback of a vendored kit module",
+     "applied": false,
+     "note": "already applied"
+    }
+   ]
+  },
+  {
+   "relpath": "pins/phylo_gpu/kit/latent.py",
+   "pin_key": "gpu_kit_latent",
+   "sha256_before": "d851d375756629c9cd371fa4dd062635e849a778a92e95db4fc3524ee2c0d991",
+   "sha256_after": "65fbba18e022172c78cf65764b29b78bb707db37661544727909b8f912c357ee",
+   "rewrites": [
+    {
+     "removed_span_sha256": "25851401d382d0bd82e5d2e301bfa19bf21ece3138624b2a5fae56decd55c963",
+     "removed_span_chars": 388,
+     "replacement": "# module resolution: the kit directory itself ships every module imported\n# below; no environment override is consulted.\n_HERE = os.path.dirname(os.path.abspath(__file__))\nif _HERE not in sys.path:\n    sys.path.insert(0, _HERE)\n",
+     "class": "live environment sys.path fallback of a vendored kit module",
+     "applied": false,
+     "note": "already applied"
+    }
+   ]
+  },
+  {
+   "relpath": "pins/phylo_gpu/kit/p0_moment_oracle.py",
+   "pin_key": "gpu_kit_p0_moment_oracle",
+   "sha256_before": "ddea5bf41cce48564bd04bd6902080de52ff9526763fab271903c45e747cc76b",
+   "sha256_after": "e14445707408b215b394d3761bfd8b22ce50c4afb22c59b00396dabab4605032",
+   "rewrites": [
+    {
+     "removed_span_sha256": "6d002c2b84b5cd09b5dfe5302c623310aac90a219a3189dbf77e5f7aac002d38",
+     "removed_span_chars": 459,
+     "replacement": "# module resolution: the kit directory itself ships every module imported\n# below; no environment override is consulted for CODE.  The b4 reference\n# bank the __main__ selftest reads is DATA named by $PHYLOEXACT_GKZ_DIR\n# (the selftest refuses by name without it; nothing is imported from there).\n_HERE = os.path.dirname(os.path.abspath(__file__))\nGKZ = os.environ.get('PHYLOEXACT_GKZ_DIR')\nif _HERE not in sys.path:\n    sys.path.insert(0, _HERE)\n",
+     "class": "live environment sys.path fallback of a vendored kit module (its data reference kept)",
+     "applied": false,
+     "note": "already applied"
+    }
+   ]
+  },
+  {
+   "relpath": "pins/phylo_r2_enclosure/PROVENANCE.json",
+   "pin_key": "r2_provenance",
+   "sha256_before": "b52f2fd5fd6e3293e23d12aec308a10716fd8763d73714e82483f13243232993",
+   "sha256_after": "9e91cfa7b8ed77aecbde7f141fb819a771f48dd91949b4b87d9464f1fc1e2ab9",
+   "rewrites": [
+    {
+     "class": "the RIGOR.md entry already carries the scrubbed sha",
+     "applied": false
+    }
+   ]
+  }
+ ],
+ "repinned": {
+  "r2_rigor": "9062be49afc5fcd7e45ac2b9b16e86fef7d42ad3763f19e111e4cfba051b37dd",
+  "r1_engine_md": "337652d04bc61a775daf3ee1c75b0b92ad79cc128f01d826197ba2ad6dd441d9",
+  "r1_engine": "18d044c929168a545b40c2fb74149dd7ab689e1cee8eb96ade905f5078427d2b",
+  "gpu_kit_core_spec": "e3a582b1780c8d628a24afc749d9fecaada70b67ad8807bc06338ce45e5cb6b0",
+  "gpu_kit_core_mc": "84292866f95ec2f13cae0e63d9df149aa0aca5c2d04e35626ffbb6133d662e29",
+  "gpu_kit_w_spec": "d1b60efe4950b2d4a9269c5a64d36ae2ca972d742957924f27d07618150f00c4",
+  "gpu_kit_parseval": "1a04e29a1f3e4e6437899e641adacbb27e36c5d5cf2a4e992efab6ee5ab9be95",
+  "gpu_kit_b3_5d_smart": "ff12cbb907d5c6e41e49c8d0a4cf8fa31eccaf60836f570680be800536e52034",
+  "gpu_kit_b3_recurrence": "7a86e273e479e7ad293c288186c07bc64a400ef7b6587f24bfb99f2aa5bf1a63",
+  "gpu_kit_latent": "65fbba18e022172c78cf65764b29b78bb707db37661544727909b8f912c357ee",
+  "gpu_kit_p0_moment_oracle": "e14445707408b215b394d3761bfd8b22ce50c4afb22c59b00396dabab4605032",
+  "r2_provenance": "9e91cfa7b8ed77aecbde7f141fb819a771f48dd91949b4b87d9464f1fc1e2ab9"
+ },
+ "producer": {
+  "script": "scripts/scrub_pinned_notes.py",
+  "script_sha256": "44450e6db09e05de982cf06ba8f241b044de011ff131ae4014331ef89f222d55",
+  "package_git_head": "36efa74873f364d06c575efff1669caa094547da",
+  "package_git_tree": "afad7dbcc6c07eef680bb14e5ace8c4bf8d7a425",
+  "package_git_dirty": false
+ }
+}

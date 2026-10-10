@@ -1,0 +1,55 @@
+== leg 1: trust package — import gates + vendor pins + linked member homes ==
+vendor pins ok: 4/4; linked homes: ['receipt', 'strata']; missing: none; advisory drift: none
+leg 1: PASS
+
+== leg 2: receipt member battery ==
+== test_core (synthetic + sabotage + rc discipline) ==
+[PASS] positive_control_verify_201 
+[PASS] emit_c_matches_truth_201 
+[PASS] positive_control_verify_202 
+[PASS] emit_c_matches_truth_202 
+[PASS] positive_control_verify_203 
+[PASS] emit_c_matches_truth_203 
+[PASS] emit_claim_mismatch_detected CLAIM_MISMATCH
+[PASS] S1_coefficient_perturb_caught 
+[PASS] S2_label_swap_caught 
+[PASS] S3_global_scale_caught 
+[PASS] S4_lambda_perturb_caught 
+[PASS] S5_lambda_truncation_caught 
+[PASS] S6_wrong_witness_for_target_caught 
+[PASS] table_mismatch_caught 
+[PASS] fingerprint_mismatch_caught 
+[PASS] n_rows_mismatch_fails 
+[PASS] rc0_all_pass rc=0
+[PASS] rc1_any_fail rc=1
+[PASS] rc2_malformed rc=2
+[PASS] rc2_missing_witness rc=2
+[PASS] rc2_missing_fields rc=2
+[PASS] detect_clean_no_alarm {"n_rows": 3, "n_pivots": 3, "n_declared_masters": 2, "n_shell": 0, "alarm": false, "A1_master_relations": {"fired": fal
+[PASS] detect_false_master_alarm A1=True A2=False
+[PASS] detect_omitted_master_alarm 
+[PASS] detect_uncovered_target_alarm 
+[PASS] detect_foreign_support_alarm 
+
+test_core: ALL PASS
+== mutation_test (checker mutants on scratch copies) ==
+[PASS] genuine checker: control passes, 6/6 sabotages rejected
+[PASS] M1_verdict_shortcircuit: mutant accepts S1_perturb,S2_swap,S3_scale,S4_lambda_perturb,S5_lambda_truncation -> suite would catch it
+[PASS] M2_residual_ignored: mutant accepts S1_perturb,S2_swap,S3_scale,S4_lambda_perturb,S5_lambda_truncation -> suite would catch it
+[PASS] M3_c_ignored: mutant breaks control -> suite would catch it
+[PASS] M4_modulus_dropped: mutant breaks control -> suite would catch it
+[PASS] M5_table_shortcircuit: mutant accepts S6_wrong_table -> suite would catch it
+
+mutation_test: ALL MUTANTS CAUGHT
+== test_banked (30 archived pairs + 84/84 retrofit + wrong-table MUST-FAIL; skips without RECEIPT_BANKED_ROOT) ==
+SKIP: RECEIPT_BANKED_ROOT unset — the archived-reference leg needs the reference artifact store (not shipped)
+
+RECEIPT TEST BATTERY: ALL PASS
+leg 2: PASS
+
+== leg 3: strata member certify gates ==
+.....                                                                    [100%]
+5 passed in 0.17s
+leg 3: PASS
+
+TRUST SELFTEST: ALL LEGS PASS

@@ -1,0 +1,60 @@
+{
+  "all_selected_pass_without_notices": true,
+  "counts": {
+    "PASS": 1
+  },
+  "coverage_note": "PASS means the declared battery exited zero; it does not prove every numerical branch or external engine works. Notices are detected conservatively from output.",
+  "environment": {
+    "core_ready": true,
+    "engines": {
+      "Singular": null,
+      "amflow_cli": null,
+      "cmake": null,
+      "fer64": null,
+      "fflowcli": null,
+      "form": null,
+      "gp": "/workspace/scratch/3d172b3106b3/native-runtime/bin/gp",
+      "julia": "/workspace/scratch/3d172b3106b3/julia-runtime/julia-1.11.7/bin/julia",
+      "kira": null,
+      "msolve": null
+    },
+    "note": "Presence checks do not validate engine versions or numerical correctness.",
+    "packages": {
+      "PyYAML": "6.0.3",
+      "cypari2": "2.2.4",
+      "dynesty": "3.0.0",
+      "gmpy2": "2.2.1",
+      "mpmath": "1.3.0",
+      "msprime": "1.4.4",
+      "networkx": "3.5",
+      "numba": "0.68.0",
+      "numpy": "2.3.3",
+      "pytest": "8.4.2",
+      "python-flint": "0.8.0",
+      "scipy": "1.16.2",
+      "sympy": "1.14.0",
+      "tskit": "1.0.3"
+    },
+    "platform": "Linux-6.18.44-x86_64-with-glibc2.39",
+    "proc_pid_matches_python": false,
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+  },
+  "finished_utc": "2026-10-09T21:36:42.888959+00:00",
+  "results": {
+    "abacus": {
+      "command": "python3 tools/abacus/selftest.py",
+      "log": "abacus.log",
+      "package": "abacus",
+      "returncode": 0,
+      "seconds": 139.509,
+      "status": "PASS",
+      "tail": "[eichler] readying the julia project (first run may download and precompile packages \u2014 this can take minutes) ...\n[run_s0.py] [OK] sign-convention-single-site-Q6\n[run_s0.py] VERDICT: S0-PASS 7/7 wall: {'elapsed_s': 0.037, 'rss_gb': 0.0428}\n[run_s3.py] [OK] N5-conjugated-complex-structure\n[run_s3.py] VERDICT: S3-PASS | BATTERY-PASS(11/11, B5 RUNS+PASS) | 22/22 | wall: {'elapsed_s': 31.755, 'rss_gb': 0.1031}\nabacus selftest PASS (S0 7/7 + S3 full battery)\n",
+      "verification_class": "selftest"
+    }
+  },
+  "schema": 1,
+  "selected_packages": [
+    "abacus"
+  ],
+  "started_utc": "2026-10-09T21:34:22.807130+00:00"
+}

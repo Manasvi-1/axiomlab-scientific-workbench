@@ -1,0 +1,1 @@
+REFUSED: selftest: no explicit svalign dir given and GALOIS_CAMPAIGN_BANK is not set. The SV formula/numeric banks are reference data that do not ship with this repo — pass --svalign / svalign_dir explicitly or point GALOIS_CAMPAIGN_BANK at your own bank (subdir svalign/).

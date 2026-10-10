@@ -1,0 +1,16 @@
+PILOT (Honda E1, p=5): CONSISTENT D= 4 weil= [1] | ellak a_5 = 1
+producer_lint: SKIPPED (FROB_PRODUCER_LINT unset)
+VERDICT: ASDMINER-CONTROL-PASS: G1,G2,G3a,G3b,G3c,G4,G5,G6 all green; Honda 8/8+8/8 exact ellak match, Beukers-85 12/12, Hecke 5/5, fault+null caught
+control_pass = True
+deform_transport battery start 2026-10-09T21:33:28Z (pid 12) stages=S0,S1
+producer_lint: SKIPPED (FROB_PRODUCER_LINT unset)
+S0: S0-PASS: code census recorded; Sym^5 operator rebuilt from code/build_sym5.py and verified (full-MUM
+  [S1] rank-2 p=23 PASS=True
+  [S1] rank-2 p=29 PASS=True
+producer_lint: SKIPPED (FROB_PRODUCER_LINT unset)
+S1: S1-PASS: rank-2 Dwork theorem case EXACT through the full matrix transport at p in {23,29}, supersin
+producer_lint: SKIPPED (FROB_PRODUCER_LINT unset)
+BATTERY VERDICT: FAST-TIER-GREEN: stages S0,S1 only — all run gates true; the full battery is --stages S0,S1,S2,S3,S4
+SELFTEST DATA-GATED REFUSAL: the configured Kira reduction table does not exist:
+  kira_targets_m = (set me) /path/to/your/point/kira_targets_all.m
+This acceptance test needs a per-point Kira reduction table (kira2math output), which is not distributed with the repo. Fill in a copy of config_example.json and set FROB_CONFIG to it.

@@ -1,0 +1,4 @@
+R PASS  reference pins: 6/6 files sha256-verified
+F PASS  fibrate control battery: {'pslq_positive_control': 'pass', 'pslq_negative_control': 'pass', 'adaptive_series_vs_log_truth_digits': 130, 'geval_crosscheck_digits': 60, 'selfcheck': 'PASS'}
+E SKIP  driver suite: SUBTROPICA_HF_BIN is not set (or not a file) — the Julia suite needs a built HyperFLINT engine (deps/BUILD.md) plus SUBTROPICA_MZV_DATA and the instantiated Julia project; see GUIDE.md. Skipping is the designed engine-absent behavior, not breakage.
+subtropica selftest: PASS (R, F; E per engine availability above)

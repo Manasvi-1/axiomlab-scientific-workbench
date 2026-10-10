@@ -1,0 +1,26 @@
+# Path to libfflow.so(libfflow.dylib), fflowmlink.so(fflowmlink.dylib) and mathlink/FiniteFlow.m.
+# You should modify the directory accordingly.
+
+DFFLOWMLINK_DIR="/path/to/finiteflow"
+
+# Installation paths for GMP, MPFR and FLINT.
+# You can omit any of the directories if the corresponding dependencies were installed in the default installation path (e.g., /usr/local).
+# If you need to specify multiple paths, they should be separated by \;
+
+DCMAKE_PREFIX_PATH="/path/to/gmp-mpfr-flint/prefix"
+
+# ################ For MacOS only ######################
+# We use the OpenMP to perform parallel computation, which is implemented in a number of Compilers and Tools from various vendors and open source community initiatives. 
+# However, it is not supported by the `AppleClang`, the default Compiler on MacOS distributions. 
+# For MacOS, you should specify the path to C/C++ compiler that support OpenMP(https://www.openmp.org/).
+# It is recommended to install `Clang/LLVM`.(https://clang.llvm.org)
+# The Homebrew or MacPorts package can greatly simplify the installation.(https://brew.sh ; https://www.macports.org )
+# E.g,`brew install llvm@13` or `sudo port install clang-11`.
+# For compilers to find llvm@13, you need to set the Enviroment variables LDFLAGS and CPPFLAGS according to the brew installation instruction, e.g, `export LDFLAGS="-L/opt/homebrew/opt/llvm@13/lib"`;`export CPPFLAGS="-I/opt/homebrew/opt/llvm@13/include"`.
+# If clang-11 is installed, you can modify the path below accordingly, e.g,`/opt/local/bin/clang-mp-11` and `/opt/local/bin/clang++-mp-11`
+
+DMacOS_C_COMPILER="/opt/homebrew/opt/llvm@13/bin/clang"
+DMacOS_CXX_COMPILER="/opt/homebrew/opt/llvm@13/bin/clang++"
+
+
+# On Apple Silicon Macs (with M1 processor or newer), add the option `-DCMAKE_OSX_ARCHITECTURES=arm64` to the cmake command.

@@ -1,0 +1,49 @@
+JaCKandJill 1.0
+Copyright (c) 2026 Anthropic, PBC
+
+Created by Matthew D. Schwartz. Code written by Claude (Anthropic) under his
+supervision. This is not an officially supported Anthropic product; it is
+maintained by Matthew D. Schwartz.
+Author: Matthew D. Schwartz.
+
+JaCKandJill (JaCK & Jill; Python package `phyloexact`) is the certified
+phylogenetics toolkit of the BootLoops program: exact, enclosed and calibrated
+Bayesian evidence for phylogenetic substitution models, with machine-checkable
+certificates and an independent verifier. This repository,
+jackandjill, is part of the BootLoops release and carries the
+package at its root; the main BootLoops repository is bootloops, published
+beside it by the same organization.
+
+This is a research instrument. Validate outputs before relying on them;
+nothing here is intended or fit for clinical, actuarial, payment, regulatory
+or public-safety decisions. The threat model is honest use (see SPEC.md).
+
+Licensing
+---------
+The code in this repository is released under the MIT License (see LICENSE):
+the phyloexact sources, the scripts, the examples, and the pinned engines
+under pins/ and phyloexact/quintet/_vendor/, which are in-house code written
+for this package and its parent research program, not third-party code.
+The written pages (SPEC.md, GUIDE.md, MODELS.md, GATES.md, AMBIGUITIES.md,
+ROADMAP.md, GM_CORRECTION_CONTRACT.md and the other *.md files) are released
+under the Creative Commons Attribution 4.0 International License (see
+LICENSE-CONTENT and the scope note at the end of LICENSE).
+
+Third-party material is limited to public sequence DATA shipped as fixtures
+and parity datasets (NCBI RefSeq / GenBank records and Rfam-derived
+alignments). Those records keep their own terms, which this repository does
+not and cannot change; the list, with sources and terms, is THIRD_PARTY.md.
+One parity dataset, pins/parity/datasets/banked-lysozyme1997.fasta (the
+primate lysozyme data of Messier and Stewart 1997), is taken from the example
+files of PAML (Ziheng Yang), which are distributed under the GNU General
+Public License v3.0; that one file is carried under GPL-3.0 (its text is
+LICENSE-GPL-3.0 beside this file). It is data the code reads, not code, and
+every source file of this repository remains MIT.
+No third-party code is vendored. The optional engines the package can use
+(python-flint, numba, torch) are installed by the user from their upstream
+distributions and are not bundled.
+
+How to cite
+-----------
+M. D. Schwartz, JaCKandJill 1.0 (2026),
+https://www.bootloops.ai/diagrams/jackjill.html

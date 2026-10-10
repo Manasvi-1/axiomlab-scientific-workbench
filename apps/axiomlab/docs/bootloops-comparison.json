@@ -1,0 +1,18 @@
+{
+  "scope": "Two targeted behavior checks, not overall scientific superiority or equal-method numerical benchmarks.",
+  "bootloops_commit": "66b680ce742e654cfe86da4f072a69061fe182b1",
+  "comparisons": [
+    {
+      "case": "nonlinear imaginary values with linear real values",
+      "bootloops_default_real_only_cv_certified": true,
+      "axiomlab_full_complex_fit_status": "REJECTED",
+      "explanation": "BootLoops default CV intentionally projects onto the real part. AxiomLab checks both components; the fitting/check partitions also differ."
+    },
+    {
+      "case": "unexpected RuntimeError in data-gated task",
+      "bootloops_status": "REFUSED (by design)",
+      "axiomlab_exception_status": "ERROR",
+      "explanation": "Upstream runner exercised through in-memory command substitution; AxiomLab classifier tested directly."
+    }
+  ]
+}

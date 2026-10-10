@@ -1,0 +1,16 @@
+S1 PASS  build_restage census + pinned rows + receipt vs hand computation
+M1 PASS  build_restage fail-closed on a positive ISP index
+S2 PASS  parallel_kira_gen helpers (cover_tops, parse_targets, synthetic own-sector targets)
+[ffdeg] GATE PASS [file-complete]: 0 entries decode; trivial sectors []; 0 targets x 0 masters; name sources {}; zero-states 0; pervar sources {}
+[ffdeg] wrote /tmp/tmpadds3dnk/c0.json
+S3 PASS  ffsave_degree_census layout gate + planted-state decode (file + inverse naming, ZERO counted)
+S3 PASS  ordering sweep 1..8 + pyred_weight codec pins (hand weight, dotsp separation, sector ranks, fail-loud decode)
+M2 PASS  ffsave_degree_census fail-closed on an out-of-range ordering
+[setup] 3 shards in /tmp/tmpv7jyldk0/out (targets/shard: [4, 4, 4])
+[top-emit] sector 7: 2 seeds x 2 ops -> 3 eqs (6 terms, 0 out-of-tree heads) in 0.0s -> /tmp/tmpv7jyldk0/out/top_emit/tmp/fam/SYSTEM_fam_7.gz
+[top-emit] consume: merge /tmp/tmpv7jyldk0/out TARGET --top-from /tmp/tmpv7jyldk0/out/top_emit
+[merge] injected top-sector SYSTEM from /tmp/tmpv7jyldk0/out/top_emit/tmp/fam/SYSTEM_fam_7.gz
+[merge] 1 sectors, 3 eqs (0 duplicates dropped), 0 masters → /tmp/tmpv7jyldk0/target/tmp/fam
+S4 PASS  top-emit engine-format SYSTEM file vs hand computation + merge --top-from consumption
+M3 PASS  top-emit fail-closed on a kira.db/setup ordering mismatch
+kira-stack selftest: ALL PASS (7/7)

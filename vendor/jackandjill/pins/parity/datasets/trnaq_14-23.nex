@@ -1,0 +1,25 @@
+#NEXUS
+[ tRNA-Gln quartet, 68 gapless sites of Rfam RF00005 seed; JC69; ]
+[ EXACT TARGET (paper, this topology): log Z = -276.9593357 ]
+begin data;
+ dimensions ntax=4 nchar=68;
+ format datatype=dna gap=- missing=?;
+ matrix
+  mouse      AGGATAAGTGTTTAGGTGCACGGAGAAATTTTGAATTCTTAAGTGTAGGTTCAATTCCTATTGTCCTA
+  rat        AGGATAGGGTGTATGGTGGCACGGAGAATTTTGAATTCTTAGGTGTAGGTTCAATTCCTATTGTCCTA
+  chicken    AGAAAATAATATAGGGGAGTATGAAGAGTTTTGATCTCTTCTGTGTAGGTTCGATTCCTACTTTTCTA
+  xenopus    AGGAAGTGGTATAGGGGAGTACGGAGGGTTTTGATCTCTCAGGTGCAGGTTCAATTCCTGTCTTTCTA
+ ;
+end;
+
+begin trees;
+ tree fixtree = ((mouse,xenopus),rat,chicken);
+end;
+
+begin mrbayes;
+  set autoclose=yes nowarn=yes;
+  lset nst=1 rates=equal;
+  prset statefreqpr=fixed(equal) brlenspr=unconstrained:exponential(1.3333333) topologypr=fixed(fixtree);
+  mcmcp nruns=2 nchains=1 printfreq=10000 samplefreq=500 diagnfreq=50000;
+  ss ngen=2550000 nsteps=50;
+end;

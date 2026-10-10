@@ -1,0 +1,19 @@
+PASS member-integrity: 4 vendored ring15 files match PINS.json shas
+PASS refind planted M0[1111]eps0 = [11,-3,-7,5] over [1,pi^2,zeta3] (gamma normalization exercised across two orders)
+PASS refind planted M1[2110]eps0 = [73,-20011,-911] over [1,pi^2]
+PASS canonicalize kills sign-flip instability ([9,-4,0] vs [-9,4,0])
+PASS capacity() rejects impossible scan (30d leg, height 1e8)
+PASS capacity() arithmetic (32 members @1e8 needs >30d)
+PASS digit-length guard raises on truncated (115d) target string
+PASS controls() pass in same pool/protocol (synthetic + known hit)
+PASS reverify both hits @210d < 1e-150 (5.393e-211, 3.92e-210)
+PASS graded_basket grading (wmax=2 excludes zeta3-pairs of weight>2)
+PASS members_audit finds the height-12 MT internal relation (pi^2-12log2^2+12log2log3-6log3^2-12Li2(1/3)-6Li2(1/4)=0)
+PASS members_audit clean basket -> [] ([1,pi^2,zeta3])
+PASS degenerate basket raises DegeneratePoolError (not silent NULL)
+[pslq_gate] WARN planted-at-cap: control height 20011 within 10x of maxcoeff 100000; plant controls >=10x below cap
+PASS controls() WARNS when control height sits within 10x of maxcoeff
+[mplll_lattice] nemo batch failed ([Errno 2] No such file or directory: 'julia'); pure fallback
+PASS graded peel: planted (5,-3,7,0) — w2 locks, peel strictly reduces, w1 locks the peeled residual (HIT, all_locked, w1 insample>40d)
+PASS graded peel direction matches heldout_digits semantics (|r + sum(rel*F)/c0| / |I| = 1.4e-90 < 1e-30)
+SELFTEST PASS (16/16)

@@ -1,0 +1,2071 @@
+{
+ "title": "phyloexact paper-parity inventory",
+ "purpose": "every archived exact/certified number in the paper's orbit, with its dataset and the register/envelope the phyloexact front door (px.evidence / px.compare) SHOULD route it to",
+ "generated": "2026-07-10",
+ "router_law": {
+  "JC_CPU_N_MAX": 150,
+  "GPU_M_RANGE": [
+   100,
+   250
+  ],
+  "quintets": "no exact n=5 engine in v0.1 (README non-goals); R0 + R3 only"
+ },
+ "counts": {
+  "rows_total": 66,
+  "distinct_banked_values": 57,
+  "note": "the 9 revbayes_manifest rows are printed float views of 9 values archived exactly elsewhere (6 in realdata_battery, 3 in quintet_final_table)"
+ },
+ "rows": [
+  {
+   "row": "battery:hominid-mt-trnaleu:12|34",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/hominid-mt-trnaleu.exact.json",
+   "bank_field": "topologies['12|34']",
+   "dataset": {
+    "path": "pins/parity/datasets/hominid-mt-trnaleu.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 75,
+   "m": 7,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 245,
+    "den_digits": 315,
+    "logZ_50d": "-162.24045861407886220663097833969878296942729091046"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=75 <= 150 (CPU exact)"
+   },
+   "tier": "fast",
+   "wall_class": "~20-60 s"
+  },
+  {
+   "row": "battery:hominid-mt-trnaleu:13|24",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/hominid-mt-trnaleu.exact.json",
+   "bank_field": "topologies['13|24']",
+   "dataset": {
+    "path": "pins/parity/datasets/hominid-mt-trnaleu.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 75,
+   "m": 6,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 244,
+    "den_digits": 313,
+    "logZ_50d": "-159.42247122325669633811866788500142633214521838888"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=75 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "~20-60 s"
+  },
+  {
+   "row": "battery:hominid-mt-trnaleu:14|23",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/hominid-mt-trnaleu.exact.json",
+   "bank_field": "topologies['14|23']",
+   "dataset": {
+    "path": "pins/parity/datasets/hominid-mt-trnaleu.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 75,
+   "m": 7,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 246,
+    "den_digits": 316,
+    "logZ_50d": "-162.24503700471324104792379373027612206441053138493"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=75 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "~20-60 s"
+  },
+  {
+   "row": "battery:hominid-mt-trnalys:12|34",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/hominid-mt-trnalys.exact.json",
+   "bank_field": "topologies['12|34']",
+   "dataset": {
+    "path": "pins/parity/datasets/hominid-mt-trnalys.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 70,
+   "m": 11,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 223,
+    "den_digits": 303,
+    "logZ_50d": "-183.94857768444838024944455686466908248665209487491"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=70 <= 150 (CPU exact)"
+   },
+   "tier": "fast",
+   "wall_class": "~20-60 s"
+  },
+  {
+   "row": "battery:hominid-mt-trnalys:13|24",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/hominid-mt-trnalys.exact.json",
+   "bank_field": "topologies['13|24']",
+   "dataset": {
+    "path": "pins/parity/datasets/hominid-mt-trnalys.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 70,
+   "m": 13,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 220,
+    "den_digits": 302,
+    "logZ_50d": "-187.86295427537757381559230946115588127730971447254"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=70 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "~20-60 s"
+  },
+  {
+   "row": "battery:hominid-mt-trnalys:14|23",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/hominid-mt-trnalys.exact.json",
+   "bank_field": "topologies['14|23']",
+   "dataset": {
+    "path": "pins/parity/datasets/hominid-mt-trnalys.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 70,
+   "m": 12,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 220,
+    "den_digits": 300,
+    "logZ_50d": "-184.85903997793750689214765037202128226550931623994"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=70 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "~20-60 s"
+  },
+  {
+   "row": "battery:hominid-mt-trnaphe:12|34",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/hominid-mt-trnaphe.exact.json",
+   "bank_field": "topologies['12|34']",
+   "dataset": {
+    "path": "pins/parity/datasets/hominid-mt-trnaphe.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 69,
+   "m": 10,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 217,
+    "den_digits": 287,
+    "logZ_50d": "-161.93798030991047404425792389674160616819759584219"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=69 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "~20-60 s"
+  },
+  {
+   "row": "battery:hominid-mt-trnaphe:13|24",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/hominid-mt-trnaphe.exact.json",
+   "bank_field": "topologies['13|24']",
+   "dataset": {
+    "path": "pins/parity/datasets/hominid-mt-trnaphe.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 69,
+   "m": 10,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 219,
+    "den_digits": 290,
+    "logZ_50d": "-161.93666089156471628087964745025329270689769217658"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=69 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "~20-60 s"
+  },
+  {
+   "row": "battery:hominid-mt-trnaphe:14|23",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/hominid-mt-trnaphe.exact.json",
+   "bank_field": "topologies['14|23']",
+   "dataset": {
+    "path": "pins/parity/datasets/hominid-mt-trnaphe.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 69,
+   "m": 10,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 217,
+    "den_digits": 287,
+    "logZ_50d": "-161.93798030991047404425792389674160616819759584219"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=69 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "~20-60 s"
+  },
+  {
+   "row": "battery:trna-archaea:12|34",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trna-archaea.exact.json",
+   "bank_field": "topologies['12|34']",
+   "dataset": {
+    "path": "pins/parity/datasets/trna-archaea.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 72,
+   "m": 48,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 177,
+    "den_digits": 331,
+    "logZ_50d": "-354.30411174115372095106805674887640369172614500255"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=72 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "hours (m-cone ~ m^5; measured law below)"
+  },
+  {
+   "row": "battery:trna-archaea:13|24",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trna-archaea.exact.json",
+   "bank_field": "topologies['13|24']",
+   "dataset": {
+    "path": "pins/parity/datasets/trna-archaea.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 72,
+   "m": 41,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 177,
+    "den_digits": 329,
+    "logZ_50d": "-349.98803865813869148509622618577123081123735999785"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=72 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "hours (m-cone ~ m^5; measured law below)"
+  },
+  {
+   "row": "battery:trna-archaea:14|23",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trna-archaea.exact.json",
+   "bank_field": "topologies['14|23']",
+   "dataset": {
+    "path": "pins/parity/datasets/trna-archaea.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 72,
+   "m": 46,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 177,
+    "den_digits": 330,
+    "logZ_50d": "-353.01051529380784021003539620640972978392400413731"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=72 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "hours (m-cone ~ m^5; measured law below)"
+  },
+  {
+   "row": "battery:trna-bacteria:12|34",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trna-bacteria.exact.json",
+   "bank_field": "topologies['12|34']",
+   "dataset": {
+    "path": "pins/parity/datasets/trna-bacteria.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 70,
+   "m": 45,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 163,
+    "den_digits": 313,
+    "logZ_50d": "-344.83444195568326340371545888609026417512414350304"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=70 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "hours (m-cone ~ m^5; measured law below)"
+  },
+  {
+   "row": "battery:trna-bacteria:13|24",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trna-bacteria.exact.json",
+   "bank_field": "topologies['13|24']",
+   "dataset": {
+    "path": "pins/parity/datasets/trna-bacteria.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 70,
+   "m": 50,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 161,
+    "den_digits": 311,
+    "logZ_50d": "-347.40835758947042893906830774178509601855984742209"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=70 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "hours (m-cone ~ m^5; measured law below)"
+  },
+  {
+   "row": "battery:trna-bacteria:14|23",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trna-bacteria.exact.json",
+   "bank_field": "topologies['14|23']",
+   "dataset": {
+    "path": "pins/parity/datasets/trna-bacteria.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 70,
+   "m": 46,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 162,
+    "den_digits": 313,
+    "logZ_50d": "-345.94148134735092664820808420088472791405702447693"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=70 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "hours (m-cone ~ m^5; measured law below)"
+  },
+  {
+   "row": "battery:trna-crossdomain:12|34",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trna-crossdomain.exact.json",
+   "bank_field": "topologies['12|34']",
+   "dataset": {
+    "path": "pins/parity/datasets/trna-crossdomain.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 70,
+   "m": 44,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 171,
+    "den_digits": 316,
+    "logZ_50d": "-335.15228460570341338244767868114573244945747398043"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=70 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "hours (m-cone ~ m^5; measured law below)"
+  },
+  {
+   "row": "battery:trna-crossdomain:13|24",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trna-crossdomain.exact.json",
+   "bank_field": "topologies['13|24']",
+   "dataset": {
+    "path": "pins/parity/datasets/trna-crossdomain.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 70,
+   "m": 44,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 171,
+    "den_digits": 316,
+    "logZ_50d": "-334.13167476999478434160834748299450500412019988396"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=70 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "hours (m-cone ~ m^5; measured law below)"
+  },
+  {
+   "row": "battery:trna-crossdomain:14|23",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trna-crossdomain.exact.json",
+   "bank_field": "topologies['14|23']",
+   "dataset": {
+    "path": "pins/parity/datasets/trna-crossdomain.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 70,
+   "m": 40,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 173,
+    "den_digits": 316,
+    "logZ_50d": "-329.18537600918995919556941748768104353603766625377"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=70 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "hours (m-cone ~ m^5; measured law below)"
+  },
+  {
+   "row": "battery:trna-fungi:12|34",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trna-fungi.exact.json",
+   "bank_field": "topologies['12|34']",
+   "dataset": {
+    "path": "pins/parity/datasets/trna-fungi.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 71,
+   "m": 53,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 157,
+    "den_digits": 316,
+    "logZ_50d": "-365.81075859735536730094458697220211346854719465643"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=71 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "hours (m-cone ~ m^5; measured law below)"
+  },
+  {
+   "row": "battery:trna-fungi:13|24",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trna-fungi.exact.json",
+   "bank_field": "topologies['13|24']",
+   "dataset": {
+    "path": "pins/parity/datasets/trna-fungi.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 71,
+   "m": 49,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 158,
+    "den_digits": 316,
+    "logZ_50d": "-363.56841094986309825801676898708115784152286225884"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=71 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "hours (m-cone ~ m^5; measured law below)"
+  },
+  {
+   "row": "battery:trna-fungi:14|23",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trna-fungi.exact.json",
+   "bank_field": "topologies['14|23']",
+   "dataset": {
+    "path": "pins/parity/datasets/trna-fungi.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 71,
+   "m": 53,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 160,
+    "den_digits": 320,
+    "logZ_50d": "-366.63508232533857381763726508710914901162424433616"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=71 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "hours (m-cone ~ m^5; measured law below)"
+  },
+  {
+   "row": "battery:trna-insects:12|34",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trna-insects.exact.json",
+   "bank_field": "topologies['12|34']",
+   "dataset": {
+    "path": "pins/parity/datasets/trna-insects.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 63,
+   "m": 59,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 131,
+    "den_digits": 283,
+    "logZ_50d": "-350.4547300473604563761020494435330562398147399316"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=63 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "hours (m-cone ~ m^5; measured law below)"
+  },
+  {
+   "row": "battery:trna-insects:13|24",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trna-insects.exact.json",
+   "bank_field": "topologies['13|24']",
+   "dataset": {
+    "path": "pins/parity/datasets/trna-insects.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 63,
+   "m": 55,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 132,
+    "den_digits": 284,
+    "logZ_50d": "-349.92097128021843728554255065992809492057873431321"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=63 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "hours (m-cone ~ m^5; measured law below)"
+  },
+  {
+   "row": "battery:trna-insects:14|23",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trna-insects.exact.json",
+   "bank_field": "topologies['14|23']",
+   "dataset": {
+    "path": "pins/parity/datasets/trna-insects.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 63,
+   "m": 59,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 133,
+    "den_digits": 285,
+    "logZ_50d": "-349.86524038422914505522107731791925935154480024028"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=63 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "hours (m-cone ~ m^5; measured law below)"
+  },
+  {
+   "row": "battery:trna-plants:12|34",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trna-plants.exact.json",
+   "bank_field": "topologies['12|34']",
+   "dataset": {
+    "path": "pins/parity/datasets/trna-plants.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 70,
+   "m": 50,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 157,
+    "den_digits": 311,
+    "logZ_50d": "-354.92845726417584486911022972845648475227349113955"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=70 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "hours (m-cone ~ m^5; measured law below)"
+  },
+  {
+   "row": "battery:trna-plants:13|24",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trna-plants.exact.json",
+   "bank_field": "topologies['13|24']",
+   "dataset": {
+    "path": "pins/parity/datasets/trna-plants.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 70,
+   "m": 38,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 166,
+    "den_digits": 316,
+    "logZ_50d": "-346.79159932889063490763362513663001736050621515664"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=70 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "hours (m-cone ~ m^5; measured law below)"
+  },
+  {
+   "row": "battery:trna-plants:14|23",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trna-plants.exact.json",
+   "bank_field": "topologies['14|23']",
+   "dataset": {
+    "path": "pins/parity/datasets/trna-plants.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 70,
+   "m": 49,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 159,
+    "den_digits": 312,
+    "logZ_50d": "-353.21214370762311184446933782851113294275533297429"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=70 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "hours (m-cone ~ m^5; measured law below)"
+  },
+  {
+   "row": "battery:trna-primates:12|34",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trna-primates.exact.json",
+   "bank_field": "topologies['12|34']",
+   "dataset": {
+    "path": "pins/parity/datasets/trna-primates.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 67,
+   "m": 48,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 171,
+    "den_digits": 298,
+    "logZ_50d": "-292.05391589830876263398773118826281356419432723126"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=67 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "hours (m-cone ~ m^5; measured law below)"
+  },
+  {
+   "row": "battery:trna-primates:13|24",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trna-primates.exact.json",
+   "bank_field": "topologies['13|24']",
+   "dataset": {
+    "path": "pins/parity/datasets/trna-primates.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 67,
+   "m": 38,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 179,
+    "den_digits": 302,
+    "logZ_50d": "-284.5062632346215118219355851686487233988223504436"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=67 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "hours (m-cone ~ m^5; measured law below)"
+  },
+  {
+   "row": "battery:trna-primates:14|23",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trna-primates.exact.json",
+   "bank_field": "topologies['14|23']",
+   "dataset": {
+    "path": "pins/parity/datasets/trna-primates.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 67,
+   "m": 48,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 173,
+    "den_digits": 300,
+    "logZ_50d": "-291.76373138765483233081337753966140817537697828607"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=67 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "hours (m-cone ~ m^5; measured law below)"
+  },
+  {
+   "row": "battery:trna-vertebrates:12|34",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trna-vertebrates.exact.json",
+   "bank_field": "topologies['12|34']",
+   "dataset": {
+    "path": "pins/parity/datasets/trna-vertebrates.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 66,
+   "m": 51,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 149,
+    "den_digits": 299,
+    "logZ_50d": "-345.38954386544165201401020779931823539537720112465"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=66 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "hours (m-cone ~ m^5; measured law below)"
+  },
+  {
+   "row": "battery:trna-vertebrates:13|24",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trna-vertebrates.exact.json",
+   "bank_field": "topologies['13|24']",
+   "dataset": {
+    "path": "pins/parity/datasets/trna-vertebrates.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 66,
+   "m": 52,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 147,
+    "den_digits": 297,
+    "logZ_50d": "-346.08886932204048269685835028438253756465347565134"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=66 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "hours (m-cone ~ m^5; measured law below)"
+  },
+  {
+   "row": "battery:trna-vertebrates:14|23",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trna-vertebrates.exact.json",
+   "bank_field": "topologies['14|23']",
+   "dataset": {
+    "path": "pins/parity/datasets/trna-vertebrates.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": true
+   },
+   "n_taxa": 4,
+   "N": 66,
+   "m": 45,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 148,
+    "den_digits": 296,
+    "logZ_50d": "-340.55154376925677123541156385543555020247292968097"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=66 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "hours (m-cone ~ m^5; measured law below)"
+  },
+  {
+   "row": "battery:trnaq-anchor-control:12|34",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trnaq-anchor-control.exact.json",
+   "bank_field": "topologies['12|34']",
+   "dataset": {
+    "path": "pins/parity/datasets/trnaq_quartet.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": null,
+    "note": "battery control row has no fasta (counts-derived from the archived tRNA-Gln kit counts); the pinned trnaq quartet fasta IS that dataset (counts verified equal)"
+   },
+   "n_taxa": 4,
+   "N": 68,
+   "m": 25,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 188,
+    "den_digits": 302,
+    "logZ_50d": "-261.40306415034736590814371654045689623350309782773"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=68 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "~3-15 min"
+  },
+  {
+   "row": "battery:trnaq-anchor-control:13|24",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trnaq-anchor-control.exact.json",
+   "bank_field": "topologies['13|24']",
+   "dataset": {
+    "path": "pins/parity/datasets/trnaq_quartet.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": null,
+    "note": "battery control row has no fasta (counts-derived from the archived tRNA-Gln kit counts); the pinned trnaq quartet fasta IS that dataset (counts verified equal)"
+   },
+   "n_taxa": 4,
+   "N": 68,
+   "m": 32,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 183,
+    "den_digits": 302,
+    "logZ_50d": "-275.93982666845392481963875368214457998856548053988"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=68 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "~3-15 min"
+  },
+  {
+   "row": "battery:trnaq-anchor-control:14|23",
+   "group": "realdata_battery",
+   "bank": "pins/parity/banks/trnaq-anchor-control.exact.json",
+   "bank_field": "topologies['14|23']",
+   "dataset": {
+    "path": "pins/parity/datasets/trnaq_quartet.fasta",
+    "format": "fasta",
+    "sha256_matches_bank": null,
+    "note": "battery control row has no fasta (counts-derived from the archived tRNA-Gln kit counts); the pinned trnaq quartet fasta IS that dataset (counts verified equal)"
+   },
+   "n_taxa": 4,
+   "N": 68,
+   "m": 33,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (two-prime-set CRT gate)",
+    "num_digits": 182,
+    "den_digits": 303,
+    "logZ_50d": "-276.95933567834236431360643868962912912604433939887"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=68 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "~3-15 min"
+  },
+  {
+   "row": "manifest:trnaq_12-34",
+   "group": "revbayes_manifest",
+   "bank": "pins/parity/banks/MANIFEST.json",
+   "bank_field": "case=trnaq_12-34",
+   "dataset": {
+    "path": "pins/parity/datasets/trnaq_12-34.nex",
+    "format": "nexus",
+    "note": "pattern counts verified identical to the archived fasta dataset (JC sufficient statistic)"
+   },
+   "n_taxa": 4,
+   "N": 68,
+   "m": 25,
+   "model": "JC69",
+   "banked": {
+    "kind": "float logZ (printed rounding of archived exact)",
+    "value": -261.4030642,
+    "tree": "((mouse,rat),chicken,xenopus)",
+    "underlying_exact_bank": "pins/parity/banks/trnaq-anchor-control.exact.json",
+    "note": "7-dp rounding of the archived 50-digit exact logZ"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=68 <= 150 (CPU exact)"
+   },
+   "tier": "fast",
+   "wall_class": "~3-15 min"
+  },
+  {
+   "row": "manifest:trnaq_13-24",
+   "group": "revbayes_manifest",
+   "bank": "pins/parity/banks/MANIFEST.json",
+   "bank_field": "case=trnaq_13-24",
+   "dataset": {
+    "path": "pins/parity/datasets/trnaq_13-24.nex",
+    "format": "nexus",
+    "note": "pattern counts verified identical to the archived fasta dataset (JC sufficient statistic)"
+   },
+   "n_taxa": 4,
+   "N": 68,
+   "m": 32,
+   "model": "JC69",
+   "banked": {
+    "kind": "float logZ (printed rounding of archived exact)",
+    "value": -275.9398267,
+    "tree": "((mouse,chicken),rat,xenopus)",
+    "underlying_exact_bank": "pins/parity/banks/trnaq-anchor-control.exact.json",
+    "note": "7-dp rounding of the archived 50-digit exact logZ"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=68 <= 150 (CPU exact)"
+   },
+   "tier": "fast",
+   "wall_class": "~3-15 min"
+  },
+  {
+   "row": "manifest:trnaq_14-23",
+   "group": "revbayes_manifest",
+   "bank": "pins/parity/banks/MANIFEST.json",
+   "bank_field": "case=trnaq_14-23",
+   "dataset": {
+    "path": "pins/parity/datasets/trnaq_14-23.nex",
+    "format": "nexus",
+    "note": "pattern counts verified identical to the archived fasta dataset (JC sufficient statistic)"
+   },
+   "n_taxa": 4,
+   "N": 68,
+   "m": 33,
+   "model": "JC69",
+   "banked": {
+    "kind": "float logZ (printed rounding of archived exact)",
+    "value": -276.9593357,
+    "tree": "((mouse,xenopus),rat,chicken)",
+    "underlying_exact_bank": "pins/parity/banks/trnaq-anchor-control.exact.json",
+    "note": "7-dp rounding of the archived 50-digit exact logZ"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=68 <= 150 (CPU exact)"
+   },
+   "tier": "fast",
+   "wall_class": "~3-15 min"
+  },
+  {
+   "row": "manifest:pheQ_12-34",
+   "group": "revbayes_manifest",
+   "bank": "pins/parity/banks/MANIFEST.json",
+   "bank_field": "case=pheQ_12-34",
+   "dataset": {
+    "path": "pins/parity/datasets/quartet_Q_12_34.nex",
+    "format": "nexus",
+    "note": "pattern counts verified identical to the archived fasta dataset (JC sufficient statistic)"
+   },
+   "n_taxa": 4,
+   "N": 69,
+   "m": 10,
+   "model": "JC69",
+   "banked": {
+    "kind": "float logZ (printed rounding of archived exact)",
+    "value": -161.93798030991047,
+    "tree": "((human,chimp),gorilla,orangutan)",
+    "underlying_exact_bank": "pins/parity/banks/hominid-mt-trnaphe.exact.json",
+    "note": "float64 view of the archived 50-digit exact logZ (same pattern counts as the quartet_Q nexus; verified)"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=69 <= 150 (CPU exact)"
+   },
+   "tier": "fast",
+   "wall_class": "~20-60 s"
+  },
+  {
+   "row": "manifest:pheQ_13-24",
+   "group": "revbayes_manifest",
+   "bank": "pins/parity/banks/MANIFEST.json",
+   "bank_field": "case=pheQ_13-24",
+   "dataset": {
+    "path": "pins/parity/datasets/quartet_Q_13_24.nex",
+    "format": "nexus",
+    "note": "pattern counts verified identical to the archived fasta dataset (JC sufficient statistic)"
+   },
+   "n_taxa": 4,
+   "N": 69,
+   "m": 10,
+   "model": "JC69",
+   "banked": {
+    "kind": "float logZ (printed rounding of archived exact)",
+    "value": -161.9366608915647,
+    "tree": "((human,gorilla),chimp,orangutan)",
+    "underlying_exact_bank": "pins/parity/banks/hominid-mt-trnaphe.exact.json",
+    "note": "float64 view of the archived 50-digit exact logZ (same pattern counts as the quartet_Q nexus; verified)"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=69 <= 150 (CPU exact)"
+   },
+   "tier": "fast",
+   "wall_class": "~20-60 s"
+  },
+  {
+   "row": "manifest:pheQ_14-23",
+   "group": "revbayes_manifest",
+   "bank": "pins/parity/banks/MANIFEST.json",
+   "bank_field": "case=pheQ_14-23",
+   "dataset": {
+    "path": "pins/parity/datasets/quartet_Q_14_23.nex",
+    "format": "nexus",
+    "note": "pattern counts verified identical to the archived fasta dataset (JC sufficient statistic)"
+   },
+   "n_taxa": 4,
+   "N": 69,
+   "m": 10,
+   "model": "JC69",
+   "banked": {
+    "kind": "float logZ (printed rounding of archived exact)",
+    "value": -161.93798030991047,
+    "tree": "((human,orangutan),chimp,gorilla)",
+    "underlying_exact_bank": "pins/parity/banks/hominid-mt-trnaphe.exact.json",
+    "note": "float64 view of the archived 50-digit exact logZ (same pattern counts as the quartet_Q nexus; verified)"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=69 <= 150 (CPU exact)"
+   },
+   "tier": "fast",
+   "wall_class": "~20-60 s"
+  },
+  {
+   "row": "manifest:pheT_12-45-3",
+   "group": "revbayes_manifest",
+   "bank": "pins/parity/banks/MANIFEST.json",
+   "bank_field": "case=pheT_12-45-3",
+   "dataset": {
+    "path": "pins/parity/datasets/quintet_T_A_12_45_3.nex",
+    "format": "nexus",
+    "note": "pattern counts verified identical to the archived fasta dataset (JC sufficient statistic)"
+   },
+   "n_taxa": 5,
+   "N": 67,
+   "m": null,
+   "model": "JC69",
+   "banked": {
+    "kind": "float logZ (printed rounding of archived exact)",
+    "value": -189.64511654838483,
+    "tree": "((human,chimp),gorilla,(orangutan,gibbon))",
+    "underlying_exact_bank": "pins/parity/banks/FINAL_TABLE.json",
+    "note": "float64 view of the archived 60-digit exact quintet logZ"
+   },
+   "expected_route": {
+    "register": null,
+    "expect": "REFUSE-BY-NAME",
+    "refusal_fragments": [
+     "quartet-scoped"
+    ],
+    "auto_delivers": "R3 (survey float; honestly labeled)"
+   },
+   "tier": "fast",
+   "wall_class": "instant (refusal)"
+  },
+  {
+   "row": "manifest:pheT_23-45-1",
+   "group": "revbayes_manifest",
+   "bank": "pins/parity/banks/MANIFEST.json",
+   "bank_field": "case=pheT_23-45-1",
+   "dataset": {
+    "path": "pins/parity/datasets/quintet_T_B_23_45_1.nex",
+    "format": "nexus",
+    "note": "pattern counts verified identical to the archived fasta dataset (JC sufficient statistic)"
+   },
+   "n_taxa": 5,
+   "N": 67,
+   "m": null,
+   "model": "JC69",
+   "banked": {
+    "kind": "float logZ (printed rounding of archived exact)",
+    "value": -189.64511654838483,
+    "tree": "((chimp,gorilla),human,(orangutan,gibbon))",
+    "underlying_exact_bank": "pins/parity/banks/FINAL_TABLE.json",
+    "note": "float64 view of the archived 60-digit exact quintet logZ"
+   },
+   "expected_route": {
+    "register": null,
+    "expect": "REFUSE-BY-NAME",
+    "refusal_fragments": [
+     "quartet-scoped"
+    ],
+    "auto_delivers": "R3 (survey float; honestly labeled)"
+   },
+   "tier": "fast",
+   "wall_class": "instant (refusal)"
+  },
+  {
+   "row": "manifest:pheT_13-45-2",
+   "group": "revbayes_manifest",
+   "bank": "pins/parity/banks/MANIFEST.json",
+   "bank_field": "case=pheT_13-45-2",
+   "dataset": {
+    "path": "pins/parity/datasets/quintet_T_C_13_45_2.nex",
+    "format": "nexus",
+    "note": "pattern counts verified identical to the archived fasta dataset (JC sufficient statistic)"
+   },
+   "n_taxa": 5,
+   "N": 67,
+   "m": null,
+   "model": "JC69",
+   "banked": {
+    "kind": "float logZ (printed rounding of archived exact)",
+    "value": -190.20764980142448,
+    "tree": "((human,gorilla),chimp,(orangutan,gibbon))",
+    "underlying_exact_bank": "pins/parity/banks/FINAL_TABLE.json",
+    "note": "float64 view of the archived 60-digit exact quintet logZ"
+   },
+   "expected_route": {
+    "register": null,
+    "expect": "REFUSE-BY-NAME",
+    "refusal_fragments": [
+     "quartet-scoped"
+    ],
+    "auto_delivers": "R3 (survey float; honestly labeled)"
+   },
+   "tier": "fast",
+   "wall_class": "instant (refusal)"
+  },
+  {
+   "row": "lysozyme:consA:12|34",
+   "group": "lysozyme_consA",
+   "bank": "pins/parity/banks/consA_lysozyme_messier1997_result.json",
+   "bank_field": "topologies['12|34']",
+   "dataset": {
+    "path": "pins/parity/datasets/banked-lysozyme1997.fasta",
+    "format": "fasta",
+    "provenance": "Messier & Stewart 1997 lysozyme (PAML lysozymeSmall.nuc)"
+   },
+   "n_taxa": 4,
+   "N": 390,
+   "m": 39,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (consA backward-cone tensor split; two-prime-set gate)",
+    "num_digits": 1320,
+    "den_digits": 1680,
+    "logZ_50d": "-829.75423195785507128660082386757406462602964363488"
+   },
+   "expected_route": {
+    "register": null,
+    "expect": "REFUSE-BY-NAME",
+    "refusal_fragments": [
+     "N=390",
+     "m=39"
+    ],
+    "auto_delivers": "R3 (survey float; honestly labeled)",
+    "why": "N=390 > 150 and m=39 outside GPU envelope [100,250]"
+   },
+   "tier": "fast",
+   "wall_class": "instant (refusal)",
+   "backlog_engine": {
+    "engine": "consA backward-cone tensor split farm",
+    "interface": "fold-class counts -> exact Fraction per topology (CRT over two 36-prime sets)"
+   }
+  },
+  {
+   "row": "lysozyme:consA:13|24",
+   "group": "lysozyme_consA",
+   "bank": "pins/parity/banks/consA_lysozyme_messier1997_result.json",
+   "bank_field": "topologies['13|24']",
+   "dataset": {
+    "path": "pins/parity/datasets/banked-lysozyme1997.fasta",
+    "format": "fasta",
+    "provenance": "Messier & Stewart 1997 lysozyme (PAML lysozymeSmall.nuc)"
+   },
+   "n_taxa": 4,
+   "N": 390,
+   "m": 45,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (consA backward-cone tensor split; two-prime-set gate)",
+    "num_digits": 1314,
+    "den_digits": 1681,
+    "logZ_50d": "-844.31891019433597446123970754360448589876404518595"
+   },
+   "expected_route": {
+    "register": null,
+    "expect": "REFUSE-BY-NAME",
+    "refusal_fragments": [
+     "N=390",
+     "m=45"
+    ],
+    "auto_delivers": "R3 (survey float; honestly labeled)",
+    "why": "N=390 > 150 and m=45 outside GPU envelope [100,250]"
+   },
+   "tier": "fast",
+   "wall_class": "instant (refusal)",
+   "backlog_engine": {
+    "engine": "consA backward-cone tensor split farm",
+    "interface": "fold-class counts -> exact Fraction per topology (CRT over two 36-prime sets)"
+   }
+  },
+  {
+   "row": "lysozyme:consA:14|23",
+   "group": "lysozyme_consA",
+   "bank": "pins/parity/banks/consA_lysozyme_messier1997_result.json",
+   "bank_field": "topologies['14|23']",
+   "dataset": {
+    "path": "pins/parity/datasets/banked-lysozyme1997.fasta",
+    "format": "fasta",
+    "provenance": "Messier & Stewart 1997 lysozyme (PAML lysozymeSmall.nuc)"
+   },
+   "n_taxa": 4,
+   "N": 390,
+   "m": 46,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (consA backward-cone tensor split; two-prime-set gate)",
+    "num_digits": 1315,
+    "den_digits": 1682,
+    "logZ_50d": "-846.11030943754823873992717871556170587082485714071"
+   },
+   "expected_route": {
+    "register": null,
+    "expect": "REFUSE-BY-NAME",
+    "refusal_fragments": [
+     "N=390",
+     "m=46"
+    ],
+    "auto_delivers": "R3 (survey float; honestly labeled)",
+    "why": "N=390 > 150 and m=46 outside GPU envelope [100,250]"
+   },
+   "tier": "fast",
+   "wall_class": "instant (refusal)",
+   "backlog_engine": {
+    "engine": "consA backward-cone tensor split farm",
+    "interface": "fold-class counts -> exact Fraction per topology (CRT over two 36-prime sets)"
+   }
+  },
+  {
+   "row": "rf00001:consA:12|34",
+   "group": "rf00001_consA",
+   "bank": "pins/parity/banks/consA_rfam5s_rf00001_result.json",
+   "bank_field": "topologies['12|34']",
+   "dataset": {
+    "path": "pins/parity/datasets/banked-rfam5s.fasta",
+    "format": "fasta",
+    "note": "fold counts verified equal to the frozen REF counts (JC sufficient statistic)"
+   },
+   "n_taxa": 4,
+   "N": 116,
+   "m": 38,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (consA backward-cone tensor split; two-prime-set gate)",
+    "num_digits": 362,
+    "den_digits": 512,
+    "logZ_50d": "-345.74527400492027620074815791323751555263720993875"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=116 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "~1-2 h (m=38)"
+  },
+  {
+   "row": "rf00001:consA:13|24",
+   "group": "rf00001_consA",
+   "bank": "pins/parity/banks/consA_rfam5s_rf00001_result.json",
+   "bank_field": "topologies['13|24']",
+   "dataset": {
+    "path": "pins/parity/datasets/banked-rfam5s.fasta",
+    "format": "fasta",
+    "note": "fold counts verified equal to the frozen REF counts (JC sufficient statistic)"
+   },
+   "n_taxa": 4,
+   "N": 116,
+   "m": 37,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (consA backward-cone tensor split; two-prime-set gate)",
+    "num_digits": 362,
+    "den_digits": 512,
+    "logZ_50d": "-344.77115316291502002927256422087571459229615577919"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=116 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "~1-2 h (m=37)"
+  },
+  {
+   "row": "rf00001:consA:14|23",
+   "group": "rf00001_consA",
+   "bank": "pins/parity/banks/consA_rfam5s_rf00001_result.json",
+   "bank_field": "topologies['14|23']",
+   "dataset": {
+    "path": "pins/parity/datasets/banked-rfam5s.fasta",
+    "format": "fasta",
+    "note": "fold counts verified equal to the frozen REF counts (JC sufficient statistic)"
+   },
+   "n_taxa": 4,
+   "N": 116,
+   "m": 37,
+   "model": "JC69",
+   "banked": {
+    "kind": "exact rational (consA backward-cone tensor split; two-prime-set gate)",
+    "num_digits": 366,
+    "den_digits": 515,
+    "logZ_50d": "-344.41864391672627095489917226792708535510602025922"
+   },
+   "expected_route": {
+    "register": "R1",
+    "engine": "k2p-gate",
+    "expect": "byte-identical exact rational",
+    "why": "JC quartet N=116 <= 150 (CPU exact)"
+   },
+   "tier": "full",
+   "wall_class": "~1-2 h (m=37)"
+  },
+  {
+   "row": "quintet:FINAL_TABLE:23|45|1",
+   "group": "quintet_final_table",
+   "bank": "pins/parity/banks/FINAL_TABLE.json",
+   "bank_field": "rows[ti=0]",
+   "dataset": {
+    "path": "pins/parity/datasets/hominoid5-mt-trnaphe.fasta",
+    "format": "fasta (5 taxa)",
+    "note": "same 67-site hominoid quintet as the quintet_T_*.nex MrBayes cases"
+   },
+   "n_taxa": 5,
+   "N": 67,
+   "m": null,
+   "model": "JC69",
+   "banked": {
+    "kind": "60-digit exact logZ (engine_n5 exact rational; num/den digit counts archived)",
+    "logZ_60d": "-189.645116548384838974643122278378871099356992994704973359084",
+    "num_digits": 296,
+    "den_digits": 378
+   },
+   "expected_route": {
+    "register": null,
+    "expect": "REFUSE-BY-NAME",
+    "refusal_fragments": [
+     "quartet-scoped"
+    ],
+    "auto_delivers": "R3 (survey float; honestly labeled)"
+   },
+   "tier": "fast",
+   "wall_class": "instant (refusal)",
+   "backlog_engine": {
+    "engine": "n=5 exact quintet engine (15-topology farm)",
+    "interface": "5-taxon site patterns + topology index -> exact Fraction (CRT farm; GL m=34 float cross-check in GL_REFERENCE.json)"
+   }
+  },
+  {
+   "row": "quintet:FINAL_TABLE:24|35|1",
+   "group": "quintet_final_table",
+   "bank": "pins/parity/banks/FINAL_TABLE.json",
+   "bank_field": "rows[ti=1]",
+   "dataset": {
+    "path": "pins/parity/datasets/hominoid5-mt-trnaphe.fasta",
+    "format": "fasta (5 taxa)",
+    "note": "same 67-site hominoid quintet as the quintet_T_*.nex MrBayes cases"
+   },
+   "n_taxa": 5,
+   "N": 67,
+   "m": null,
+   "model": "JC69",
+   "banked": {
+    "kind": "60-digit exact logZ (engine_n5 exact rational; num/den digit counts archived)",
+    "logZ_60d": "-191.367440381442231863915069522873790388753678356569636642621",
+    "num_digits": 295,
+    "den_digits": 378
+   },
+   "expected_route": {
+    "register": null,
+    "expect": "REFUSE-BY-NAME",
+    "refusal_fragments": [
+     "quartet-scoped"
+    ],
+    "auto_delivers": "R3 (survey float; honestly labeled)"
+   },
+   "tier": "fast",
+   "wall_class": "instant (refusal)",
+   "backlog_engine": {
+    "engine": "n=5 exact quintet engine (15-topology farm)",
+    "interface": "5-taxon site patterns + topology index -> exact Fraction (CRT farm; GL m=34 float cross-check in GL_REFERENCE.json)"
+   }
+  },
+  {
+   "row": "quintet:FINAL_TABLE:25|34|1",
+   "group": "quintet_final_table",
+   "bank": "pins/parity/banks/FINAL_TABLE.json",
+   "bank_field": "rows[ti=2]",
+   "dataset": {
+    "path": "pins/parity/datasets/hominoid5-mt-trnaphe.fasta",
+    "format": "fasta (5 taxa)",
+    "note": "same 67-site hominoid quintet as the quintet_T_*.nex MrBayes cases"
+   },
+   "n_taxa": 5,
+   "N": 67,
+   "m": null,
+   "model": "JC69",
+   "banked": {
+    "kind": "60-digit exact logZ (engine_n5 exact rational; num/den digit counts archived)",
+    "logZ_60d": "-194.317136362520560013478375786301706289267182207975282349820",
+    "num_digits": 295,
+    "den_digits": 379
+   },
+   "expected_route": {
+    "register": null,
+    "expect": "REFUSE-BY-NAME",
+    "refusal_fragments": [
+     "quartet-scoped"
+    ],
+    "auto_delivers": "R3 (survey float; honestly labeled)"
+   },
+   "tier": "fast",
+   "wall_class": "instant (refusal)",
+   "backlog_engine": {
+    "engine": "n=5 exact quintet engine (15-topology farm)",
+    "interface": "5-taxon site patterns + topology index -> exact Fraction (CRT farm; GL m=34 float cross-check in GL_REFERENCE.json)"
+   }
+  },
+  {
+   "row": "quintet:FINAL_TABLE:13|45|2",
+   "group": "quintet_final_table",
+   "bank": "pins/parity/banks/FINAL_TABLE.json",
+   "bank_field": "rows[ti=3]",
+   "dataset": {
+    "path": "pins/parity/datasets/hominoid5-mt-trnaphe.fasta",
+    "format": "fasta (5 taxa)",
+    "note": "same 67-site hominoid quintet as the quintet_T_*.nex MrBayes cases"
+   },
+   "n_taxa": 5,
+   "N": 67,
+   "m": null,
+   "model": "JC69",
+   "banked": {
+    "kind": "60-digit exact logZ (engine_n5 exact rational; num/den digit counts archived)",
+    "logZ_60d": "-190.207649801424468651645550312870808167617094926336808029869",
+    "num_digits": 298,
+    "den_digits": 381
+   },
+   "expected_route": {
+    "register": null,
+    "expect": "REFUSE-BY-NAME",
+    "refusal_fragments": [
+     "quartet-scoped"
+    ],
+    "auto_delivers": "R3 (survey float; honestly labeled)"
+   },
+   "tier": "fast",
+   "wall_class": "instant (refusal)",
+   "backlog_engine": {
+    "engine": "n=5 exact quintet engine (15-topology farm)",
+    "interface": "5-taxon site patterns + topology index -> exact Fraction (CRT farm; GL m=34 float cross-check in GL_REFERENCE.json)"
+   }
+  },
+  {
+   "row": "quintet:FINAL_TABLE:14|35|2",
+   "group": "quintet_final_table",
+   "bank": "pins/parity/banks/FINAL_TABLE.json",
+   "bank_field": "rows[ti=4]",
+   "dataset": {
+    "path": "pins/parity/datasets/hominoid5-mt-trnaphe.fasta",
+    "format": "fasta (5 taxa)",
+    "note": "same 67-site hominoid quintet as the quintet_T_*.nex MrBayes cases"
+   },
+   "n_taxa": 5,
+   "N": 67,
+   "m": null,
+   "model": "JC69",
+   "banked": {
+    "kind": "60-digit exact logZ (engine_n5 exact rational; num/den digit counts archived)",
+    "logZ_60d": "-191.521222914117569844237417425543000429219347168671807367908",
+    "num_digits": 297,
+    "den_digits": 381
+   },
+   "expected_route": {
+    "register": null,
+    "expect": "REFUSE-BY-NAME",
+    "refusal_fragments": [
+     "quartet-scoped"
+    ],
+    "auto_delivers": "R3 (survey float; honestly labeled)"
+   },
+   "tier": "fast",
+   "wall_class": "instant (refusal)",
+   "backlog_engine": {
+    "engine": "n=5 exact quintet engine (15-topology farm)",
+    "interface": "5-taxon site patterns + topology index -> exact Fraction (CRT farm; GL m=34 float cross-check in GL_REFERENCE.json)"
+   }
+  },
+  {
+   "row": "quintet:FINAL_TABLE:15|34|2",
+   "group": "quintet_final_table",
+   "bank": "pins/parity/banks/FINAL_TABLE.json",
+   "bank_field": "rows[ti=5]",
+   "dataset": {
+    "path": "pins/parity/datasets/hominoid5-mt-trnaphe.fasta",
+    "format": "fasta (5 taxa)",
+    "note": "same 67-site hominoid quintet as the quintet_T_*.nex MrBayes cases"
+   },
+   "n_taxa": 5,
+   "N": 67,
+   "m": null,
+   "model": "JC69",
+   "banked": {
+    "kind": "60-digit exact logZ (engine_n5 exact rational; num/den digit counts archived)",
+    "logZ_60d": "-191.521222914117569844237417425543000429219347168671807367908",
+    "num_digits": 297,
+    "den_digits": 381
+   },
+   "expected_route": {
+    "register": null,
+    "expect": "REFUSE-BY-NAME",
+    "refusal_fragments": [
+     "quartet-scoped"
+    ],
+    "auto_delivers": "R3 (survey float; honestly labeled)"
+   },
+   "tier": "fast",
+   "wall_class": "instant (refusal)",
+   "backlog_engine": {
+    "engine": "n=5 exact quintet engine (15-topology farm)",
+    "interface": "5-taxon site patterns + topology index -> exact Fraction (CRT farm; GL m=34 float cross-check in GL_REFERENCE.json)"
+   }
+  },
+  {
+   "row": "quintet:FINAL_TABLE:12|45|3",
+   "group": "quintet_final_table",
+   "bank": "pins/parity/banks/FINAL_TABLE.json",
+   "bank_field": "rows[ti=6]",
+   "dataset": {
+    "path": "pins/parity/datasets/hominoid5-mt-trnaphe.fasta",
+    "format": "fasta (5 taxa)",
+    "note": "same 67-site hominoid quintet as the quintet_T_*.nex MrBayes cases"
+   },
+   "n_taxa": 5,
+   "N": 67,
+   "m": null,
+   "model": "JC69",
+   "banked": {
+    "kind": "60-digit exact logZ (engine_n5 exact rational; num/den digit counts archived)",
+    "logZ_60d": "-189.645116548384838974643122278378871099356992994704973359084",
+    "num_digits": 296,
+    "den_digits": 378
+   },
+   "expected_route": {
+    "register": null,
+    "expect": "REFUSE-BY-NAME",
+    "refusal_fragments": [
+     "quartet-scoped"
+    ],
+    "auto_delivers": "R3 (survey float; honestly labeled)"
+   },
+   "tier": "fast",
+   "wall_class": "instant (refusal)",
+   "backlog_engine": {
+    "engine": "n=5 exact quintet engine (15-topology farm)",
+    "interface": "5-taxon site patterns + topology index -> exact Fraction (CRT farm; GL m=34 float cross-check in GL_REFERENCE.json)"
+   }
+  },
+  {
+   "row": "quintet:FINAL_TABLE:14|25|3",
+   "group": "quintet_final_table",
+   "bank": "pins/parity/banks/FINAL_TABLE.json",
+   "bank_field": "rows[ti=7]",
+   "dataset": {
+    "path": "pins/parity/datasets/hominoid5-mt-trnaphe.fasta",
+    "format": "fasta (5 taxa)",
+    "note": "same 67-site hominoid quintet as the quintet_T_*.nex MrBayes cases"
+   },
+   "n_taxa": 5,
+   "N": 67,
+   "m": null,
+   "model": "JC69",
+   "banked": {
+    "kind": "60-digit exact logZ (engine_n5 exact rational; num/den digit counts archived)",
+    "logZ_60d": "-194.317136362520560013478375786301706289267182207975282349820",
+    "num_digits": 295,
+    "den_digits": 379
+   },
+   "expected_route": {
+    "register": null,
+    "expect": "REFUSE-BY-NAME",
+    "refusal_fragments": [
+     "quartet-scoped"
+    ],
+    "auto_delivers": "R3 (survey float; honestly labeled)"
+   },
+   "tier": "fast",
+   "wall_class": "instant (refusal)",
+   "backlog_engine": {
+    "engine": "n=5 exact quintet engine (15-topology farm)",
+    "interface": "5-taxon site patterns + topology index -> exact Fraction (CRT farm; GL m=34 float cross-check in GL_REFERENCE.json)"
+   }
+  },
+  {
+   "row": "quintet:FINAL_TABLE:15|24|3",
+   "group": "quintet_final_table",
+   "bank": "pins/parity/banks/FINAL_TABLE.json",
+   "bank_field": "rows[ti=8]",
+   "dataset": {
+    "path": "pins/parity/datasets/hominoid5-mt-trnaphe.fasta",
+    "format": "fasta (5 taxa)",
+    "note": "same 67-site hominoid quintet as the quintet_T_*.nex MrBayes cases"
+   },
+   "n_taxa": 5,
+   "N": 67,
+   "m": null,
+   "model": "JC69",
+   "banked": {
+    "kind": "60-digit exact logZ (engine_n5 exact rational; num/den digit counts archived)",
+    "logZ_60d": "-191.367440381442231863915069522873790388753678356569636642621",
+    "num_digits": 295,
+    "den_digits": 378
+   },
+   "expected_route": {
+    "register": null,
+    "expect": "REFUSE-BY-NAME",
+    "refusal_fragments": [
+     "quartet-scoped"
+    ],
+    "auto_delivers": "R3 (survey float; honestly labeled)"
+   },
+   "tier": "fast",
+   "wall_class": "instant (refusal)",
+   "backlog_engine": {
+    "engine": "n=5 exact quintet engine (15-topology farm)",
+    "interface": "5-taxon site patterns + topology index -> exact Fraction (CRT farm; GL m=34 float cross-check in GL_REFERENCE.json)"
+   }
+  },
+  {
+   "row": "quintet:FINAL_TABLE:12|35|4",
+   "group": "quintet_final_table",
+   "bank": "pins/parity/banks/FINAL_TABLE.json",
+   "bank_field": "rows[ti=9]",
+   "dataset": {
+    "path": "pins/parity/datasets/hominoid5-mt-trnaphe.fasta",
+    "format": "fasta (5 taxa)",
+    "note": "same 67-site hominoid quintet as the quintet_T_*.nex MrBayes cases"
+   },
+   "n_taxa": 5,
+   "N": 67,
+   "m": null,
+   "model": "JC69",
+   "banked": {
+    "kind": "60-digit exact logZ (engine_n5 exact rational; num/den digit counts archived)",
+    "logZ_60d": "-191.451842053272212374306888903943384590399694364072318354231",
+    "num_digits": 297,
+    "den_digits": 380
+   },
+   "expected_route": {
+    "register": null,
+    "expect": "REFUSE-BY-NAME",
+    "refusal_fragments": [
+     "quartet-scoped"
+    ],
+    "auto_delivers": "R3 (survey float; honestly labeled)"
+   },
+   "tier": "fast",
+   "wall_class": "instant (refusal)",
+   "backlog_engine": {
+    "engine": "n=5 exact quintet engine (15-topology farm)",
+    "interface": "5-taxon site patterns + topology index -> exact Fraction (CRT farm; GL m=34 float cross-check in GL_REFERENCE.json)"
+   }
+  },
+  {
+   "row": "quintet:FINAL_TABLE:13|25|4",
+   "group": "quintet_final_table",
+   "bank": "pins/parity/banks/FINAL_TABLE.json",
+   "bank_field": "rows[ti=10]",
+   "dataset": {
+    "path": "pins/parity/datasets/hominoid5-mt-trnaphe.fasta",
+    "format": "fasta (5 taxa)",
+    "note": "same 67-site hominoid quintet as the quintet_T_*.nex MrBayes cases"
+   },
+   "n_taxa": 5,
+   "N": 67,
+   "m": null,
+   "model": "JC69",
+   "banked": {
+    "kind": "60-digit exact logZ (engine_n5 exact rational; num/den digit counts archived)",
+    "logZ_60d": "-194.537850797170628545447936919630956835968789875579894521031",
+    "num_digits": 295,
+    "den_digits": 380
+   },
+   "expected_route": {
+    "register": null,
+    "expect": "REFUSE-BY-NAME",
+    "refusal_fragments": [
+     "quartet-scoped"
+    ],
+    "auto_delivers": "R3 (survey float; honestly labeled)"
+   },
+   "tier": "fast",
+   "wall_class": "instant (refusal)",
+   "backlog_engine": {
+    "engine": "n=5 exact quintet engine (15-topology farm)",
+    "interface": "5-taxon site patterns + topology index -> exact Fraction (CRT farm; GL m=34 float cross-check in GL_REFERENCE.json)"
+   }
+  },
+  {
+   "row": "quintet:FINAL_TABLE:15|23|4",
+   "group": "quintet_final_table",
+   "bank": "pins/parity/banks/FINAL_TABLE.json",
+   "bank_field": "rows[ti=11]",
+   "dataset": {
+    "path": "pins/parity/datasets/hominoid5-mt-trnaphe.fasta",
+    "format": "fasta (5 taxa)",
+    "note": "same 67-site hominoid quintet as the quintet_T_*.nex MrBayes cases"
+   },
+   "n_taxa": 5,
+   "N": 67,
+   "m": null,
+   "model": "JC69",
+   "banked": {
+    "kind": "60-digit exact logZ (engine_n5 exact rational; num/den digit counts archived)",
+    "logZ_60d": "-191.451842053272212374306888903943384590399694364072318354231",
+    "num_digits": 297,
+    "den_digits": 380
+   },
+   "expected_route": {
+    "register": null,
+    "expect": "REFUSE-BY-NAME",
+    "refusal_fragments": [
+     "quartet-scoped"
+    ],
+    "auto_delivers": "R3 (survey float; honestly labeled)"
+   },
+   "tier": "fast",
+   "wall_class": "instant (refusal)",
+   "backlog_engine": {
+    "engine": "n=5 exact quintet engine (15-topology farm)",
+    "interface": "5-taxon site patterns + topology index -> exact Fraction (CRT farm; GL m=34 float cross-check in GL_REFERENCE.json)"
+   }
+  },
+  {
+   "row": "quintet:FINAL_TABLE:12|34|5",
+   "group": "quintet_final_table",
+   "bank": "pins/parity/banks/FINAL_TABLE.json",
+   "bank_field": "rows[ti=12]",
+   "dataset": {
+    "path": "pins/parity/datasets/hominoid5-mt-trnaphe.fasta",
+    "format": "fasta (5 taxa)",
+    "note": "same 67-site hominoid quintet as the quintet_T_*.nex MrBayes cases"
+   },
+   "n_taxa": 5,
+   "N": 67,
+   "m": null,
+   "model": "JC69",
+   "banked": {
+    "kind": "60-digit exact logZ (engine_n5 exact rational; num/den digit counts archived)",
+    "logZ_60d": "-193.628283706819004357102080158715978073879032112003913342866",
+    "num_digits": 297,
+    "den_digits": 381
+   },
+   "expected_route": {
+    "register": null,
+    "expect": "REFUSE-BY-NAME",
+    "refusal_fragments": [
+     "quartet-scoped"
+    ],
+    "auto_delivers": "R3 (survey float; honestly labeled)"
+   },
+   "tier": "fast",
+   "wall_class": "instant (refusal)",
+   "backlog_engine": {
+    "engine": "n=5 exact quintet engine (15-topology farm)",
+    "interface": "5-taxon site patterns + topology index -> exact Fraction (CRT farm; GL m=34 float cross-check in GL_REFERENCE.json)"
+   }
+  },
+  {
+   "row": "quintet:FINAL_TABLE:13|24|5",
+   "group": "quintet_final_table",
+   "bank": "pins/parity/banks/FINAL_TABLE.json",
+   "bank_field": "rows[ti=13]",
+   "dataset": {
+    "path": "pins/parity/datasets/hominoid5-mt-trnaphe.fasta",
+    "format": "fasta (5 taxa)",
+    "note": "same 67-site hominoid quintet as the quintet_T_*.nex MrBayes cases"
+   },
+   "n_taxa": 5,
+   "N": 67,
+   "m": null,
+   "model": "JC69",
+   "banked": {
+    "kind": "60-digit exact logZ (engine_n5 exact rational; num/den digit counts archived)",
+    "logZ_60d": "-194.087342611305607595080139648881088462818100932660337250976",
+    "num_digits": 297,
+    "den_digits": 381
+   },
+   "expected_route": {
+    "register": null,
+    "expect": "REFUSE-BY-NAME",
+    "refusal_fragments": [
+     "quartet-scoped"
+    ],
+    "auto_delivers": "R3 (survey float; honestly labeled)"
+   },
+   "tier": "fast",
+   "wall_class": "instant (refusal)",
+   "backlog_engine": {
+    "engine": "n=5 exact quintet engine (15-topology farm)",
+    "interface": "5-taxon site patterns + topology index -> exact Fraction (CRT farm; GL m=34 float cross-check in GL_REFERENCE.json)"
+   }
+  },
+  {
+   "row": "quintet:FINAL_TABLE:14|23|5",
+   "group": "quintet_final_table",
+   "bank": "pins/parity/banks/FINAL_TABLE.json",
+   "bank_field": "rows[ti=14]",
+   "dataset": {
+    "path": "pins/parity/datasets/hominoid5-mt-trnaphe.fasta",
+    "format": "fasta (5 taxa)",
+    "note": "same 67-site hominoid quintet as the quintet_T_*.nex MrBayes cases"
+   },
+   "n_taxa": 5,
+   "N": 67,
+   "m": null,
+   "model": "JC69",
+   "banked": {
+    "kind": "60-digit exact logZ (engine_n5 exact rational; num/den digit counts archived)",
+    "logZ_60d": "-193.628283706819004357102080158715978073879032112003913342866",
+    "num_digits": 297,
+    "den_digits": 381
+   },
+   "expected_route": {
+    "register": null,
+    "expect": "REFUSE-BY-NAME",
+    "refusal_fragments": [
+     "quartet-scoped"
+    ],
+    "auto_delivers": "R3 (survey float; honestly labeled)"
+   },
+   "tier": "fast",
+   "wall_class": "instant (refusal)",
+   "backlog_engine": {
+    "engine": "n=5 exact quintet engine (15-topology farm)",
+    "interface": "5-taxon site patterns + topology index -> exact Fraction (CRT farm; GL m=34 float cross-check in GL_REFERENCE.json)"
+   }
+  }
+ ],
+ "source": {
+  "inventory_record_sha256": "536634cb95d22994bd6f0b6be20b2bd47a8bc4562864f4194024410f2dc47e5b",
+  "inventory_generated": "2026-07-10",
+  "paths": "bank / dataset / underlying_exact_bank are package-relative (pins/parity/...); PROVENANCE.json lists each file's record-relative source name and sha256; the fields backlog_engine.paths / backlog_engine.also / banked.float_corroboration of the record are not vendored (PROVENANCE.json inventory.scrubbed_fields)"
+ }
+}

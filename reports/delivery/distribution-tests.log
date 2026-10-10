@@ -1,0 +1,28 @@
+test_all_fifty_packages_present (test_workbench.DistributionTests.test_all_fifty_packages_present) ... ok
+test_all_six_snapshots_intact (test_workbench.DistributionTests.test_all_six_snapshots_intact) ... ok
+test_missing_gp_is_dependency_not_data (test_workbench.DistributionTests.test_missing_gp_is_dependency_not_data) ... ok
+test_real_timeout_retains_log (test_workbench.DistributionTests.test_real_timeout_retains_log) ... ok
+test_remapped_pid_platform_is_blocked (test_workbench.DistributionTests.test_remapped_pid_platform_is_blocked) ... ok
+test_atomic_json_replacement (test_workbench.IntegrityTests.test_atomic_json_replacement) ... ok
+test_changed_license_is_detected (test_workbench.IntegrityTests.test_changed_license_is_detected) ... ok
+test_clean_snapshot (test_workbench.IntegrityTests.test_clean_snapshot) ... ok
+test_extra_source_is_detected (test_workbench.IntegrityTests.test_extra_source_is_detected) ... ok
+test_missing_file_is_detected (test_workbench.IntegrityTests.test_missing_file_is_detected) ... ok
+test_symlink_cannot_replace_pinned_file (test_workbench.IntegrityTests.test_symlink_cannot_replace_pinned_file) ... ok
+test_arbitrary_exit_four_is_failed (test_workbench.StatusTests.test_arbitrary_exit_four_is_failed) ... ok
+test_crash_cannot_be_disguised_as_refusal (test_workbench.StatusTests.test_crash_cannot_be_disguised_as_refusal) ... ok
+test_data_gated_crash_is_failed (test_workbench.StatusTests.test_data_gated_crash_is_failed) ... ok
+test_empty_refusal_is_failed (test_workbench.StatusTests.test_empty_refusal_is_failed) ... ok
+test_footer_cannot_hide_crash (test_workbench.StatusTests.test_footer_cannot_hide_crash) ... ok
+test_named_refusal (test_workbench.StatusTests.test_named_refusal) ... ok
+test_skip_is_visible (test_workbench.StatusTests.test_skip_is_visible) ... ok
+test_timeout_cannot_be_refusal (test_workbench.StatusTests.test_timeout_cannot_be_refusal) ... ok
+test_wrong_class_is_failed (test_workbench.StatusTests.test_wrong_class_is_failed) ... ok
+test_zero_is_pass (test_workbench.StatusTests.test_zero_is_pass) ... ok
+test_zero_skip_does_not_hide_other_skip (test_workbench.StatusTests.test_zero_skip_does_not_hide_other_skip) ... ok
+test_zero_skips_is_pass (test_workbench.StatusTests.test_zero_skips_is_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.399s
+
+OK

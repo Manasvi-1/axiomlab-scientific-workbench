@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "certified-evidence"
+version = "0.3.0"
+description = "R3 Bayesian tree-evidence ESTIMATOR (float Monte Carlo, measured calibration, replicate spread on every result) with first-class calibration files and a regression gate"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22", "scipy>=1.8"]
+
+[project.optional-dependencies]
+# compiled fold-kernel fast path (automatic pure-numpy fallback without it;
+# CE_NO_NUMBA=1 disables at runtime) -- never a hard dependency
+fast = ["numba>=0.59"]
+
+[project.scripts]
+certified-evidence-gate = "certified_evidence.gate:main"
+
+[tool.setuptools]
+packages = ["certified_evidence"]
+
+[tool.setuptools.package-data]
+certified_evidence = ["data/**/*"]

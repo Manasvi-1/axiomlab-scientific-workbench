@@ -1,0 +1,45 @@
+LEG pins                   PASS     0.0s  all shipped pins byte-identical
+LEG cli_selftest           PASS     0.1s  sha pins + 2 reference values digit-for-digit
+LEG cli_check              PASS     0.4s  two independent routes at n=100, S=-1000
+LEG sfs_exact              PASS     0.0s  n=50 S=-10: M 96d, grad 96d vs hyp1f1
+LEG sfs_arb                PASS     0.0s  n=300 ball route: 60d vs hyp1f1
+LEG dominance_oracle       PASS     8.5s  collapse 65d, hostile selfcons 9999d
+LEG dominance_qseries      PASS     1.2s  2 points vs pinned oracle: 39d
+LEG dfe_kernel             PASS     4.2s  n=8 kernel: selfcons 38d, grad vs FD 19d
+LEG certificates_lp        PASS     0.4s  exact_lp; fast_lp; cone_lp_b; positivity; cert_lp
+LEG region_certs           PASS     0.4s  incl. planted MUST-FAIL controls
+LEG lambda_kingman         PASS     0.0s  h(n,i) == 2/i exact at n=20,60; xi_hat == (1/i)/H_19
+LEG lambda_identities      PASS     0.0s  checks 1-5 exact True; check 6 == 0.002651628336153365; BS rates at b=20
+LEG lambda_spectra_ref     PASS     0.2s  14 rows (Kingman, 7 Beta incl. 3/2, 6 Dirac) string-equal, each sums to 1
+LEG lambda_functional      PASS     0.0s  exact margins == reference; Beta(3/2) F=-1.022e-03 <0, Kingman F=8.264e-05 >=0
+LEG twolocus_kingman       PASS     0.9s  n=8 rho=0 vs exact Kingman: raw rel 7.9e-14, pooled 1.9e-16, |ET_i-2/i| 2.1e-15, E[L^2] rel 6.5e-16
+LEG twolocus_rho           PASS     0.4s  n=2 closed form 8.8e-16 (6 rho), n=2 two-epoch 4.5e-16; n=6 rho=1.5: marginals 2.0e-15, sym 9.7e-16, split 1.9e-16, rescale 3.7e-15, linkage gap 0.80->0.067
+LEG transient_stationary   PASS     0.5s  n=1000, 5 S x 7 bands vs certified refs: proj 9.39e-05, held 9.29e-05 (<= 1e-4); table repro 0e+00; ref vs 1F1 20d
+LEG transient_selfconv     PASS     1.7s  1/i 8.9e-05, 2/i 9.0e-05, hold 9.9e-06; S=-5 two-epoch dt-ref 3.61e-04, grid-ref 4.55e-05 (= table); down-proj 1e-12
+LEG ancestral_join         PASS     0.0s  12-bp fixture: 9 rows, conf (2, 3, 4), biallelic 8 neither 1 unpol 4; 3 input forms agree
+LEG ancestral_cli          PASS     0.1s  CLI file + stdin forms: table and --summary JSON equal the reference
+LEG twosfs_identities      PASS     0.4s  checks 1-7 exact True at n=3..6 (7 families vs expected_lengths, set-partition route, Kingman 2nd route, limits, semigroup, leaf conservation); record 63 true; n=3 hand values
+LEG twosfs_hull_ref        PASS     0.2s  18 rows n=3..6: xi_hat, exact 1-SFS atom-mixture certificates, Q, hull projections (d2>0 in 18, n4 Beta(1/2) d2=347711/15859712) string-equal; n=3 Beta(1/2)==Dirac(3/4) 2-SFS
+LEG twosfs_kernel          PASS     0.3s  n=3..6: Csym(s,1) == m2 polys (symbolic 0); int int Csym dx/x dy/y == constant-size Kingman E[L_i L_j] exact; Csym(373/512,1) == m2(373/512) at n=5
+LEG twosfs_class_certs     PASS     0.4s  19 rows: exact <W,M><0 and margins string-equal; 14 fresh certificates (n<=5) reproduce the verdicts (13 OUT_FULLCLASS at n>=4, controls atom-poolings only); planted negatives refuted; region twin agrees
+LEG twosfs_verdict         PASS     0.4s  live: n=4 Beta(1/2) OUT_FULLCLASS margin 1.3222e-02 (witness == reference), Kingman control OUT_ATOMPOOLINGS only, n=3 no full-class witness, atom t=1/2 INSIDE_2SFS exactly
+LEG twosfs_montecarlo      PASS     0.0s  72 z-scores vs stored simulator moments (Kingman n=4,6 raw+norm; Beta(3/2) n=4,5; Dirac-mixture n=4): equal the shipped table, worst |z| = 1.798 < 4
+LEG foldgate_map           PASS     0.0s  n=4 map literal; onto with rank/kernel n4,5,6 = 3/3,3/7,6/9; pullback identity 160/160 exact; 16 folded spectra string-equal, mass 1
+LEG foldgate_annihilated   PASS     0.0s  10 rows: phi == sum_k lambda_k Phi(q(t_k)) exact from shipped polynomials, lambda > 0, sum 1, 3 nodes each (Kingman n=4,5 included); planted 1e-12 perturbation breaks it
+LEG foldgate_obstructions  PASS     0.0s  6 rows: exact conic certificates re-verified from the shipped kernel; 6 diagonal witnesses: margin string-equal < 0, pullback route, fresh Bernstein PASS (normalized margins 6.67e-03..1.10e-02); planted negative poly refused
+LEG foldgate_deciders      PASS     0.4s  n=4 live: inside_hunt re-derives reference weights; decide(): Kingman ANNIHILATED, Beta(1/2) NO_LINEAR_WITNESS (conic cert exact, generators == reference), no full-class witness (lp_delta0=-0e+00), diagonal witness margin 6.670e-03 (== reference), realization scan negative
+LEG twosite_projection     PASS     0.7s  DP == enumeration on 276 pairs x n=4,6,8 (42780 cells, exact); marginals == single-site hypergeometric on 276 pairs; groups 238/276; C(40,4)=91390 subsets, 0 mismatches
+LEG twosite_spectrum       PASS     0.2s  cM mode == reference exactly (276 pairs: {'mnv_control': 2, 'na_gap_excluded': 45, 'hotspot_control': 121, 'out_of_bin_range': 9, 'signal': 99}); high-conf-only, pre-loaded and bp/folded-only forms consistent; bp totals == independent per-pair sums
+LEG twosite_cli            PASS     0.8s  projection CLI + estimator CLI (--brute-check, TSV cM mode == reference, VCF form == TSV form with 4 skipped records counted, bp mode on stdout, usage error rc=2)
+LEG enclosure_cell         PASS     0.7s  S=-5 n=20: checks true; rel width M=40 5.0e-15 -> M=60 8.7e-37; overlap 19/19 (nested 19/19); float route within 3.4e-10 rel (bar 1e-8); moments not imported
+LEG enclosure_stationary   PASS     0.0s  97 stationary entries vs popcorn.sfs exact route (theta=1, same S): closed form 75d, projected moments 71d (bar 30); S=0 -> 1/i
+LEG enclosure_reference    PASS     4.0s  6 cells: checks true, rel width <= 1.3e-64, float route <= 1e-7; M=200 vs M=500 mid30 identical 57/57 + overlap; live M=60 overlaps shipped 19/19; mpmath route 1.5476e-32 (= shipped, bit-identical True)
+LEG planted_analytic       PASS     0.0s  Tavare identities; reference fit/E[L] reproduced 0e+00/0e+00; TK1~TK2 SFS match 7.2e-05; planted xi(TK1,TK2) vs closed form max|z| 2.70
+LEG planted_vs_lambda      PASS     0.0s  planted xi of B13,B17,D005,D020 (n=4,6; 32 cells) vs exact Beta/Dirac spectra max|z| 2.26 <= 4; one-atom Dirac control rejected |z| 41
+LEG planted_vs_twolocus    PASS     1.3s  planted q_ij of TK1,TK2 (n=4,6) vs deterministic two-locus rho=0 max|z| 2.37, xi 2.70 <= 4; SFS-matched pair 2-SFS distance 1.77 SE (recorded block consistent)
+LEG planted_sim            PASS     0.5s  [VERSION-DRIFT {'msprime': ('1.4.4', '1.4.2'), 'numpy': ('2.3.3', '2.4.1')}] reduced selftest: zcheck max|z| 2.002594 (ref 2.002594); TK1@300 max|dq| 0.0e+00; GC arm 40 dip/300 kb kept_snv 1184 trees 7442 counts == payload == (0.4s)
+LEG twowindow_laws         PASS     0.0s  geometry/margin/seed/pooling/jackknife laws on literals; live popcorn.twosfs (two exact routes) == shipped n=8 reference via popcorn.twosfs
+LEG twowindow_linked       PASS     3.2s  n=8 rho=0, 16000 reps: max|z| 2.39, chi2/28 1.32 vs exact Kingman (40-block jackknife; unlinked limit 124 SE away); n_afs_distinct 0; two-window d=100: distinct 0 -> 861/1000 with gene conversion
+LEG twowindow_recomb       PASS     2.8s  n=6 rho=1, 8000 reps: distinct fraction 0.772; 21 SE from the exact linked spectrum; vs popcorn.twolocus E[T_i^A T_j^B]: max|z| 1.47, chi2/15 0.63 (40 blocks); rho/2 and 2 rho rejected at 9, 10 SE
+43 pass, 0 skip, 0 fail (35.6s)
+OVERALL PASS

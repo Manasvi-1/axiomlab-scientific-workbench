@@ -1,0 +1,57 @@
+[B1] straight march: values + A.J derivatives vs closed forms
+  J[log a]: err=7.95e-28  PASS
+  J[log^2 a/2]: err=1.56e-27  PASS
+  J[log b]: err=1.04e-26  PASS
+  target value: err=3.13e-28  PASS
+  d_chart a: err=2.06e-27  PASS
+  d_chart b: err=2.89e-28  PASS
+  d_kin u: err=1.27e-27  PASS
+  d_kin v: err=7.72e-30  PASS
+  wall 0.2s
+[B2] identity loop: zero windings, J returns
+  winding a: err=1.43e-37  PASS
+  winding b: err=0.00e+00  PASS
+  J return: err=1.72e-26  PASS
+  wall 0.3s
+[B3] loop around a=0: winding 2*pi; monodromy vs closed-form continuation
+  winding a - 2*pi: err=0.00e+00  PASS
+  winding b: err=0.00e+00  PASS
+  mono J[log a]: err=3.77e-26  PASS
+  mono J[log^2 a/2]: err=3.37e-25  PASS
+  mono J[log b]: err=1.72e-26  PASS
+  wall 1.3s
+[B4] polynomial letter: exact composition + per-segment root-finding
+  degree<=1 'terms' letter folds to affine: PASS
+  J[log(1-a*b)]: err=4.67e-28  PASS
+  J[log a]: err=1.31e-27  PASS
+  d_chart a: err=4.31e-27  PASS
+  winding w (no crossing): err=0.00e+00  PASS
+  winding w - 2*pi: err=0.00e+00  PASS
+  winding a: err=1.93e-38  PASS
+  mono J[log(1-a*b)]: err=3.77e-26  PASS
+  mono J[log a]: err=2.54e-27  PASS
+  wall 0.9s
+[B5] refusal laws
+  near-locus segment: refused, message named  PASS
+  endpoint ON locus: refused, message named  PASS
+  through polynomial locus: refused, message named  PASS
+  float waypoints on polynomial family: refused, message named  PASS
+[B6] ladder sheet fixture: the reference plugin's ell on the real lambda>0 sheet
+  lambda_exact: '129/400' (want '129/400')  PASS
+  chart a = w (30 digits vs record w_str): '-0.410545827099863194553831008004' (want '-0.410545827099863194553831008004')  PASS
+  chart b = wbar (30 digits vs record wbar_str): '-6.089454172900136805446168992' (want '-6.089454172900136805446168992')  PASS
+  record call ell_k=-1 vs own_value_str: 40.30 digits (need >= 38)  PASS
+  record call |Im|: err=1.53e-67  PASS
+  default cont=None vs own_value_str: 40.30 digits (need >= 38)  PASS
+  default |Im|: err=1.53e-67  PASS
+  default vs record call: 999.00 digits (need >= 48)  PASS
+  selected ell_k on the real lambda>0 sheet: -1 (want -1)  PASS
+  ell_sheet selected_by: 'default' (want 'default')  PASS
+  wrong-sheet control ell_k=0 vs record cont_none: 40.88 digits (need >= 38)  PASS
+  wrong-sheet control |Im| vs record: err=4.93e-15  PASS
+  default is NOT the wrong-sheet branch: -0.12 digits vs the old branch  PASS
+  Euclidean slice k: 0 (want 0)  PASS
+  Euclidean slice default == log(a)+log(b): True (want True)  PASS
+  anchor k: 0 (want 0)  PASS
+  wall 0.0s
+[famhar selftest] PASS_ALL  (legs 6 executed / 0 skipped; dps 25, total wall 2.7s)

@@ -1,0 +1,382 @@
+{
+ "class_system": "fold15",
+ "evidence_subcerts": {
+  "xxxx": {
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "path": "pins/phylo_k2p_engine/engine.py",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274"
+   },
+   "logZ": -3.683037178489707,
+   "register": "R1",
+   "value": {
+    "den": "4096",
+    "num": "103"
+   },
+   "wall_seconds": 0.001
+  },
+  "xxxy": {
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "path": "pins/phylo_k2p_engine/engine.py",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274"
+   },
+   "logZ": -5.021929300715014,
+   "register": "R1",
+   "value": {
+    "den": "4096",
+    "num": "27"
+   },
+   "wall_seconds": 0.001
+  },
+  "xxyx": {
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "path": "pins/phylo_k2p_engine/engine.py",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274"
+   },
+   "logZ": -5.021929300715014,
+   "register": "R1",
+   "value": {
+    "den": "4096",
+    "num": "27"
+   },
+   "wall_seconds": 0.0
+  },
+  "xxyy": {
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "path": "pins/phylo_k2p_engine/engine.py",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274"
+   },
+   "logZ": -4.883778962234197,
+   "register": "R1",
+   "value": {
+    "den": "4096",
+    "num": "31"
+   },
+   "wall_seconds": 0.0
+  },
+  "xxyz": {
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "path": "pins/phylo_k2p_engine/engine.py",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274"
+   },
+   "logZ": -5.6097159656171325,
+   "register": "R1",
+   "value": {
+    "den": "4096",
+    "num": "15"
+   },
+   "wall_seconds": 0.0
+  },
+  "xyxx": {
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "path": "pins/phylo_k2p_engine/engine.py",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274"
+   },
+   "logZ": -5.021929300715014,
+   "register": "R1",
+   "value": {
+    "den": "4096",
+    "num": "27"
+   },
+   "wall_seconds": 0.0
+  },
+  "xyxy": {
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "path": "pins/phylo_k2p_engine/engine.py",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274"
+   },
+   "logZ": -5.919870893920972,
+   "register": "R1",
+   "value": {
+    "den": "4096",
+    "num": "11"
+   },
+   "wall_seconds": 0.0
+  },
+  "xyxz": {
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "path": "pins/phylo_k2p_engine/engine.py",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274"
+   },
+   "logZ": -6.120541589383123,
+   "register": "R1",
+   "value": {
+    "den": "4096",
+    "num": "9"
+   },
+   "wall_seconds": 0.0
+  },
+  "xyyx": {
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "path": "pins/phylo_k2p_engine/engine.py",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274"
+   },
+   "logZ": -5.919870893920972,
+   "register": "R1",
+   "value": {
+    "den": "4096",
+    "num": "11"
+   },
+   "wall_seconds": 0.0
+  },
+  "xyyy": {
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "path": "pins/phylo_k2p_engine/engine.py",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274"
+   },
+   "logZ": -5.021929300715014,
+   "register": "R1",
+   "value": {
+    "den": "4096",
+    "num": "27"
+   },
+   "wall_seconds": 0.0
+  },
+  "xyyz": {
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "path": "pins/phylo_k2p_engine/engine.py",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274"
+   },
+   "logZ": -6.120541589383123,
+   "register": "R1",
+   "value": {
+    "den": "4096",
+    "num": "9"
+   },
+   "wall_seconds": 0.0
+  },
+  "xyzw": {
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "path": "pins/phylo_k2p_engine/engine.py",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274"
+   },
+   "logZ": -6.3718560176640295,
+   "register": "R1",
+   "value": {
+    "den": "4096",
+    "num": "7"
+   },
+   "wall_seconds": 0.0
+  },
+  "xyzx": {
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "path": "pins/phylo_k2p_engine/engine.py",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274"
+   },
+   "logZ": -6.120541589383123,
+   "register": "R1",
+   "value": {
+    "den": "4096",
+    "num": "9"
+   },
+   "wall_seconds": 0.0
+  },
+  "xyzy": {
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "path": "pins/phylo_k2p_engine/engine.py",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274"
+   },
+   "logZ": -6.120541589383123,
+   "register": "R1",
+   "value": {
+    "den": "4096",
+    "num": "9"
+   },
+   "wall_seconds": 0.0
+  },
+  "xyzz": {
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..2)^5 (Lemma-1 form)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "gate (M_gate route, Thm 4.3'; JC69 evaluator)",
+    "path": "pins/phylo_k2p_engine/engine.py",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274"
+   },
+   "logZ": -5.6097159656171325,
+   "register": "R1",
+   "value": {
+    "den": "4096",
+    "num": "15"
+   },
+   "wall_seconds": 0.0
+  }
+ },
+ "kind": "prior-predictive",
+ "model": "JC69",
+ "module_version": "jill-adequacy/v1",
+ "probs": {
+  "xxxx": {
+   "den": "1024",
+   "float": 0.1005859375,
+   "num": "103"
+  },
+  "xxxy": {
+   "den": "1024",
+   "float": 0.0791015625,
+   "num": "81"
+  },
+  "xxyx": {
+   "den": "1024",
+   "float": 0.0791015625,
+   "num": "81"
+  },
+  "xxyy": {
+   "den": "1024",
+   "float": 0.0908203125,
+   "num": "93"
+  },
+  "xxyz": {
+   "den": "512",
+   "float": 0.087890625,
+   "num": "45"
+  },
+  "xyxx": {
+   "den": "1024",
+   "float": 0.0791015625,
+   "num": "81"
+  },
+  "xyxy": {
+   "den": "1024",
+   "float": 0.0322265625,
+   "num": "33"
+  },
+  "xyxz": {
+   "den": "512",
+   "float": 0.052734375,
+   "num": "27"
+  },
+  "xyyx": {
+   "den": "1024",
+   "float": 0.0322265625,
+   "num": "33"
+  },
+  "xyyy": {
+   "den": "1024",
+   "float": 0.0791015625,
+   "num": "81"
+  },
+  "xyyz": {
+   "den": "512",
+   "float": 0.052734375,
+   "num": "27"
+  },
+  "xyzw": {
+   "den": "512",
+   "float": 0.041015625,
+   "num": "21"
+  },
+  "xyzx": {
+   "den": "512",
+   "float": 0.052734375,
+   "num": "27"
+  },
+  "xyzy": {
+   "den": "512",
+   "float": 0.052734375,
+   "num": "27"
+  },
+  "xyzz": {
+   "den": "512",
+   "float": 0.087890625,
+   "num": "45"
+  }
+ },
+ "register": "R1-adequacy",
+ "suite_version": "phyloexact-0.1.0",
+ "sum_identity": {
+  "holds": true,
+  "sum": {
+   "den": "1",
+   "float": 1.0,
+   "num": "1"
+  }
+ },
+ "topology": "12|34",
+ "wall_seconds": 0.008
+}

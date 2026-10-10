@@ -1,0 +1,49 @@
+#! /bin/bash
+
+
+# update blade using git
+echo -e "\033[32m Download Blade... \033[0m"
+#   check whether .git exists
+if [ -d ".git" ]; then
+        :
+else
+        git init -q
+	if [ -d ".git" ]; then
+		: 
+	else
+		echo -e "\e[31m Error: please install git to run this script \e[0m"
+		exit
+	fi
+fi
+
+#   check whether remote exists
+str=$(git remote -v |grep origin)
+if [ "${str}" ]; then
+        :
+else
+        git remote add -t main origin https://gitee.com/multiloop-pku/blade.git
+fi
+
+#   fetch from remote
+git fetch origin
+
+# copy install.in.txt
+mv -f install.in.txt install.in.txt.bak
+
+# copy ratracer path
+mv -f BLAddOns/RatRacer/install.m BLAddOns/RatRacer/install.m.bak
+
+#   override working directory
+git reset -q --hard origin/main
+
+# restore install.in.txt
+mv -f install.in.txt.bak install.in.txt
+
+# restore ratracer path
+mv -f BLAddOns/RatRacer/install.m.bak BLAddOns/RatRacer/install.m
+
+# install blade
+echo -e "\033[32m Install Blade... \033[0m"
+cmake .
+make install
+

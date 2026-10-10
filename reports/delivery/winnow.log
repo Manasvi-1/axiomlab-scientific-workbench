@@ -1,0 +1,186 @@
+=== test_vendor_integrity ===
+[PASS] receipt_vendor_byte_identical::core.py 
+[PASS] receipt_vendor_byte_identical::emitter.py 
+[PASS] receipt_vendor_byte_identical::detector.py 
+[PASS] receipt_vendor_byte_identical::WITNESS_FORMAT.md 
+[PASS] vendor_manifest_matches_canonical::core.py 
+[PASS] vendor_manifest_matches_canonical::emitter.py 
+[PASS] vendor_manifest_matches_canonical::detector.py 
+[PASS] vendor_manifest_matches_canonical::WITNESS_FORMAT.md 
+
+test_vendor_integrity: ALL PASS (0.0s)
+=== test_gates ===
+[PASS] G1_rref_vs_flint::p1048573_s11 
+[PASS] G1_policy_canonical::B2_a0_p1048573_s11 
+[PASS] G1_policy_canonical::B3_a0_p1048573_s11 
+[PASS] G1_policy_canonical::B3_a1_p1048573_s11 
+[PASS] G1_policy_canonical::B3_a4_p1048573_s11 
+[PASS] G1_rref_vs_flint::p1048573_s12 
+[PASS] G1_policy_canonical::B2_a0_p1048573_s12 
+[PASS] G1_policy_canonical::B3_a0_p1048573_s12 
+[PASS] G1_policy_canonical::B3_a1_p1048573_s12 
+[PASS] G1_policy_canonical::B3_a4_p1048573_s12 
+[PASS] G1_rref_vs_flint::p1048573_s13 
+[PASS] G1_policy_canonical::B2_a0_p1048573_s13 
+[PASS] G1_policy_canonical::B3_a0_p1048573_s13 
+[PASS] G1_policy_canonical::B3_a1_p1048573_s13 
+[PASS] G1_policy_canonical::B3_a4_p1048573_s13 
+[PASS] G1_rref_vs_flint::p2097143_s11 
+[PASS] G1_policy_canonical::B2_a0_p2097143_s11 
+[PASS] G1_policy_canonical::B3_a0_p2097143_s11 
+[PASS] G1_policy_canonical::B3_a1_p2097143_s11 
+[PASS] G1_policy_canonical::B3_a4_p2097143_s11 
+[PASS] G1_rref_vs_flint::p2097143_s12 
+[PASS] G1_policy_canonical::B2_a0_p2097143_s12 
+[PASS] G1_policy_canonical::B3_a0_p2097143_s12 
+[PASS] G1_policy_canonical::B3_a1_p2097143_s12 
+[PASS] G1_policy_canonical::B3_a4_p2097143_s12 
+[PASS] G1_rref_vs_flint::p2097143_s13 
+[PASS] G1_policy_canonical::B2_a0_p2097143_s13 
+[PASS] G1_policy_canonical::B3_a0_p2097143_s13 
+[PASS] G1_policy_canonical::B3_a1_p2097143_s13 
+[PASS] G1_policy_canonical::B3_a4_p2097143_s13 
+[PASS] G1_all_policy_runs 24/24
+[PASS] G2_monolithic_vs_flint::p1048573 
+[PASS] G2_B2F_vs_flint::p1048573 
+[PASS] G2_B2F_ledger_strata::p1048573 
+[PASS] G2_B2FT_vs_flint::p1048573 
+[PASS] G2_B2FT_ledger_strata::p1048573 
+[PASS] G2_monolithic_vs_flint::p2097143 
+[PASS] G2_B2F_vs_flint::p2097143 
+[PASS] G2_B2F_ledger_strata::p2097143 
+[PASS] G2_B2FT_vs_flint::p2097143 
+[PASS] G2_B2FT_ledger_strata::p2097143 
+[PASS] G3_bank_roundtrip_nonempty 
+[PASS] G3_bank_append_only 
+[PASS] G4_b2b3_hook ['B2', 'B3_a0', 'B3_a1', 'B3_a4']
+[PASS] leftover_master_relation_reported leftover=[{1: 3, 2: 5}]
+[PASS] leftover_in_ledger 
+[PASS] masteronly_input_row_reported 
+[PASS] order_forbid_overlap_refused 
+[PASS] caps_censored_error_loud 
+[PASS] native_witness_smoke 
+[PASS] native_witness_b2_refused 
+[PASS] coverage_gate_pass {'n_fresh_used': 3, 'n_zero_residual': 3, 'n_shell_blocked': 0, 'n_nonzero_residual': 0, 'nonzero_residuals': [], 'n_banked_rows': 3, 'coverage_min': 1, 'coverage_median': 2, 'coverage_c_min': 1, 'n_rows_below_c_min': 0, 'rows_below_c_min_sample': [], 'coverage_ok': True, 'pass': True}
+[PASS] planted_fault_all_detected rate=1.0
+
+test_gates: ALL PASS (0.3s)
+=== test_kira_adapter ===
+SKIP: test_kira_adapter replays archived reference artifacts not shipped with this tree (set WINNOW_BANKED_ROOT / WINNOW_T1_ROOT to run it)
+=== test_user_system ===
+[PASS] U1_weight_rows_exact rows=[{5: 2, 3: 1048572}, {4: 12347, 3: 1}, {5: 1, 4: 1, 2: 87651}]
+[PASS] U1_counters {'eqs': 3, 'terms': 7, 'zero_coeff': 0, 'cancelled_to_empty': 0, 'files': 2, 'notation': 'weight'}
+[PASS] U1_order_is_weight 
+[PASS] U2_ranks {('T', (1, 0, 0)): 0, ('T', (0, 1, 0)): 1, ('T', (1, 1, 0)): 2, ('T', (1, 1, -1)): 3}
+[PASS] U2_labels_roundtrip 
+[PASS] U2_strata_are_t 
+[PASS] U2_rows_exact [{2: 12345, 0: 87651, 1: 1048572}, {3: 1, 2: 8484, 0: 1}, {2: 24690, 0: 175302, 1: 1048571}]
+[PASS] U3_expect_counters_pass 
+[PASS] U3_expect_counters_mismatch_raises 
+[PASS] U4_mixed_notation_refused 
+[PASS] U4_undeclared_symbol_refused 
+[PASS] U4_missing_star_refused 
+[PASS] U4_illformed_integral_refused 
+[PASS] U4_index_count_drift_refused 
+[PASS] U4_empty_input_refused 
+[PASS] U4_unknown_forbid_label_refused 
+[PASS] U4_missing_source_refused 
+[PASS] U5_native_certified_verified 
+[PASS] U5_retrofit_agrees 
+[PASS] U5_verify_against_independent_reparse 
+[PASS] U5_closed_rows_match_oracle subs={2: {0: 976212, 1: 257960}, 3: {0: 495520, 1: 887784}}
+[PASS] U6_dependent_row_cancels_cleanly leftover=[]
+
+test_user_system: ALL PASS (0.1s)
+=== test_m2_coeffs ===
+SKIP leg 1: the archived T1 corpus needs WINNOW_T1_ROOT
+[PASS] m2_value_vs_fraction_oracle::2*m2 
+[PASS] m2_value_vs_fraction_oracle::-2*m2 
+[PASS] m2_value_vs_fraction_oracle::2*m2+3 
+[PASS] m2_value_vs_fraction_oracle::m2*m2-4*m2+1 
+[PASS] m2_value_vs_fraction_oracle::3*m2/5-d/2 
+[PASS] m2_value_vs_fraction_oracle::m2^2 
+[PASS] m2_value_vs_fraction_oracle::-m2^3+2*d*m2-7 
+[PASS] m2_value_vs_fraction_oracle::(2*m2+3)/(5*m2) 
+[PASS] m2_value_vs_fraction_oracle::d*m2/(m2-1) 
+[PASS] m2_value_vs_fraction_oracle::1/m2 
+[PASS] m2_value_vs_fraction_oracle::m2/3 
+[PASS] m2_value_vs_fraction_oracle::17-m2 
+[PASS] m2_cache_stable 
+[PASS] m2_system_witness_certified::201 CERTIFIED
+[PASS] m2_system_witness_certified::202 CERTIFIED
+[PASS] m2_system_witness_certified::203 CERTIFIED
+[PASS] m2_system_mutated_witness_MUSTFAIL 
+[PASS] m2_without_value_refused 
+[PASS] alien_chars_refused::2*m2+x 
+[PASS] alien_chars_refused::m2%3 
+[PASS] alien_chars_refused_m2free_lane 
+
+test_m2_coeffs: ALL PASS (0.1s)
+=== test_tbanks ===
+SKIP: test_tbanks replays archived reference artifacts not shipped with this tree (set WINNOW_BANKED_ROOT / WINNOW_T1_ROOT to run it)
+=== test_dense_backend ===
+SKIP: the dense backend needs torch (optional extra: pip install 'ibplapper[dense]')
+=== test_witness84 ===
+SKIP: test_witness84 replays archived reference artifacts not shipped with this tree (set WINNOW_BANKED_ROOT / WINNOW_T1_ROOT to run it)
+=== test_native_witness ===
+[PASS] N1_solved_pivots_nonempty::B2F_p1048573 48 pivots
+[PASS] N1_native_all_certified::B2F_p1048573 
+[PASS] N1_native_all_verified::B2F_p1048573 
+[PASS] N4_ledger_fill_measured::B2F_p1048573 {'n_registered': 100, 'lam_ops': 1993, 'lam_nnz_total': 802, 'peak_lam_nnz': 802}
+[PASS] N2_native_matches_retrofit::B2F_p1048573 
+[PASS] N3_witness_file_roundtrip::B2F_p1048573 
+[PASS] N5_tampered_rows_fail::B2F_p1048573 
+[PASS] N5_tampered_lambda_fails::B2F_p1048573 
+[PASS] N1_solved_pivots_nonempty::B2FT_p1048573 48 pivots
+[PASS] N1_native_all_certified::B2FT_p1048573 
+[PASS] N1_native_all_verified::B2FT_p1048573 
+[PASS] N4_ledger_fill_measured::B2FT_p1048573 {'n_registered': 100, 'lam_ops': 328, 'lam_nnz_total': 284, 'peak_lam_nnz': 284}
+[PASS] N2_native_matches_retrofit::B2FT_p1048573 
+[PASS] N3_witness_file_roundtrip::B2FT_p1048573 
+[PASS] N5_tampered_rows_fail::B2FT_p1048573 
+[PASS] N5_tampered_lambda_fails::B2FT_p1048573 
+[PASS] N1_solved_pivots_nonempty::B2F_p2097143 48 pivots
+[PASS] N1_native_all_certified::B2F_p2097143 
+[PASS] N1_native_all_verified::B2F_p2097143 
+[PASS] N4_ledger_fill_measured::B2F_p2097143 {'n_registered': 100, 'lam_ops': 1993, 'lam_nnz_total': 802, 'peak_lam_nnz': 802}
+[PASS] N2_native_matches_retrofit::B2F_p2097143 
+[PASS] N3_witness_file_roundtrip::B2F_p2097143 
+[PASS] N5_tampered_rows_fail::B2F_p2097143 
+[PASS] N5_tampered_lambda_fails::B2F_p2097143 
+[PASS] N1_solved_pivots_nonempty::B2FT_p2097143 48 pivots
+[PASS] N1_native_all_certified::B2FT_p2097143 
+[PASS] N1_native_all_verified::B2FT_p2097143 
+[PASS] N4_ledger_fill_measured::B2FT_p2097143 {'n_registered': 100, 'lam_ops': 328, 'lam_nnz_total': 284, 'peak_lam_nnz': 284}
+[PASS] N2_native_matches_retrofit::B2FT_p2097143 
+[PASS] N3_witness_file_roundtrip::B2FT_p2097143 
+[PASS] N5_tampered_rows_fail::B2FT_p2097143 
+[PASS] N5_tampered_lambda_fails::B2FT_p2097143 
+
+transcript fill, measured this run (policy, p, n_rows, n_targets, fill):
+  B2F p=1048573 rows=49 targets=48 registered=100 lam_ops=1993 lam_nnz_total=802 peak_lam_nnz=802
+  B2FT p=1048573 rows=49 targets=48 registered=100 lam_ops=328 lam_nnz_total=284 peak_lam_nnz=284
+  B2F p=2097143 rows=49 targets=48 registered=100 lam_ops=1993 lam_nnz_total=802 peak_lam_nnz=802
+  B2FT p=2097143 rows=49 targets=48 registered=100 lam_ops=328 lam_nnz_total=284 peak_lam_nnz=284
+[PASS] N6_native_B2_refused 
+[PASS] N6_native_dense_refused 
+[PASS] N6_unsolved_target_refused 
+
+test_native_witness: ALL PASS (0.9s)
+=== test_sabotage ===
+[PASS] legA_positive_control::201 
+[PASS] legA_positive_control::202 
+[PASS] legA_positive_control::203 
+[PASS] legA_S1_perturb_caught 
+[PASS] legA_S2_labelswap_caught 
+[PASS] legA_S3_scale_caught 
+[PASS] legA_S4_lam_perturb_caught 
+[PASS] legA_S5_lam_truncate_caught 
+[PASS] legA_S6_wrong_target_caught 
+[PASS] legA_table_mismatch_caught 
+[PASS] legA_fingerprint_mismatch_caught 
+SKIP leg B: the archived wrong-table exhibit needs WINNOW_BANKED_ROOT
+
+test_sabotage: ALL PASS (0.1s)
+
+ibplapper battery: ALL SUITES PASS

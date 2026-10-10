@@ -1,0 +1,141 @@
+{
+ "register": "R3",
+ "model": "K2P (mech domain; first-class R3 estimator rung, D4-orbit 36-class folded kernel)",
+ "prior": "(D-mech) per-edge UNNORMALIZED Lebesgue on {0<x<1, 0<y<sqrt(x)} (physical region; volume 2/3 per edge)",
+ "dataset_sha256": "473f96e761a870bb2b95e247bb2cc6f6d266ac594bf8527f22660105441a4322",
+ "taxa": [
+  "hu",
+  "ch",
+  "go",
+  "or"
+ ],
+ "topology": "12|34",
+ "dataset": {
+  "kind": "sequences",
+  "N_used": 23,
+  "dropped_columns": 1
+ },
+ "suite_version": "phyloexact-0.2.0",
+ "capability_snapshot": {
+  "python": "3.12.3",
+  "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+  "cores_logical": 96,
+  "cgroup_quota_cores": 4,
+  "flint": true,
+  "flint_error": null,
+  "torch": false,
+  "cuda": false,
+  "gpu_mem_gb": null,
+  "numpy": true,
+  "scipy": true,
+  "numba": false,
+  "cores": 4
+ },
+ "wall_seconds": 0.129,
+ "r0_precheck": {
+  "available": true,
+  "wall_seconds": 0.001,
+  "raw": {
+   "order": 1,
+   "n_generators": 0,
+   "forced_ties": [],
+   "n_orbits": 3
+  },
+  "folded_k2p": {
+   "order": 1,
+   "n_generators": 0,
+   "forced_ties": [],
+   "n_orbits": 3
+  },
+  "folded": {
+   "order": 1,
+   "n_generators": 0,
+   "forced_ties": [],
+   "n_orbits": 3
+  },
+  "applicable_registers": [
+   "raw (any leaf-exchangeable model)",
+   "folded_k2p (ts/tv-preserving base symmetry: K2P class, JC69 included)"
+  ],
+  "forced_ties_involving_topology": []
+ },
+ "point": -89.40804291737903,
+ "calibration": {
+  "calibration_id": "R3-cal-k2p-2026-07-12-v1",
+  "calibration_path": "pins/phylo_r3_package/certified_evidence/data/calibration_k2p_v1/calibration.json",
+  "calibration_sha256": "1aaee476ff779df58893e80c7d39be1228d0370d2d7720d283f6c4dbfbcb7f96",
+  "anchor_grading_summary": "19 K2P-mech cases vs R1-exact anchors; mean|dev|=9.7e-04 @1.0e+05 evals, mean|dev|=3.1e-04 @5.0e+05 evals, mean|dev|=1.5e-04 @2.5e+06 evals",
+  "anchor_register": "R1-exact",
+  "tolerances": {
+   "repro_logZ": 1e-06,
+   "run_abs_dev": {
+    "100000": 0.02,
+    "500000": 0.004,
+    "2500000": 0.003
+   },
+   "mean_abs_dev": {
+    "100000": 0.004,
+    "500000": 0.002,
+    "2500000": 0.0007
+   }
+  }
+ },
+ "budget": 3000,
+ "seed": 1,
+ "n_evals": 3000,
+ "estimator_mode": "v1",
+ "engine": {
+  "pin": "r3_estimator",
+  "path": "pins/phylo_r3_package/certified_evidence/estimator.py",
+  "sha256": "03de8ae1b5e24701b8745eca9f65e3ab9fa0ad07e3dcfa944969bb0c562ac80d",
+  "lane": "phylo_r3_package/certified_evidence",
+  "package_pin": "r3_pkg",
+  "package_dir": "pins/phylo_r3_package/certified_evidence",
+  "package_files": {
+   "estimator.py": "03de8ae1b5e24701b8745eca9f65e3ab9fa0ad07e3dcfa944969bb0c562ac80d",
+   "engine.py": "27b9fb022932bd61b20b7e835c2c5e1d82cf320b53ad1916c6c8f5f22b254c13",
+   "models.py": "52cdba060e208dd29d5e4d28ff7102d43551079cf69aa549dbb7eebfa5233352",
+   "prior.py": "a06bca54426f48c93b5e5776eba988be1acc7bd793f8d8595e8ceb9ac51b4b97",
+   "fastlik.py": "c2f5fd60316018bf88e1e55d5dc6751e5ed0506c99140f3aa5cd47a3344cc39e",
+   "fastlik_k2p.py": "b0e57c4f76a44ec5f17c193fa59cee3832c6b0d6b7a0a2f4e01d4ab6e27c0687",
+   "k2p.py": "bd0abf04536b6b6c901f242ff8110c262c2ba952b6a2719f5749b965bae77964",
+   "calibration.py": "2edee3ac212c89aae06403cc111176b79ca05d7a9a62890a588c143f178c2af4"
+  },
+  "version": "0.2.0",
+  "entry": "evidence_k2p",
+  "estimator_certificate": {
+   "logZ": -89.40804291737903,
+   "register": "R3-certified-calibrated",
+   "calibration_version": "R3-cal-k2p-2026-07-12-v1",
+   "calibration_path": "pins/phylo_r3_package/certified_evidence/data/calibration_k2p_v1/calibration.json",
+   "calibration_summary": "19 K2P-mech cases vs R1-exact anchors; mean|dev|=9.7e-04 @1.0e+05 evals, mean|dev|=3.1e-04 @5.0e+05 evals, mean|dev|=1.5e-04 @2.5e+06 evals",
+   "estimator_mode": "v1",
+   "budget": 3000,
+   "n_evals": 3000,
+   "seed": 1,
+   "model": "K2P",
+   "prior": "uniform (banked)",
+   "meta": {
+    "model": "K2P",
+    "ntaxa": 4,
+    "nsites": 23,
+    "npatterns": 6,
+    "taxa": [
+     "hu",
+     "ch",
+     "go",
+     "or"
+    ],
+    "parameterization": "mech cube: x=ux^(2/3), y=uy*ux^(1/3); first nedge cols ux, last nedge uy",
+    "evidence_convention": "Lebesgue dx dy on D_mech per edge (banked engine convention; normalized = Z*(3/2)^nedge)",
+    "tree": "((hu,ch),go,or);"
+   }
+  }
+ },
+ "notes": [
+  "R3-certified-calibrated: float-class, graded against R1 anchors; carries its calibration file reference",
+  "first-class K2P rung: D4-orbit 36-class folded kernel, mech-domain cube transform; calibration key 'k2p-v1' (graded through N<=32, N=33-35 tail fenced by the v1.1 addendum \u2014 re-calibrate beyond it)",
+  "evidence convention: the logZ targets the banked Lebesgue-measure Z (dx dy on D_mech per edge, mass 2/3) \u2014 the SAME number the exact R1 pair lane certifies; the normalized-prior evidence is Z*(3/2)^nedge",
+  "estimator prior tag: uniform (banked)"
+ ]
+}

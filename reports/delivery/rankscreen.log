@@ -1,0 +1,10 @@
+PASS  planted_control  [0.13s]  rank 48/48 recovered on both backends + exact (dense 0.068s, sparse 0.008s)
+PASS  zero_eq_one  [0.13s]  3 planted 0=1 rows flagged on both backends + exact; closure candidate refused
+PASS  prime_disagree  [0.17s]  rank 24 vs 25 across primes -> ESCALATE-TO-EXACT at k=2 and at k=3 (2-vs-1)
+PASS  bad_denominator  [0.2s]  p|denominator detected: 33554393 replaced + receipted, planted truth recovered; all-unusable panel refused
+MUTATION planted_control: CAUGHT [0.12s]
+MUTATION zero_eq_one: CAUGHT [0.13s]
+MUTATION prime_disagree: CAUGHT [0.18s]
+MUTATION bad_denominator: CAUGHT [0.18s]
+summary -> /tmp/rankscreen_battery_h8neyjhy/RANKSCREEN_BATTERY_SUMMARY.json
+OVERALL PASS (4 legs + 4 mutation controls, 1.2s)

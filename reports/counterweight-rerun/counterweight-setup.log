@@ -1,0 +1,39 @@
+  Installing known registries into `/workspace/scratch/3d172b3106b3/julia-depot`
+       Added `General` registry to /workspace/scratch/3d172b3106b3/julia-depot/registries
+   Installed OpenBLAS32_jll ─── v0.3.34+0
+   Installed Parsers ────────── v2.8.7
+   Installed Compat ─────────── v4.18.1
+   Installed RandomExtensions ─ v0.4.4
+   Installed MacroTools ─────── v0.5.16
+   Installed JSON ───────────── v1.7.1
+   Installed Nemo ───────────── v0.56.1
+   Installed AbstractAlgebra ── v0.50.2
+   Installed Preferences ────── v1.5.2
+   Installed JLLWrappers ────── v1.8.0
+   Installed PrecompileTools ── v1.2.1
+   Installed FLINT_jll ──────── v301.600.0+0
+   Installed StructUtils ────── v2.8.5
+Precompiling project...
+    359.3 ms  ✓ Unicode
+    416.5 ms  ✓ GMP_jll
+    435.6 ms  ✓ SuiteSparse_jll
+    451.3 ms  ✓ CompilerSupportLibraries_jll
+    555.6 ms  ✓ Serialization
+    369.0 ms  ✓ MPFR_jll
+    530.0 ms  ✓ Compat
+    661.7 ms  ✓ Preferences
+    714.9 ms  ✓ StructUtils
+    505.6 ms  ✓ Compat → CompatLinearAlgebraExt
+    420.9 ms  ✓ PrecompileTools
+    476.1 ms  ✓ JLLWrappers
+   1938.1 ms  ✓ MacroTools
+    506.1 ms  ✓ OpenBLAS32_jll
+    544.7 ms  ✓ FLINT_jll
+   3442.1 ms  ✓ SparseArrays
+   1632.3 ms  ✓ RandomExtensions
+   7053.2 ms  ✓ Parsers
+   3976.1 ms  ✓ JSON
+  56750.9 ms  ✓ AbstractAlgebra
+  13821.8 ms  ✓ Nemo
+   2147.5 ms  ✓ Counterweight
+  22 dependencies successfully precompiled in 78 seconds. 5 already precompiled.

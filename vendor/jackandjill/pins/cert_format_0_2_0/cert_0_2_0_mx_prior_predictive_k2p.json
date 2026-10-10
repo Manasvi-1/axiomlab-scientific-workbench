@@ -1,0 +1,916 @@
+{
+ "kind": "prior-predictive",
+ "register": "R1-adequacy",
+ "model": "k2p",
+ "prior": "(D-mech) per-edge UNNORMALIZED Lebesgue on {0<x<1, 0<y<sqrt(x)} (physical region; volume 2/3 per edge)",
+ "dataset_sha256": null,
+ "taxa": null,
+ "topology": "13|24",
+ "dataset": {
+  "kind": "none",
+  "N_used": 0,
+  "dropped_columns": 0,
+  "note": "zero conditioning sites: the prior predictive names no dataset"
+ },
+ "class_system": "d4-orbit36",
+ "prior_volume_total": {
+  "num": "32",
+  "den": "243",
+  "float": 0.13168724279835392
+ },
+ "probs": {
+  "AAAA": {
+   "num": "407213",
+   "den": "5120000",
+   "float": 0.0795337890625
+  },
+  "AAAG": {
+   "num": "206963",
+   "den": "5120000",
+   "float": 0.0404224609375
+  },
+  "AAAC": {
+   "num": "5927",
+   "den": "160000",
+   "float": 0.03704375
+  },
+  "AAGA": {
+   "num": "206963",
+   "den": "5120000",
+   "float": 0.0404224609375
+  },
+  "AAGG": {
+   "num": "234413",
+   "den": "5120000",
+   "float": 0.0457837890625
+  },
+  "AAGC": {
+   "num": "4577",
+   "den": "160000",
+   "float": 0.02860625
+  },
+  "AACA": {
+   "num": "5927",
+   "den": "160000",
+   "float": 0.03704375
+  },
+  "AACG": {
+   "num": "4577",
+   "den": "160000",
+   "float": 0.02860625
+  },
+  "AACC": {
+   "num": "440717",
+   "den": "10240000",
+   "float": 0.04303876953125
+  },
+  "AACT": {
+   "num": "305267",
+   "den": "10240000",
+   "float": 0.02981123046875
+  },
+  "AGAA": {
+   "num": "206963",
+   "den": "5120000",
+   "float": 0.0404224609375
+  },
+  "AGAG": {
+   "num": "133613",
+   "den": "5120000",
+   "float": 0.0260962890625
+  },
+  "AGAC": {
+   "num": "863",
+   "den": "40000",
+   "float": 0.021575
+  },
+  "AGGA": {
+   "num": "133613",
+   "den": "5120000",
+   "float": 0.0260962890625
+  },
+  "AGGG": {
+   "num": "206963",
+   "den": "5120000",
+   "float": 0.0404224609375
+  },
+  "AGGC": {
+   "num": "863",
+   "den": "40000",
+   "float": 0.021575
+  },
+  "AGCA": {
+   "num": "863",
+   "den": "40000",
+   "float": 0.021575
+  },
+  "AGCG": {
+   "num": "863",
+   "den": "40000",
+   "float": 0.021575
+  },
+  "AGCC": {
+   "num": "305267",
+   "den": "10240000",
+   "float": 0.02981123046875
+  },
+  "AGCT": {
+   "num": "210317",
+   "den": "10240000",
+   "float": 0.02053876953125
+  },
+  "ACAA": {
+   "num": "5927",
+   "den": "160000",
+   "float": 0.03704375
+  },
+  "ACAG": {
+   "num": "863",
+   "den": "40000",
+   "float": 0.021575
+  },
+  "ACAC": {
+   "num": "8867",
+   "den": "640000",
+   "float": 0.0138546875
+  },
+  "ACAT": {
+   "num": "8",
+   "den": "625",
+   "float": 0.0128
+  },
+  "ACGA": {
+   "num": "863",
+   "den": "40000",
+   "float": 0.021575
+  },
+  "ACGG": {
+   "num": "4577",
+   "den": "160000",
+   "float": 0.02860625
+  },
+  "ACGC": {
+   "num": "8",
+   "den": "625",
+   "float": 0.0128
+  },
+  "ACGT": {
+   "num": "7517",
+   "den": "640000",
+   "float": 0.0117453125
+  },
+  "ACCA": {
+   "num": "8867",
+   "den": "640000",
+   "float": 0.0138546875
+  },
+  "ACCG": {
+   "num": "8",
+   "den": "625",
+   "float": 0.0128
+  },
+  "ACCC": {
+   "num": "5927",
+   "den": "160000",
+   "float": 0.03704375
+  },
+  "ACCT": {
+   "num": "863",
+   "den": "40000",
+   "float": 0.021575
+  },
+  "ACTA": {
+   "num": "8",
+   "den": "625",
+   "float": 0.0128
+  },
+  "ACTG": {
+   "num": "7517",
+   "den": "640000",
+   "float": 0.0117453125
+  },
+  "ACTC": {
+   "num": "863",
+   "den": "40000",
+   "float": 0.021575
+  },
+  "ACTT": {
+   "num": "4577",
+   "den": "160000",
+   "float": 0.02860625
+  }
+ },
+ "sum_identity": {
+  "statement": "sum_k w_k * Z({rep_k: 1}) == vol (the prior's total mass)  <=>  sum_k pi_k == 1, checked as an exact Fraction identity",
+  "holds": true,
+  "sum": {
+   "num": "1",
+   "den": "1",
+   "float": 1.0
+  }
+ },
+ "evidence_subcerts": {
+  "AAAA": {
+   "register": "R1",
+   "value": {
+    "num": "407213",
+    "den": "155520000"
+   },
+   "logZ": -5.9451932296237455,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "AAAG": {
+   "register": "R1",
+   "value": {
+    "num": "206963",
+    "den": "155520000"
+   },
+   "logZ": -6.621989586366855,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "AAAC": {
+   "register": "R1",
+   "value": {
+    "num": "5927",
+    "den": "9720000"
+   },
+   "logZ": -7.402422714648784,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "AAGA": {
+   "register": "R1",
+   "value": {
+    "num": "206963",
+    "den": "155520000"
+   },
+   "logZ": -6.621989586366855,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "AAGG": {
+   "register": "R1",
+   "value": {
+    "num": "234413",
+    "den": "155520000"
+   },
+   "logZ": -6.497445102778446,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "AAGC": {
+   "register": "R1",
+   "value": {
+    "num": "4577",
+    "den": "9720000"
+   },
+   "logZ": -7.66089713578298,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "AACA": {
+   "register": "R1",
+   "value": {
+    "num": "5927",
+    "den": "9720000"
+   },
+   "logZ": -7.402422714648784,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "AACG": {
+   "register": "R1",
+   "value": {
+    "num": "4577",
+    "den": "9720000"
+   },
+   "logZ": -7.66089713578298,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "AACC": {
+   "register": "R1",
+   "value": {
+    "num": "440717",
+    "den": "622080000"
+   },
+   "logZ": -7.252421034715885,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "AACT": {
+   "register": "R1",
+   "value": {
+    "num": "305267",
+    "den": "622080000"
+   },
+   "logZ": -7.6196371773183955,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "AGAA": {
+   "register": "R1",
+   "value": {
+    "num": "206963",
+    "den": "155520000"
+   },
+   "logZ": -6.621989586366855,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "AGAG": {
+   "register": "R1",
+   "value": {
+    "num": "133613",
+    "den": "155520000"
+   },
+   "logZ": -7.059582057936362,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "AGAC": {
+   "register": "R1",
+   "value": {
+    "num": "863",
+    "den": "2430000"
+   },
+   "logZ": -7.942987124233303,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "AGGA": {
+   "register": "R1",
+   "value": {
+    "num": "133613",
+    "den": "155520000"
+   },
+   "logZ": -7.059582057936362,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "AGGG": {
+   "register": "R1",
+   "value": {
+    "num": "206963",
+    "den": "155520000"
+   },
+   "logZ": -6.621989586366855,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "AGGC": {
+   "register": "R1",
+   "value": {
+    "num": "863",
+    "den": "2430000"
+   },
+   "logZ": -7.942987124233303,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "AGCA": {
+   "register": "R1",
+   "value": {
+    "num": "863",
+    "den": "2430000"
+   },
+   "logZ": -7.942987124233303,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "AGCG": {
+   "register": "R1",
+   "value": {
+    "num": "863",
+    "den": "2430000"
+   },
+   "logZ": -7.942987124233303,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "AGCC": {
+   "register": "R1",
+   "value": {
+    "num": "305267",
+    "den": "622080000"
+   },
+   "logZ": -7.6196371773183955,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "AGCT": {
+   "register": "R1",
+   "value": {
+    "num": "210317",
+    "den": "622080000"
+   },
+   "logZ": -7.992208064472962,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "ACAA": {
+   "register": "R1",
+   "value": {
+    "num": "5927",
+    "den": "9720000"
+   },
+   "logZ": -7.402422714648784,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "ACAG": {
+   "register": "R1",
+   "value": {
+    "num": "863",
+    "den": "2430000"
+   },
+   "logZ": -7.942987124233303,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "ACAC": {
+   "register": "R1",
+   "value": {
+    "num": "8867",
+    "den": "38880000"
+   },
+   "logZ": -8.385898738176506,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "ACAT": {
+   "register": "R1",
+   "value": {
+    "num": "32",
+    "den": "151875"
+   },
+   "logZ": -8.465077190277222,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "ACGA": {
+   "register": "R1",
+   "value": {
+    "num": "863",
+    "den": "2430000"
+   },
+   "logZ": -7.942987124233303,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "ACGG": {
+   "register": "R1",
+   "value": {
+    "num": "4577",
+    "den": "9720000"
+   },
+   "logZ": -7.66089713578298,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "ACGC": {
+   "register": "R1",
+   "value": {
+    "num": "32",
+    "den": "151875"
+   },
+   "logZ": -8.465077190277222,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "ACGT": {
+   "register": "R1",
+   "value": {
+    "num": "7517",
+    "den": "38880000"
+   },
+   "logZ": -8.551068136379044,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "ACCA": {
+   "register": "R1",
+   "value": {
+    "num": "8867",
+    "den": "38880000"
+   },
+   "logZ": -8.385898738176506,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "ACCG": {
+   "register": "R1",
+   "value": {
+    "num": "32",
+    "den": "151875"
+   },
+   "logZ": -8.465077190277222,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "ACCC": {
+   "register": "R1",
+   "value": {
+    "num": "5927",
+    "den": "9720000"
+   },
+   "logZ": -7.402422714648784,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "ACCT": {
+   "register": "R1",
+   "value": {
+    "num": "863",
+    "den": "2430000"
+   },
+   "logZ": -7.942987124233303,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "ACTA": {
+   "register": "R1",
+   "value": {
+    "num": "32",
+    "den": "151875"
+   },
+   "logZ": -8.465077190277222,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "ACTG": {
+   "register": "R1",
+   "value": {
+    "num": "7517",
+    "den": "38880000"
+   },
+   "logZ": -8.551068136379044,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "ACTC": {
+   "register": "R1",
+   "value": {
+    "num": "863",
+    "den": "2430000"
+   },
+   "logZ": -7.942987124233303,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  },
+  "ACTT": {
+   "register": "R1",
+   "value": {
+    "num": "4577",
+    "den": "9720000"
+   },
+   "logZ": -7.66089713578298,
+   "denominator_bound": {
+    "bound": "den(Z) | 256^1 * lcm(1..5)^10 (PROOF Thm 1.4 L-a bound, domain mech)",
+    "divides": true
+   },
+   "engine": {
+    "lane": "phylo_k2p_engine/engine.py",
+    "mode": "pair (staged 6-D collapsed contraction), domain mech",
+    "sha256": "4830e4ce4ff0936167f1244e6d5c150be93cab0da5dca33d74e553a193055274",
+    "path": "pins/phylo_k2p_engine/engine.py"
+   },
+   "wall_seconds": 0.001
+  }
+ },
+ "module_version": "jill-adequacy/v2",
+ "suite_version": "phyloexact-0.2.0",
+ "capability_snapshot": {
+  "python": "3.12.3",
+  "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+  "cores_logical": 96,
+  "cgroup_quota_cores": 4,
+  "flint": true,
+  "flint_error": null,
+  "torch": false,
+  "cuda": false,
+  "gpu_mem_gb": null,
+  "numpy": true,
+  "scipy": true,
+  "numba": false,
+  "cores": 4
+ },
+ "wall_seconds": 0.03
+}

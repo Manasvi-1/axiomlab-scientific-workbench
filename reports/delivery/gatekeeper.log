@@ -1,0 +1,9 @@
+SKIP selftest: reference fixture towers not present (set CTRL_TOWERS/CTRL_ORACLE to your own pair)
+T1 integrity-dedup: PASS  (dup tags=['m00', 'm02'], zero=m04)
+T2 heldout-CV: PASS  (min=89.7d  mean=90.0d  rats=['1', '3'])
+T3 Lyndon/Witt: PASS  (w3 over 2 letters: 2 Lyndon words; full shuffle basis dim=8, |det T|=144)
+[cv] basis cond 8.39e+61 → LLL → 1.39, dropped 4 dependent col(s); transform stored.
+T4 ill-cond LLL (before/after via heldout_certify): PASS
+    BEFORE  cond=  8.39e+61  pslq_rationals=None  <-- PSLQ FLOORS (conditioning, not data)
+    AFTER   cond=     1.388  held-out min= 48.8d  pslq_method=lll  rats=['6', '6', '6', '0', '-55', '43']  <-- RECOVERS
+            note: LLL exposed 4 integer dependence(s); fitting on rank=2

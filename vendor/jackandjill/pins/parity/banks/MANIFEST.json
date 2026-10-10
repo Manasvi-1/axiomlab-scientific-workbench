@@ -1,0 +1,56 @@
+[
+ {
+  "case": "trnaq_12-34",
+  "source": "phylo_mrbayes_prep/trnaq_12-34.nex",
+  "exact": -261.4030642,
+  "tree": "((mouse,rat),chicken,xenopus)"
+ },
+ {
+  "case": "trnaq_13-24",
+  "source": "phylo_mrbayes_prep/trnaq_13-24.nex",
+  "exact": -275.9398267,
+  "tree": "((mouse,chicken),rat,xenopus)"
+ },
+ {
+  "case": "trnaq_14-23",
+  "source": "phylo_mrbayes_prep/trnaq_14-23.nex",
+  "exact": -276.9593357,
+  "tree": "((mouse,xenopus),rat,chicken)"
+ },
+ {
+  "case": "pheQ_12-34",
+  "source": "phylo_quintet_real/mrbayes/quartet_Q_12_34.nex",
+  "exact": -161.93798030991047,
+  "tree": "((human,chimp),gorilla,orangutan)"
+ },
+ {
+  "case": "pheQ_13-24",
+  "source": "phylo_quintet_real/mrbayes/quartet_Q_13_24.nex",
+  "exact": -161.9366608915647,
+  "tree": "((human,gorilla),chimp,orangutan)"
+ },
+ {
+  "case": "pheQ_14-23",
+  "source": "phylo_quintet_real/mrbayes/quartet_Q_14_23.nex",
+  "exact": -161.93798030991047,
+  "tree": "((human,orangutan),chimp,gorilla)"
+ },
+ {
+  "case": "pheT_12-45-3",
+  "source": "phylo_quintet_real/mrbayes/quintet_T_A_12_45_3.nex",
+  "exact": -189.64511654838483,
+  "tree": "((human,chimp),gorilla,(orangutan,gibbon))"
+ },
+ {
+  "case": "pheT_23-45-1",
+  "source": "phylo_quintet_real/mrbayes/quintet_T_B_23_45_1.nex",
+  "exact": -189.64511654838483,
+  "tree": "((chimp,gorilla),human,(orangutan,gibbon))"
+ },
+ {
+  "case": "pheT_13-45-2",
+  "source": "phylo_quintet_real/mrbayes/quintet_T_C_13_45_2.nex",
+  "exact": -190.20764980142448,
+  "tree": "((human,gorilla),chimp,(orangutan,gibbon))"
+ }
+]

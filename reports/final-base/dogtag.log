@@ -1,0 +1,394 @@
+==========================================================================
+TOPOLOGY AUDITOR SELF-TEST
+==========================================================================
+
+[1] NP-dbox (the mislabeled family, must flag planar + iso):
+   file: /tmp/axiomlab-batteries-w8vcup7y/vendor/bootloops/tools/dogtag/tests/fixtures/npdbox/family.jl
+   name=np2L_massless  loops=2  genuine_props=7  isp=2  massive=0
+   planar=True  (networkx.check_planarity with external-leg closure cycle in canonical order 1,2,3,4)
+   cut_signature={'s': 2, 't': 3, 'u': 4}  multiset=[2, 3, 4]  t/u asymmetric
+   canonical_hash=b6577ea5d3bf  (routed)   canonical_hash_realized=b6d3659027de  (realized graph, routing-independent)
+   >> ISO to 'planar_smirnov_dbox' under [k2 -> -k2]
+   !! graph-isomorphic to catalog family 'planar_smirnov_dbox' under [k2 -> -k2]  (massless planar double box (Smirnov hep-ph/9905323)); masses and multiplicities carried under [k2 -> -k2]; leg classes not declared by the record (the entry declares {'p1': '0', 'p2': '0', 'p3': '0', 'p4': '0'})
+   !! LABEL/PROVENANCE MISMATCH: file is labeled nonplanar/crossed but the reconstructed graph is PLANAR in the canonical external-leg order (networkx). This is the NP-dbox-style mislabel. Cross-check the cut signature {'s': 2, 't': 3, 'u': 4}.
+   EXPECT: planar + iso to planar_smirnov  ->  PASS
+   EXPECT: fingerprint == the leg's record print {'n_genuine_propagators': 7, 'n_isp_or_dotproduct': 2, 'n_massive_lines': 0, 'cut_signature': {'s': 2, 't': 3, 'u': 4}, 'canonical_hash': 'b6577ea5d3bf'} under [k2 -> -k2]  ->  PASS
+   [1] PASS
+
+[2] catalog planar Smirnov dbox (control, must read planar):
+   name=planar_dbox_control  loops=2  genuine_props=7  isp=0  massive=0
+   planar=True  (networkx.check_planarity with external-leg closure cycle in canonical order 1,2,3,4)
+   cut_signature={'s': 2, 't': 3, 'u': 4}  multiset=[2, 3, 4]  t/u asymmetric
+   canonical_hash=63e7a0332fa5  (routed)   canonical_hash_realized=b6d3659027de  (realized graph, routing-independent)
+   >> ISO to 'planar_smirnov_dbox' under [identity]
+   !! graph-isomorphic to catalog family 'planar_smirnov_dbox' under [identity]  (massless planar double box (Smirnov hep-ph/9905323)); masses and multiplicities carried under [identity]; leg classes not declared by the record (the entry declares {'p1': '0', 'p2': '0', 'p3': '0', 'p4': '0'})
+   EXPECT: planar, no mismatch warning  ->  PASS
+   [2] PASS
+
+[3] catalog crossed box entries (declared planar False, must read NONplanar):
+   name=crossed_tausk_dbox_control  loops=2  genuine_props=7  isp=0  massive=0
+   planar=False  (networkx.check_planarity with external-leg closure cycle in canonical order 1,2,3,4)
+   cut_signature={'s': 2, 't': 3, 'u': 3}  multiset=[2, 3, 3]  t<->u symmetric
+   canonical_hash=7790fb92864c  (routed)   canonical_hash_realized=521188b58be3  (realized graph, routing-independent)
+   >> ISO to 'crossed_tausk_dbox' under [identity]
+   !! graph-isomorphic to catalog family 'crossed_tausk_dbox' under [identity]  (genuine nonplanar crossed double box, the (2,1,1) theta graph (Tausk hep-ph/9909506)); masses and multiplicities carried under [identity]; leg classes not declared by the record (the entry declares {'p1': '0', 'p2': '0', 'p3': '0', 'p4': '0'})
+   EXPECT: crossed_tausk_dbox nonplanar  ->  PASS
+   [3] PASS
+
+[4] C3 dbox (rung mass), family of record, planar, no mismatch:
+   file: /tmp/axiomlab-batteries-w8vcup7y/vendor/bootloops/tools/dogtag/tests/fixtures/row07/family_of_record.jl
+   name=dbox_rungmass  loops=2  genuine_props=7  isp=2  massive=1
+   planar=True  (networkx.check_planarity with external-leg closure cycle in canonical order 1,2,3,4)
+   cut_signature={'s': 2, 't': 3, 'u': 4}  multiset=[2, 3, 4]  t/u asymmetric
+   canonical_hash=63e7a0332fa5  (routed)   canonical_hash_realized=6921cfe2e004  (realized graph, routing-independent)
+   >> ISO to 'planar_smirnov_dbox' under [identity]
+   !! graph-isomorphic to catalog family 'planar_smirnov_dbox' under [identity]  (massless planar double box (Smirnov hep-ph/9905323)); MASS-BLIND match (momentum set only): massless catalog entry; family carries 1 massive lines (mass multiset ['0', '0', '0', '0', '0', '0', 'msq']); leg classes not declared by the record (the entry declares {'p1': '0', 'p2': '0', 'p3': '0', 'p4': '0'})
+   EXPECT: planar, no mismatch  ->  PASS
+   [4] PASS
+
+[5] 3-loop banana (control, different topology, no dbox match):
+   file: /tmp/axiomlab-batteries-w8vcup7y/vendor/bootloops/tools/dogtag/tests/fixtures/row19/family_of_record.yaml
+   name=BAN  loops=3  genuine_props=4  isp=5  massive=4
+   planar=None  (withheld: LEG-SET-INFERRED (the external-leg set was inferred from the propagator symbols; give the record's kinematics for a verdict))
+   cut_signature={'ppB': 0}  multiset=[0]  
+   canonical_hash=173439ca7eee  (routed)   canonical_hash_realized=0e7aaed1df57  (realized graph, routing-independent)
+   !! LEG-SET-COMPLETED: the record declares the independent leg(s) ['p'] and no conservation rule; the graph's remaining leg pB = -p (all legs incoming) was completed from momentum conservation
+   !! LEG-SET-INFERRED: the external-leg set ['p'] (no conservation rule) was inferred from the propagator symbols, not read from the record (no --kinematics file, no kinematics.yaml beside the family file, no external_momenta / momentum_conservation keys in the yaml); a family whose top sector never spells its dependent leg is read this way with one leg too few and the wrong conservation rule, so no planarity verdict is given and the cut signature / canonical set below are those of the inferred set
+   EXPECT: 3 loops, no dbox catalog match  ->  PASS
+   [5] PASS
+
+[6] catalog integrity (parse, self-match, declared planarity, no cross-match):
+   planar_smirnov_dbox: props=7/7  planar=True (expect True)  self-match=yes  cross-match=none  ->  PASS
+   crossed_tausk_dbox: props=7/7  planar=False (expect False)  self-match=yes  cross-match=none  ->  PASS
+   massless_box_1l: props=4/4  planar=True (expect True)  self-match=yes  cross-match=none  ->  PASS
+   massless_triangle_1l: props=3/3  planar=True (expect True)  self-match=yes  cross-match=none  ->  PASS
+   massless_bubble_1l: props=2/2  planar=True (expect True)  self-match=yes  cross-match=none  ->  PASS
+   sunrise_2l: props=3/3  planar=True (expect True)  self-match=yes  cross-match=none  ->  PASS
+   ladder_vertex_2l: props=6/6  planar=True (expect True)  self-match=yes  cross-match=none  ->  PASS
+   planar_triple_box_3l: props=10/10  planar=True (expect True)  self-match=yes  cross-match=none  ->  PASS
+   ud_ladder_3pt_offshell_3l: props=9/9  planar=True (expect True)  self-match=yes  cross-match=none  ->  PASS
+   EXPECT: every entry self-matches, planarity as declared, no cross-matches  ->  PASS
+   [6] PASS
+
+[7] signed-relabeling positive control (one-loop box, k1 -> -k1):
+   name=relabeled_box_control  loops=1  genuine_props=4  isp=0  massive=0
+   planar=True  (networkx.check_planarity with external-leg closure cycle in canonical order 1,2,3,4)
+   cut_signature={'s': 2, 't': 2, 'u': 4}  multiset=[2, 2, 4]  t/u asymmetric
+   canonical_hash=e9eea2e7cb9a  (routed)   canonical_hash_realized=e1f090acd511  (realized graph, routing-independent)
+   >> ISO to 'massless_box_1l' under [k1 -> -k1]
+   !! graph-isomorphic to catalog family 'massless_box_1l' under [k1 -> -k1]  (massless on-shell one-loop box); masses and multiplicities carried under [k1 -> -k1]; leg classes not declared by the record (the entry declares {'p1': '0', 'p2': '0', 'p3': '0', 'p4': '0'})
+   EXPECT: ISO to massless_box_1l under [k1 -> -k1]  ->  PASS
+   [7] PASS
+
+[8] reader battery (tests/test_readers.py on the vendored record fixtures + planted controls):
+   PASS test_row21_json_reads_four_legs_and_import_route_fingerprint
+   PASS test_row21_control_edited_propagator_changes_hash_and_labeled_set
+   PASS test_row21_control_deleted_conservation_is_refused_by_name
+   PASS test_row28_json_import_route_fingerprint
+   PASS test_row29_json_import_route_fingerprint_and_nu
+   PASS test_row33_json_import_route_fingerprint_and_nu
+   PASS test_rows08_to_12_sunrise_json_reproduce_transcription
+   PASS test_row13_kite_json_reproduces_transcription
+   PASS test_row14_kite112_json_reproduces_transcription_and_record
+   PASS test_rows08_13_14_planted_mass_controls_flip_with_labels_only
+   PASS test_rows15_16_17_icc_json_reproduce_transcriptions
+   PASS test_row16_control_permuted_masses_flip_labeled_set_not_hash
+   PASS test_row18_single_leg_without_conservation_key_loads
+   PASS test_row23_threshold_kite_json_reproduces_transcription
+   PASS test_row24_cured_json_reads_four_listed_legs_with_p5_implicit
+   PASS test_row06_retired_json_reads_three_declared_legs
+   PASS test_bare_family_block_reads_as_a_propagator_list
+   PASS test_json_integral_index_override
+   PASS test_row05_pysecdec_graph_routes_to_the_record_fingerprint
+   PASS test_row05_control_moved_internal_line_changes_hash
+   PASS test_rows01_02_07_drawn_double_boxes_route_as_the_census_did
+   PASS test_row04_drawn_triple_box_routes_as_the_census_did
+   PASS test_row30_graphspec_json_routes
+   PASS test_drawn_controls_moved_rung_and_disconnected_list
+   PASS test_structured_edge_list_forms_agree_with_the_header_form
+   PASS test_load_family_dispatch_by_form
+   battery: 26 cases, 26 PASS, 0 FAIL, 0 SKIP
+   [8] PASS
+
+[realizer] vertex realizer: connected covers, V = E - L + 1, non-graph verdict:
+
+[realizer] vertex realizer: connected covers, V = E - L + 1, non-graph verdict:
+   [realizer] planar double box realizes: V = 6, connected, unique, 3V = 18 <= 2E + N = 18, cuts {s: 2, t: 3, u: 4}: PASS  V=6 unique=True cuts={'s': 2, 't': 3, 'u': 4}
+   [realizer] seven-line three-point object is NON-GRAPH (3V = 18 > 2E + N = 17), cut entries None with the cause named, planar None: PASS  verdict=NON-GRAPH cause=NON-GRAPH: 3V = 18 > 2E + N = 17 with V = E - L + 1 = 6 (E = 7 lines, L = 2 loops, N = 3 legs); 20 exact cover(s) of the half-edges found, 0 with V = 6
+   [realizer] duplicated ring line refused by name: PASS  cause=NON-GRAPH: 3V = 21 > 2E + N = 20 with V = E - L + 1 = 7 (E = 8 lines, L = 2 loops, N = 4 legs)
+   [realizer] step budget exhaustion reported by name (budget 1): PASS  cause=realization not decided: step budget 1 exhausted in the exact-cover search (0 covers collected)
+   [realizer] row28 kite-on-a-rung box realizes CONNECTED with V = 6, cuts {s: 3, t: 2, u: 5}: PASS  V=6 cuts={'s': 3, 't': 2, 'u': 5}
+   [realizer] row06 retired seven-line vertex is NON-GRAPH (3V = 18 > 2E + N = 17): PASS  cause=NON-GRAPH: 3V = 18 > 2E + N = 17 with V = E - L + 1 = 6 (E = 7 lines, L = 2 loops, N = 3 legs); 20 exact cover(s) of the half-edges found, 0 with V = 6
+   [realizer] row06 cured ladder is a graph: V = 5, unique, cuts {p1p2: 2, p1p3: 2, p2p3: 2}: PASS  V=5 cuts={'p1p2': 2, 'p1p3': 2, 'p2p3': 2}
+   [realizer] row01 drawn double box realizes with V = 6 (not 5), unique, cuts {s: 2, t: 3, u: 4}: PASS  V=6 unique=True cuts={'s': 2, 't': 3, 'u': 4}
+   [realizer] 8 executed / 0 skipped  ->  PASS
+   [realizer] PASS  (8 sub-legs executed, 0 skipped)
+
+[catalog] catalog: theta crossed box, retired entry as the named negative, UD three-point ladder entry, per-leg virtuality classes:
+
+[3] catalog crossed box = the (2,1,1) theta graph (object of record):
+   [3] theta entry criteria: cut={'s': 2, 't': 3, 'u': 3} (expect {'s': 2, 't': 3, 'u': 3}) planar=False abstract_planar=True planar_leg_orders=0/24 (expect 0) planar entries reachable under any leg map={}  ->  PASS
+   [3] theta hash + self-match: canonical_hash=7790fb92864c (expect 7790fb92864c); matches=[('crossed_tausk_dbox', 'identity')]  ->  PASS
+   [3] fixture theta yaml: hash=7790fb92864c cut={'s': 2, 't': 3, 'u': 3} planar=False matches=[('crossed_tausk_dbox', 'identity')]  ->  PASS
+   (planarity()['planar_in_some_leg_order']=False vs enumeration False: recorded)
+
+[3b] retired former entry (named negative: NOT the crossed box):
+   [3b] retired entry FAILS the crossed-box criteria: cut={'s': 2, 't': 4, 'u': 3} (expect {'s': 2, 't': 4, 'u': 3}) hash=a542a386080e (expect a542a386080e) planar_leg_orders=8/24 reachable=['planar_smirnov_dbox']  ->  PASS
+   [3b] retired == planar_smirnov_dbox under p3<->p4: textual p3<->p4 then signed-relabeling search: identity; complete leg-map search finds [({'p1': 'p1', 'p2': 'p2', 'p3': 'p4', 'p4': 'p3'}, 'identity'), ({'p1': 'p4', 'p2': 'p3', 'p3': 'p1', 'p4': 'p2'}, 'k1 -> -k2, k2 -> -k1')]  ->  PASS
+   [3b] bare-graph isomorphism (VF2): retired~planar_box=True theta~retired=False theta~planar_box=False  ->  PASS
+   [3b] tool leg-permutation search finds p3<->p4: isomorphism_to(..., try_leg_perms=True, dep_rows=<planar box>) = 'identity; p3 -> p4, p4 -> p3'  ->  PASS
+   [3b] retired entry is not searched: former name 'crossed_tausk_dbox' now carries a different object; CATALOG_RETIRED keys are not CATALOG_SOURCES keys: True  ->  PASS
+
+[3c] fixture family in the t=(p1+p3)^2 convention (must not read crossed):
+   [3c] no crossed match; any match is the planar box: hash=a542a386080e cut={'s': 2, 't': 4, 'u': 3} planar=False matches=[('planar_smirnov_dbox', 'identity; p3 -> p4, p4 -> p3')]  ->  PASS
+
+[8] off-shell three-point ladder entry + leg virtuality classes on every entry:
+   [8] ud_ladder_3pt_offshell_3l fingerprint: hash=fd256fcd39ad (expect fd256fcd39ad) cut={'p1p2': 2, 'p1p3': 2, 'p2p3': 2} planar=True V,E=(10, 12) (expect (10, 12)) legs={'p1': 'offshell', 'p2': '0', 'p3': 'offshell'} matches=[('ud_ladder_3pt_offshell_3l', 'identity')]  ->  PASS
+   [8] every entry declares legs / planar / planar_in_some_leg_order (enumerated): 9 entries + 1 retired checked; defects=none  ->  PASS
+   [8] fixture ud ladder matches the ud entry, not the triple box: matches=[('ud_ladder_3pt_offshell_3l', 'identity')] hash=fd256fcd39ad cut={'p1p2': 2, 'p1p3': 2, 'p2p3': 2} fixture leg_virtualities={'p1': 'offshell', 'p2': '0', 'p3': 'offshell'} == entry legs {'p1': 'offshell', 'p2': '0', 'p3': 'offshell'}: True  ->  PASS
+   [8] drawn four-point triple box: not the ud entry; legs all on shell: matches=[('planar_triple_box_3l', 'k1 -> -k1 +k2, k2 -> -k2 +k3, k3 -> -k3 -p1 -p2 -p3')] drawn leg_virtualities={'p1': '0', 'p2': '0', 'p3': '0', 'p4': '0'}  ->  PASS
+   [8] drawn four-point triple box matches planar_triple_box_3l: matches=[('planar_triple_box_3l', 'k1 -> -k1 +k2, k2 -> -k2 +k3, k3 -> -k3 -p1 -p2 -p3')]  ->  PASS
+
+   catalog leg: 14 executed / 0 skipped / 0 expected-fail
+   [catalog] PASS  (14 sub-legs executed, 0 skipped)
+
+[kinematics] kinematics: the external-leg set as data (kinematics.yaml, yaml keys, JSON legs), completion (pB, p_N, composite legs), LEG-SET-INFERRED fallback:
+
+[kinematics] kinematics: legs as data, completion, LEG-SET-INFERRED:
+   PASS test_row20_kinematics_read_as_data_gives_the_import_route
+   PASS test_row20_without_kinematics_is_the_named_trap_with_no_planarity_verdict
+   PASS test_row20_drawn_graph_with_its_kinematics_runs_leg_perms_to_the_census_numbers
+   PASS test_row20_control_moved_offshell_leg_changes_the_virtualities
+   PASS test_row19_single_current_gets_its_outgoing_leg
+   PASS test_rows31_32_34_bananas_reproduce_the_import_route
+   PASS test_rows08_14_two_point_cut_counts_and_the_record_basis_hash
+   PASS test_rows15_16_17_composite_legs_resolved_to_the_normalized_hash
+   PASS test_row15_record_kinematics_gives_planar_and_the_virtualities
+   PASS test_row15_control_wrong_sign_rule_is_not_realized_right_sign_is
+   PASS test_row23_single_current_and_the_auxleg_kinematics_form
+   PASS test_row24_retired_reads_five_legs_from_its_kinematics
+   PASS test_row24_control_p5_rule_deleted_is_completed_by_name
+   PASS test_row24_cured_json_completes_p5_with_the_replacement_virtualities
+   PASS test_rows01_02_04_07_label_keys_are_read_and_their_absence_is_named
+   PASS test_row21_yaml_without_kinematics_is_the_trap_and_the_json_is_not
+   PASS test_row28_yaml_with_the_kira_kinematics_form
+   PASS test_row35_four_spelled_legs_verdict_withheld_without_kinematics_restored_with_it
+   PASS test_row18_two_spelled_legs_complete_to_the_normalized_three_point_object
+   PASS test_control_kinematics_naming_two_independent_legs_for_a_single_current_is_refused
+   PASS test_kinematics_yaml_beside_the_family_file_is_read
+   PASS test_read_kinematics_yaml_forms
+   PASS test_npdbox_vendored_fixture_reproduces_the_leg1_record_print
+   [kinematics] battery: 23 cases, 23 PASS, 0 FAIL, 0 SKIP  ->  PASS
+   [kinematics] PASS  (23 sub-legs executed, 0 skipped)
+
+[legperms] leg permutations: momentum conservation re-imposed after the permutation, leg-count guard (the rc-1 specimens), label-preserving restriction:
+
+[legperms.1] retired former crossed entry by the tool's own --leg-perms search:
+   [legperms.1] retired == planar_smirnov_dbox under p3<->p4 (conservation re-imposed): relabeling='identity; p3 -> p4, p4 -> p3' tried=2 leg_perms=24  ->  PASS
+   [legperms.1] control: without re-imposition the p3<->p4 map is NOT found (the former search): relabeling without dep_rows = None  ->  PASS
+
+[legperms.2] row 21 drawn K4 vs the AMFlow-port record (legs by object):
+   [legperms.2] relabeling drawn -> record == census string: relabeling='k1 -> -k1, k3 -> -k3; p2 -> p4, p4 -> p2' (expect 'k1 -> -k1, k3 -> -k3; p2 -> p4, p4 -> p2') leg_perm={'p1': 'p1', 'p2': 'p4', 'p3': 'p3', 'p4': 'p2'} (expect {'p1': 'p1', 'p2': 'p4', 'p3': 'p3', 'p4': 'p2'}) tried=126 (expect 126) leg_perms=24 (expect 24) cyclic_order_preserved=True  ->  PASS
+   [legperms.2] control: without re-imposition no relabeling is found (the former search): relabeling without dep_rows = None  ->  PASS
+   [legperms.2] edited-line control 'k - p4 - b' -> 'k - p3 - b': every relabeling found breaks the drawn cyclic leg order (census field true -> false): matches=['k1 -> -k1, k3 -> -k3; p2 -> p4, p3 -> p2, p4 -> p3', 'k2 -> k3, k3 -> -k2; p1 -> p2, p2 -> p3, p3 -> p1'] cyclic_order_preserved=[False, False] tried=1152  ->  PASS
+   [legperms.2] negative control 'k - p4 - b' -> 'k - p4 + b' (not a graph): matches under no signed relabeling + leg permutation: matches=[] tried=1152 realizes=False  ->  PASS
+   [legperms.2] positive control: p1<->p2 exchanged in every drawn string matches under the composed map: matches=['k1 -> -k1, k3 -> -k3; p1 -> p4, p2 -> p1, p4 -> p2', 'k2 -> k3, k3 -> -k2; p1 -> p3, p3 -> p4, p4 -> p1'] leg maps=[{'p1': 'p4', 'p2': 'p1', 'p3': 'p3', 'p4': 'p2'}, {'p1': 'p3', 'p2': 'p2', 'p3': 'p4', 'p4': 'p1'}] composed map {'p1': 'p4', 'p2': 'p1', 'p3': 'p3', 'p4': 'p2'} present: True  ->  PASS
+
+[legperms.3] row 5 pentagon (p5 dependent): every relabeling family -> drawing:
+   [legperms.3] exactly two relabelings: identity and the p5-moving reflection: matches=['identity', 'k1 -> -k1; p1 -> p5, p2 -> p4, p4 -> p2, p5 -> p1'] (expect 2: 'identity', 'k1 -> -k1; p1 -> p5, p2 -> p4, p4 -> p2, p5 -> p1') tried=240 legs=['p1', 'p2', 'p3', 'p4', 'p5'] ext_subs={'p5': '-p1 - p2 - p3 - p4'}  ->  PASS
+   [legperms.3] control: without re-imposition only identity is found (the former search): matches without dep_rows = ['identity']  ->  PASS
+   [legperms.3] negative control: 'k1 + p1 + p2' -> 'k1 + p1 + p3' matches under no leg permutation: matches=[] tried=240  ->  PASS
+
+[legperms.4] the four rc-1 specimens under --leg-perms (CLI):
+   [legperms.4] row20/family_of_record.yaml: rc 0, no catalog match, LEG-COUNT SKIP names the 4-leg entries, fingerprint == the run without --leg-perms: rc=0/0 matches=[] legs_read=3 (expect 3) skipped=['planar_smirnov_dbox', 'crossed_tausk_dbox', 'sunrise_2l'] warning=present fingerprint_equal=True hash=0a0dd74496c3  ->  PASS
+   [legperms.4] row20/drawn_graph.yaml: rc 0, no catalog match, LEG-COUNT SKIP names the 4-leg entries, fingerprint == the run without --leg-perms: rc=0/0 matches=[] legs_read=3 (expect 3) skipped=['planar_smirnov_dbox', 'crossed_tausk_dbox', 'sunrise_2l'] warning=present fingerprint_equal=True hash=79512259e679  ->  PASS
+   [legperms.4] row06/retired_sevenline_vertex2L/family_of_record_transcribed.yaml: rc 0, no catalog match, LEG-COUNT SKIP names the 4-leg entries, fingerprint == the run without --leg-perms: rc=0/0 matches=[] legs_read=3 (expect 3) skipped=['planar_smirnov_dbox', 'crossed_tausk_dbox', 'sunrise_2l'] warning=present fingerprint_equal=True hash=284530eb7b89  ->  PASS
+   [legperms.4] row02/smirnov_2box_as_printed.yaml: rc 0, no catalog match, four legs read as data, the 4-leg entries searched (no skip warning), fingerprint == the run without --leg-perms: rc=0/0 matches=[] legs_read=4 (expect 4) skipped=['sunrise_2l', 'ladder_vertex_2l'] warning=ABSENT fingerprint_equal=True hash=8f94798bd277  ->  PASS
+
+[legperms.5] rows 15 / 16 ice-cream cones (composite legs, normalized to the drawn dictionary):
+   [legperms.5] row15/drawn_graph.yaml -> row15/family_of_record_kira_icc_eqmass.yaml: relabeling == census, 48 relabelings in the full search: relabeling='identity' (expect 'identity') all=['identity'] tried_full=48 family legs as the reader gives them=['P12', 'P56'] ext_subs={}  ->  PASS
+   [legperms.5] row15/drawn_graph.yaml -> row15/family_of_record_kira_icc_eqmass.yaml as load_family completes it: the same relabeling, no rewriting: relabeling='identity' (expect 'identity') all=['identity'] tried_full=48 completed legs=['P56', 'P34', 'P12'] ext_subs={'P12': '-P56 - P34'}  ->  PASS
+   [legperms.5] row16/drawn_graph.yaml -> row16/family_of_record_kira_iccg_generic.yaml: relabeling == census, 48 relabelings in the full search: relabeling='k1 -> -k1, k2 -> -k2' (expect 'k1 -> -k1, k2 -> -k2') all=['k1 -> -k1, k2 -> -k2'] tried_full=48 family legs as the reader gives them=['P12', 'P56'] ext_subs={}  ->  PASS
+   [legperms.5] row16/drawn_graph.yaml -> row16/family_of_record_kira_iccg_generic.yaml as load_family completes it: the same relabeling, no rewriting: relabeling='k1 -> -k1, k2 -> -k2' (expect 'k1 -> -k1, k2 -> -k2') all=['k1 -> -k1, k2 -> -k2'] tried_full=48 completed legs=['P56', 'P34', 'P12'] ext_subs={'P12': '-P56 - P34'}  ->  PASS
+
+[legperms.6] unit controls:
+   [legperms.6] _dependent_leg_rows / _reimpose_conservation by value: rows4={3: [-1, -1, -1, 0]} rows5={4: [-1, -1, -1, -1, 0]} rowsc={2: [1, -1, 0]} k1+p4 -> (1, 0, -1, -1, -1, 0)  ->  PASS
+   [legperms.6] a leg permutation past the vector's block is refused by name (ValueError): ValueError: leg permutation (3, 2, 1, 0) indexes past the vector's external block (2 legs): the two families do not have the same number of external legs  ->  PASS
+   [legperms.6] leg-count guard: different leg counts -> None with the skip named, no IndexError: result=None skip='external-leg counts differ (2 vs 3): no leg relabeling exists, comparison skipped'  ->  PASS
+   [legperms.6] label-preserving restriction: 4 of 24 leg permutations searched for labels (0,0,off,off): n_leg_perms=4 (expect 4 = 2! * 2!)  ->  PASS
+
+   legperms leg: 22 executed / 0 skipped / 0 expected-fail
+   [legperms] PASS  (22 sub-legs executed, 0 skipped)
+
+[labels] labels: masses, multiplicities (propagator powers) and leg virtuality classes in the canonical set, the isomorphism and the catalog match's mass pattern:
+
+[labels] labels: masses, multiplicities and leg classes in the canonical set and the isomorphism:
+   PASS          test_momentum_vectors_carries_nu_index_and_unpacks_as_before
+   PASS          test_canonical_set_is_a_labeled_counter_by_value
+   PASS          test_leg_class_and_mass_label_by_value
+   PASS          test_labeled_set_and_mass_multiset_by_value
+   PASS          test_fingerprint_carries_the_labels_and_n_massive_lines_is_derived
+   PASS          test_row12_panel_matrix_mass_multisets_are_diagonal_and_the_off_diagonal_fails_labeled
+   PASS          test_row12_census_control_transcriptions_behave_as_the_records
+   PASS          test_row12_diagonal_labeled_identity_needs_the_affine_class
+   PASS          test_row14_record_labeled_identity_and_the_equal_mass_control_fails
+   PASS          test_row14_altered_drawings_by_the_census_tables
+   PASS          test_row14_half_turn_control_needs_the_affine_class
+   PASS          test_row18_fam2_labeled_identity_and_fam5_mass_blind_only
+   PASS          test_row04_reading_b_momentum_isomorphic_true_labelled_false
+   PASS          test_row35_identity_with_leg_virtualities_and_the_moved_leg_control_fails
+   PASS          test_row21_census_integral_gives_the_census_map_with_multiplicities_carried
+   PASS          test_rows28_29_33_identity_with_the_record_multiplicities
+   PASS          test_rows29_33_nu_mutated_copies_fail_on_the_multiplicity_multiset
+   PASS          test_rows19_34_equal_mass_bananas_labeled_identity
+   PASS          test_rows31_32_mass_multisets_equal_momentum_identity_and_the_control_fails
+   PASS          test_rows31_32_labeled_map_needs_the_affine_class
+   PASS          test_row20_leg_classes_admit_6_of_24_and_the_moved_leg_changes_the_classes
+   PASS          test_row20_labeled_map_needs_the_affine_class
+   PASS          test_rows01_07_mass_pairs_carried_and_the_signed_notion_false_as_the_census_says
+   PASS          test_rows01_07_02_catalog_match_states_the_mass_pattern
+   PASS          test_audit_catalog_match_labels_match_true_when_everything_is_carried
+   PASS          test_rows08_13_census_controls_fail_on_the_masses
+   PASS          test_row24_cured_drawn_pair_separates_on_leg_virtualities_alone
+   PASS          test_isomorphism_to_labels_argument_by_value
+   PASS          test_selftest_labels_leg_is_registered
+   [labels] battery: 29 cases, 29 PASS, 0 FAIL, 0 SKIP, 0 EXPECTED-FAIL  ->  PASS
+   [labels] PASS  (29 sub-legs executed, 0 skipped)
+
+[planarity] planarity: closure order by name (declared cyclic order / canonical index), the 'not discriminating (N < 4 legs)' flag, legs joined at infinity, enumerated leg orders, the Mandelstam declaration reported:
+
+[planarity] planarity: closure order by name, the N < 4 flag, legs at infinity, enumerated orders, the Mandelstam declaration reported:
+   [planarity] test_fixture_provenance_pins: PASS
+   [planarity] test_row24_retired_reproduces_the_census_planarity_closure_dict: PASS
+   [planarity] test_row24_cured_json_reproduces_the_census_planarity_closure_dict: PASS
+   [planarity] test_rows15_16_17_with_kinematics_are_flagged_not_discriminating: PASS
+   [planarity] test_row23_with_kinematics_two_legs_flagged: PASS
+   [planarity] test_row18_fam2_three_legs_inferred_is_withheld_with_the_report: PASS
+   [planarity] test_rows08_13_two_point_json_legs_flagged_yaml_inferred_withheld: PASS
+   [planarity] test_row20_with_kinematics_is_unchanged_and_non_planar_at_infinity: PASS
+   [planarity] test_row02_family_planar_in_its_own_leg_order_reported_not_enforced: PASS
+   [planarity] test_theta_crossed_box_non_planar_in_every_enumerated_order_and_at_infinity: PASS
+   [planarity] test_row28_declaration_reported_not_enforced: PASS
+   [planarity] test_row05_pysecdec_leg_list_is_the_closure_order: PASS
+   [planarity] test_row35_declared_channels_agree_with_the_canonical_order: PASS
+   [planarity] test_control_declared_cyclic_order_flips_the_one_loop_box: PASS
+   [planarity] test_control_leg_order_argument_not_a_permutation_is_refused: PASS
+   [planarity] test_control_retired_entry_planar_in_the_crossed_order_and_the_box_not: PASS
+   [planarity] test_control_three_point_graphs_where_the_closure_test_decides: PASS
+   [planarity] test_catalog_entries_flagged_by_leg_count_and_four_leg_strings_unchanged: PASS
+   [planarity] test_non_graph_family_reports_none_fields: PASS
+   [planarity] test_planarity_at_infinity_forms_and_the_report_cache: PASS
+   [planarity] test_cyclic_order_helpers: PASS
+   [planarity] battery: 21 cases, 21 PASS, 0 FAIL, 0 SKIP  ->  PASS
+   [planarity] PASS  (21 sub-legs executed, 0 skipped)
+
+[isomorphism] isomorphism beyond signed permutations: the affine class k -> U k + c.p (U unimodular, c solved) as the describer, the realized-graph isomorphism (VF2 with masses, multiplicities, leg classes) as the identity test, the routing-independent canonical hash beside the routed one:
+
+[isomorphism] isomorphism: the affine class k -> U k + c.p as the describer, the realized-graph isomorphism (VF2) as the identity test, the routing-independent canonical hash:
+   PASS  test_unimodular_maps_counts_and_class_by_value
+   PASS  test_solve_rational_and_describe_affine_by_value
+   PASS  test_canonical_form_is_invariant_under_relabeling_and_separates_a_moved_edge
+   PASS  test_rows01_02_07_graph_isomorphic_with_equal_realized_and_different_routed_hashes
+   PASS  test_row20_affine_map_equals_the_census_map
+   PASS  test_rows19_31_32_34_affine_maps_equal_the_census_maps
+   PASS  test_rows09_12_sunrise_maps_equal_the_census_stage_b
+   PASS  test_row12_panel_matrix_is_diagonal_under_the_affine_class_too
+   PASS  test_row14_half_turn_control_passes_and_the_others_fail_under_the_affine_class
+   PASS  test_row30_adj_vs_opp_not_isomorphic_and_each_variant_is_its_own_graphspec
+   PASS  test_row04_family_vs_drawn_not_isomorphic_with_the_census_counts
+   PASS  test_row04_drawn_matches_planar_triple_box_in_the_audit
+   PASS  test_moved_rung_is_not_isomorphic_under_every_U_and_the_search_says_so
+   PASS  test_a_different_mass_on_one_line_is_refused_under_every_U
+   PASS  test_planted_shift_is_found_and_a_tampered_target_is_refused
+   PASS  test_isomorphism_to_affine_flag_and_details_by_value
+   PASS  test_fingerprint_realized_hash_fields_and_the_non_realizing_family
+   PASS  test_realized_hash_equal_iff_vf2_with_masses_over_the_fixture_pairs
+   PASS  test_selftest_isomorphism_leg_is_registered_and_catalog_leg8_is_plain
+   [isomorphism] battery: 19 cases, 19 PASS, 0 FAIL, 0 SKIP  ->  PASS
+   [isomorphism] PASS  (19 sub-legs executed, 0 skipped)
+
+[compare] compare mode: a family against its drawn graph -> the identity census's verdict string (IDENTITY-PASS / FAMILY-MISMATCH / NON-GRAPH / NOT-CHECKABLE), every family-level entry of the corpus reproduced exactly, the rollups, the dual cases, the cyclic-order sub-finding, legs per vertex:
+
+[compare] the compare mode against the identity census: every family-level verdict string of the corpus, the rollups, the dual cases, the planted controls:
+   PASS  census_row01  [0.193 s]  (VERDICT: IDENTITY-PASS (leg map {'p3': 'p1', 'p4': 'p2', 'p1': 'p3', 'p2': 'p4'}; the propagator sets differ by a loop redefinition: affine map ['k1 -> k1 +k2 -)
+   PASS  census_row02  [0.171 s]  (VERDICT: IDENTITY-PASS (leg map {'p2': 'p1', 'p1': 'p2', 'p3': 'p3', 'p4': 'p4'}; the propagator sets differ by a loop redefinition: affine map ['l1 -> k1 +k2 -)
+   PASS  census_row04  [0.312 s]  (VERDICT: FAMILY-MISMATCH (first failing level: bare -- the realized graphs are not isomorphic as bare graphs (9 vs 10 lines, 3 vs 4 legs); legs per vertex famil)
+   PASS  census_row05  [0.079 s]  (VERDICT: IDENTITY-PASS (leg map {'p3': 'p1', 'p2': 'p2', 'p1': 'p3', 'p5': 'p4', 'p4': 'p5'}; signed loop relabeling [identity]))
+   PASS  census_row06__cured_ladder_sudakovPR0  [0.119 s]  (VERDICT: IDENTITY-PASS (leg map {'p2': 'p1', 'p1': 'p2', 'p3': 'p3'}; the propagator sets differ by a loop redefinition: affine map ['k1 -> k1 -p1 -p2', 'k2 -> )
+   PASS  census_row06__retired_sevenline_vertex2L  [0.06 s]  (VERDICT: NON-GRAPH (family side: NON-GRAPH: 3V = 18 > 2E + N = 17 with V = E - L + 1 = 6 (E = 7 lines, L = 2 loops, N = 3 legs)))
+   PASS  census_row07  [0.193 s]  (VERDICT: IDENTITY-PASS (leg map {'p3': 'p1', 'p4': 'p2', 'p1': 'p3', 'p2': 'p4'}; the propagator sets differ by a loop redefinition: affine map ['k1 -> k1 +k2 -)
+   PASS  census_row08  [0.094 s]  (VERDICT: IDENTITY-PASS (leg map {'p': 'p', 'pB': 'pB'}; signed loop relabeling [identity]; leg virtuality classes not declared on the drawn side; N = 2: both le)
+   PASS  census_row09  [0.186 s]  (VERDICT: IDENTITY-PASS (leg map {'p': 'p', 'pB': 'pB'}; the propagator sets differ by a loop redefinition: affine map ['l1 -> -k1 -k2 +p', 'l2 -> k1'] with leg )
+   PASS  census_row10  [0.142 s]  (VERDICT: IDENTITY-PASS (leg map {'p': 'p', 'pB': 'pB'}; the propagator sets differ by a loop redefinition: affine map ['l1 -> -k1 -k2 +p', 'l2 -> k1'] with leg )
+   PASS  census_row11  [0.129 s]  (VERDICT: IDENTITY-PASS (leg map {'p': 'p', 'pB': 'pB'}; the propagator sets differ by a loop redefinition: affine map ['l1 -> -k1 -k2 +p', 'l2 -> k1'] with leg )
+   PASS  census_row12  [0.123 s]  (VERDICT: IDENTITY-PASS (leg map {'p': 'p', 'pB': 'pB'}; the propagator sets differ by a loop redefinition: affine map ['l1 -> -k1 -k2 +p', 'l2 -> k1'] with leg )
+   PASS  census_row13  [0.19 s]  (VERDICT: IDENTITY-PASS (leg map {'p': 'p', 'pB': 'pB'}; signed loop relabeling [identity]; leg virtuality classes not declared on the drawn side; N = 2: both le)
+   PASS  census_row14  [0.169 s]  (VERDICT: IDENTITY-PASS (leg map {'p': 'p', 'pB': 'pB'}; signed loop relabeling [identity]; leg virtuality classes not declared on the family and drawn side; N =)
+   PASS  census_row15  [0.111 s]  (VERDICT: IDENTITY-PASS (leg map {'P56': 'p1', 'P34': 'p2', 'P12': 'p3'}; signed loop relabeling [identity]))
+   PASS  census_row16  [0.159 s]  (VERDICT: IDENTITY-PASS (leg map {'P56': 'p1', 'P34': 'p2', 'P12': 'p3'}; signed loop relabeling [k1 -> -k1, k2 -> -k2]))
+   PASS  census_row17  [0.361 s]  (VERDICT: IDENTITY-PASS (leg map {'P56': 'p1', 'P34': 'p2', 'P12': 'p3'}; signed loop relabeling [identity]) | also drawn_graph_generic_panel.yaml -> IDENTITY-PASS)
+   PASS  census_row18  [0.136 s]  (VERDICT: IDENTITY-PASS (leg map {'p1': 'p1', 'p2': 'p2', 'p3': 'p3'}; signed loop relabeling [identity]))
+   PASS  census_row18__record_family  [0.13 s]  (VERDICT: IDENTITY-PASS (leg map {'p1': 'p1', 'p2': 'p2', 'p3': 'p3'}; signed loop relabeling [identity]))
+   PASS  census_row19  [0.163 s]  (VERDICT: IDENTITY-PASS (leg map {'p': 'p', 'pB': 'pout'}; signed loop relabeling [identity]))
+   PASS  census_row20  [0.187 s]  (VERDICT: IDENTITY-PASS (leg map {'p1': 'p1', 'p2': 'p2', 'p3': 'p3', 'p4': 'p4'}; the propagator sets differ by a loop redefinition: affine map ['k1 -> l1 -l2 +)
+   PASS  census_row21  [0.584 s]  (VERDICT: IDENTITY-PASS (leg map {'p2': 'p1', 'p1': 'p2', 'p4': 'p3', 'p3': 'p4'}; signed loop relabeling [k1 -> -k1, k3 -> -k3; p2 -> p4, p4 -> p2]; drawn cycli)
+   PASS  census_row23  [0.189 s]  (VERDICT: IDENTITY-PASS (leg map {'p': 'p1', 'pB': 'p2'}; signed loop relabeling [identity]))
+   PASS  census_row24__cured_adjacent_p3p4  [0.99 s]  (VERDICT: FAMILY-MISMATCH (first failing level: legs -- isomorphic with masses but no isomorphism preserves the leg virtuality classes (family {'p1': '0', 'p2':  | extra drawn_graph_adjacent_reading.yaml -> IDENTITY-PASS)
+   PASS  census_row24__double_pentagon  [0.98 s]  (VERDICT: FAMILY-MISMATCH (first failing level: bare -- the realized graphs are not isomorphic as bare graphs (8 vs 8 lines, 5 vs 5 legs); legs per vertex family | extra drawn_graph_record_edgelist.yaml -> IDENTITY-PASS)
+   PASS  census_row24__retired_nonadjacent_p1p3  [0.929 s]  (VERDICT: IDENTITY-PASS (leg map {'p3': 'p1', 'p2': 'p2', 'p1': 'p3', 'p4': 'p4', 'p5': 'p5'}; the propagator sets differ by a loop redefinition: affine map ['k1 | extra drawn_graph_adjacent_reading.yaml -> FAMILY-MISMATCH)
+   PASS  census_row27__cured_drawn_box_LBL3Ebox  [0.738 s]  (VERDICT: IDENTITY-PASS (leg map {'p1': 'p1', 'p2': 'p2', 'p3': 'p3', 'p4': 'p4'}; masses identified: m2 (drawn) = 1 (family); the propagator sets differ by a lo)
+   PASS  census_row27__retired_threepoint_LBL3E  [0.212 s]  (VERDICT: FAMILY-MISMATCH (first failing level: bare -- the realized graphs are not isomorphic as bare graphs (6 vs 6 lines, 4 vs 4 legs); legs per vertex family)
+   PASS  census_row28  [0.948 s]  (VERDICT: IDENTITY-PASS (leg map {'p1': 'p1', 'p2': 'p2', 'p3': 'p3', 'p4': 'p4'}; masses identified: msq (drawn) = 1 (family); signed loop relabeling [identity])
+   PASS  census_row29  [0.821 s]  (VERDICT: IDENTITY-PASS (leg map {'p1': 'p1', 'p2': 'p2', 'p3': 'p3', 'p4': 'p4'}; masses identified: msq (drawn) = 1 (family); signed loop relabeling [identity])
+   PASS  census_row31  [0.29 s]  (VERDICT: IDENTITY-PASS (leg map {'p': 'p', 'pB': 'pout'}; the propagator sets differ by a loop redefinition: affine map ['k1 -> -k1 -k2 -k3 +p', 'k2 -> k2', 'k3)
+   PASS  census_row31__record_family  [0.222 s]  (VERDICT: IDENTITY-PASS (leg map {'p': 'p', 'pB': 'pout'}; the propagator sets differ by a loop redefinition: affine map ['k1 -> -k1 -k2 -k3 +p', 'k2 -> k2', 'k3)
+   PASS  census_row32  [0.233 s]  (VERDICT: IDENTITY-PASS (leg map {'p': 'p', 'pB': 'pout'}; the propagator sets differ by a loop redefinition: affine map ['k1 -> k1', 'k2 -> k2', 'k3 -> k3', 'k4)
+   PASS  census_row32__record_family  [0.425 s]  (VERDICT: IDENTITY-PASS (leg map {'p': 'p', 'pB': 'pout'}; the propagator sets differ by a loop redefinition: affine map ['k1 -> k1', 'k2 -> k2', 'k3 -> k3', 'k4)
+   PASS  census_row33  [0.685 s]  (VERDICT: IDENTITY-PASS (leg map {'p1': 'p1', 'p2': 'p2', 'p3': 'p3', 'p4': 'p4'}; masses identified: msq (drawn) = 1 (family); signed loop relabeling [identity])
+   PASS  census_row34  [0.251 s]  (VERDICT: IDENTITY-PASS (leg map {'p': 'p', 'pB': 'pout'}; signed loop relabeling [identity]))
+   PASS  census_row35  [0.214 s]  (VERDICT: IDENTITY-PASS (leg map {'p1': 'p1', 'p2': 'p2', 'p4': 'p3', 'p3': 'p4'}; signed loop relabeling [identity]; drawn cyclic order ['p1', 'p2', 'p3', 'p4'])
+   PASS  census_rollup_row06  [0.0 s]
+   PASS  census_rollup_row24  [0.0 s]
+   PASS  census_rollup_row27  [0.0 s]
+   PASS  control_mass_moved_flips_to_family_mismatch_at_the_mass_level  [1.073 s]
+   PASS  control_offshell_leg_moved_flips_to_family_mismatch_at_the_leg_level  [0.452 s]
+   PASS  control_seven_line_top_sector_is_non_graph  [0.31 s]
+   PASS  control_undeclared_leg_classes_are_not_checkable_with_four_legs  [0.517 s]
+   PASS  control_two_point_undeclared_class_is_vacuous_and_said_by_name  [0.142 s]
+   PASS  control_cyclic_order_mismatch_is_a_named_sub_finding_that_keeps_the_verdict  [1.004 s]
+   PASS  control_multi_integral_evidence_names_the_index_read  [1.56 s]  (default: integral 0 of 3: [1, 1, 2, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0,  | --integral 2: integral 2 of 3: [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, )
+   PASS  control_multi_integral_tampered_expectation_fails_by_name  [0.14 s]
+   PASS  control_named_family_is_load_bearing  [0.335 s]  (ggH_fam2 -> IDENTITY-PASS; ggH_fam5 -> FAMILY-MISMATCH (bare))
+   PASS  unit_legs_per_vertex_reads_the_row27_photon_counts  [0.063 s]
+   PASS  unit_drawn_header_forms_read_by_object  [0.153 s]
+   PASS  unit_manifest_is_the_census_by_object  [0.001 s]
+   PASS  unit_rows_not_compared_have_no_entry_rollup_or_fixture  [0.0 s]
+   census battery wall 17.87 s
+   [compare] battery: 53 cases, 53 PASS, 0 FAIL, 0 SKIP  ->  PASS
+   [compare] PASS  (53 sub-legs executed, 0 skipped)
+
+[loomcheck] loomcheck member: the Yangian/loom/fishnet applicability screen's structural battery (internal-vertex conformal weight, full-graph planarity with numerator edges, the P-hat face condition), one hand-checkable graph per condition:
+
+[loomcheck] the applicability screen's structural battery (internal-vertex weight, full-graph planarity with numerator edges, the P-hat face sums), one hand-checkable graph per condition:
+   PASS K5+numerator: non-planar
+   PASS K5+numerator: numerator-edge list
+   PASS K5+numerator: internal weight 4=D
+   PASS K5+numerator: excluded
+   PASS star: unit powers weigh 4=D
+   PASS star: squared propagator weighs 5!=D
+   PASS 4-cycle: two faces
+   PASS 4-cycle: quadrilateral faces satisfy sum=(k-2)D/2
+   PASS 5-cycle: both pentagon faces violate
+   PASS 5-cycle: excluded
+   PASS K5+numerator: yangian_class == all three conditions, keys complete
+   PASS star: yangian_class == all three conditions, keys complete
+   PASS 4-cycle: yangian_class == all three conditions, keys complete
+   PASS 5-cycle: yangian_class == all three conditions, keys complete
+   [loomcheck] battery: 14 checks, 14 PASS, 0 FAIL  ->  PASS
+   [loomcheck] PASS  (14 sub-legs executed, 0 skipped)
+
+==========================================================================
+SELF-TEST: 17 executed / 0 skipped (17 PASS, 0 FAIL) of 17 legs
+SELF-TEST: registered sub-legs 203 executed / 0 skipped / 0 expected-fail
+SELF-TEST: ALL PASS (rc 0)
+==========================================================================

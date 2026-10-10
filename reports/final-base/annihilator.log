@@ -1,0 +1,90 @@
+[series_pf self-test] d-dim simple-cubic LGF, mode='auto' (ode_order-first)
+  d=2: (r,s)=(1,2)  held-out=15  [0.03s]  PASS
+  d=3: (r,s)=(2,3)  held-out=15  [0.07s]  PASS
+  d=4: (r,s)=(2,4)  held-out=15  [0.13s]  PASS
+  d=5: (r,s)=(3,5)  held-out=15  [0.29s]  PASS
+ALL PASS
+L2 (toy LCLM): [[2], [1048570, 4], [524287, 524285, 1]]
+E(toy) dim: 4 holdout: [0, 0, 0, 0]
+blocks: [1, 1]
+  factor: [[7, 1048563, 1], [524284, 8, 524280, 1]] rem0: True copair: True
+  factor: [[740173, 61675, 1], [277562, 740174, 30836, 1]] rem0: True copair: True
+SELFTEST PASS
+smoke: apply_to_series OK
+LCLM(Dx-1,Dx-2) = [2, -3, 1]
+L / A = [-2, 1]
+smoke tests passed
+S=0 control (planted factor): S vanishes = True (Q order=3, e=4)
+S!=0 control (non-factor): S nonzero = True
+SELFTEST PASS
+[PASS] nullspace_mod_fast returns a vector
+[PASS] A v = 0 mod p
+[PASS] v nonzero
+[PASS] Fibonacci recurrence found
+[PASS] Fibonacci (r,d)=(2,0), got (2,0)
+[PASS] Fibonacci coeffs = (-1,-1,1) mod p
+[PASS] Catalan recurrence found
+[PASS] Catalan (r,d)=(1,1), got (1,1)
+[PASS] Catalan coeffs = (-2,-4,2,1) mod p (i.e. -(4n+2), n+2)
+[PASS] --selftest exits 0 when green
+[PASS] --selftest reports ALL PASS
+[PASS] unknown flag rejected (exit 2)
+[PASS] mutation anchors found in source
+[PASS] corrupted-series mutant exits 1
+[PASS] mutant output reports FAIL
+ALL PASS
+PASS  L3_1 annihilates 1/(1-x) [60 terms]
+PASS  U5_1 annihilates x/(1-x)^3 [60 terms]
+PASS  W1.U1 annihilates x/(1-x)^3
+PASS  L4.V1.U1 annihilates x/(1-x)^3
+PASS  L3_2 annihilates E(x^2)/(1-x)^2 - K(x^2)/(1-x)
+PASS  p4 inner deg-22 factor is palindromic
+PASS  deg(p0..p4) = [30, 31, 31, 33, 34] == [30,31,31,33,34]
+PASS  orders: W·U=2, L4·V·U=6
+
+OVERALL: PASS
+Building L11 = LCLM(L3_1, L3_3, WU_2, LVU_6) mod p...
+  lclm stage 1: ord=3 cap=15 → nul=0 (no valid nullvec)
+  lclm stage 1: ord=3 cap=30 → nul=0 (no valid nullvec)
+  lclm stage 1: ord=3 cap=60 → nul=0 (no valid nullvec)
+  lclm stage 1: ord=3 → nul=0 (no valid nullvec)
+  lclm stage 1: ord=4 nul=3 deg=13  rdiv(prev)=True rdiv(new)=True
+  lclm stage 2: ord=4 cap=24 → nul=0 (no valid nullvec)
+  lclm stage 2: ord=4 cap=48 → nul=0 (no valid nullvec)
+  lclm stage 2: ord=4 cap=96 → nul=0 (no valid nullvec)
+  lclm stage 2: ord=4 → nul=0 (no valid nullvec)
+  lclm stage 2: ord=5 cap=25 → nul=0 (no valid nullvec)
+  lclm stage 2: ord=5 cap=50 → nul=0 (no valid nullvec)
+  lclm stage 2: ord=5 cap=100 → nul=0 (no valid nullvec)
+  lclm stage 2: ord=5 → nul=0 (no valid nullvec)
+  lclm stage 2: ord=6 cap=26 → nul=0 (no valid nullvec)
+  lclm stage 2: ord=6 nul=14 deg=32  rdiv(prev)=True rdiv(new)=True
+  lclm stage 3: ord=6 cap=79 → nul=0 (no valid nullvec)
+  lclm stage 3: ord=6 cap=158 → nul=0 (no valid nullvec)
+  lclm stage 3: ord=6 cap=316 → nul=0 (no valid nullvec)
+  lclm stage 3: ord=6 → nul=0 (no valid nullvec)
+  lclm stage 3: ord=7 cap=80 → nul=0 (no valid nullvec)
+  lclm stage 3: ord=7 cap=160 → nul=0 (no valid nullvec)
+  lclm stage 3: ord=7 cap=320 → nul=0 (no valid nullvec)
+  lclm stage 3: ord=7 → nul=0 (no valid nullvec)
+  lclm stage 3: ord=8 cap=81 → nul=0 (no valid nullvec)
+  lclm stage 3: ord=8 cap=162 → nul=0 (no valid nullvec)
+  lclm stage 3: ord=8 cap=324 → nul=0 (no valid nullvec)
+  lclm stage 3: ord=8 → nul=0 (no valid nullvec)
+  lclm stage 3: ord=9 cap=82 → nul=0 (no valid nullvec)
+  lclm stage 3: ord=9 cap=164 → nul=0 (no valid nullvec)
+  lclm stage 3: ord=9 cap=328 → nul=0 (no valid nullvec)
+  lclm stage 3: ord=9 → nul=0 (no valid nullvec)
+  lclm stage 3: ord=10 cap=83 → nul=0 (no valid nullvec)
+  lclm stage 3: ord=10 cap=166 → nul=0 (no valid nullvec)
+  lclm stage 3: ord=10 cap=332 → nul=0 (no valid nullvec)
+  lclm stage 3: ord=10 → nul=0 (no valid nullvec)
+  lclm stage 3: ord=11 cap=84 → nul=0 (no valid nullvec)
+  lclm stage 3: ord=11 cap=168 → nul=0 (no valid nullvec)
+  lclm stage 3: ord=11 nul=35 deg=247  rdiv(prev)=True rdiv(new)=True
+L11 order=11, degs=[236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247], wall=36.8s
+  L11 = P·L3_1: True
+  L11 = P·L3_3: True
+  L11 = P·WU_2: True
+  L11 = P·LVU_6: True
+SELFTEST PASS

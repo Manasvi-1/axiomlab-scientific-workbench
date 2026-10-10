@@ -1,0 +1,467 @@
+{
+ "calibration_version": "R3-cal-synth-v1",
+ "model_label": "JC",
+ "anchor_register": "R1-exact",
+ "register": "R3-certified-calibrated",
+ "model": "JC69, x-parameterization: per-edge x_e ~ U[0,1] iid (equivalent to Exp(4/3) branch-length prior), uniform root, fixed topology",
+ "estimator_graded": "v1 beta-RQMC-IS: pilot-MH product-Beta fit (method of moments, tail-tempered 0.7) + scrambled-Sobol importance sampling; pilot = min(50000, budget//5)",
+ "grading": "dev = logZ_estimate - logZ_exact; anchors are exact rational-arithmetic JC69 evidence values (R1 register, zero error), computed live by the shipped engine",
+ "provenance": {
+  "cases": "SYNTHETIC quartet alignments simulated under JC69 itself (seeded generator; conserved regime x_e in [0.75, 0.95]); no biological data",
+  "note": "this record grades the estimator's MACHINERY on synthetic anchors.  For production error bars on your own data class, re-calibrate against your own exact anchors (the gate runner regenerates the grid: python -m certified_evidence.gate)"
+ },
+ "register_law": "Float-class register. R3 estimates NEVER feed certified (R0/R1/R2) claims; they are graded BY exact/enclosure anchors. Every estimate ships with this calibration reference.",
+ "design": {
+  "cases": 6,
+  "budgets": [
+   10000,
+   100000
+  ],
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "runs": 48,
+  "quartets": 6,
+  "quintets": 0
+ },
+ "cases": [
+  {
+   "case": "synth12a",
+   "exact": -44.4473035412006,
+   "tree": "((t1,t2),t3,t4)",
+   "ntaxa": 4,
+   "nsites": 12,
+   "m": 3,
+   "data": "cases/synth12a.data.nex",
+   "newick": "cases/synth12a.tre",
+   "sha256_data": "caba641d5952156b74ea19c877c7ebb946b536ae6cf8c82e299ce1c29437f12f",
+   "sha256_tree": "f5b2af350e15f0251b63e9feb52ea92d2bf6747d2296171d942d31761a73e3cf"
+  },
+  {
+   "case": "synth16b",
+   "exact": -60.28127364013987,
+   "tree": "((t1,t2),t3,t4)",
+   "ntaxa": 4,
+   "nsites": 16,
+   "m": 5,
+   "data": "cases/synth16b.data.nex",
+   "newick": "cases/synth16b.tre",
+   "sha256_data": "f50b70e6cb14b1b457f83e0efebe93f50b990639bbffd74d6c2d05b10b9549ab",
+   "sha256_tree": "f5b2af350e15f0251b63e9feb52ea92d2bf6747d2296171d942d31761a73e3cf"
+  },
+  {
+   "case": "synth20c",
+   "exact": -64.19745902827296,
+   "tree": "((t1,t2),t3,t4)",
+   "ntaxa": 4,
+   "nsites": 20,
+   "m": 5,
+   "data": "cases/synth20c.data.nex",
+   "newick": "cases/synth20c.tre",
+   "sha256_data": "db2d97ba23d5c5d07b53eed5d4f104333fc3e5510c0bf0ec9e2748c9ffaa8ea8",
+   "sha256_tree": "f5b2af350e15f0251b63e9feb52ea92d2bf6747d2296171d942d31761a73e3cf"
+  },
+  {
+   "case": "synth24d",
+   "exact": -90.16732514810701,
+   "tree": "((t1,t2),t3,t4)",
+   "ntaxa": 4,
+   "nsites": 24,
+   "m": 9,
+   "data": "cases/synth24d.data.nex",
+   "newick": "cases/synth24d.tre",
+   "sha256_data": "75ee8d59ded65ff29d6ac36d984e395b9cf94bfa3b266f1623d1b6f3d436db0b",
+   "sha256_tree": "f5b2af350e15f0251b63e9feb52ea92d2bf6747d2296171d942d31761a73e3cf"
+  },
+  {
+   "case": "synth28e",
+   "exact": -90.51373243209855,
+   "tree": "((t1,t2),t3,t4)",
+   "ntaxa": 4,
+   "nsites": 28,
+   "m": 4,
+   "data": "cases/synth28e.data.nex",
+   "newick": "cases/synth28e.tre",
+   "sha256_data": "dd1a3075b639725f11ce3631a2a25a71258d10ed66378fce6065163e471893c4",
+   "sha256_tree": "f5b2af350e15f0251b63e9feb52ea92d2bf6747d2296171d942d31761a73e3cf"
+  },
+  {
+   "case": "synth32f",
+   "exact": -107.43154651817724,
+   "tree": "((t1,t2),t3,t4)",
+   "ntaxa": 4,
+   "nsites": 32,
+   "m": 9,
+   "data": "cases/synth32f.data.nex",
+   "newick": "cases/synth32f.tre",
+   "sha256_data": "1d45e44fcf3a69da590a24efabfe0d49a16f2855799762a459f18c4ca1863204",
+   "sha256_tree": "f5b2af350e15f0251b63e9feb52ea92d2bf6747d2296171d942d31761a73e3cf"
+  }
+ ],
+ "runs": [
+  {
+   "case": "synth12a",
+   "budget": 10000,
+   "seed": 1,
+   "logZ": -44.44975282375009,
+   "dev": -0.002449282549491727
+  },
+  {
+   "case": "synth12a",
+   "budget": 10000,
+   "seed": 2,
+   "logZ": -44.44872281321018,
+   "dev": -0.0014192720095849154
+  },
+  {
+   "case": "synth12a",
+   "budget": 10000,
+   "seed": 3,
+   "logZ": -44.44630986731219,
+   "dev": 0.0009936738884093188
+  },
+  {
+   "case": "synth12a",
+   "budget": 10000,
+   "seed": 4,
+   "logZ": -44.44725374785516,
+   "dev": 4.9793345439752557e-05
+  },
+  {
+   "case": "synth12a",
+   "budget": 100000,
+   "seed": 1,
+   "logZ": -44.44658442030443,
+   "dev": 0.000719120896164327
+  },
+  {
+   "case": "synth12a",
+   "budget": 100000,
+   "seed": 2,
+   "logZ": -44.44729710588595,
+   "dev": 6.4353146456141985e-06
+  },
+  {
+   "case": "synth12a",
+   "budget": 100000,
+   "seed": 3,
+   "logZ": -44.44730009835678,
+   "dev": 3.4428438198119693e-06
+  },
+  {
+   "case": "synth12a",
+   "budget": 100000,
+   "seed": 4,
+   "logZ": -44.447638052135304,
+   "dev": -0.0003345109347066
+  },
+  {
+   "case": "synth16b",
+   "budget": 10000,
+   "seed": 1,
+   "logZ": -60.28204792212632,
+   "dev": -0.0007742819864446915
+  },
+  {
+   "case": "synth16b",
+   "budget": 10000,
+   "seed": 2,
+   "logZ": -60.281419651726836,
+   "dev": -0.00014601158696336825
+  },
+  {
+   "case": "synth16b",
+   "budget": 10000,
+   "seed": 3,
+   "logZ": -60.2830651298005,
+   "dev": -0.0017914896606257003
+  },
+  {
+   "case": "synth16b",
+   "budget": 10000,
+   "seed": 4,
+   "logZ": -60.280319210892735,
+   "dev": 0.0009544292471375115
+  },
+  {
+   "case": "synth16b",
+   "budget": 100000,
+   "seed": 1,
+   "logZ": -60.281715258402556,
+   "dev": -0.00044161826268407367
+  },
+  {
+   "case": "synth16b",
+   "budget": 100000,
+   "seed": 2,
+   "logZ": -60.28134616957746,
+   "dev": -7.252943758828678e-05
+  },
+  {
+   "case": "synth16b",
+   "budget": 100000,
+   "seed": 3,
+   "logZ": -60.28140881147078,
+   "dev": -0.0001351713309105662
+  },
+  {
+   "case": "synth16b",
+   "budget": 100000,
+   "seed": 4,
+   "logZ": -60.28119798362512,
+   "dev": 7.565651475260893e-05
+  },
+  {
+   "case": "synth20c",
+   "budget": 10000,
+   "seed": 1,
+   "logZ": -64.19798973969277,
+   "dev": -0.0005307114198132012
+  },
+  {
+   "case": "synth20c",
+   "budget": 10000,
+   "seed": 2,
+   "logZ": -64.19850594075162,
+   "dev": -0.0010469124786567363
+  },
+  {
+   "case": "synth20c",
+   "budget": 10000,
+   "seed": 3,
+   "logZ": -64.1986536172909,
+   "dev": -0.0011945890179418939
+  },
+  {
+   "case": "synth20c",
+   "budget": 10000,
+   "seed": 4,
+   "logZ": -64.19751768997833,
+   "dev": -5.866170536705795e-05
+  },
+  {
+   "case": "synth20c",
+   "budget": 100000,
+   "seed": 1,
+   "logZ": -64.19771576546363,
+   "dev": -0.00025673719066787726
+  },
+  {
+   "case": "synth20c",
+   "budget": 100000,
+   "seed": 2,
+   "logZ": -64.19769382281353,
+   "dev": -0.0002347945405745122
+  },
+  {
+   "case": "synth20c",
+   "budget": 100000,
+   "seed": 3,
+   "logZ": -64.19722274584994,
+   "dev": 0.000236282423017542
+  },
+  {
+   "case": "synth20c",
+   "budget": 100000,
+   "seed": 4,
+   "logZ": -64.19751730645817,
+   "dev": -5.827818520742767e-05
+  },
+  {
+   "case": "synth24d",
+   "budget": 10000,
+   "seed": 1,
+   "logZ": -90.17031416796503,
+   "dev": -0.0029890198580204697
+  },
+  {
+   "case": "synth24d",
+   "budget": 10000,
+   "seed": 2,
+   "logZ": -90.17057064423568,
+   "dev": -0.003245496128670311
+  },
+  {
+   "case": "synth24d",
+   "budget": 10000,
+   "seed": 3,
+   "logZ": -90.16859607328658,
+   "dev": -0.001270925179568394
+  },
+  {
+   "case": "synth24d",
+   "budget": 10000,
+   "seed": 4,
+   "logZ": -90.16805480298078,
+   "dev": -0.0007296548737656394
+  },
+  {
+   "case": "synth24d",
+   "budget": 100000,
+   "seed": 1,
+   "logZ": -90.16794460505879,
+   "dev": -0.0006194569517816717
+  },
+  {
+   "case": "synth24d",
+   "budget": 100000,
+   "seed": 2,
+   "logZ": -90.16728026176851,
+   "dev": 4.48863385003051e-05
+  },
+  {
+   "case": "synth24d",
+   "budget": 100000,
+   "seed": 3,
+   "logZ": -90.16774276592047,
+   "dev": -0.00041761781345428517
+  },
+  {
+   "case": "synth24d",
+   "budget": 100000,
+   "seed": 4,
+   "logZ": -90.16773214668726,
+   "dev": -0.00040699858024595414
+  },
+  {
+   "case": "synth28e",
+   "budget": 10000,
+   "seed": 1,
+   "logZ": -90.52239010573776,
+   "dev": -0.00865767363920611
+  },
+  {
+   "case": "synth28e",
+   "budget": 10000,
+   "seed": 2,
+   "logZ": -90.51861520982632,
+   "dev": -0.004882777727772236
+  },
+  {
+   "case": "synth28e",
+   "budget": 10000,
+   "seed": 3,
+   "logZ": -90.51469300351084,
+   "dev": -0.0009605714122926656
+  },
+  {
+   "case": "synth28e",
+   "budget": 10000,
+   "seed": 4,
+   "logZ": -90.513469426679,
+   "dev": 0.0002630054195549292
+  },
+  {
+   "case": "synth28e",
+   "budget": 100000,
+   "seed": 1,
+   "logZ": -90.51484057220917,
+   "dev": -0.0011081401106167732
+  },
+  {
+   "case": "synth28e",
+   "budget": 100000,
+   "seed": 2,
+   "logZ": -90.51429468836133,
+   "dev": -0.0005622562627820571
+  },
+  {
+   "case": "synth28e",
+   "budget": 100000,
+   "seed": 3,
+   "logZ": -90.51400655556489,
+   "dev": -0.0002741234663403702
+  },
+  {
+   "case": "synth28e",
+   "budget": 100000,
+   "seed": 4,
+   "logZ": -90.51380110728437,
+   "dev": -6.867518581543663e-05
+  },
+  {
+   "case": "synth32f",
+   "budget": 10000,
+   "seed": 1,
+   "logZ": -107.44106380785777,
+   "dev": -0.009517289680530894
+  },
+  {
+   "case": "synth32f",
+   "budget": 10000,
+   "seed": 2,
+   "logZ": -107.43362826020154,
+   "dev": -0.0020817420243020024
+  },
+  {
+   "case": "synth32f",
+   "budget": 10000,
+   "seed": 3,
+   "logZ": -107.43569713123155,
+   "dev": -0.004150613054306973
+  },
+  {
+   "case": "synth32f",
+   "budget": 10000,
+   "seed": 4,
+   "logZ": -107.43021886264124,
+   "dev": 0.0013276555360022257
+  },
+  {
+   "case": "synth32f",
+   "budget": 100000,
+   "seed": 1,
+   "logZ": -107.43250562141475,
+   "dev": -0.0009591032375055875
+  },
+  {
+   "case": "synth32f",
+   "budget": 100000,
+   "seed": 2,
+   "logZ": -107.4320828744174,
+   "dev": -0.0005363562401612398
+  },
+  {
+   "case": "synth32f",
+   "budget": 100000,
+   "seed": 3,
+   "logZ": -107.43183645556803,
+   "dev": -0.0002899373907894187
+  },
+  {
+   "case": "synth32f",
+   "budget": 100000,
+   "seed": 4,
+   "logZ": -107.43200517210647,
+   "dev": -0.0004586539292290581
+  }
+ ],
+ "summary": {
+  "10000": {
+   "n": 24,
+   "mean_abs_dev": 0.0021452305595778634,
+   "sd_dev": 0.0027191558548463257,
+   "max_abs_dev": 0.009517289680530894
+  },
+  "100000": {
+   "n": 24,
+   "mean_abs_dev": 0.00034669930758172524,
+   "sd_dev": 0.0003793522579081177,
+   "max_abs_dev": 0.0011081401106167732
+  }
+ },
+ "tolerances": {
+  "repro_logZ": 1e-06,
+  "run_abs_dev": {
+   "10000": 0.03,
+   "100000": 0.004
+  },
+  "mean_abs_dev": {
+   "10000": 0.009,
+   "100000": 0.002
+  }
+ }
+}

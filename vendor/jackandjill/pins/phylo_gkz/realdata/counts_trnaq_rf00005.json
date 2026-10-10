@@ -1,0 +1,44 @@
+{
+ "dataset": "trnaq_rf00005",
+ "citation": "Kalvari, I. et al. (2021), \"Rfam 14: expanded coverage of metagenomic, viral and microRNA families\", Nucleic Acids Res. 49:D192-D200, doi:10.1093/nar/gkaa1047. Family RF00005 (tRNA) seed alignment (954 seqs x 118 cols), SE: Eddy SR; underlying covariance-model analysis: Eddy & Durbin (1994), Nucleic Acids Res. 22:2079-2088, PMID 8029015 (#=GF RM 8256282 in file). Member sequences: Anderson-lab-era complete mt genomes (V00711 Bibb et al. 1981 Cell 26:167-180; X14848 Gadaleta et al. 1989 J Mol Evol 28:497-516; X52392 Desjardins & Morais 1990 J Mol Biol 212:599-634; M10217 Roe et al. 1985 J Biol Chem 260:9759-9774).",
+ "source_url_or_path": "https://rfam.org/family/RF00005/alignment?acc=RF00005&format=stockholm&download=0",
+ "local_file": "phylo_gkz/realdata/rf00005_seed.sto",
+ "sha256": "d1a66517066e6d4fbad3bd382934406df3018ff9bdaf72f22732f4c9740c9505",
+ "fetched": "2026-06-29 (curl, rfam.org)",
+ "provenance_note": "Quartet = the four orthologous mitochondrial tRNA-Gln genes (all minus-strand, between tRNA-Ile and tRNA-Met) as aligned in the Rfam RF00005 seed. Gene identity verified 2026-06-29 against NCBI feature tables (efetch rettype=ft): all four windows annotated product=tRNA-Gln. U->T. Columns with any gap/non-ACGT char in the 4-taxon subset dropped; no other filtering. 12|34 = (Mouse,Rat)|(Chicken,Xenopus): murid clade vs chicken+frog -- the accepted unrooted quartet under any rooting of the vertebrate tree.",
+ "taxa": [
+  "Mus musculus (V00711, mt tRNA-Gln)",
+  "Rattus norvegicus (X14848, mt tRNA-Gln)",
+  "Gallus gallus (X52392, mt tRNA-Gln)",
+  "Xenopus laevis (M10217, mt tRNA-Gln)"
+ ],
+ "seed_row_ids": [
+  "V00711.1/3842-3772",
+  "X14848.1/3820-3750",
+  "X52392.1/5172-5102",
+  "M10217.1/5909-5841"
+ ],
+ "topology_frame": "12|34 = (taxa[0],taxa[1]) | (taxa[2],taxa[3])",
+ "n_taxa_full_alignment": 954,
+ "n_sites_raw": 118,
+ "n_sites_dropped_nonACGT": 50,
+ "n_sites_used": 68,
+ "counts": {
+  "xxxx": 35,
+  "xyyy": 6,
+  "xxxy": 6,
+  "xxyx": 5,
+  "xyxx": 0,
+  "xxyy": 8,
+  "xyxy": 1,
+  "xyyx": 0,
+  "xyzz": 4,
+  "xyyz": 0,
+  "xyzy": 3,
+  "xxyz": 0,
+  "xyxz": 0,
+  "xyzx": 0,
+  "xyzw": 0
+ },
+ "model": "JC69, alpha=1 (uniform prior on x_e=exp(-4/3 mu t_e))"
+}

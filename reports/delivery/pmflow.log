@@ -1,0 +1,10 @@
+[PASS] pmflow CLI surface (--help, six subcommands) 
+[PASS] solve subparser exposes --anchors/--n-eps 
+[PASS] ratio salvage recovers the planted rationals exactly (m1/m0=-2/5, m2/m0=22/7)
+[PASS] --selftest fails closed without $GF_SELFTEST_LOG 
+[PASS] --anchors closure solve reproduces the planted solution (J63, 2*J63; census all-consistent) 
+[PASS] --anchors refuses loudly (bad form/sector/basis/spec + foreign default) 
+[PASS] FIXEDPOINT_RE parses the guard line (family+depth), rejects CUTREGION 
+[PASS] engine emit literals match the parse surface 
+[SKIP] engine syntax gate: flint headers not found
+OVERALL: PASS (smoke; engine legs need a built amflow_cli)

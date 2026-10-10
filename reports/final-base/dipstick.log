@@ -1,0 +1,9 @@
+order_member: SKIP (julia not on PATH ('julia'; the order and regions legs need julia + Oscar))
+order_shim: SKIP (julia not on PATH ('julia'; the order and regions legs need julia + Oscar))
+count: SKIP (msolve not on PATH (see toolkit/external/TOOLS.md; MSOLVE_BIN overrides))
+cycletype: SKIP (msolve not on PATH (see toolkit/external/TOOLS.md; MSOLVE_BIN overrides))
+nonres: PASS (8.6s)
+audit: PASS (0.7s)
+flatchi: PASS (1.2s)
+regions: SKIP (julia not on PATH ('julia'; the order and regions legs need julia + Oscar))
+summary -> /tmp/tmp.NRQePSSBaw/battery_SUMMARY.json

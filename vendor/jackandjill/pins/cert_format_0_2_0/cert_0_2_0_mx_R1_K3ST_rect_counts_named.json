@@ -1,0 +1,90 @@
+{
+ "register": "R1",
+ "model": "K3ST (rect domain; three substitution types alpha/beta/gamma, 64 translation classes)",
+ "prior": "(D-rect) per-edge UNNORMALIZED Lebesgue on (0,1)^3 in the K3ST spectral variables (unphysical certification rectangle; Z may be negative)",
+ "dataset_sha256": "fc24713e4fb398d577d01a95bab756548857c8c45f21a46987e986c19be0c56a",
+ "taxa": [
+  "hu",
+  "ch",
+  "go",
+  "or"
+ ],
+ "topology": "12|34",
+ "dataset": {
+  "kind": "counts_raw",
+  "N_used": 5,
+  "dropped_columns": 0
+ },
+ "suite_version": "phyloexact-0.2.0",
+ "capability_snapshot": {
+  "python": "3.12.3",
+  "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+  "cores_logical": 96,
+  "cgroup_quota_cores": 4,
+  "flint": true,
+  "flint_error": null,
+  "torch": false,
+  "cuda": false,
+  "gpu_mem_gb": null,
+  "numpy": true,
+  "scipy": true,
+  "numba": false,
+  "cores": 4
+ },
+ "wall_seconds": 0.243,
+ "r0_precheck": {
+  "available": true,
+  "wall_seconds": 0.001,
+  "raw": {
+   "order": 1,
+   "n_generators": 0,
+   "forced_ties": [],
+   "n_orbits": 3
+  },
+  "folded_k2p": {
+   "order": 4,
+   "n_generators": 2,
+   "forced_ties": [],
+   "n_orbits": 3
+  },
+  "folded": {
+   "order": 8,
+   "n_generators": 3,
+   "forced_ties": [
+    [
+     "13|24",
+     "14|23"
+    ]
+   ],
+   "n_orbits": 2
+  },
+  "applicable_registers": [
+   "raw (any leaf-exchangeable model)"
+  ],
+  "forced_ties_involving_topology": []
+ },
+ "value": {
+  "num": "24336875023027",
+  "den": "110805439331916840960000"
+ },
+ "denominator_bound": {
+  "bound": "den(Z) | 256^5 * lcm(1..6)^15 (K3ST rationality lemma, domain rect)",
+  "divides": true
+ },
+ "engine": {
+  "pin": "k3st_engine",
+  "path": "pins/phylo_k3st_engine/engine.py",
+  "sha256": "e1a0dfd3bbbaa0b1d51047069f989a62b703a72790d7781fca2b506204baac1e",
+  "lane": "phylo_k3st_engine/engine.py",
+  "mode": "k3st-micro (count-basis site convolution), domain rect",
+  "stats": {
+   "N": 5,
+   "domain": "rect",
+   "support": 94464
+  }
+ },
+ "notes": [
+  "exact micro engine (count-basis convolution against the rect-domain moment table), domain=rect (phys default; rect is explicit opt-in); N=5 <= 5",
+  "(D-rect) is the unphysical certification rectangle: Z can be legitimately NEGATIVE there"
+ ]
+}

@@ -6,6 +6,7 @@ Each milestone must leave runnable examples and evidence. Completion means passi
 |---|---|---|
 | 0.3 reference baseline | Four GW tools, dashboard examples, seeded calibration and receipts | Regression tests, injected shift recovery, amplitude coverage, rejection controls and replay |
 | 0.4 robustness and local security | PSD scenario analysis, misspecified-noise controls, bounded replay and strict CSP | 107 application tests; finite simulation coverage checks; injection-blocking browser test |
+| External audit checkpoints | Preserve and compare a past audit-chain head outside SQLite | Append-only continuation passes; whole-chain rewrite and truncation fail against saved checkpoint |
 | Observational data adapter | GWOSC strain import with source URL, hash, GPS times, quality flags and unit checks | Frozen public-event fixture; malformed/gapped data refusal; no network dependency in core tests |
 | Specialist reference comparison | Optional LALSimulation/PyCBC waveform and filtering adapter | Pinned versions; overlap and normalization comparisons across a declared mass/spin grid; discrepancy reports |
 | Robust uncertainty | PSD variation, taper/padding tests, glitches and waveform mismatch experiments | Coverage and bias curves under misspecified noise; explicit failures rather than promoted confidence |

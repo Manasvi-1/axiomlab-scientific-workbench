@@ -21,6 +21,10 @@
 
 ## Unreleased
 
+- Add separately retained audit-chain checkpoints and verification against rewritten or truncated historical prefixes.
+- Include rejection tests demonstrating a fully rewritten local SQLite chain can pass the local audit yet fail checkpoint verification.
+
+
 - Rewrite the project overview, contribution guide, security notes, and publishing instructions for the GitHub repository.
 - Add a dashboard preview and a concise validation table to the README. Scientific source and recorded test results are unchanged.
 

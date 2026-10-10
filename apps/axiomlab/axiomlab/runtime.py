@@ -1,6 +1,7 @@
 """Bounded execution and reproducibility envelope."""
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import platform
@@ -17,8 +18,13 @@ POLICY={"version":2,"arithmetic":"per-tool-contract","exact_tool_tolerance":"zer
         "missing_data":"MISSING_INPUT","fit_check_ancestry":"disjoint-declared",
         "skip_promotion":False}
 
+MAX_REQUEST_BYTES = 65536
+MAX_RECEIPT_BYTES = 1024 * 1024
+MAX_JSON_DEPTH = 32
+MAX_JSON_NODES = 32768
 
-def read_json(text):
+
+def read_json(text, max_bytes=MAX_REQUEST_BYTES):
     def pairs(items):
         result={}
         for k,v in items:
@@ -26,13 +32,40 @@ def read_json(text):
             result[k]=v
         return result
     def reject_constant(s):raise InputError("Non-finite JSON numbers are forbidden.")
-    if len(text.encode())>65536:raise InputError("Maximum request size is 64 KiB.")
+    def finite_float(s):
+        value = float(s)
+        if not math.isfinite(value):
+            raise InputError("JSON number exceeds the finite floating-point range.")
+        return value
+    if len(text.encode()) > max_bytes:
+        raise InputError(f"JSON exceeds the {max_bytes}-byte limit.")
     try:
-        value=json.loads(text,object_pairs_hook=pairs,parse_constant=reject_constant)
+        value=json.loads(text,object_pairs_hook=pairs,parse_constant=reject_constant,
+                         parse_float=finite_float)
     except (ValueError,RecursionError) as exc:
         raise InputError(str(exc)[:200]) from exc
     if not isinstance(value,dict):raise InputError("Request must be a JSON object.")
+    pending = [(value, 0)]
+    nodes = 0
+    while pending:
+        item, depth = pending.pop()
+        nodes += 1
+        if depth > MAX_JSON_DEPTH or nodes > MAX_JSON_NODES:
+            raise InputError("JSON nesting or node count exceeds the supported limit.")
+        if isinstance(item, dict):
+            pending.extend((child, depth + 1) for child in item.values())
+        elif isinstance(item, list):
+            pending.extend((child, depth + 1) for child in item)
     return value
+
+
+def read_file(path, max_bytes=MAX_REQUEST_BYTES):
+    """Bound bytes before decoding files supplied through the command line."""
+    with Path(path).open('rb') as stream:
+        raw = stream.read(max_bytes + 1)
+    if len(raw) > max_bytes:
+        raise InputError(f"JSON exceeds the {max_bytes}-byte limit.")
+    return read_json(raw.decode('utf-8'), max_bytes=max_bytes)
 
 
 def source_fingerprint():
@@ -43,8 +76,11 @@ def source_fingerprint():
 
 def execute(spec, timeout=8.0):
     if not 0<timeout<=60:raise ValueError("timeout must be within (0,60].")
-    encoded=canonical(spec)
-    if len(encoded.encode())>65536:raise InputError("Maximum request size is 64 KiB.")
+    try:
+        encoded=canonical(spec)
+    except (ValueError, TypeError, RecursionError) as exc:
+        raise InputError("Calculation inputs must be finite JSON values.") from exc
+    read_json(encoded)
     started=time.monotonic()
     env=dict(os.environ)
     env['PYTHONPATH']=str(Path(__file__).resolve().parent.parent)
@@ -77,7 +113,8 @@ def replay(receipt):
         return {"reproduced":False,"reason":"Input digest mismatch."}
     if previous.get('policy_sha256')!=digest(POLICY):
         return {"reproduced":False,"reason":"Verification policy has changed."}
-    if previous.get('implementation',{}).get('sha256')!=source_fingerprint()['sha256']:
+    implementation = previous.get('implementation')
+    if not isinstance(implementation, dict) or implementation.get('sha256')!=source_fingerprint()['sha256']:
         return {"reproduced":False,"reason":"Implementation version differs; do not silently replay under different code."}
     current=execute(receipt['request'])
     keys=['status','result','checks','contract','error','input_sha256','policy_sha256']

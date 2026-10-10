@@ -7,14 +7,17 @@ const fs=require('fs');
  const browser=await chromium.launch(launch);
  const page=await browser.newPage({viewport:{width:1440,height:1150}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto(process.env.AXIOMLAB_URL||'http://127.0.0.1:8765');
+ const response=await page.goto(process.env.AXIOMLAB_URL||'http://127.0.0.1:8765');
+ const policy=response.headers()['content-security-policy'];
+ if(!policy || policy.includes('unsafe-inline'))throw Error('Strict CSP missing');
  await page.locator('#audit-state').filter({hasText:'Consistent'}).waitFor();
  const results=[];
- for(const [preset,status] of [['gw_inspiral','VERIFIED'],['gw_waveform','VERIFIED'],['gw_matched_filter','VERIFIED'],['gw_amplitude','VERIFIED'],['integral','VERIFIED'],['linear','VERIFIED'],['fit','VERIFIED'],['root','VERIFIED'],['reject','REJECTED'],['leak','PROVENANCE_ERROR']]){
+ for(const [preset,status] of [['gw_sensitivity','VERIFIED'],['gw_inspiral','VERIFIED'],['gw_waveform','VERIFIED'],['gw_matched_filter','VERIFIED'],['gw_amplitude','VERIFIED'],['integral','VERIFIED'],['linear','VERIFIED'],['fit','VERIFIED'],['root','VERIFIED'],['reject','REJECTED'],['leak','PROVENANCE_ERROR']]){
   await page.selectOption('#preset',preset);await page.waitForFunction(key=>JSON.parse(document.querySelector('#spec').value).tool===key || !key.startsWith('gw_'),preset);await page.click('#run');
   await page.waitForFunction(()=>!document.querySelector('#run').disabled);
   const actual=await page.locator('#status').innerText();
   if(actual!==status)throw Error(preset+': '+actual+' != '+status);
+  if(preset==='gw_sensitivity'){if(await page.locator('#sensitivity-rows tr').count()!==4)throw Error('Sensitivity rows missing');if(!await page.locator('#sensitivity svg').isVisible())throw Error('Sensitivity plot missing')}
   results.push({preset,status:actual});
  }
  await page.selectOption('#preset','integral');await page.click('#run');
@@ -23,12 +26,17 @@ const fs=require('fs');
  const dl=page.waitForEvent('download');await page.click('#download');const download=await dl;
  if(!download.suggestedFilename().endsWith('.json'))throw Error('Receipt download failed');
  await page.click('#audit');await page.waitForFunction(()=>document.querySelector('#feedback').textContent.startsWith('Local chain'));
+ await page.selectOption('#preset','gw_sensitivity');
+ await page.waitForFunction(()=>JSON.parse(document.querySelector('#spec').value).tool==='gw_sensitivity');await page.click('#run');
+ await page.waitForFunction(()=>!document.querySelector('#run').disabled);
  await page.screenshot({path:'docs/dashboard-desktop.png',fullPage:true});
  await page.setViewportSize({width:390,height:844});
  if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('Mobile horizontal overflow');
  await page.screenshot({path:'docs/dashboard-mobile.png',fullPage:true});
+ const blocked=await page.evaluate(()=>new Promise(resolve=>{document.addEventListener('securitypolicyviolation',()=>resolve(window.axiomInjected===undefined),{once:true});const script=document.createElement('script');script.textContent='window.axiomInjected=true';document.body.append(script);setTimeout(()=>resolve(false),2000)}));
+ if(!blocked)throw Error('Inline script injection was not blocked');
  if(errors.length)throw Error(errors.join('\n'));
- fs.writeFileSync('docs/browser-results.json',JSON.stringify({preset_results:results,replay:true,download:true,audit:true,mobile_overflow:false,page_errors:errors},null,2));
- console.log('Browser checks passed: ten presets, replay, download, audit, mobile layout.');
+ fs.writeFileSync('docs/browser-results.json',JSON.stringify({preset_results:results,replay:true,download:true,audit:true,csp_blocks_inline_script:true,mobile_overflow:false,page_errors:errors},null,2));
+ console.log('Browser checks passed: eleven presets, replay, download, audit, mobile layout.');
  await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});

@@ -4,7 +4,7 @@
 
 **A local application for exact calculations, gravitational-wave numerical experiments, and reproducible evidence.**
 
-Built from scratch for Manasvi Gowda P. Version 0.3.0. Python 3.11+; no third-party runtime dependencies, paid service, model account, or API key required.
+Built from scratch for Manasvi Gowda P. Version 0.4.0. Python 3.11+; no third-party runtime dependencies, paid service, model account, or API key required.
 
 This release includes a Python calculation engine, browser dashboard, HTTP API, CLI, persistent SQLite run history, deadline-controlled workers, hash-linked audit records and automated tests. It does **not** reproduce BootLoops' 49 scientific packages, advanced physics engines or research results. Its demonstrated improvements concern two specific verification behaviors; overall scientific superiority has not been established.
 
@@ -87,7 +87,7 @@ The API is served by the same process as the dashboard. Read `docs/API.md` for r
 
 ## Evidence and outcomes
 
-State transitions: QUEUED → RUNNING → one terminal outcome. Terminal outcomes are VERIFIED, REJECTED, INPUT_ERROR, MISSING_INPUT, PROVENANCE_ERROR, MISSING_DEPENDENCY, TIMEOUT, or ERROR. Skips are never converted into verified results. MISSING_DEPENDENCY exists in the classifier, although all eight built-in calculations use only Python's standard library.
+State transitions: QUEUED → RUNNING → one terminal outcome. Terminal outcomes are VERIFIED, REJECTED, INPUT_ERROR, MISSING_INPUT, PROVENANCE_ERROR, MISSING_DEPENDENCY, TIMEOUT, or ERROR. Skips are never converted into verified results. MISSING_DEPENDENCY exists in the classifier, although all nine built-in calculations use only Python's standard library.
 
 Each queued event records the input, its hash and the verification policy before calculation. The terminal event records the report and its hash. Source fingerprints cover application Python modules. They are not digital signatures. A server restart marks unfinished jobs as interrupted errors; it does not pretend those calculations finished. Only one server may own a database at once.
 
@@ -128,7 +128,7 @@ The application itself does not import or need BootLoops. The optional compariso
 
 The application is suitable for local experimentation and demonstrations within its stated contracts. It has not been independently audited for scientific or security-critical use. Lineage is supplied by the caller: graph checks can reject declared contamination but cannot detect a dishonest or incomplete external history. Distinct checking routes still share exact-arithmetic code and, in some cases, mathematical identities; those shared foundations are stated in every contract. Local hashes detect inconsistent edits but cannot stop an attacker who rewrites the entire database and recomputes all hashes.
 
-There is no embedded foundation model, arbitrary-function symbolic engine, distributed cluster scheduler, authentication for multiple users, Internet deployment, or reimplementation of all BootLoops packages. The next scientific expansion should add a complete tool contract and an independently justified verifier, not merely a new algorithm with a success flag. The current eight-tool system is usable within its declared contracts; the broader scientific replacement remains future work.
+There is no embedded foundation model, arbitrary-function symbolic engine, distributed cluster scheduler, authentication for multiple users, Internet deployment, or reimplementation of all BootLoops packages. The next scientific expansion should add a complete tool contract and an independently justified verifier, not merely a new algorithm with a success flag. The current nine-tool system is usable within its declared contracts; the broader scientific replacement remains future work.
 
 ## License and attribution
 
@@ -137,4 +137,6 @@ The original implementation here is MIT-licensed; see LICENSE. It uses standard 
 
 ## Gravitational-wave tools
 
-Version 0.3.0 adds inspiral timing, synthetic waveforms, circular matched filtering and conditional Gaussian amplitude inference. Choose a GW preset in the dashboard or run `python -m axiomlab run examples/gw_matched_filter.json`. See [methods, conventions and limits](../../docs/GRAVITATIONAL_WAVES.md). These tools use floating-point arithmetic, independent numerical comparisons and explicit noise assumptions; they do not claim observational detection confidence.
+Version 0.4.0 adds inspiral timing, synthetic waveforms, circular matched filtering and conditional Gaussian amplitude inference. Choose a GW preset in the dashboard or run `python -m axiomlab run examples/gw_matched_filter.json`. See [methods, conventions and limits](../../docs/GRAVITATIONAL_WAVES.md). These tools use floating-point arithmetic, independent numerical comparisons and explicit noise assumptions; they do not claim observational detection confidence.
+
+Version 0.4.0 adds `gw_sensitivity` and a plotted comparison of conditional intervals. [Robustness](../../docs/ROBUSTNESS.md) documents the noise-misspecification campaign; [Security](../../SECURITY.md) documents bounded admission and strict browser protections.

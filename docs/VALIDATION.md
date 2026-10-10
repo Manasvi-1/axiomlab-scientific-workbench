@@ -160,3 +160,7 @@ blanket legal clearance, patent/trademark permission, or a security audit.
 The GW extension adds 26 numerical regression tests and three API tests: 87 application tests pass locally, alongside 23 distribution tests. Source integrity still verifies 4,038 upstream files. The upstream battery results above are historical and were not rerun or promoted by this extension. See `reports/gw-validation.json` for the separate 512-trial amplitude calibration record.
 
 Browser automation for 0.3.0 is included but local execution was blocked: this host has no Chromium installation and the browser download returned invalid archive bytes. `apps/axiomlab/docs/browser-results.json` and dashboard screenshots are records from the previous application version, not fresh 0.3.0 visual verification. API execution, JSON examples and JavaScript syntax were checked locally.
+
+## 0.4.0 validation
+
+107 application tests and 23 distribution tests pass locally. The robustness campaign completes 1,536 conditional inferences, including a deliberate noise-misspecification control. The preceding 0.3.0 GitHub run completed all four jobs successfully, resolving its previously pending browser check. Current-commit CI provides the browser verdict for the 0.4.0 strict-CSP and sensitivity changes. See ROBUSTNESS.md and reports/gw-robustness.json.

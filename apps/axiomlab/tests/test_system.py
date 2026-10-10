@@ -65,7 +65,7 @@ class APITests(unittest.TestCase):
         return status,json.loads(raw) if path!='/' else raw.decode()
     def test_dashboard(self):
         status,html=self.call('/');self.assertEqual(status,200);self.assertIn('Experiment bench',html);self.assertNotIn('__TOKEN__',html)
-    def test_health(self):self.assertEqual(len(self.call('/api/health')[1]['tools']),8)
+    def test_health(self):self.assertEqual(len(self.call('/api/health')[1]['tools']),9)
     def test_run_export_replay_audit(self):
         status,result=self.call('/api/runs','POST',SPEC);self.assertEqual(status,202)
         for _ in range(100):
@@ -77,7 +77,7 @@ class APITests(unittest.TestCase):
         self.assertTrue(self.call('/api/audit')[1]['ok'])
         self.assertEqual(self.call('/api/runs/'+result['id']+'/report')[1]['id'],result['id'])
     def test_gw_examples_run_and_replay(self):
-        for tool in ('gw_inspiral','gw_waveform','gw_matched_filter','gw_amplitude'):
+        for tool in ('gw_inspiral','gw_waveform','gw_matched_filter','gw_amplitude','gw_sensitivity'):
             status,spec=self.call('/api/examples/'+tool);self.assertEqual(status,200)
             status,result=self.call('/api/runs','POST',spec);self.assertEqual(status,202)
             for _ in range(100):

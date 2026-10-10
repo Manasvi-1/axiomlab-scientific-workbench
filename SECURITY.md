@@ -17,3 +17,13 @@ Dependency hashes identify downloaded artifacts. They are not a vulnerability as
 Do not post credentials, private datasets, or an exploitable security issue in a public issue. If GitHub's private vulnerability reporting is enabled for the repository, use **Security → Report a vulnerability**. Otherwise, ask the maintainer for a private reporting channel without disclosing the sensitive details publicly.
 
 For an ordinary reproducible bug that contains no sensitive information, use the issue template.
+
+## Application controls in 0.4.0
+
+The HTTP listener caps active connection threads at 16 and admitted runs at 32. Queued calculations and synchronous replays share one execution permit, so replay cannot bypass the worker limit. Saturated connections receive 503; a busy replay receives 429 with `Retry-After: 1`. A 10-second socket inactivity timeout and per-calculation deadlines bound common stalls. These limits are per server process, not per operating-system user.
+
+POST bodies must be JSON with one decimal Content-Length, one session token and an allowed Host/Origin. Ambiguous headers, transfer encoding and cross-site browser requests are rejected. Run input is capped at 64 KiB; receipt replay allows 1 MiB while its embedded calculation still obeys the run limit. Duplicate keys, overflowed numbers, excessive nesting and excessive JSON node counts are refused. Command-line files are bounded before decoding.
+
+The dashboard loads scripts and styles from an explicit two-file allowlist. Its Content Security Policy excludes inline scripts, inline styles, plugins, framing, external connections and form submission. Browser tests attempt an inline script injection and require it to be blocked. API tests cover request smuggling ambiguity, admission recovery, cross-site requests, large receipts and invalid tool inputs.
+
+The session token is anti-CSRF protection, not a credential against another process running as the same user. The OS account, local files and upstream executable toolkit are outside this API's isolation boundary. No complete security audit or resistance to a hostile local administrator is claimed.

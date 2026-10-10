@@ -2,7 +2,7 @@ import argparse
 import json
 from pathlib import Path
 import sys
-from .runtime import execute,read_json,replay
+from .runtime import execute,read_file,replay,MAX_RECEIPT_BYTES
 from .server import serve
 from .store import Store
 
@@ -18,10 +18,10 @@ def main():
     try:
         if args.command=='serve':serve(args.port,args.db);return 0
         if args.command=='run':
-            spec=read_json(Path(args.file).read_text())
+            spec=read_file(args.file)
             report=execute(spec,args.timeout);result={'request':spec,'report':report}
             code=0 if report['status']=='VERIFIED' else 1
-        elif args.command=='replay':result=replay(read_json(Path(args.file).read_text()));code=0 if result['reproduced'] else 1
+        elif args.command=='replay':result=replay(read_file(args.file,MAX_RECEIPT_BYTES));code=0 if result['reproduced'] else 1
         else:result=Store(args.db).audit();code=0 if result['ok'] else 1
         text=json.dumps(result,indent=2,allow_nan=False)
         if getattr(args,'out',None):Path(args.out).write_text(text+'\n')

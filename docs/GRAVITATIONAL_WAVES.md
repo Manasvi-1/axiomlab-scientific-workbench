@@ -67,3 +67,7 @@ The regression suite checks transform identities, mass symmetry, distance and PS
 See [RESEARCH.md](RESEARCH.md) for dated papers, reading depth, relevance and implementation boundaries. The next milestones are in [ROADMAP.md](ROADMAP.md); each has an acceptance test before broader claims or new integrations.
 
 Foundational definitions: [LIGO–Virgo noise and signal extraction guide, arXiv:1908.11170](https://arxiv.org/abs/1908.11170); [Allen et al., FINDCHIRP, gr-qc/0509116](https://arxiv.org/abs/gr-qc/0509116); [IAU 2015 nominal conversion constants, arXiv:1510.07674](https://arxiv.org/abs/1510.07674). These are method references, not endorsements of AxiomLab.
+
+## 0.4.0 extension
+
+A fifth tool, `gw_sensitivity`, compares amplitude inference under user-declared uniform PSD scales. See [ROBUSTNESS.md](ROBUSTNESS.md) for its exact scope and an independent time-domain noise campaign that exposes miscalibration. Requests stay limited to 64 KiB; exported receipt replay accepts envelopes up to 1 MiB.

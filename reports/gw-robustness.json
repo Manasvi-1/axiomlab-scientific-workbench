@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "seed": 65537,
+  "trials_per_case": 512,
+  "python": "3.12.14",
+  "implementation": {
+    "files": {
+      "__init__.py": "4b02f62f6d85813f8e420f113b13b80959f1885f345aaf18c1a64b3277f74a8f",
+      "__main__.py": "8c6d03f9a65f512936d9ed1a2dbf0b30cbc536d9139283818cefa56b7507efc9",
+      "core.py": "e65e8ab89cccfc53df65b2d114067b2e7f97b3827a5b931ea1f35f2bd2caeaaf",
+      "gw.py": "571eeed113cd2aa6d4ed6e516d96caa22d70d67ea638e5a22f8c2feb074e3894",
+      "lease.py": "490da47fd38faf8df08676f02dbe47e09b0146d2e073f165ac245aa5e88c5c08",
+      "runtime.py": "e237342c93413064c39cde032da408f9e0c87f50e15958f215cbccd3707a11f8",
+      "server.py": "90b6ff30097c2b6985a14e9e71cbd2e9438a2050feee74cc1cbf091916e6b153",
+      "store.py": "3bb687c348fa6752f9029a58ee85e34910a3a0ffec83402dc22a9055dffbd706",
+      "worker.py": "0cb125b74c79a773c1fa8cf4d4c736461ef6dbaa560258ab0f2fc3b743b5970c"
+    },
+    "sha256": "023e5774abf1af6983620e0fca6ed67b4d0ed2ade777aa3459195b05dd4cc8ea"
+  },
+  "cases": {
+    "calibrated": {
+      "covered": 461,
+      "numerical_contracts_passed": 512,
+      "coverage": 0.900390625,
+      "coverage_wilson_95": [
+        0.8713937373005635,
+        0.9234241141713467
+      ],
+      "rank_ks": 0.03439045050120049,
+      "true_noise_std": 1,
+      "assumed_psd_scale": 1
+    },
+    "understated_noise": {
+      "covered": 309,
+      "numerical_contracts_passed": 512,
+      "coverage": 0.603515625,
+      "coverage_wilson_95": [
+        0.560524606550557,
+        0.6449648867568148
+      ],
+      "rank_ks": 0.15835312172586263,
+      "true_noise_std": 2,
+      "assumed_psd_scale": 1
+    },
+    "corrected_noise": {
+      "covered": 465,
+      "numerical_contracts_passed": 512,
+      "coverage": 0.908203125,
+      "coverage_wilson_95": [
+        0.8800615175449181,
+        0.9302649749313222
+      ],
+      "rank_ks": 0.029030103739123292,
+      "true_noise_std": 2,
+      "assumed_psd_scale": 4
+    }
+  },
+  "checks": {
+    "all_numerical_contracts_pass": true,
+    "calibrated_coverage": true,
+    "corrected_coverage": true,
+    "negative_control_detects_overconfidence": true,
+    "corrected_coverage_improves": true
+  },
+  "scope": "Prior-predictive fixed-template signed amplitude with independently drawn white time-domain noise. Deliberately wrong PSD retains numerical agreement while losing interval coverage. No real-detector claim."
+}

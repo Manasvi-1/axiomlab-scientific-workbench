@@ -438,11 +438,63 @@ def gw_amplitude(spec):
          "Model mismatch and non-Gaussian noise can invalidate credible intervals."])
 
 
+def gw_sensitivity(spec):
+    """Expose conditional inference under a declared set of PSD scalings."""
+    scales = required(spec, "psd_scales")
+    if not isinstance(scales, list) or not 3 <= len(scales) <= 9:
+        raise InputError("psd_scales requires 3..9 distinct values, including 1.")
+    scales = [scalar(x, "PSD scale", 0.25, 4) for x in scales]
+    if len(set(scales)) != len(scales) or 1.0 not in scales:
+        raise InputError("PSD scales must be distinct and include the baseline 1.")
+    # Validate once before any scale operation, including numeric-string PSDs.
+    prepared = prepare(spec)
+    base = {k: v for k, v in spec.items() if k != "psd_scales"}
+    base["tool"] = "gw_amplitude"
+    scenarios, checks = [], []
+    for scale in sorted(scales):
+        request = {**base, "psd": [value * scale for value in prepared["psd"]]}
+        result, scenario_checks, _ = gw_amplitude(request)
+        scenarios.append({"psd_scale": scale, "posterior_mean": result["posterior_mean"],
+                          "posterior_sigma": result["posterior_sigma"],
+                          "credible_interval": result["credible_interval"],
+                          "log_bayes_factor": result["log_bayes_factor_vs_zero_amplitude"],
+                          "amplitude_mle": result["amplitude_mle"]})
+        checks.append(check(f"scenario_{scale:g}_numerical_contract",
+                            all(item["passed"] for item in scenario_checks), scenario_checks))
+    baseline = next(row for row in scenarios if row["psd_scale"] == 1)
+    checks.extend([
+        check("mle_invariant_to_uniform_psd_scale",
+              all(close(row["amplitude_mle"], baseline["amplitude_mle"],
+                        scale=max(1, abs(baseline["amplitude_mle"]))) for row in scenarios),
+              "Uniform PSD rescaling changes precision, not the amplitude MLE."),
+        check("posterior_width_monotone",
+              all(a["posterior_sigma"] < b["posterior_sigma"] for a, b in zip(scenarios, scenarios[1:])),
+              "A larger declared noise PSD must widen the conditional posterior."),
+    ])
+    result = {"scenarios": scenarios, "baseline": baseline,
+              "credible_level": spec.get("credible_level", .9),
+              "mean_span": [min(row["posterior_mean"] for row in scenarios),
+                            max(row["posterior_mean"] for row in scenarios)],
+              "interval_envelope": [min(row["credible_interval"][0] for row in scenarios),
+                                    max(row["credible_interval"][1] for row in scenarios)],
+              "widest_to_narrowest_sigma_ratio": scenarios[-1]["posterior_sigma"] / scenarios[0]["posterior_sigma"],
+              "interpretation": "Each row is conditional on that PSD scale. The envelope is a scenario range, not a marginalized credible interval.",
+              "detection_claim": None}
+    return result, checks, _contract(
+        "Sensitivity of a fixed-template amplitude posterior to declared uniform PSD scales.",
+        ["Gaussian posterior at each PSD scale", "direct DFT and evidence quadrature at each scale", "MLE scale invariance", "posterior-width monotonicity"],
+        ["The supplied PSD scales have no assigned probabilities and are not inferred from data.",
+         "No PSD shape uncertainty, calibration, waveform mismatch or nonstationary noise is modeled.",
+         "Sensitivity analysis does not increase detection significance or establish real-data coverage."])
+
+
 GW_TOOLS = {"gw_inspiral": gw_inspiral, "gw_waveform": gw_waveform,
-            "gw_matched_filter": gw_matched_filter, "gw_amplitude": gw_amplitude}
+            "gw_matched_filter": gw_matched_filter, "gw_amplitude": gw_amplitude,
+            "gw_sensitivity": gw_sensitivity}
 GW_FIELDS = {
     "gw_inspiral": {"tool", "mass1_solar", "mass2_solar", "f_low_hz", "f_high_hz", "candidate_duration_seconds"},
     "gw_waveform": {"tool", "mass1_solar", "mass2_solar", "f_low_hz", "f_high_hz", "samples", "sample_rate_hz", "distance_mpc"},
     "gw_matched_filter": COMMON_FIELDS | {"seed", "background_trials", "candidate_peak_snr"},
     "gw_amplitude": COMMON_FIELDS | {"prior_mean", "prior_sigma", "credible_level", "candidate_log_bayes_factor"},
+    "gw_sensitivity": COMMON_FIELDS | {"prior_mean", "prior_sigma", "credible_level", "psd_scales"},
 }

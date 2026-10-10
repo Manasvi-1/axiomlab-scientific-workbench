@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0 — 2026-10-10
+
+- Add PSD sensitivity scenarios, interval visualization and a 1,536-inference robustness campaign.
+- Bound HTTP connection threads and share calculation admission with synchronous replay.
+- Support 1 MiB receipt envelopes; retain 64 KiB calculation inputs.
+- Reject ambiguous HTTP framing, cross-site requests, invalid tool identifiers, JSON exponent overflow and excessive nesting.
+- Extract dashboard assets and enforce a strict Content Security Policy without inline scripts or styles.
+- Add 20 regression tests, package asset validation, and expanded browser/robustness CI.
+
+
 ## 0.3.0 — 2026-10-10
 
 - Add four bounded gravitational-wave numerical experiments and independent comparison routes.

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "axiomlab-local"
-version = "0.3.0"
+version = "0.4.0"
 description = "Reproducible scientific calculations and gravitational-wave experiments with inspectable evidence"
 requires-python = ">=3.11"
 dependencies = []
@@ -13,7 +13,7 @@ dependencies = []
 axiomlab = "axiomlab.__main__:main"
 
 [tool.setuptools.package-data]
-axiomlab = ["static/*.html", "data/*.json"]
+axiomlab = ["static/*.html", "static/*.js", "static/*.css", "data/*.json"]
 
 [tool.setuptools.packages.find]
 include = ["axiomlab*"]

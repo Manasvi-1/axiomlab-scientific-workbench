@@ -72,4 +72,20 @@ class GWTests(unittest.TestCase):
   for field,value in [('samples',True),('samples',33),('distance_mpc',-1),('mass1_solar','nan')]:
    s=example('waveform');s[field]=value
    with self.subTest(field=field),self.assertRaises(InputError):calculate(s)
+ def test_sensitivity_widens_intervals(self):
+  r=calculate(example('sensitivity'));self.assertEqual(r['status'],'VERIFIED')
+  rows=r['result']['scenarios'];self.assertEqual(len(rows),4)
+  self.assertTrue(all(a['posterior_sigma']<b['posterior_sigma'] for a,b in zip(rows,rows[1:])))
+  self.assertAlmostEqual(rows[0]['amplitude_mle'],rows[-1]['amplitude_mle'],places=12)
+ def test_sensitivity_baseline_matches_amplitude(self):
+  s=example('sensitivity');base=calculate(s)['result']['baseline'];s.pop('psd_scales');s['tool']='gw_amplitude'
+  r=calculate(s)['result'];self.assertEqual(base['posterior_mean'],r['posterior_mean'])
+  self.assertEqual(base['credible_interval'],r['credible_interval'])
+ def test_sensitivity_declared_range_is_not_probability(self):
+  r=calculate(example('sensitivity'))['result'];self.assertIsNone(r['detection_claim'])
+  self.assertIn('not a marginalized credible interval',r['interpretation'])
+ def test_sensitivity_scales_refused(self):
+  for scales in ([.5,2,4],[1,1,2],[.1,1,2],[1,2],[1,2,True]):
+   s=example('sensitivity');s['psd_scales']=scales
+   with self.subTest(scales=scales),self.assertRaises(InputError):calculate(s)
 if __name__=='__main__':unittest.main()

@@ -93,7 +93,12 @@ class Store:
 
     def list(self):
         with self.connect() as c:rows=c.execute('SELECT id,created,updated,status,request FROM runs ORDER BY created DESC LIMIT 100').fetchall()
-        return [{**{k:r[k] for k in ['id','created','updated','status']},'tool':json.loads(r['request']).get('tool','unknown')} for r in rows]
+        results = []
+        for row in rows:
+            tool = json.loads(row['request']).get('tool', 'unknown')
+            results.append({**{k:row[k] for k in ['id','created','updated','status']},
+                            'tool': tool if isinstance(tool, str) else 'invalid tool'})
+        return results
 
     def audit(self):
         problems=[];previous='0'*64;records={}

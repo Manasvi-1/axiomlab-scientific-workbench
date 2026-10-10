@@ -1,0 +1,21 @@
+{
+  "version": "0.4.0",
+  "checked_on": "2026-10-10",
+  "application_tests": {
+    "passed": 107,
+    "failed": 0
+  },
+  "distribution_tests": {
+    "passed": 23,
+    "failed": 0
+  },
+  "upstream_source_files_verified": 4038,
+  "robustness_report": "gw-robustness.json",
+  "package_build": "wheel built; required static assets and fixtures present",
+  "javascript_syntax": "passed",
+  "previous_release_ci": {
+    "commit": "1a62b5608d309e9a0f72056854a2311b3a5c5b71",
+    "all_four_jobs": "success"
+  },
+  "current_release_ci": "Awaiting branch CI at local report creation."
+}

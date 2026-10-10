@@ -2,7 +2,7 @@
 
 **Exact arithmetic, reproducible scientific workflows, and traceable results.**
 
-AxiomLab is a scientific computing workbench that brings calculation, verification, and execution records into one local workflow. Its browser dashboard, HTTP API, and command-line interface support four exact-arithmetic tools and four gravitational-wave numerical experiments. The GW tools cover inspiral timing, synthetic waveforms, matched filtering, and conditional amplitude inference. Calculation records preserve inputs, verification outcomes, and source fingerprints, so results can be reviewed, exported, and replayed.
+AxiomLab is a scientific computing workbench that brings calculation, verification, and execution records into one local workflow. Its browser dashboard, HTTP API, and command-line interface support four exact-arithmetic tools and five gravitational-wave numerical experiments. The GW tools cover inspiral timing, synthetic waveforms, matched filtering, conditional amplitude inference, and noise sensitivity. Calculation records preserve inputs, verification outcomes, and source fingerprints, so results can be reviewed, exported, and replayed.
 
 For broader scientific work, the distribution includes all **50 BootLoops 1.0.1 packages** and **six pinned upstream repositories**. AxiomLab adds locked dependency setup, environment diagnostics, source integrity verification, isolated test execution, and structured validation reports. Upstream implementations, authorship, and licenses remain intact.
 
@@ -46,11 +46,11 @@ Open [localhost:8765](http://127.0.0.1:8765). The application needs **Python 3.1
 
 Run history is stored locally in SQLite. Reports include the inputs, verification outcome, and information needed to replay the calculation. See the [application guide](apps/axiomlab/README.md) and [API reference](apps/axiomlab/docs/API.md).
 
-The dashboard covers all eight tools, with downloadable receipts and independent numerical comparisons for the GW experiments. The full toolkit uses the Python, Julia, and native interfaces documented by each scientific package.
+The dashboard covers all nine tools, with downloadable receipts and independent numerical comparisons for the GW experiments. The full toolkit uses the Python, Julia, and native interfaces documented by each scientific package.
 
 ## Gravitational-wave experiments
 
-Version 0.3.0 adds a standard-library reference pipeline with explicit Fourier conventions, known-signal recovery, seeded noise calibration, and a checked Gaussian amplitude posterior. Numerical agreement, input uncertainty and model limitations are reported separately. These are bounded synthetic experiments, not an observational detection pipeline.
+Version 0.4.0 adds noise sensitivity and bounded replay admission to the standard-library reference pipeline with explicit Fourier conventions, known-signal recovery, seeded noise calibration, and a checked Gaussian amplitude posterior. Numerical agreement, input uncertainty and model limitations are reported separately. These are bounded synthetic experiments, not an observational detection pipeline.
 
 ```sh
 cd apps/axiomlab
@@ -59,6 +59,12 @@ python -m axiomlab replay receipt.json
 ```
 
 A 512-trial prior-predictive campaign recovered 90.04% coverage for nominal 90% amplitude intervals under its declared Gaussian model. Deliberately wrong timing, SNR and evidence are rejected. See [methods and validation](docs/GRAVITATIONAL_WAVES.md), [recent research](docs/RESEARCH.md), and the [development roadmap](docs/ROADMAP.md).
+
+## Robustness and local security
+
+The noise-sensitivity tool compares conditional amplitude intervals across PSD assumptions and shows the changes in the dashboard. A 1,536-inference stress campaign demonstrates that underestimating noise lowers nominal 90% interval coverage to 60.35%, while correcting the known noise variance restores 90.82% coverage. Every arithmetic check passes in both cases: the experiment makes model risk visible. See [the reproducible robustness report](docs/ROBUSTNESS.md).
+
+The local API now bounds connection threads, shares one worker between queued calculations and replay, accepts larger exported receipts, rejects ambiguous HTTP framing and non-finite JSON, and serves the dashboard under a strict Content Security Policy. See [Security](SECURITY.md) for the threat model and tested controls.
 
 ## Scientific toolkit
 
@@ -86,7 +92,7 @@ This configures the package's Python paths and forwards the remaining arguments.
 
 ## Validation and test coverage
 
-The recorded release checks cover **87 application tests**, **23 distribution tests**, and the integrity of **4,038 upstream files**.
+The recorded release checks cover **107 application tests**, **23 distribution tests**, and the integrity of **4,038 upstream files**.
 
 The scientific results combine a full Python run with separate Julia and PARI runs:
 

@@ -60,6 +60,18 @@ python -m axiomlab replay receipt.json
 
 A 512-trial prior-predictive campaign recovered 90.04% coverage for nominal 90% amplitude intervals under its declared Gaussian model. Deliberately wrong timing, SNR and evidence are rejected. See [methods and validation](docs/GRAVITATIONAL_WAVES.md), [recent research](docs/RESEARCH.md), and the [development roadmap](docs/ROADMAP.md).
 
+## Externally retained audit checkpoints
+
+The local SQLite audit chain detects broken links and inconsistent run records, but a writer who rewrites the entire database can reconstruct the hashes. AxiomLab now supports **separately retained audit checkpoints** to detect historical rewrites, subject to independent protection of the checkpoint:
+
+```sh
+cd apps/axiomlab
+python -m axiomlab anchor --db axiomlab-data.sqlite3 --out checkpoint.json
+python -m axiomlab verify-anchor --db axiomlab-data.sqlite3 --anchor checkpoint.json
+```
+
+Keep `checkpoint.json` in independently controlled storage. A checkpoint is **not a digital signature or trusted timestamp**. See [the threat model and operational guide](docs/AUDIT_ANCHORS.md).
+
 ## Robustness and local security
 
 The noise-sensitivity tool compares conditional amplitude intervals across PSD assumptions and shows the changes in the dashboard. A 1,536-inference stress campaign demonstrates that underestimating noise lowers nominal 90% interval coverage to 60.35%, while correcting the known noise variance restores 90.82% coverage. Every arithmetic check passes in both cases: the experiment makes model risk visible. See [the reproducible robustness report](docs/ROBUSTNESS.md).

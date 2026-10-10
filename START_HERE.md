@@ -1,4 +1,4 @@
-# AxiomLab Scientific Workbench 0.2.0
+# AxiomLab Scientific Workbench 0.3.0
 
 This repository contains the complete published source snapshots of six
 BootLoops projects, all 50 toolkit packages, and the separate AxiomLab
@@ -13,7 +13,7 @@ python workbench.py app
 ```
 
 Open <http://127.0.0.1:8765>. On Linux, the command may be `python3`.
-The dashboard provides four exact-arithmetic tools. It does not expose all
+The dashboard provides four exact-arithmetic tools and four bounded gravitational-wave experiments. It does not expose all
 50 scientific packages graphically.
 
 ## Use the scientific toolkit

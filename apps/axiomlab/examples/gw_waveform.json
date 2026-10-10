@@ -1,0 +1,10 @@
+{
+  "tool": "gw_waveform",
+  "mass1_solar": 30,
+  "mass2_solar": 30,
+  "f_low_hz": 20,
+  "f_high_hz": 60,
+  "samples": 128,
+  "sample_rate_hz": 256,
+  "distance_mpc": 400
+}

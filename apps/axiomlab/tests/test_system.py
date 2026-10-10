@@ -65,7 +65,7 @@ class APITests(unittest.TestCase):
         return status,json.loads(raw) if path!='/' else raw.decode()
     def test_dashboard(self):
         status,html=self.call('/');self.assertEqual(status,200);self.assertIn('Experiment bench',html);self.assertNotIn('__TOKEN__',html)
-    def test_health(self):self.assertEqual(len(self.call('/api/health')[1]['tools']),4)
+    def test_health(self):self.assertEqual(len(self.call('/api/health')[1]['tools']),8)
     def test_run_export_replay_audit(self):
         status,result=self.call('/api/runs','POST',SPEC);self.assertEqual(status,202)
         for _ in range(100):
@@ -76,6 +76,21 @@ class APITests(unittest.TestCase):
         self.assertTrue(self.call('/api/replay','POST',run)[1]['reproduced'])
         self.assertTrue(self.call('/api/audit')[1]['ok'])
         self.assertEqual(self.call('/api/runs/'+result['id']+'/report')[1]['id'],result['id'])
+    def test_gw_examples_run_and_replay(self):
+        for tool in ('gw_inspiral','gw_waveform','gw_matched_filter','gw_amplitude'):
+            status,spec=self.call('/api/examples/'+tool);self.assertEqual(status,200)
+            status,result=self.call('/api/runs','POST',spec);self.assertEqual(status,202)
+            for _ in range(100):
+                _,run=self.call('/api/runs/'+result['id'])
+                if run['status'] not in ['QUEUED','RUNNING']:break
+                time.sleep(.02)
+            self.assertEqual(run['status'],'VERIFIED')
+            self.assertTrue(self.call('/api/replay','POST',run)[1]['reproduced'])
+    def test_research_snapshot(self):
+        status,data=self.call('/api/research');self.assertEqual(status,200)
+        self.assertEqual(data['checked_on'],'2026-10-10');self.assertEqual(len(data['papers']),4)
+    def test_unknown_gw_example(self):
+        self.assertEqual(self.call('/api/examples/unknown')[0],404)
     def test_csrf_missing_token(self):self.assertEqual(self.call('/api/runs','POST',SPEC,{'X-Axiom-Token':''})[0],403)
     def test_wrong_origin(self):self.assertEqual(self.call('/api/runs','POST',SPEC,{'Origin':'https://untrusted.example'})[0],403)
     def test_wrong_host(self):self.assertEqual(self.call('/api/health',headers={'Host':'untrusted.example'})[0],403)

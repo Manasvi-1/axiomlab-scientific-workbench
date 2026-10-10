@@ -47,3 +47,7 @@ The same operations can be called from a local n8n installation: fetch the local
 `GET /api/runs/{id}/report` returns the same exportable object. `POST /api/replay` accepts that object and returns `reproduced` plus a reason. It does not add a new stored run. `GET /api/audit` returns chain/row consistency status, counts, head hash and any problems.
 
 Maximum POST body: 64 KiB. Built-in input bounds apply within it. Submitted runs execute one at a time; at most 32 are admitted concurrently. Replay calls execute synchronously and are not part of the submitted-run queue. Use this as a single-user local endpoint, not an unbounded public compute API.
+
+## Gravitational-wave tools (0.3.0)
+
+The same run/export/replay API accepts `gw_inspiral`, `gw_waveform`, `gw_matched_filter` and `gw_amplitude`. `GET /api/examples/<tool>` returns a runnable input for each GW tool; `GET /api/research` returns the dated curated research snapshot. Numerical tools accept finite real JSON numbers. See [the method and input contracts](../../../docs/GRAVITATIONAL_WAVES.md) and the complete `examples/gw_*.json` fixtures. Requests retain the 64 KiB cap, token requirements and bounded queue. `VERIFIED` for a GW tool means its numerical contract passed, not an exact arithmetic proof or astrophysical detection.

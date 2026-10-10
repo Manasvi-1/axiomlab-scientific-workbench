@@ -1,0 +1,39 @@
+{
+  "checked_on": "2026-10-10",
+  "scope": "Selected papers, not an exhaustive literature review. Abstract-level primary-source checks unless noted. No paper result is reproduced by this software.",
+  "papers": [
+    {
+      "id": "2610.06220",
+      "date": "2026-10-05",
+      "title": "Gravitational-wave background from supermassive black holes without merger trees",
+      "url": "https://arxiv.org/abs/2610.06220",
+      "status": "preprint",
+      "relevance": "Fast direct integration for population models; future extension, not implemented."
+    },
+    {
+      "id": "2608.20222",
+      "date": "2026-08-20",
+      "title": "Gravitational-wave parameter estimation with machine-learning generated surrogate waveforms",
+      "url": "https://arxiv.org/abs/2608.20222",
+      "status": "preprint; arXiv states under review",
+      "relevance": "Surrogate posterior bias motivates injection recovery and independent reference checks."
+    },
+    {
+      "id": "2511.04218",
+      "date": "2025-11-06",
+      "title": "Accelerated Sequential Posterior Inference via Reuse for Gravitational-Wave Analyses",
+      "url": "https://arxiv.org/abs/2511.04218",
+      "status": "Accepted version per arXiv; related DOI 10.1103/5hvn-3lmh",
+      "relevance": "Reuse requires validated evidence and samples; ASPIRE is not implemented here.",
+      "revised": "2026-07-06"
+    },
+    {
+      "id": "2507.11192",
+      "date": "2025-07-15",
+      "title": "Recent Advances in Simulation-based Inference for Gravitational Wave Data Analysis",
+      "url": "https://arxiv.org/abs/2507.11192",
+      "status": "Published review; journal DOI 10.61977/ati2025020",
+      "relevance": "AI inference requires validation of priors, noise and model assumptions; no neural model is trained here."
+    }
+  ]
+}

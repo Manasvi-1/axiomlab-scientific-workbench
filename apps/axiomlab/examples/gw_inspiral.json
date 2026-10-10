@@ -1,0 +1,13 @@
+{
+  "tool": "gw_inspiral",
+  "mass1_solar": [
+    29,
+    31
+  ],
+  "mass2_solar": [
+    29,
+    31
+  ],
+  "f_low_hz": 20,
+  "f_high_hz": 60
+}

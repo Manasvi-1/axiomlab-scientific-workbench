@@ -9,8 +9,10 @@ import sys
 import time
 from . import __version__
 from .core import InputError, canonical, digest
+from .gw import GW_POLICY
 
-POLICY={"version":1,"arithmetic":"rational-complex-exact","tolerance":"zero",
+POLICY={"version":2,"arithmetic":"per-tool-contract","exact_tool_tolerance":"zero",
+        "gravitational_wave":GW_POLICY,
         "complex_components":["re","im"],"unexpected_exceptions":"ERROR",
         "missing_data":"MISSING_INPUT","fit_check_ancestry":"disjoint-declared",
         "skip_promotion":False}

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 — 2026-10-10
+
+- Add four bounded gravitational-wave numerical experiments and independent comparison routes.
+- Add dashboard examples, research metadata endpoints, replayable fixtures and method contracts.
+- Add 26 scientific regression tests and a 512-trial prior-predictive calibration campaign.
+- Fix timing quadrature cancellation for nearby cutoffs and direct GW module import.
+- Preserve upstream source inventories, licenses and recorded scientific coverage limits.
+
+
 ## Unreleased
 
 - Rewrite the project overview, contribution guide, security notes, and publishing instructions for the GitHub repository.

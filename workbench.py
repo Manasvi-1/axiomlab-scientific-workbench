@@ -256,7 +256,7 @@ def main(argv=None):
     p.add_argument("--output", default="reports/latest")
     p.add_argument("--prepare-julia", action="store_true", help="Allow Julia Pkg.instantiate downloads before applicable batteries")
     p.add_argument("--require-complete", action="store_true", help="Exit 2 if any selected package is blocked or has skip notices")
-    p = sub.add_parser("app", help="Launch the original AxiomLab four-tool dashboard")
+    p = sub.add_parser("app", help="Launch the AxiomLab scientific and gravitational-wave dashboard")
     p.add_argument("--port", type=int, default=8765)
     p = sub.add_parser("run", help="Run a toolkit script or module with the source paths configured")
     p.add_argument("package")

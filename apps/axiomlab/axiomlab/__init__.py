@@ -1,3 +1,2 @@
-"""AxiomLab: exact, bounded calculations and explicit verification contracts."""
-__version__ = "0.1.0"
-
+"""AxiomLab: bounded scientific calculations and inspectable evidence."""
+__version__ = "0.3.0"

@@ -321,17 +321,24 @@ FIELDS={
     "root_bracket":{"tool","coefficients","lower","upper","steps"},
 }
 
+def get_tools():
+    from .gw import GW_TOOLS
+    return {**TOOLS, **GW_TOOLS}
+
 
 def calculate(spec):
     if not isinstance(spec,dict):raise InputError("Request must be a JSON object.")
+    from .gw import GW_FIELDS
+    tools = get_tools()
+    fields = {**FIELDS, **GW_FIELDS}
     tool=required(spec,"tool")
-    if not isinstance(tool,str) or tool not in TOOLS:raise InputError("Unknown tool; choose one of: "+", ".join(TOOLS))
-    extra=set(spec)-FIELDS[tool]
+    if not isinstance(tool,str) or tool not in tools:raise InputError("Unknown tool; choose one of: "+", ".join(tools))
+    extra=set(spec)-fields[tool]
     if extra:raise InputError("Unsupported fields: "+", ".join(sorted(extra)))
-    value,checks,contract=TOOLS[tool](spec)
+    value,checks,contract=tools[tool](spec)
     return {"schema_version":1,"tool":tool,"status":"VERIFIED" if all(c["passed"] for c in checks) else "REJECTED",
             "result":value,"checks":checks,"contract":contract,"input_sha256":digest(spec),
-            "arithmetic":"exact rational real and imaginary components",
+            "arithmetic":contract.get("arithmetic", "exact rational real and imaginary components"),
             "label_scope":"VERIFIED applies only to the stated contract, not to arbitrary scientific correctness."}
 
 

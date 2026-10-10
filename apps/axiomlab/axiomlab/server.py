@@ -7,10 +7,11 @@ import re
 import secrets
 import threading
 from urllib.parse import urlsplit
-from .core import InputError, TOOLS
+from .core import InputError, get_tools
 from .runtime import execute, read_json, replay
 from .store import Store
 from .lease import DatabaseLease
+from . import __version__
 
 
 class Lab:
@@ -82,7 +83,12 @@ def make_server(port,db):
             if path=='/':
                 html=(Path(__file__).parent/'static/index.html').read_text().replace('__TOKEN__',lab.token)
                 self.send_data(html.encode(),'text/html; charset=utf-8');return
-            if path=='/api/health':self.send_json({'status':'ok','version':'0.1.0','tools':list(TOOLS)});return
+            if path=='/api/health':self.send_json({'status':'ok','version':__version__,'tools':list(get_tools())});return
+            if path=='/api/research':
+                self.send_json(json.loads((Path(__file__).parent/'data/research.json').read_text()));return
+            m=re.fullmatch(r'/api/examples/(gw_inspiral|gw_waveform|gw_matched_filter|gw_amplitude)',path)
+            if m:
+                self.send_json(json.loads((Path(__file__).parent/'data/examples.json').read_text())[m[1]]);return
             if path=='/api/runs':self.send_json({'runs':lab.store.list()});return
             if path=='/api/audit':self.send_json(lab.store.audit());return
             m=re.fullmatch(r'/api/runs/([a-f0-9]{32})(/report)?',path)

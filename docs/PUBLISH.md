@@ -26,7 +26,7 @@ Keep `LICENSE`, `NOTICE`, `THIRD_PARTY.md`, the source inventory, and every comp
 5. Create an archive:
 
 ```sh
-python3 scripts/package_release.py --output dist/AxiomLab_Scientific_Workbench_v0.2.0.zip
+python3 scripts/package_release.py --output dist/AxiomLab_Scientific_Workbench_v0.3.0.zip
 ```
 
 The script checks the source inventory, packages a fresh clone without remotes or local runtime files, and prints the archive's SHA-256.

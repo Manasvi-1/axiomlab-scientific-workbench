@@ -154,3 +154,9 @@ python3 scripts/summarize_delivery.py reports/final-base/results.json reports/co
 Licenses and attribution are preserved and indexed in [THIRD_PARTY.md](../THIRD_PARTY.md).
 Automated checks verify notice presence and byte integrity. They do not provide
 blanket legal clearance, patent/trademark permission, or a security audit.
+
+## 0.3.0 application extension
+
+The GW extension adds 26 numerical regression tests and three API tests: 87 application tests pass locally, alongside 23 distribution tests. Source integrity still verifies 4,038 upstream files. The upstream battery results above are historical and were not rerun or promoted by this extension. See `reports/gw-validation.json` for the separate 512-trial amplitude calibration record.
+
+Browser automation for 0.3.0 is included but local execution was blocked: this host has no Chromium installation and the browser download returned invalid archive bytes. `apps/axiomlab/docs/browser-results.json` and dashboard screenshots are records from the previous application version, not fresh 0.3.0 visual verification. API execution, JSON examples and JavaScript syntax were checked locally.

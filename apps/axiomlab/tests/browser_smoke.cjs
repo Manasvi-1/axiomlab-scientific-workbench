@@ -10,8 +10,8 @@ const fs=require('fs');
  await page.goto(process.env.AXIOMLAB_URL||'http://127.0.0.1:8765');
  await page.locator('#audit-state').filter({hasText:'Consistent'}).waitFor();
  const results=[];
- for(const [preset,status] of [['integral','VERIFIED'],['linear','VERIFIED'],['fit','VERIFIED'],['root','VERIFIED'],['reject','REJECTED'],['leak','PROVENANCE_ERROR']]){
-  await page.selectOption('#preset',preset);await page.click('#run');
+ for(const [preset,status] of [['gw_inspiral','VERIFIED'],['gw_waveform','VERIFIED'],['gw_matched_filter','VERIFIED'],['gw_amplitude','VERIFIED'],['integral','VERIFIED'],['linear','VERIFIED'],['fit','VERIFIED'],['root','VERIFIED'],['reject','REJECTED'],['leak','PROVENANCE_ERROR']]){
+  await page.selectOption('#preset',preset);await page.waitForFunction(key=>JSON.parse(document.querySelector('#spec').value).tool===key || !key.startsWith('gw_'),preset);await page.click('#run');
   await page.waitForFunction(()=>!document.querySelector('#run').disabled);
   const actual=await page.locator('#status').innerText();
   if(actual!==status)throw Error(preset+': '+actual+' != '+status);
@@ -29,6 +29,6 @@ const fs=require('fs');
  await page.screenshot({path:'docs/dashboard-mobile.png',fullPage:true});
  if(errors.length)throw Error(errors.join('\n'));
  fs.writeFileSync('docs/browser-results.json',JSON.stringify({preset_results:results,replay:true,download:true,audit:true,mobile_overflow:false,page_errors:errors},null,2));
- console.log('Browser checks passed: six presets, replay, download, audit, mobile layout.');
+ console.log('Browser checks passed: ten presets, replay, download, audit, mobile layout.');
  await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});

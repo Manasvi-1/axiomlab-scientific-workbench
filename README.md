@@ -1,14 +1,31 @@
 # AxiomLab
 
-A local workbench for exact calculations, reproducible scientific tools, and results you can inspect.
+**Exact arithmetic, reproducible scientific workflows, and traceable results.**
 
-AxiomLab combines a Python application with the published BootLoops 1.0.1 toolkit. The application provides a dashboard, API, and CLI for four exact-arithmetic tools. The scientific collection includes all 50 toolkit packages and six pinned source repositories, with their original authorship and licenses preserved.
+AxiomLab is a scientific computing workbench that brings calculation, verification, and execution records into one local workflow. Its browser dashboard, HTTP API, and command-line interface support polynomial integration, linear systems, polynomial fitting, and root bracketing. Calculation records preserve inputs, verification outcomes, and source fingerprints, so results can be reviewed, exported, and replayed.
 
-The workbench adds dependency setup, source integrity checks, isolated test runs, and reports that distinguish a passed check from missing data, missing software, or a timeout.
+For broader scientific work, the distribution includes all **50 BootLoops 1.0.1 packages** and **six pinned upstream repositories**. AxiomLab adds locked dependency setup, environment diagnostics, source integrity verification, isolated test execution, and structured validation reports. Upstream implementations, authorship, and licenses remain intact.
+
+The project is designed for researchers, students, and developers who need to reproduce a calculation, examine the evidence behind a result, or run scientific tools in a documented environment.
+
+[Quick start](#quick-start) · [Scientific toolkit](#scientific-toolkit) · [Validation](#validation-and-test-coverage) · [API reference](apps/axiomlab/docs/API.md) · [Contributing](CONTRIBUTING.md)
 
 ![AxiomLab dashboard](apps/axiomlab/docs/dashboard-desktop.png)
 
-## Try the dashboard
+## Core capabilities
+
+| Capability | What it provides |
+|---|---|
+| Exact computation | Rational arithmetic and complex values where supported, with explicit checks for each of the four calculation tools |
+| Inspectable verification | Exact residuals, comparison checks, held-out fit checks, and checks of declared data ancestry |
+| Replayable results | Persistent SQLite history, exportable JSON receipts, input and source fingerprints, and calculation replay |
+| Controlled execution | Worker deadlines, a bounded request queue, and explicit records of failed or interrupted runs |
+| Reproducible setup | Pinned source revisions, dependency versions and hashes, environment checks, and a SHA-256 source inventory |
+| Transparent validation | Reports that distinguish successful checks, skip notices, missing prerequisites, and timeouts |
+
+The application runs locally with Python's standard library. It requires no model account, API key, or external service. The broader scientific toolkit has its own documented dependencies.
+
+## Quick start
 
 From the repository directory, run:
 
@@ -29,7 +46,7 @@ Run history is stored locally in SQLite. Reports include the inputs, verificatio
 
 The dashboard covers these four tools. The full toolkit uses the Python, Julia, and native interfaces documented by each scientific package.
 
-## Set up the scientific toolkit
+## Scientific toolkit
 
 The tested environment is **Linux x86_64 with Python 3.12**. Use WSL2 on Windows.
 
@@ -53,7 +70,7 @@ To run a package command through the workbench:
 
 This configures the package's Python paths and forwards the remaining arguments. It runs trusted local code; it is not an interface for executing untrusted jobs.
 
-## What has been tested
+## Validation and test coverage
 
 The recorded release checks cover **58 application tests**, **23 distribution tests**, and the integrity of **4,038 upstream files**.
 
@@ -118,7 +135,7 @@ Contributions should include a small reproducible case and explain what was chec
 
 ## Credits and licenses
 
-The BootLoops collection and its scientific methods belong to the authors credited in the original repositories. This is an independent distribution with additional workbench tooling and an application. It does not claim to have independently rewritten BootLoops or established broader scientific superiority.
+AxiomLab is an independent application and distribution layer built around the published BootLoops toolkit. Scientific algorithms, engine implementations, and upstream package documentation remain the work of their credited authors. Original source snapshots and license notices are preserved.
 
 AxiomLab's application and distribution tooling use the [MIT license](LICENSE). Files under `vendor/` retain their own licenses, including MIT, CC BY 4.0, GPL, BSD, and the documented component-specific terms. The root license does not replace them.
 

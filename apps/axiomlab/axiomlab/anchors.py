@@ -47,6 +47,8 @@ def create_anchor(db, output):
 
 def verify_anchor(db, anchor_path):
     """Verify complete local history and that the saved chain prefix still exists."""
+    if not Path(db).is_file():
+        raise InputError("An existing audit database is required.")
     path = Path(anchor_path)
     with path.open("rb") as stream:
         raw = stream.read(MAX_ANCHOR_BYTES + 1)
@@ -74,8 +76,6 @@ def verify_anchor(db, anchor_path):
     if not isinstance(head, str) or not HEX_256.fullmatch(head):
         raise InputError("Anchor head SHA-256 is invalid.")
 
-    if not Path(db).is_file():
-        raise InputError("An existing audit database is required.")
     store = Store(db)
     with store.connect() as conn:
         conn.execute("BEGIN IMMEDIATE")

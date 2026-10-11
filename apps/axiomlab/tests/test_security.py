@@ -46,15 +46,23 @@ class HTTPBoundaryTests(unittest.TestCase):
         cls.server.shutdown();cls.server.server_close();cls.server.lab.close();cls.thread.join();cls.tmp.cleanup()
 
     def request(self,path,body=None,extra=(),omit=()):
-        c=http.client.HTTPConnection('127.0.0.1',self.port,timeout=10)
-        c.putrequest('POST' if body is not None else 'GET',path,skip_host=True)
-        headers=[('Host',f'127.0.0.1:{self.port}')]
-        if body is not None:
-            body=body.encode();headers += [('Content-Type','application/json'),('Content-Length',str(len(body))),('X-Axiom-Token',self.server.lab.token)]
-        for key,value in headers:
-            if key not in omit:c.putheader(key,value)
-        for key,value in extra:c.putheader(key,value)
-        c.endheaders(body);r=c.getresponse();result=(r.status,dict(r.getheaders()),r.read());c.close();return result
+        payload = body.encode() if body is not None else None
+        for attempt in range(2):
+            c=http.client.HTTPConnection('127.0.0.1',self.port,timeout=10)
+            try:
+                c.putrequest('POST' if body is not None else 'GET',path,skip_host=True)
+                headers=[('Host',f'127.0.0.1:{self.port}')]
+                if payload is not None:
+                    headers += [('Content-Type','application/json'),('Content-Length',str(len(payload))),('X-Axiom-Token',self.server.lab.token)]
+                for key,value in headers:
+                    if key not in omit:c.putheader(key,value)
+                for key,value in extra:c.putheader(key,value)
+                c.endheaders(payload);r=c.getresponse();return (r.status,dict(r.getheaders()),r.read())
+            except (ConnectionAbortedError,ConnectionResetError):
+                if attempt:
+                    raise
+            finally:
+                c.close()
 
     def test_csp_assets_and_traversal(self):
         status,headers,html=self.request('/')

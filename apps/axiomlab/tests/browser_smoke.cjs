@@ -13,7 +13,7 @@ const fs=require('fs');
  await page.locator('#audit-state').filter({hasText:'Consistent'}).waitFor();
  const results=[];
  for(const [preset,status] of [['gw_correlated_inference','VERIFIED'],['calibration_bound','VERIFIED'],['calibration_reject','REJECTED'],['gw_joint_inference','VERIFIED'],['gw_conditioning','VERIFIED'],['gw_sampler','VERIFIED'],['gw_strain_check','VERIFIED'],['gw_sensitivity','VERIFIED'],['gw_inspiral','VERIFIED'],['gw_waveform','VERIFIED'],['gw_matched_filter','VERIFIED'],['gw_amplitude','VERIFIED'],['integral','VERIFIED'],['linear','VERIFIED'],['fit','VERIFIED'],['root','VERIFIED'],['reject','REJECTED'],['leak','PROVENANCE_ERROR']]){
-  await page.selectOption('#preset',preset);await page.waitForFunction(key=>JSON.parse(document.querySelector('#spec').value).tool===key || !key.startsWith('gw_'),preset);await page.click('#run');
+  await page.selectOption('#preset',preset);await page.waitForFunction(key=>JSON.parse(document.querySelector('#spec').value).tool===({'gw_correlated_inference':'gw_joint_inference','calibration_reject':'calibration_bound'}[key]||key) || !(key.startsWith('gw_')||key.startsWith('calibration_')),preset);await page.click('#run');
   await page.waitForFunction(()=>!document.querySelector('#run').disabled);
   const actual=await page.locator('#status').innerText();
   if(actual!==status)throw Error(preset+': '+actual+' != '+status);

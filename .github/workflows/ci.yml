@@ -155,3 +155,33 @@ jobs:
           docker run --rm --entrypoint python axiomlab-ci -c "import os; assert os.getuid() != 0"
           docker run --rm axiomlab-ci verify-source
           docker run --rm --entrypoint python --workdir /workbench/apps/axiomlab axiomlab-ci -m unittest discover -s tests -v
+
+  release-archive:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs:
+      - distribution
+      - application-portability
+      - observational-import
+      - gravitational-wave-calibration
+      - browser-dashboard
+      - selected-scientific-batteries
+      - linux-process-batteries
+      - container-smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Package checked commit and checksum
+        run: |
+          python scripts/package_release.py
+          sha256sum dist/AxiomLab_Scientific_Workbench_v0.5.0.zip > dist/AxiomLab_Scientific_Workbench_v0.5.0.zip.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: axiomlab-checked-release
+          path: dist/AxiomLab_Scientific_Workbench_v0.5.0.zip*
+          if-no-files-found: error

@@ -6,7 +6,7 @@ async function loadExample(){const key=$('preset').value;$('error').hidden=true;
 async function api(path,body,raw=false){const response=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json','X-Axiom-Token':TOKEN},body:raw?body:JSON.stringify(body)}:{});const data=await response.json();if(!response.ok)throw Error(data.error||'Request failed.');return data}
 function badge(node,status){node.textContent=status;node.className='badge '+status}
 function showError(error){$('error').textContent=error.message||String(error);$('error').hidden=false}
-function render(row){current=row;$('empty').hidden=true;$('evidence').hidden=false;badge($('status'),row.status);const report=row.report;renderSensitivity(report?.result);renderObservation(report?.result);renderCoverage(report?.result);renderPrediction(report?.result);$('checks').replaceChildren();$('feedback').textContent='';$('download').disabled=!report;$('replay').disabled=!report;
+function render(row){current=row;$('empty').hidden=true;$('evidence').hidden=false;badge($('status'),row.status);const report=row.report;renderSensitivity(report?.result);renderObservation(report?.result);renderCoverage(report?.result);renderPrediction(report?.result);renderConditioning(report?.result);$('checks').replaceChildren();$('feedback').textContent='';$('download').disabled=!report;$('replay').disabled=!report;
 if(!report){$('claim').textContent=row.status==='QUEUED'?'Waiting for an execution slot.':'Calculating and checking…';$('result').textContent='Scientific calculation worker';$('limits').textContent='The verification policy was recorded before calculation.';$('meta').textContent='Run '+row.id;$('raw').textContent='';return}
 $('claim').textContent=report.contract?.claim||report.error?.message||row.status;$('result').textContent=JSON.stringify(report.result||report.error,null,2);
 for(const c of report.checks||[])$('checks').append(checkItem(c));
@@ -89,5 +89,15 @@ function renderPrediction(result){
  $('prediction-scope').textContent=(100*result.credible_level).toFixed(2)+'% equal-tail intervals. '+result.noise_contract.predictive_scope+'.';
  for(const [name,row] of [['Amplitude',result.sampling.amplitude],[prediction.mode==='ar1_next_sample'?'Next sample':'Independent probe',prediction]]){
   const tr=document.createElement('tr');for(const value of [name,...[row.analytic_credible_interval,row.credible_interval].map(interval=>interval.map(v=>v.toPrecision(6)).join(' to '))]){const td=document.createElement('td');td.textContent=value;tr.append(td)}$('prediction-rows').append(tr);
+ }
+}
+
+function renderConditioning(result){
+ const known=result?.projection_variance_covariance_aware;
+ $('conditioning-evidence').hidden=!Number.isFinite(known);$('conditioning-rows').replaceChildren();
+ if(!Number.isFinite(known))return;
+ $('conditioning-scope').textContent=result.noise_contract.model+'; declared correlation '+result.noise_contract.known_correlation+'. Variance refers to the original stationary samples.';
+ for(const [label,value] of [['Declared covariance and taper',known],['Ignore correlation; retain taper',result.projection_variance_if_correlations_ignored],['Ignore correlation and taper covariance',result.projection_variance_if_covariance_ignored]]){
+  const tr=document.createElement('tr');for(const text of [label,value.toPrecision(6),(value/known).toPrecision(5)]){const td=document.createElement('td');td.textContent=text;tr.append(td)}$('conditioning-rows').append(tr);
  }
 }

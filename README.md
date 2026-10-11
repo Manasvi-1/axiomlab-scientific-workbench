@@ -186,3 +186,5 @@ Version 0.7.0 adds two-parameter amplitude/noise Gibbs inference, rank-normalize
 Version 0.8.0 adds declared AR(1) joint inference and exact simultaneous coverage bounds. The fixed synthetic campaign supports coverage above 98% under a 99% confidence procedure, while wrong-noise and insufficient-evidence controls fail. See [scope, evidence and complete test gates](docs/CORRELATED_CONFIDENCE.md). No universal confidence percentage is claimed.
 
 Version 0.9.0 adds conditional one-step AR(1) prediction and numerically evaluated Student-t amplitude/predictive intervals, retaining finite-draw intervals. The fixed forecast campaign has 99% simultaneous coverage lower bounds above 98%; its omitted-conditioning control fails. See [contracts and evidence](docs/PREDICTION.md).
+
+Version 0.10.0 adds covariance-aware Tukey projection variance for declared AR(1) noise, an independent per-request check, and a dashboard comparison of variance assumptions. See [contracts and calibration evidence](docs/CORRELATED_CONDITIONING.md).

@@ -100,9 +100,15 @@ def execute(spec, timeout=8.0):
             cwd=str(Path(__file__).resolve().parent.parent))
         if proc.returncode!=0:
             report={"status":"ERROR","error":{"type":"WorkerExit","message":f"Worker exited with code {proc.returncode}."}}
+        elif len(proc.stdout.encode('utf-8')) > MAX_RECEIPT_BYTES:
+            report={"status":"ERROR","error":{"type":"WorkerProtocol","message":"Worker report exceeds the allowed receipt size."}}
         else:
-            try:report=json.loads(proc.stdout)
-            except ValueError:report={"status":"ERROR","error":{"type":"WorkerProtocol","message":"Worker did not return a JSON report."}}
+            try:
+                report=read_json(proc.stdout,max_bytes=MAX_RECEIPT_BYTES)
+                if not isinstance(report.get('status'),str):
+                    raise InputError("Worker report has no string status.")
+            except (InputError,UnicodeError,ValueError,TypeError):
+                report={"status":"ERROR","error":{"type":"WorkerProtocol","message":"Worker returned an invalid JSON report."}}
     except subprocess.TimeoutExpired:
         report={"status":"TIMEOUT","error":{"type":"DeadlineExceeded","message":f"Calculation exceeded {timeout:g} seconds; worker was terminated."}}
     except OSError as exc:

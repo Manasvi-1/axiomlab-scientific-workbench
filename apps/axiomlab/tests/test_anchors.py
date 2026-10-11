@@ -45,7 +45,9 @@ class AnchorTests(unittest.TestCase):
         # An attacker with full database write access can forge a new chain.
         with self.store.connect() as conn:
             row = conn.execute("SELECT * FROM events WHERE seq=1").fetchone()
-            changed = {"request": {"tool": "fake"}, "input_sha256": "f" * 64, "policy": {}, "policy_sha256": "f" * 64}
+            changed = {"request": {"tool": "fake"}, "policy": {}}
+            changed["input_sha256"] = digest(changed["request"])
+            changed["policy_sha256"] = digest(changed["policy"])
             body = {"run_id": row["run_id"], "timestamp": row["timestamp"], "kind": row["kind"],
                     "payload": changed, "previous_hash": row["previous_hash"]}
             conn.execute("UPDATE events SET payload=?, hash=? WHERE seq=1", (canonical(changed), digest(body)))

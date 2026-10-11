@@ -1,7 +1,7 @@
 # Independently retained audit checkpoints
 
 AxiomLab records an ordered hash-linked event chain in its local SQLite database.
-The built-in `audit` command detects accidental damage and partial manipulation,
+The built-in `audit` command checks hash continuity, embedded content digests,\nrun transitions and event sequence continuity to detect inconsistent history.\nIt detects accidental damage and partial manipulation,
 but **cannot detect a coordinated rewrite of all database events and hashes**.
 An externally retained checkpoint adds a comparison against a previously
 observed chain head, assuming the checkpoint is protected separately.

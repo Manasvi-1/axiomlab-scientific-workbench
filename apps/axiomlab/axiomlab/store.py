@@ -101,29 +101,74 @@ class Store:
         return results
 
     def audit(self):
-        problems=[];previous='0'*64;records={}
+        """Check event hash continuity, event semantics and current run state.
+
+        This detects inconsistent state and broken history within SQLite.
+        A writer who controls the whole database can reconstruct a matching
+        history; use externally protected anchors for historical comparison.
+        """
+        problems = []
+        previous = '0' * 64
+        records = {}
         with self.connect() as c:
             c.execute('BEGIN')
-            rows=c.execute('SELECT * FROM events ORDER BY seq').fetchall()
-            runs=c.execute('SELECT * FROM runs').fetchall()
-        for row in rows:
+            rows = c.execute('SELECT * FROM events ORDER BY seq').fetchall()
+            runs = c.execute('SELECT * FROM runs').fetchall()
+
+        for ordinal, row in enumerate(rows, start=1):
             try:
-                payload=json.loads(row['payload'])
-                body={k:row[k] for k in ['run_id','timestamp','kind','previous_hash']};body['payload']=payload
-                if row['previous_hash']!=previous or digest(body)!=row['hash']:
+                if row['seq'] != ordinal:
+                    problems.append(f"Noncontiguous event sequence at {row['seq']} (expected {ordinal})")
+                payload = json.loads(row['payload'])
+                body = {k: row[k] for k in ['run_id', 'timestamp', 'kind', 'previous_hash']}
+                body['payload'] = payload
+                if row['previous_hash'] != previous or digest(body) != row['hash']:
                     problems.append(f"Broken event chain at {row['seq']}")
-                if row['kind']=='QUEUED':records[row['run_id']]={'request':payload['request'],'report':None,'status':'QUEUED'}
-                elif row['kind']=='RUNNING':records[row['run_id']]['status']='RUNNING'
-                elif row['kind']=='FINISHED':records[row['run_id']].update(report=payload['report'],status=payload['report']['status'])
-                else:problems.append(f"Unknown event kind at {row['seq']}")
-            except (ValueError,KeyError,TypeError):problems.append(f"Malformed event at {row['seq']}")
-            previous=row['hash']
+
+                ident, kind = row['run_id'], row['kind']
+                if kind == 'QUEUED':
+                    if ident in records:
+                        problems.append(f"Duplicate QUEUED event: {ident}")
+                    if digest(payload['request']) != payload['input_sha256']:
+                        problems.append(f"Queued request digest mismatch: {ident}")
+                    if digest(payload['policy']) != payload['policy_sha256']:
+                        problems.append(f"Queued policy digest mismatch: {ident}")
+                    records[ident] = {'request': payload['request'], 'report': None, 'status': 'QUEUED'}
+                elif kind == 'RUNNING':
+                    record = records[ident]
+                    if record['status'] != 'QUEUED':
+                        problems.append(f"Invalid RUNNING transition: {ident}")
+                    record['status'] = 'RUNNING'
+                elif kind == 'FINISHED':
+                    record = records[ident]
+                    if record['status'] not in ('QUEUED', 'RUNNING'):
+                        problems.append(f"Invalid FINISHED transition: {ident}")
+                    if digest(payload['report']) != payload['report_sha256']:
+                        problems.append(f"Finished report digest mismatch: {ident}")
+                    report = payload['report']
+                    if not isinstance(report, dict) or report.get('status') not in (
+                        'VERIFIED', 'REJECTED', 'INPUT_ERROR', 'MISSING_INPUT',
+                        'PROVENANCE_ERROR', 'MISSING_DEPENDENCY', 'TIMEOUT', 'ERROR'
+                    ):
+                        problems.append(f"Invalid terminal report: {ident}")
+                    record.update(report=report, status=report['status'])
+                else:
+                    problems.append(f"Unknown event kind at {row['seq']}")
+            except (ValueError, KeyError, TypeError, RecursionError):
+                problems.append(f"Malformed event at {row['seq']}")
+            previous = row['hash']
+
         for row in runs:
             try:
-                record={'request':json.loads(row['request']),'report':json.loads(row['report']) if row['report'] else None,'status':row['status']}
-                if records.pop(row['id'],None)!=record:problems.append(f"Run/event mismatch: {row['id']}")
-            except ValueError:problems.append(f"Malformed run: {row['id']}")
-        if records:problems.append('Event log refers to missing runs.')
-        return {'ok':not problems,'events':len(rows),'runs':len(runs),'head_hash':previous,'problems':problems,
-                'limit':'Local integrity check, not a signature or protection against rewriting the complete database.'}
-
+                record = {'request': json.loads(row['request']),
+                          'report': json.loads(row['report']) if row['report'] else None,
+                          'status': row['status']}
+                if records.pop(row['id'], None) != record:
+                    problems.append(f"Run/event mismatch: {row['id']}")
+            except ValueError:
+                problems.append(f"Malformed run: {row['id']}")
+        if records:
+            problems.append('Event log refers to missing runs.')
+        return {'ok': not problems, 'events': len(rows), 'runs': len(runs),
+                'head_hash': previous, 'problems': problems,
+                'limit': 'Local integrity check, not a signature or protection against rewriting the complete database.'}

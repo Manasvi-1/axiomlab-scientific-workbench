@@ -66,10 +66,13 @@ class AnchorTests(unittest.TestCase):
         self.assertFalse(verify_anchor(self.db, self.anchor)["verified"])
 
     def test_existing_database_required(self):
+        self.store.create(SPEC)
+        create_anchor(self.db, self.anchor)
+        missing = Path(self.temp.name) / "missing.db"
         with self.assertRaises(InputError):
-            create_anchor(Path(self.temp.name) / "missing.db", self.anchor)
+            create_anchor(missing, Path(self.temp.name) / "other-anchor.json")
         with self.assertRaises(InputError):
-            verify_anchor(Path(self.temp.name) / "missing.db", self.anchor)
+            verify_anchor(missing, self.anchor)
 
     def test_snapshot_prevents_concurrent_sqlite_writes(self):
         from unittest.mock import patch

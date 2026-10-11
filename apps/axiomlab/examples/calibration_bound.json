@@ -1,0 +1,40 @@
+{
+  "tool": "calibration_bound",
+  "groups": [
+    {
+      "id": "rho-minus0p8-amplitude",
+      "successes": 4057,
+      "trials": 4096
+    },
+    {
+      "id": "rho-minus0p8-noise_variance",
+      "successes": 4058,
+      "trials": 4096
+    },
+    {
+      "id": "rho-0-amplitude",
+      "successes": 4068,
+      "trials": 4096
+    },
+    {
+      "id": "rho-0-noise_variance",
+      "successes": 4070,
+      "trials": 4096
+    },
+    {
+      "id": "rho-0p8-amplitude",
+      "successes": 4059,
+      "trials": 4096
+    },
+    {
+      "id": "rho-0p8-noise_variance",
+      "successes": 4050,
+      "trials": 4096
+    }
+  ],
+  "family_confidence_level": 0.99,
+  "minimum_coverage": 0.98,
+  "evidence_source": "seeded-ar1-prior-predictive-71829",
+  "trial_assumption": "independent_fixed_trials_per_group",
+  "scope": "Exact 99% reference posterior intervals, stationary Gaussian AR(1), three known correlations, proper declared NIG prior and fixed 64-sample constant template. Not empirical Gibbs-tail coverage or observational validation."
+}

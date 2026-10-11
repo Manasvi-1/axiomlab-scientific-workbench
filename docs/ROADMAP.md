@@ -15,13 +15,13 @@ Each milestone must leave runnable examples and evidence. Completion means passi
 
 The bundled BootLoops toolkit retains its recorded partial scientific coverage. Application additions do not remove missing research datasets or upstream engine requirements. Ownership and licenses remain with their credited authors.
 
-## Complete-build roadmap status at 0.7.0
+## Complete-build roadmap status at 0.8.0
 
 | Phase | Delivered | Remaining gate |
 |---|---|---|
 | 12 validation closure | Process batteries validated; explicit skip/data records | Three unavailable data banks and native scientific engine builds |
 | 13 specialist comparison | 30 pinned LALSimulation Newtonian waveform comparisons | Spin/higher-order/filtering expansion and independent review |
-| 14 uncertainty | Six noise, PSD, glitch and waveform mismatch scenarios | Tukey/padding delivered for white noise; observational and correlated-noise validation remain |
+| 14 uncertainty | Six noise, PSD, glitch and waveform mismatch scenarios | Tukey/padding delivered for white noise; declared AR(1) and exact coverage bounds delivered; observational/general covariance validation remain |
 | 15 inference | One-amplitude Metropolis and amplitude/noise Gibbs models; rank R-hat, bulk/tail ESS; ArviZ/SciPy references | Astrophysical waveform-parameter/Bilby integration and broader calibration |
 | 16 orchestration | Bounded DAGs, result bindings, atomic checkpoint recovery and replay | Distributed orchestration and external side-effect contracts |
 | 17 extensions/isolation | Versioned built-in registry; credential filtering and POSIX resource bounds | Reviewed third-party plugins and true untrusted-code sandboxing |
@@ -32,3 +32,5 @@ The bundled BootLoops toolkit retains its recorded partial scientific coverage. 
 See [0.6 contracts and evidence](EXPERIMENT_PLATFORM.md). Phases describe delivered scope and remaining gates separately; a milestone release does not mark the entire scientific roadmap complete.
 
 See [0.7 inference evidence](INFERENCE.md) for the new bounded models and reference campaign.
+
+See [0.8 conditional coverage evidence](CORRELATED_CONFIDENCE.md). Fixed synthetic lower bounds above 98% do not establish universal scientific correctness or resolve external review/data gates.

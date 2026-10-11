@@ -1,0 +1,15 @@
+{
+  "tool": "calibration_bound",
+  "groups": [
+    {
+      "id": "misspecified-white-amplitude",
+      "successes": 2440,
+      "trials": 4096
+    }
+  ],
+  "family_confidence_level": 0.99,
+  "minimum_coverage": 0.98,
+  "evidence_source": "seeded-ar1-prior-predictive-71829",
+  "trial_assumption": "independent_fixed_trials_per_group",
+  "scope": "Negative control: correlated noise was wrongly inferred as white noise; coverage evidence must fail."
+}

@@ -46,7 +46,7 @@ Open [localhost:8765](http://127.0.0.1:8765). The application needs **Python 3.1
 
 Run history is stored locally in SQLite. Reports include the inputs, verification outcome, and information needed to replay the calculation. See the [application guide](apps/axiomlab/README.md) and [API reference](apps/axiomlab/docs/API.md).
 
-The dashboard covers all thirteen tools, with downloadable receipts and independent numerical comparisons for the GW experiments. The full toolkit uses the Python, Julia, and native interfaces documented by each scientific package.
+The dashboard covers all fourteen tools, with downloadable receipts and independent numerical comparisons for the GW experiments. The full toolkit uses the Python, Julia, and native interfaces documented by each scientific package.
 
 ## Gravitational-wave experiments
 
@@ -182,3 +182,5 @@ The bundled public strain excerpt retains [GWOSC's CC BY 4.0 terms](apps/axiomla
 Read [NOTICE](NOTICE) and [THIRD_PARTY.md](THIRD_PARTY.md) for the attribution and license map. This project is not affiliated with or endorsed by BootLoops or its authors.
 
 Version 0.7.0 adds two-parameter amplitude/noise Gibbs inference, rank-normalized folded diagnostics with bulk/tail ESS, and covariance-aware taper/linear-correlation checks. Independent pinned ArviZ/SciPy validation and prior-predictive calibration are described in [INFERENCE.md](docs/INFERENCE.md). These bounded models do not complete general astrophysical parameter inference.
+
+Version 0.8.0 adds declared AR(1) joint inference and exact simultaneous coverage bounds. The fixed synthetic campaign supports coverage above 98% under a 99% confidence procedure, while wrong-noise and insufficient-evidence controls fail. See [scope, evidence and complete test gates](docs/CORRELATED_CONFIDENCE.md). No universal confidence percentage is claimed.

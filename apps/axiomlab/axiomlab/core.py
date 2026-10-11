@@ -327,7 +327,8 @@ def get_tools():
     from .sampling import SAMPLER_TOOLS
     from .inference import gw_joint_inference
     from .conditioning import gw_conditioning
-    return {**TOOLS, **GW_TOOLS, **OBSERVATION_TOOLS, **SAMPLER_TOOLS, 'gw_joint_inference':gw_joint_inference, 'gw_conditioning':gw_conditioning}
+    from .confidence import calibration_bound
+    return {**TOOLS, **GW_TOOLS, **OBSERVATION_TOOLS, **SAMPLER_TOOLS, 'gw_joint_inference':gw_joint_inference, 'gw_conditioning':gw_conditioning, 'calibration_bound':calibration_bound}
 
 
 def get_fields():
@@ -336,7 +337,8 @@ def get_fields():
     from .sampling import SAMPLER_FIELDS
     from .inference import FIELDS as INFERENCE_FIELDS
     from .conditioning import FIELDS as CONDITIONING_FIELDS
-    return {**FIELDS, **GW_FIELDS, **OBSERVATION_FIELDS, **SAMPLER_FIELDS, 'gw_joint_inference':INFERENCE_FIELDS, 'gw_conditioning':CONDITIONING_FIELDS}
+    from .confidence import FIELDS as CONFIDENCE_FIELDS
+    return {**FIELDS, **GW_FIELDS, **OBSERVATION_FIELDS, **SAMPLER_FIELDS, 'gw_joint_inference':INFERENCE_FIELDS, 'gw_conditioning':CONDITIONING_FIELDS, 'calibration_bound':CONFIDENCE_FIELDS}
 
 
 def calculate(spec):

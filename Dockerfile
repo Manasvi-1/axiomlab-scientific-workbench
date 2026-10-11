@@ -3,7 +3,8 @@
 FROM python:3.12.14-slim-bookworm
 WORKDIR /workbench
 COPY requirements.lock ./
-RUN python -m pip install --no-cache-dir --require-hashes -r requirements.lock
+COPY requirements-hdf5-ci.lock ./
+RUN python -m pip install --no-cache-dir --only-binary=:all: --require-hashes -r requirements.lock -r requirements-hdf5-ci.lock
 COPY . .
 RUN useradd --create-home researcher && chown -R researcher:researcher /workbench
 USER researcher

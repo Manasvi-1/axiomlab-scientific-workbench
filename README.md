@@ -108,7 +108,7 @@ This configures the package's Python paths and forwards the remaining arguments.
 
 ## Validation and test coverage
 
-The recorded release checks cover **133 application tests** (121 core tests plus 12 optional HDF5 adapter tests), **23 distribution tests**, and the integrity of **4,038 upstream files**.
+The latest [baseline CI evidence](docs/CI_VALIDATION.md) covers **147 application tests** (135 core tests plus 12 optional HDF5 adapter tests exercised separately), **29 distribution tests**, and the integrity of **4,038 upstream files**. It also records a tested Docker image and compatible-host runs of the two previously process-blocked batteries.
 
 The scientific results combine a full Python run with separate Julia and PARI runs:
 
@@ -165,7 +165,7 @@ python3 -m unittest discover -s tests -v
 
 GitHub Actions definitions cover the application, distribution, and selected scientific batteries. A separate manual workflow requests complete toolkit coverage. Its result depends on available engines and data; the application checks are a separate measure.
 
-The Dockerfile provides a Python CLI environment. It has not been built in the recorded validation environment and does not include every native engine or reference dataset.
+The Dockerfile provides a tested, non-root Python CLI environment. CI builds it, verifies pinned sources and runs the core application tests inside it. Native engines, optional HDF5 dependencies and reference datasets have separate requirements. Successful main-branch CI also produces a checked source ZIP and checksum.
 
 Contributions should include a small reproducible case and explain what was checked. Read [CONTRIBUTING.md](CONTRIBUTING.md) before updating a source snapshot, and [SECURITY.md](SECURITY.md) before using unfamiliar inputs. Publishing and release commands are in [docs/PUBLISH.md](docs/PUBLISH.md).
 

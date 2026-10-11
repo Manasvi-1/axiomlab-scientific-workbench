@@ -32,10 +32,10 @@ def main():
             from .capabilities import capabilities
             print(json.dumps(capabilities(),indent=2));return 0
         if args.command in ('experiment','replay-experiment'):
-            from .experiments import MAX_EXPERIMENT_BYTES,run_experiment,replay_experiment
-            source=read_file(args.file,MAX_EXPERIMENT_BYTES)
+            from .experiments import MAX_EXPERIMENT_BYTES,MAX_EXPERIMENT_NODES,MAX_EXPERIMENT_DEPTH,run_experiment,replay_experiment
+            source=read_file(args.file,MAX_EXPERIMENT_BYTES,MAX_EXPERIMENT_NODES,MAX_EXPERIMENT_DEPTH)
             if args.command=='experiment':
-                checkpoint=read_file(args.out,MAX_EXPERIMENT_BYTES) if args.resume else None
+                checkpoint=read_file(args.out,MAX_EXPERIMENT_BYTES,MAX_EXPERIMENT_NODES,MAX_EXPERIMENT_DEPTH) if args.resume else None
                 result=run_experiment(source,checkpoint,args.out)
                 print(json.dumps({'status':result['status'],'stages':len(result['stages']),'sha256':result['sha256'],'output':args.out}))
                 return int(result['status']!='ACCEPTED')

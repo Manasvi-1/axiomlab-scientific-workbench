@@ -29,7 +29,7 @@ python -m axiomlab experiment examples/experiments/waveform-recovery.json --out 
 python -m axiomlab replay-experiment checkpoint.json
 ```
 
-A manifest declares stage IDs, built-in requests, dependencies, optional bindings from prior result paths, and expected `VERIFIED` or deliberate `REJECTED` controls. The example feeds a generated waveform into a matched filter. Unknown operations, duplicate IDs, cycles, undeclared binding dependencies and code-selecting bindings are rejected. Failed dependencies block downstream stages. Each stage has a deadline, with at most 16 stages and a 120-second total budget including cached-stage replay.
+A manifest declares stage IDs, built-in requests, dependencies, optional bindings from prior result paths, and expected `VERIFIED` or deliberate `REJECTED` controls. The example feeds a generated waveform into a matched filter. Unknown operations, duplicate IDs, cycles, undeclared binding dependencies and code-selecting bindings are rejected. Failed dependencies block downstream stages. Each stage has a deadline, with at most 16 stages, an 8 MiB/262,144-node/48-level receipt limit, and a 120-second total budget including cached-stage replay.
 
 The runner seals inputs, source/policy fingerprints and a chain of stage receipts. It saves JSON checkpoints by atomic replacement after every completed stage. Resume requires the same manifest, code and policy; every accepted cached stage is semantically replayed before its result can authorize further work. A hash-recomputed fabricated result fails reproduction. Restart during a stage reruns that stage. Built-ins have no external execution side effects; arbitrary plugins and shell steps are unsupported. Checkpoints are CLI files, separate from dashboard SQLite history. Hashes establish local consistency, not signatures, authentic authorship or trusted timestamps. Source/policy changes deliberately invalidate old cached results.
 
@@ -41,6 +41,6 @@ Worker processes inherit only a system-setting allowlist, excluding parent servi
 
 ## Evidence and remaining gates
 
-The application suite discovers 173 tests; 161 run without optional HDF5 dependencies and the 12 importer tests are exercised separately in CI. Distribution tests remain 29. Advanced CI runs the specialist, uncertainty, sampler, graph and inventory scripts. Reports retain their exact application source fingerprint. Prior reports remain historical records.
+The application suite discovers 174 tests; 162 run without optional HDF5 dependencies and the 12 importer tests are exercised separately in CI. Distribution tests remain 29. Advanced CI runs the specialist, uncertainty, sampler, graph and inventory scripts. Reports retain their exact application source fingerprint. Prior reports remain historical records.
 
 This milestone delivers bounded implementations for roadmap phases 13–17 and a phase-18 inventory. It does not close the three unavailable toolkit data banks, establish native AMFlow/Kira/Blade solver validation, supply independent external review, validate a general multidimensional sampler, or establish the unrestricted stable scientific release. Those prerequisites remain explicit in `docs/CI_VALIDATION.md` and the roadmap.

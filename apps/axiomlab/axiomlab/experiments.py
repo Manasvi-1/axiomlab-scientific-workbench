@@ -13,7 +13,9 @@ from .runtime import execute, read_json, replay, source_fingerprint
 
 FORMAT='axiomlab-experiment-v1'
 MAX_EXPERIMENT_BYTES=8*1024*1024
-GRAPH_POLICY={'version':1,'max_stages':16,'max_total_seconds':120,
+MAX_EXPERIMENT_NODES=262144
+MAX_EXPERIMENT_DEPTH=48
+GRAPH_POLICY={'version':2,'max_receipt_nodes':MAX_EXPERIMENT_NODES,'max_receipt_depth':MAX_EXPERIMENT_DEPTH,'max_stages':16,'max_total_seconds':120,
     'operations':'registered built-in tools only','scheduling':'sequential topological order',
     'acceptance':'explicit VERIFIED or deliberate REJECTED control',
     'integrity':'local SHA-256 consistency; no signature or trusted timestamp'}
@@ -28,7 +30,7 @@ def finite_timeout(value,maximum):
 
 def validate_manifest(manifest):
     if not isinstance(manifest,dict):raise InputError('Experiment manifest must be an object.')
-    read_json(canonical(manifest),MAX_EXPERIMENT_BYTES)
+    read_json(canonical(manifest),MAX_EXPERIMENT_BYTES,MAX_EXPERIMENT_NODES,MAX_EXPERIMENT_DEPTH)
     if set(manifest)-{'format','stages','total_timeout_seconds'} or manifest.get('format')!=FORMAT:
         raise InputError('Unsupported experiment format or fields.')
     stages=manifest.get('stages')
@@ -93,8 +95,7 @@ def resolve_request(stage,records):
 
 def seal(report):
     report['sha256']=digest({k:v for k,v in report.items() if k!='sha256'})
-    if len(canonical(report).encode())>MAX_EXPERIMENT_BYTES:
-        raise InputError('Experiment receipt exceeds the 8 MiB limit.')
+    read_json(canonical(report),MAX_EXPERIMENT_BYTES,MAX_EXPERIMENT_NODES,MAX_EXPERIMENT_DEPTH)
     return report
 
 

@@ -30,7 +30,7 @@ MAX_JSON_DEPTH = 32
 MAX_JSON_NODES = 32768
 
 
-def read_json(text, max_bytes=MAX_REQUEST_BYTES):
+def read_json(text, max_bytes=MAX_REQUEST_BYTES, max_nodes=MAX_JSON_NODES, max_depth=MAX_JSON_DEPTH):
     def pairs(items):
         result={}
         for k,v in items:
@@ -56,7 +56,7 @@ def read_json(text, max_bytes=MAX_REQUEST_BYTES):
     while pending:
         item, depth = pending.pop()
         nodes += 1
-        if depth > MAX_JSON_DEPTH or nodes > MAX_JSON_NODES:
+        if depth > max_depth or nodes > max_nodes:
             raise InputError("JSON nesting or node count exceeds the supported limit.")
         if isinstance(item, dict):
             pending.extend((child, depth + 1) for child in item.values())
@@ -65,13 +65,13 @@ def read_json(text, max_bytes=MAX_REQUEST_BYTES):
     return value
 
 
-def read_file(path, max_bytes=MAX_REQUEST_BYTES):
+def read_file(path, max_bytes=MAX_REQUEST_BYTES, max_nodes=MAX_JSON_NODES, max_depth=MAX_JSON_DEPTH):
     """Bound bytes before decoding files supplied through the command line."""
     with Path(path).open('rb') as stream:
         raw = stream.read(max_bytes + 1)
     if len(raw) > max_bytes:
         raise InputError(f"JSON exceeds the {max_bytes}-byte limit.")
-    return read_json(raw.decode('utf-8'), max_bytes=max_bytes)
+    return read_json(raw.decode('utf-8'), max_bytes=max_bytes, max_nodes=max_nodes, max_depth=max_depth)
 
 
 def source_fingerprint():

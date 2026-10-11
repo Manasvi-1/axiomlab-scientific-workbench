@@ -8,7 +8,7 @@
 - Preserve overload HTTP responses on Windows with a bounded half-close/drain path.
 - Filter worker environments and apply POSIX resource limits in child workers only.
 - Add CycloneDX source/lock inventory and advanced-validation CI; release packaging waits for all validation jobs.
-- Discover 173 application tests (12 optional HDF5) and preserve all 29 distribution tests.
+- Discover 174 application tests (12 optional HDF5) and preserve all 29 distribution tests.
 
 ## Unreleased — audit consistency checks
 

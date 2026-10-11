@@ -1,5 +1,6 @@
 import copy
 import json
+import math
 from pathlib import Path
 import subprocess
 import sys
@@ -8,6 +9,8 @@ import unittest
 from axiomlab.core import InputError,digest
 from axiomlab.experiments import FORMAT,validate_manifest,run_experiment,replay_experiment,seal,save_checkpoint
 from axiomlab.capabilities import capabilities
+from axiomlab.runtime import read_file
+from axiomlab.experiments import MAX_EXPERIMENT_BYTES,MAX_EXPERIMENT_NODES,MAX_EXPERIMENT_DEPTH
 
 REQUEST={'tool':'integrate_polynomial','coefficients':['0','1'],'lower':'0','upper':'2'}
 def manifest():
@@ -88,3 +91,15 @@ class ExperimentTests(unittest.TestCase):
     def test_registry(self):
         r=capabilities();self.assertEqual(len(r['tools']),11);self.assertEqual(len({t['id'] for t in r['tools']}),11)
         self.assertIn('draws',next(t['accepted_fields'] for t in r['tools'] if t['id']=='gw_sampler'))
+
+    def test_sixteen_array_stages_round_trip(self):
+        h=[math.cos(2*math.pi*5*j/512) for j in range(512)]
+        spec={'tool':'gw_matched_filter','data':h,'template':h,'psd':[.01]*257,
+            'sample_rate_hz':512,'f_low_hz':4,'f_high_hz':6,'data_source':'injection',
+            'psd_source':'model','noise_model':'unspecified'}
+        m={'format':FORMAT,'stages':[{'id':f's{i}','request':spec} for i in range(16)]}
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)/'checkpoint.json';r=run_experiment(m,output=out)
+            self.assertEqual(r['status'],'ACCEPTED')
+            loaded=read_file(out,MAX_EXPERIMENT_BYTES,MAX_EXPERIMENT_NODES,MAX_EXPERIMENT_DEPTH)
+            self.assertEqual(loaded,r);self.assertTrue(replay_experiment(loaded)['reproduced'])

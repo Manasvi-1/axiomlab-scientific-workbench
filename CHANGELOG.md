@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — integrated observational and audit hardening
+
+- Add externally retained event-chain checkpoints with guarded SQLite snapshot creation and verification.
+- Reject missing audit databases, overwritten checkpoints, rewritten histories, truncations, and malformed anchor JSON.
+- Merge the audit CLI with the v0.5 observational-data import CLI without dropping either capability.
+
 ## 0.5.0 — 2026-10-11
 
 - Add bounded local GWOSC HDF5 import, hash checks, precise GPS timing and conservative quality/injection policy.

@@ -64,6 +64,18 @@ A 512-trial prior-predictive campaign recovered 90.04% coverage for nominal 90% 
 
 Version 0.5.0 adds a local GWOSC HDF5 importer, a frozen public GW150914 H1 window, exact sample-grid GPS timing, source and payload hashes, and checks of every intersected data-quality mask. The dashboard previews raw strain and loads request JSON files. Read the [import guide and evidence](docs/OBSERVATIONAL_DATA.md). Import checks establish the stated data contract; they do not claim a detection. HDF5 import has an optional dependency; the bundled example and replay remain dependency-free.
 
+## Independently retained audit checkpoints
+
+AxiomLab can pin the local SQLite event chain to an externally retained SHA-256 checkpoint. This detects a historical rewrite when the previously saved checkpoint remains protected. Creation and verification reserve SQLite's writer slot to prevent cooperating database writers from changing the audited history mid-check.
+
+```sh
+cd apps/axiomlab
+python -m axiomlab anchor --db axiomlab-data.sqlite3 --out checkpoint.json
+python -m axiomlab verify-anchor --db axiomlab-data.sqlite3 --anchor checkpoint.json
+```
+
+Keep the checkpoint outside the database's write domain. It is **not a signature, a trusted timestamp, or proof of scientific validity**. See [the operational threat model](docs/AUDIT_ANCHORS.md).
+
 ## Robustness and local security
 
 The noise-sensitivity tool compares conditional amplitude intervals across PSD assumptions and shows the changes in the dashboard. A 1,536-inference stress campaign demonstrates that underestimating noise lowers nominal 90% interval coverage to 60.35%, while correcting the known noise variance restores 90.82% coverage. Every arithmetic check passes in both cases: the experiment makes model risk visible. See [the reproducible robustness report](docs/ROBUSTNESS.md).

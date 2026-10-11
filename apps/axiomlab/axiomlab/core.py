@@ -325,14 +325,18 @@ def get_tools():
     from .gw import GW_TOOLS
     from .observations import OBSERVATION_TOOLS
     from .sampling import SAMPLER_TOOLS
-    return {**TOOLS, **GW_TOOLS, **OBSERVATION_TOOLS, **SAMPLER_TOOLS}
+    from .inference import gw_joint_inference
+    from .conditioning import gw_conditioning
+    return {**TOOLS, **GW_TOOLS, **OBSERVATION_TOOLS, **SAMPLER_TOOLS, 'gw_joint_inference':gw_joint_inference, 'gw_conditioning':gw_conditioning}
 
 
 def get_fields():
     from .gw import GW_FIELDS
     from .observations import OBSERVATION_FIELDS
     from .sampling import SAMPLER_FIELDS
-    return {**FIELDS, **GW_FIELDS, **OBSERVATION_FIELDS, **SAMPLER_FIELDS}
+    from .inference import FIELDS as INFERENCE_FIELDS
+    from .conditioning import FIELDS as CONDITIONING_FIELDS
+    return {**FIELDS, **GW_FIELDS, **OBSERVATION_FIELDS, **SAMPLER_FIELDS, 'gw_joint_inference':INFERENCE_FIELDS, 'gw_conditioning':CONDITIONING_FIELDS}
 
 
 def calculate(spec):

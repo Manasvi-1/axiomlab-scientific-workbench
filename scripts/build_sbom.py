@@ -29,7 +29,7 @@ def inventory():
     for component in components:
         if component['name']=='lalsuite':component['licenses']=[{'license':{'id':'GPL-2.0-or-later'}}]
     return {'bomFormat':'CycloneDX','specVersion':'1.5','version':1,
-        'metadata':{'component':{'type':'application','name':'AxiomLab','version':'0.6.0'},
+        'metadata':{'component':{'type':'application','name':'AxiomLab','version':'0.7.0'},
             'properties':[{'name':'axiomlab:scope','value':'Pinned source snapshots and direct lock declarations. Not a resolved native-engine dependency graph, installed-environment inventory, license clearance or vulnerability scan.'},
                 {'name':'axiomlab:source-lock-sha256','value':hashlib.sha256((ROOT/'UPSTREAM.lock.json').read_bytes()).hexdigest()}]},
         'components':components}

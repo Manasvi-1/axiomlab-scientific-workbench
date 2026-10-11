@@ -12,7 +12,7 @@ const fs=require('fs');
  if(!policy || policy.includes('unsafe-inline'))throw Error('Strict CSP missing');
  await page.locator('#audit-state').filter({hasText:'Consistent'}).waitFor();
  const results=[];
- for(const [preset,status] of [['gw_sampler','VERIFIED'],['gw_strain_check','VERIFIED'],['gw_sensitivity','VERIFIED'],['gw_inspiral','VERIFIED'],['gw_waveform','VERIFIED'],['gw_matched_filter','VERIFIED'],['gw_amplitude','VERIFIED'],['integral','VERIFIED'],['linear','VERIFIED'],['fit','VERIFIED'],['root','VERIFIED'],['reject','REJECTED'],['leak','PROVENANCE_ERROR']]){
+ for(const [preset,status] of [['gw_joint_inference','VERIFIED'],['gw_conditioning','VERIFIED'],['gw_sampler','VERIFIED'],['gw_strain_check','VERIFIED'],['gw_sensitivity','VERIFIED'],['gw_inspiral','VERIFIED'],['gw_waveform','VERIFIED'],['gw_matched_filter','VERIFIED'],['gw_amplitude','VERIFIED'],['integral','VERIFIED'],['linear','VERIFIED'],['fit','VERIFIED'],['root','VERIFIED'],['reject','REJECTED'],['leak','PROVENANCE_ERROR']]){
   await page.selectOption('#preset',preset);await page.waitForFunction(key=>JSON.parse(document.querySelector('#spec').value).tool===key || !key.startsWith('gw_'),preset);await page.click('#run');
   await page.waitForFunction(()=>!document.querySelector('#run').disabled);
   const actual=await page.locator('#status').innerText();
@@ -42,6 +42,6 @@ const fs=require('fs');
  if(!blocked)throw Error('Inline script injection was not blocked');
  if(errors.length)throw Error(errors.join('\n'));
  fs.writeFileSync('docs/browser-results.json',JSON.stringify({preset_results:results,replay:true,download:true,audit:true,duplicate_keys_refused:true,json_file_import:true,public_window_replay:true,csp_blocks_inline_script:true,mobile_overflow:false,page_errors:errors},null,2));
- console.log('Browser checks passed: twelve presets, replay, download, audit, mobile layout.');
+ console.log('Browser checks passed: fifteen presets, replay, download, audit, mobile layout.');
  await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});

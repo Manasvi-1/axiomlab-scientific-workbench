@@ -87,6 +87,22 @@ jobs:
           name: advanced-validation
           path: reports/ci/*.json
 
+  inference-validation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: "python -m pip install --only-binary=:all: --require-hashes -r requirements-inference-ci.lock"
+      - run: python scripts/validate_inference.py --output reports/ci/inference-validation.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: inference-validation
+          path: reports/ci/inference-validation.json
+
   browser-dashboard:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -186,6 +202,7 @@ jobs:
       - gravitational-wave-calibration
       - browser-dashboard
       - advanced-validation
+      - inference-validation
       - selected-scientific-batteries
       - linux-process-batteries
       - container-smoke
@@ -201,9 +218,9 @@ jobs:
       - name: Package checked commit and checksum
         run: |
           python scripts/package_release.py
-          sha256sum dist/AxiomLab_Scientific_Workbench_v0.6.0.zip > dist/AxiomLab_Scientific_Workbench_v0.6.0.zip.sha256
+          sha256sum dist/AxiomLab_Scientific_Workbench_v0.7.0.zip > dist/AxiomLab_Scientific_Workbench_v0.7.0.zip.sha256
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: axiomlab-checked-release
-          path: dist/AxiomLab_Scientific_Workbench_v0.6.0.zip*
+          path: dist/AxiomLab_Scientific_Workbench_v0.7.0.zip*
           if-no-files-found: error

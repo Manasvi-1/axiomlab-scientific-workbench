@@ -46,7 +46,7 @@ Open [localhost:8765](http://127.0.0.1:8765). The application needs **Python 3.1
 
 Run history is stored locally in SQLite. Reports include the inputs, verification outcome, and information needed to replay the calculation. See the [application guide](apps/axiomlab/README.md) and [API reference](apps/axiomlab/docs/API.md).
 
-The dashboard covers all eleven tools, with downloadable receipts and independent numerical comparisons for the GW experiments. The full toolkit uses the Python, Julia, and native interfaces documented by each scientific package.
+The dashboard covers all thirteen tools, with downloadable receipts and independent numerical comparisons for the GW experiments. The full toolkit uses the Python, Julia, and native interfaces documented by each scientific package.
 
 ## Gravitational-wave experiments
 
@@ -180,3 +180,5 @@ AxiomLab is an independent application and distribution layer built around the p
 The bundled public strain excerpt retains [GWOSC's CC BY 4.0 terms](apps/axiomlab/axiomlab/data/GWOSC_NOTICE.md). AxiomLab's application and distribution tooling use the [MIT license](LICENSE). Files under `vendor/` retain their own licenses, including MIT, CC BY 4.0, GPL, BSD, and the documented component-specific terms. The root license does not replace them.
 
 Read [NOTICE](NOTICE) and [THIRD_PARTY.md](THIRD_PARTY.md) for the attribution and license map. This project is not affiliated with or endorsed by BootLoops or its authors.
+
+Version 0.7.0 adds two-parameter amplitude/noise Gibbs inference, rank-normalized folded diagnostics with bulk/tail ESS, and covariance-aware taper/linear-correlation checks. Independent pinned ArviZ/SciPy validation and prior-predictive calibration are described in [INFERENCE.md](docs/INFERENCE.md). These bounded models do not complete general astrophysical parameter inference.

@@ -1,4 +1,4 @@
-# Validated experiment platform — 0.6.0
+# Validated experiment platform — 0.6.0 baseline
 
 This release implements another bounded milestone of the complete-build roadmap. The core remains standard-library-only and now has eleven dashboard/API tools. Optional LALSimulation runs are a separate validation adapter, not dynamically loaded worker code.
 
@@ -44,3 +44,7 @@ Worker processes inherit only a system-setting allowlist, excluding parent servi
 The application suite discovers 174 tests; 162 run without optional HDF5 dependencies and the 12 importer tests are exercised separately in CI. Distribution tests remain 29. Advanced CI runs the specialist, uncertainty, sampler, graph and inventory scripts. Reports retain their exact application source fingerprint. Prior reports remain historical records.
 
 This milestone delivers bounded implementations for roadmap phases 13–17 and a phase-18 inventory. It does not close the three unavailable toolkit data banks, establish native AMFlow/Kira/Blade solver validation, supply independent external review, validate a general multidimensional sampler, or establish the unrestricted stable scientific release. Those prerequisites remain explicit in `docs/CI_VALIDATION.md` and the roadmap.
+
+## 0.7 diagnostics update
+
+The 0.6 ordinary-R-hat gate described above is historical. Version 0.7 uses rank-normalized folded split R-hat below 1.01 and bulk/tail ESS of at least 400, retaining the ordinary statistic for comparison. See [inference contracts](INFERENCE.md).

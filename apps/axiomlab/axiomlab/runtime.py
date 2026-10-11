@@ -13,11 +13,12 @@ from .core import InputError, canonical, digest
 from .gw import GW_POLICY
 from .observations import OBSERVATION_POLICY
 from .sampling import SAMPLER_POLICY
+from .inference import INFERENCE_POLICY
 
-POLICY={"version":3,"arithmetic":"per-tool-contract","exact_tool_tolerance":"zero",
+POLICY={"version":4,"arithmetic":"per-tool-contract","exact_tool_tolerance":"zero",
         "gravitational_wave":GW_POLICY,
         "observational_data":OBSERVATION_POLICY,
-        "sampling":SAMPLER_POLICY,
+        "sampling":SAMPLER_POLICY,"joint_inference":INFERENCE_POLICY,
         "worker_environment":"system-setting allowlist; no parent service credentials",
         "worker_limits":"POSIX CPU, address space, file size and core limits; deadline on all platforms",
         "complex_components":["re","im"],"unexpected_exceptions":"ERROR",

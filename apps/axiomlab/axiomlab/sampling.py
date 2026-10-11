@@ -7,32 +7,13 @@ import random
 from statistics import mean, variance
 
 from .core import InputError, check, digest
+from .diagnostics import diagnose
 from .gw import COMMON_FIELDS, amplitude_posterior, gw_amplitude, integer, prepare, scalar
 
-SAMPLER_POLICY = {'version':1,'chains':4,'target':'one signed amplitude; proper normal prior',
+SAMPLER_POLICY = {'version':2,'chains':4,'target':'one signed amplitude; proper normal prior',
     'sampler':'random-walk Metropolis with fixed proposal after initialization',
-    'diagnostic':'ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS',
-    'split_rhat_limit':1.05,'moment_sigma_tolerance':0.08}
-
-
-def diagnose(chains):
-    if len(chains) < 2 or any(len(c) != len(chains[0]) for c in chains) or len(chains[0]) < 64:
-        raise InputError('Equal chains with at least 64 draws are required.')
-    half=len(chains[0])//2
-    split=[part for c in chains for part in (c[:half],c[half:2*half])]
-    within=mean(variance(c) for c in split)
-    if within <= 0:
-        raise InputError('Chains have zero within-chain variation.')
-    between=half*variance(mean(c) for c in split)
-    rhat=math.sqrt(((half-1)*within/half+between/half)/within)
-    # Thirty-two contiguous batches per chain. This estimates the uncertainty
-    # of the mean; it is deliberately not labelled bulk/tail ESS.
-    size=len(chains[0])//32
-    batches=[mean(c[k*size:(k+1)*size]) for c in chains for k in range(32)]
-    all_draws=[x for c in chains for x in c]
-    return {'split_rhat':rhat,'mean_mcse_batch':math.sqrt(variance(batches)/len(batches)),
-            'mean':mean(all_draws),'sigma':math.sqrt(variance(all_draws)),
-            'batch_size':size,'batch_count':len(batches)}
+    'diagnostic':'rank-normalized folded split R-hat, bulk/tail ESS and batch-means mean MCSE',
+    'rank_rhat_limit':1.01,'minimum_ess':400,'moment_sigma_tolerance':0.08}
 
 
 def gw_sampler(spec):
@@ -72,7 +53,8 @@ def gw_sampler(spec):
     direct_mean=mean(direct);direct_sigma=math.sqrt(variance(direct))
     mcse=max(diagnostic['mean_mcse_batch'],width/math.sqrt(4*draws))
     checks=reference_checks+[
-        check('split_chain_agreement',diagnostic['split_rhat'] < 1.05,diagnostic),
+        check('rank_chain_agreement',diagnostic['rank_normalized_rhat'] < 1.01,diagnostic),
+        check('effective_draws',min(diagnostic['ess_bulk'],diagnostic['ess_tail']) >= 400,diagnostic),
         check('mean_matches_analytic',abs(diagnostic['mean']-center) <= 6*mcse,{'difference':diagnostic['mean']-center,'six_mcse':6*mcse}),
         check('width_matches_analytic',abs(diagnostic['sigma']/width-1) <= .08,{'ratio':diagnostic['sigma']/width}),
         check('direct_sampler_agreement',abs(diagnostic['mean']-direct_mean) <= 6*math.hypot(mcse,width/math.sqrt(4*draws)),{'direct_mean':direct_mean,'direct_sigma':direct_sigma}),
@@ -84,7 +66,7 @@ def gw_sampler(spec):
         'sampler_policy':SAMPLER_POLICY,'detection_claim':None},checks,{
             **contract,'claim':'Sampler agreement for the declared fixed-template, one-amplitude Gaussian model.',
             'limits':contract['limits']+['Diagnostics do not prove convergence in general models.',
-                'Batch MCSE and ordinary split R-hat are finite-draw diagnostics; no tail ESS claim.',
+                'Rank R-hat, bulk/tail ESS and batch MCSE are finite-draw diagnostics, not convergence proofs.',
                 'Mass, distance, time, spin, waveform and PSD parameters are not sampled.']}
 
 

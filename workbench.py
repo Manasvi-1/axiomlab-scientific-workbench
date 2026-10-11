@@ -112,7 +112,14 @@ def classify(rc, output, verification_class):
         skipped = any(re.search(r"\bskip(?:s|ped|ping)?\b",
                                re.sub(r"\b(?:0|no)\s+skip(?:s|ped|ping)?\b", "", line, flags=re.I), re.I)
                       for line in lines)
-        return "PASS_WITH_NOTICES" if skipped else "PASS"
+        # Pytest may emit only compact progress when the retained log is
+        # truncated before its summary. In that format, 's' denotes a skip.
+        # Require a full progress line to avoid matching ordinary prose.
+        compact_skipped = any(
+            "s" in line and re.fullmatch(r"[.sFxXE]+(?:\s+\[\s*\d{1,3}%\])?", line)
+            for line in lines
+        )
+        return "PASS_WITH_NOTICES" if skipped or compact_skipped else "PASS"
     # A wrapper footer must not hide an earlier exception. Only the pinned
     # packages' explicit refusal prefixes qualify; exit code 4 alone does not.
     if verification_class == "data-gated" and rc == 4 and DATA_REFUSAL.search(output) and not CRASH.search(output):
@@ -300,3 +307,4 @@ if __name__ == "__main__":
     except (ValueError, subprocess.CalledProcessError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         raise SystemExit(1)
+

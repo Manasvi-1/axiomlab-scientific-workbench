@@ -41,8 +41,15 @@ def psd_weighted_overlap(actual, reference, psd):
     """
     if not (len(actual) == len(reference) == len(psd)) or len(actual) < 2:
         raise InputError('Weighted overlap requires equal arrays with at least two bins.')
-    if not all(math.isfinite(z.real) and math.isfinite(z.imag)
-               for z in (*actual, *reference)):
+    values = (*actual, *reference)
+    if any(isinstance(z, bool) or not isinstance(z, (int, float, complex)) for z in values):
+        raise InputError('Weighted overlap bins must be real or complex numbers.')
+    try:
+        finite_values = all(math.isfinite(float(z.real)) and math.isfinite(float(z.imag))
+                            for z in values)
+    except (OverflowError, TypeError, ValueError):
+        finite_values = False
+    if not finite_values:
         raise InputError('Weighted overlap bins must be finite.')
     if not all(not isinstance(s, bool) and isinstance(s, (int, float))
                and math.isfinite(float(s)) and float(s) > 0 for s in psd):
@@ -57,7 +64,7 @@ def psd_weighted_overlap(actual, reference, psd):
         raise
     except (OverflowError, ValueError) as exc:
         raise InputError('Weighted overlap exceeds the finite numeric range.') from exc
-    if min(aa, bb) <= 0:
+    if not math.isfinite(aa) or not math.isfinite(bb) or min(aa, bb) <= 0:
         raise InputError('Weighted overlap waveforms must have nonzero norm.')
     try:
         real = math.fsum(w * (a * b.conjugate()).real
@@ -66,6 +73,8 @@ def psd_weighted_overlap(actual, reference, psd):
                          for w, a, b in zip(weights, actual, reference))
     except (OverflowError, ValueError) as exc:
         raise InputError('Weighted overlap exceeds the finite numeric range.') from exc
+    if not math.isfinite(real) or not math.isfinite(imag):
+        raise InputError('Weighted overlap exceeds the finite numeric range.')
     return {'phase_maximized_overlap': min(1.0, math.hypot(real, imag) / (math.sqrt(aa) * math.sqrt(bb))),
             'actual_weighted_norm': math.sqrt(aa),
             'reference_weighted_norm': math.sqrt(bb),

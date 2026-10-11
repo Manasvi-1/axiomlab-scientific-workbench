@@ -10,7 +10,7 @@ complete published source coverage for those snapshots, not a from-scratch
 rewrite or proof that every scientific feature works.
 
 **45 of 50 declared toolkit batteries exited successfully across the recorded
-environments.** Of these, 19 produced no detected skip notices and 26 produced
+environments.** Of these, 18 produced no detected skip notices and 27 produced
 skip notices. Three packages are blocked by real research inputs and two by
 this host's process-ID isolation. There are no FAILED, TIMEOUT or INTERNAL_ERROR
 rows in the combined final record. Full coverage has **not** passed.
@@ -21,6 +21,15 @@ explicit separate Julia and PARI runs. It is not a single run with every engine
 installed. The full earlier delivery run and its failures remain under
 `reports/delivery/results.json` as historical evidence; use the combined record
 for this release's outcome.
+
+## Classification correction — 11 October 2026
+
+The combined record now classifies `wayfinder` as PASS_WITH_NOTICES because its
+retained pytest progress contains `s` markers. Raw reports and logs remain unchanged;
+this is a correction to recorded evidence, not a new scientific battery run.
+The classifier now recognizes compact pytest skip progress. Six new regression
+controls and the twelve existing status-classification tests passed locally.
+A retained log tail cannot establish complete coverage merely by omitting notices.
 
 ## Application and distribution checks
 
@@ -92,7 +101,7 @@ exact count of skipped assertions. Always inspect the linked log.
 | `tropical-sampler` | PASS | Declared battery exited zero. [Evidence](../reports/final-base/tropical-sampler.log) |
 | `trust` | PASS_WITH_NOTICES | Declared battery passed; output includes skip notices. [Evidence](../reports/final-base/trust.log) |
 | `vopclose` | PASS | Declared battery exited zero. [Evidence](../reports/final-base/vopclose.log) |
-| `wayfinder` | PASS | Declared battery exited zero. [Evidence](../reports/final-base/wayfinder.log) |
+| `wayfinder` | PASS_WITH_NOTICES | Retained pytest progress contains compact skip markers. [Evidence](../reports/final-base/wayfinder.log) |
 | `winnow` | PASS_WITH_NOTICES | Declared battery passed; output includes skip notices. [Evidence](../reports/final-base/winnow.log) |
 
 ## Native runtime evidence

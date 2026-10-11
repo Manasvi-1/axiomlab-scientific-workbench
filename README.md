@@ -2,7 +2,7 @@
 
 **Exact arithmetic, reproducible scientific workflows, and traceable results.**
 
-AxiomLab is a scientific computing workbench that brings calculation, verification, and execution records into one local workflow. Its browser dashboard, HTTP API, and command-line interface support four exact-arithmetic tools five gravitational-wave numerical experiments, and an observational strain checker. The GW tools cover inspiral timing, synthetic waveforms, matched filtering, conditional amplitude inference, and noise sensitivity. Calculation records preserve inputs, verification outcomes, and source fingerprints, so results can be reviewed, exported, and replayed.
+AxiomLab is a scientific computing workbench that brings calculation, verification, and execution records into one local workflow. Its browser dashboard, HTTP API, and command-line interface support four exact-arithmetic tools, five gravitational-wave numerical experiments, and an observational strain checker. The GW tools cover inspiral timing, synthetic waveforms, matched filtering, conditional amplitude inference, and noise sensitivity. Calculation records preserve inputs, verification outcomes, and source fingerprints, so results can be reviewed, exported, and replayed.
 
 For broader scientific work, the distribution includes all **50 BootLoops 1.0.1 packages** and **six pinned upstream repositories**. AxiomLab adds locked dependency setup, environment diagnostics, source integrity verification, isolated test execution, and structured validation reports. Upstream implementations, authorship, and licenses remain intact.
 
@@ -108,18 +108,18 @@ This configures the package's Python paths and forwards the remaining arguments.
 
 ## Validation and test coverage
 
-The recorded release checks cover **133 application tests** (121 core tests plus 12 optional HDF5 adapter tests), **23 distribution tests**, and the integrity of **4,038 upstream files**.
+The latest [baseline CI evidence](docs/CI_VALIDATION.md) covers **147 application tests** (135 core tests plus 12 optional HDF5 adapter tests exercised separately), **29 distribution tests**, and the integrity of **4,038 upstream files**. It also records a tested Docker image and compatible-host runs of the two previously process-blocked batteries.
 
 The scientific results combine a full Python run with separate Julia and PARI runs:
 
 | Outcome | Packages |
 |---|---:|
-| Battery passed without detected skip notices | 19 |
-| Battery passed with skip notices | 26 |
+| Battery passed without detected skip notices | 18 |
+| Battery passed with skip notices | 27 |
 | Blocked by required research data | 3 |
 | Blocked by the test host's process isolation | 2 |
 
-That is **45 successful battery exits out of 50**, with incomplete scientific coverage. Some external-engine checks were skipped, and the separate JaCKandJill suite has no completed overall verdict. A successful battery establishes what its recorded checks exercised; it does not validate every computation the package can perform.
+That historical record has **45 successful battery exits out of 50**. The [updated evidence-closure record](reports/evidence-closure/combined-results.json) adds compatible-host process runs and now has **47/50 successful exits**: 18 PASS, 29 PASS_WITH_NOTICES and 3 BLOCKED_DATA. Scientific coverage remains incomplete. Some external-engine checks were skipped, and the separate JaCKandJill suite has no completed overall verdict. A successful battery establishes what its recorded checks exercised; it does not validate every computation the package can perform.
 
 The [validation report](docs/VALIDATION.md) contains every package result, the exact environments, raw logs, and remaining limitations. Its [combined JSON record](reports/delivery/combined-results.json) can be inspected programmatically.
 
@@ -165,7 +165,7 @@ python3 -m unittest discover -s tests -v
 
 GitHub Actions definitions cover the application, distribution, and selected scientific batteries. A separate manual workflow requests complete toolkit coverage. Its result depends on available engines and data; the application checks are a separate measure.
 
-The Dockerfile provides a Python CLI environment. It has not been built in the recorded validation environment and does not include every native engine or reference dataset.
+The Dockerfile provides a tested, non-root Python CLI environment. CI builds it, verifies pinned sources and runs the core application tests inside it. Native engines, optional HDF5 dependencies and reference datasets have separate requirements. Successful main-branch CI also produces a checked source ZIP and checksum.
 
 Contributions should include a small reproducible case and explain what was checked. Read [CONTRIBUTING.md](CONTRIBUTING.md) before updating a source snapshot, and [SECURITY.md](SECURITY.md) before using unfamiliar inputs. Publishing and release commands are in [docs/PUBLISH.md](docs/PUBLISH.md).
 

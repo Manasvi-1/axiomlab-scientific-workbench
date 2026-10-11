@@ -1,0 +1,671 @@
+{
+  "schema_version": 1,
+  "implementation": {
+    "files": {
+      "__init__.py": "8c49edc6a1d8bb3e87678c78d7fecaf2b5f0721dca89fe71ae397153b28c7dfe",
+      "__main__.py": "24a0b814e5ec543ec667216935f7bc1a5153b6723e7efadbae7e7f105a8492e2",
+      "anchors.py": "c0d43dcefcffcec5d19e9b26efd9e58a1cd8b3d5d84570520c79ae35a84a690b",
+      "capabilities.py": "b264383b3be97ef3654bfa0de4ed929245e0e9e27a4fc431da505c6f278a61fc",
+      "conditioning.py": "d856f51b4e85037e1ac87f3eec43aef6aca0130f4cdeb21a053ef224a8ad503c",
+      "confidence.py": "d7eee9cda9c386472752f98d07517b13b1fd5dceb54106b5c2bb9da31b4edd4c",
+      "core.py": "0ee9ae8de0994dca5f2176a5e5936aa20ee4db950d41b8e55e78e196ad02916c",
+      "diagnostics.py": "b6546c99d7ae89c7cf934f28ee608e64ee1f346993c6cf07d4b032308ec5d2c9",
+      "experiments.py": "947f73e7d172983e6f7b7395aa5115a8a367e55f39fa8390aa75b3005672ff41",
+      "gw.py": "571eeed113cd2aa6d4ed6e516d96caa22d70d67ea638e5a22f8c2feb074e3894",
+      "gwosc_import.py": "f7e437917e96472c2e03a8e46f76b17a09e645701ae3e57bd69bba7eb478fb45",
+      "inference.py": "25feab0de2484a0fb6a9b65665b0044dcc6f95511b204b7c4415e100dcf83697",
+      "lease.py": "490da47fd38faf8df08676f02dbe47e09b0146d2e073f165ac245aa5e88c5c08",
+      "observations.py": "8a111bbd6c83e55f3f49cb0f9b6655e173182406f08aad29b419af935635193d",
+      "reference.py": "1dc9e75abedc355c2c1e2bce07fe72d9c7dc8fbe791d82650c630bd8d4b51d32",
+      "runtime.py": "7c88e21bcc7e1c3f5860f71947317fe41b345ed577ff964c7e918de9aa6cc0fc",
+      "sampling.py": "268916b2b7a98ecf05f8fed74305db5c931c4682f6e5bb27f8e05a3ccc8ead67",
+      "server.py": "3078fdf4cb537efaf76a4b08a45a01f5db8b26ca3f422bd21079d00fe596da97",
+      "store.py": "c76ac0400b7f196a42f9cba3c379d3fa6068b31be5486777e7d95783a8aa1d90",
+      "worker.py": "8f9da5d1a42f3ed52fb75c44ff49482de3b34971e314b0a91da50212446e4b86"
+    },
+    "sha256": "7de4f9f3d5f41377458f6edc0a379d565d6c4da5b4673870c348cc16ab75dc6c"
+  },
+  "fixed_design": {
+    "trials_per_correlation": 4096,
+    "seed": 71829,
+    "rho_grid": [
+      -0.8,
+      0,
+      0.8
+    ],
+    "posterior_level": 0.99,
+    "family_confidence_level": 0.99,
+    "minimum_coverage": 0.98
+  },
+  "reference_versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1"
+  },
+  "matrix_reference": [
+    {
+      "n": 32,
+      "rho": -0.95,
+      "relative_errors": {
+        "precision": 1.1308316165407021e-14,
+        "center": 5.6794846603480664e-15,
+        "scale": 5.433787475951743e-15
+      },
+      "passed": true
+    },
+    {
+      "n": 32,
+      "rho": -0.8,
+      "relative_errors": {
+        "precision": 1.1405406625807246e-15,
+        "center": 6.938893903907228e-18,
+        "scale": 2.1462051402984674e-16
+      },
+      "passed": true
+    },
+    {
+      "n": 32,
+      "rho": 0,
+      "relative_errors": {
+        "precision": 0.0,
+        "center": 1.3877787807814457e-17,
+        "scale": 2.0219430481284872e-16
+      },
+      "passed": true
+    },
+    {
+      "n": 32,
+      "rho": 0.8,
+      "relative_errors": {
+        "precision": 4.584888607161703e-16,
+        "center": 6.938893903907228e-17,
+        "scale": 0.0
+      },
+      "passed": true
+    },
+    {
+      "n": 32,
+      "rho": 0.95,
+      "relative_errors": {
+        "precision": 5.772776396545222e-16,
+        "center": 1.3877787807814457e-16,
+        "scale": 7.389470318539143e-16
+      },
+      "passed": true
+    },
+    {
+      "n": 63,
+      "rho": -0.95,
+      "relative_errors": {
+        "precision": 1.1190350547632929e-14,
+        "center": 4.888450755302642e-15,
+        "scale": 4.189141237105861e-15
+      },
+      "passed": true
+    },
+    {
+      "n": 63,
+      "rho": -0.8,
+      "relative_errors": {
+        "precision": 9.814899627061995e-16,
+        "center": 3.122502256758253e-17,
+        "scale": 0.0
+      },
+      "passed": true
+    },
+    {
+      "n": 63,
+      "rho": 0,
+      "relative_errors": {
+        "precision": 1.8019274874086817e-16,
+        "center": 3.469446951953614e-18,
+        "scale": 2.0742032345717946e-16
+      },
+      "passed": true
+    },
+    {
+      "n": 63,
+      "rho": 0.8,
+      "relative_errors": {
+        "precision": 2.428949901409638e-16,
+        "center": 0.0,
+        "scale": 2.326066960479492e-16
+      },
+      "passed": true
+    },
+    {
+      "n": 63,
+      "rho": 0.95,
+      "relative_errors": {
+        "precision": 5.906325803946335e-16,
+        "center": 8.326672684688674e-17,
+        "scale": 4.963024309219793e-16
+      },
+      "passed": true
+    },
+    {
+      "n": 128,
+      "rho": -0.95,
+      "relative_errors": {
+        "precision": 1.2716710297458171e-14,
+        "center": 1.7694179454963432e-15,
+        "scale": 5.341038153687716e-15
+      },
+      "passed": true
+    },
+    {
+      "n": 128,
+      "rho": -0.8,
+      "relative_errors": {
+        "precision": 6.554613873043842e-16,
+        "center": 2.3592239273284576e-16,
+        "scale": 2.0569262270156428e-16
+      },
+      "passed": true
+    },
+    {
+      "n": 128,
+      "rho": 0,
+      "relative_errors": {
+        "precision": 1.8159444029925769e-16,
+        "center": 1.3877787807814457e-17,
+        "scale": 0.0
+      },
+      "passed": true
+    },
+    {
+      "n": 128,
+      "rho": 0.8,
+      "relative_errors": {
+        "precision": 1.2427853806954506e-16,
+        "center": 5.551115123125783e-17,
+        "scale": 2.4391153404806387e-16
+      },
+      "passed": true
+    },
+    {
+      "n": 128,
+      "rho": 0.95,
+      "relative_errors": {
+        "precision": 4.345159909951677e-16,
+        "center": 2.7755575615628914e-17,
+        "scale": 4.841667873384006e-16
+      },
+      "passed": true
+    }
+  ],
+  "gibbs_reference": [
+    {
+      "rho": -0.8,
+      "seed": 2026,
+      "status": "VERIFIED",
+      "interval_error_in_sigma": {
+        "amplitude": 0.016420534403603367,
+        "noise_variance": 0.0874500629976078
+      },
+      "passed": true
+    },
+    {
+      "rho": -0.8,
+      "seed": 104729,
+      "status": "VERIFIED",
+      "interval_error_in_sigma": {
+        "amplitude": 0.04997490247120079,
+        "noise_variance": 0.09341450927239167
+      },
+      "passed": true
+    },
+    {
+      "rho": 0,
+      "seed": 2026,
+      "status": "VERIFIED",
+      "interval_error_in_sigma": {
+        "amplitude": 0.016420534403603984,
+        "noise_variance": 0.08745006299760852
+      },
+      "passed": true
+    },
+    {
+      "rho": 0,
+      "seed": 104729,
+      "status": "VERIFIED",
+      "interval_error_in_sigma": {
+        "amplitude": 0.049974902471197284,
+        "noise_variance": 0.09341450927239066
+      },
+      "passed": true
+    },
+    {
+      "rho": 0.8,
+      "seed": 2026,
+      "status": "VERIFIED",
+      "interval_error_in_sigma": {
+        "amplitude": 0.016420534403602596,
+        "noise_variance": 0.08745006299760934
+      },
+      "passed": true
+    },
+    {
+      "rho": 0.8,
+      "seed": 104729,
+      "status": "VERIFIED",
+      "interval_error_in_sigma": {
+        "amplitude": 0.04997490247119733,
+        "noise_variance": 0.09341450927239055
+      },
+      "passed": true
+    }
+  ],
+  "bound_reference": [
+    {
+      "n": 1,
+      "k": 0,
+      "groups": 1,
+      "absolute_error": 0.0,
+      "passed": true
+    },
+    {
+      "n": 1,
+      "k": 0,
+      "groups": 6,
+      "absolute_error": 0.0,
+      "passed": true
+    },
+    {
+      "n": 1,
+      "k": 0,
+      "groups": 8,
+      "absolute_error": 0.0,
+      "passed": true
+    },
+    {
+      "n": 1,
+      "k": 1,
+      "groups": 1,
+      "absolute_error": 5.204170427930421e-18,
+      "passed": true
+    },
+    {
+      "n": 1,
+      "k": 1,
+      "groups": 6,
+      "absolute_error": 2.168404344971009e-19,
+      "passed": true
+    },
+    {
+      "n": 1,
+      "k": 1,
+      "groups": 8,
+      "absolute_error": 2.168404344971009e-19,
+      "passed": true
+    },
+    {
+      "n": 30,
+      "k": 20,
+      "groups": 1,
+      "absolute_error": 3.3306690738754696e-16,
+      "passed": true
+    },
+    {
+      "n": 30,
+      "k": 20,
+      "groups": 6,
+      "absolute_error": 2.7755575615628914e-16,
+      "passed": true
+    },
+    {
+      "n": 30,
+      "k": 20,
+      "groups": 8,
+      "absolute_error": 3.3306690738754696e-16,
+      "passed": true
+    },
+    {
+      "n": 64,
+      "k": 1,
+      "groups": 1,
+      "absolute_error": 6.207057437479513e-18,
+      "passed": true
+    },
+    {
+      "n": 64,
+      "k": 1,
+      "groups": 6,
+      "absolute_error": 1.009663273127126e-18,
+      "passed": true
+    },
+    {
+      "n": 64,
+      "k": 1,
+      "groups": 8,
+      "absolute_error": 7.724940478959219e-19,
+      "passed": true
+    },
+    {
+      "n": 64,
+      "k": 63,
+      "groups": 1,
+      "absolute_error": 6.661338147750939e-16,
+      "passed": true
+    },
+    {
+      "n": 64,
+      "k": 63,
+      "groups": 6,
+      "absolute_error": 6.661338147750939e-16,
+      "passed": true
+    },
+    {
+      "n": 64,
+      "k": 63,
+      "groups": 8,
+      "absolute_error": 6.661338147750939e-16,
+      "passed": true
+    },
+    {
+      "n": 4096,
+      "k": 4055,
+      "groups": 1,
+      "absolute_error": 1.887379141862766e-15,
+      "passed": true
+    },
+    {
+      "n": 4096,
+      "k": 4055,
+      "groups": 6,
+      "absolute_error": 1.5543122344752192e-15,
+      "passed": true
+    },
+    {
+      "n": 4096,
+      "k": 4055,
+      "groups": 8,
+      "absolute_error": 1.5543122344752192e-15,
+      "passed": true
+    },
+    {
+      "n": 8192,
+      "k": 8110,
+      "groups": 1,
+      "absolute_error": 4.440892098500626e-16,
+      "passed": true
+    },
+    {
+      "n": 8192,
+      "k": 8110,
+      "groups": 6,
+      "absolute_error": 4.440892098500626e-16,
+      "passed": true
+    },
+    {
+      "n": 8192,
+      "k": 8110,
+      "groups": 8,
+      "absolute_error": 5.551115123125783e-16,
+      "passed": true
+    },
+    {
+      "group": "rho-minus0p8-amplitude",
+      "absolute_error": 1.887379141862766e-15,
+      "passed": true
+    },
+    {
+      "group": "rho-minus0p8-noise_variance",
+      "absolute_error": 2.3314683517128287e-15,
+      "passed": true
+    },
+    {
+      "group": "rho-0-amplitude",
+      "absolute_error": 9.992007221626409e-16,
+      "passed": true
+    },
+    {
+      "group": "rho-0-noise_variance",
+      "absolute_error": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "group": "rho-0p8-amplitude",
+      "absolute_error": 1.7763568394002505e-15,
+      "passed": true
+    },
+    {
+      "group": "rho-0p8-noise_variance",
+      "absolute_error": 8.881784197001252e-16,
+      "passed": true
+    }
+  ],
+  "evidence_request": {
+    "tool": "calibration_bound",
+    "groups": [
+      {
+        "id": "rho-minus0p8-amplitude",
+        "successes": 4057,
+        "trials": 4096
+      },
+      {
+        "id": "rho-minus0p8-noise_variance",
+        "successes": 4058,
+        "trials": 4096
+      },
+      {
+        "id": "rho-0-amplitude",
+        "successes": 4068,
+        "trials": 4096
+      },
+      {
+        "id": "rho-0-noise_variance",
+        "successes": 4070,
+        "trials": 4096
+      },
+      {
+        "id": "rho-0p8-amplitude",
+        "successes": 4059,
+        "trials": 4096
+      },
+      {
+        "id": "rho-0p8-noise_variance",
+        "successes": 4050,
+        "trials": 4096
+      }
+    ],
+    "family_confidence_level": 0.99,
+    "minimum_coverage": 0.98,
+    "evidence_source": "seeded-ar1-prior-predictive-71829",
+    "trial_assumption": "independent_fixed_trials_per_group",
+    "scope": "Exact 99% reference posterior intervals, stationary Gaussian AR(1), three known correlations, proper declared NIG prior and fixed 64-sample constant template. Not empirical Gibbs-tail coverage or observational validation."
+  },
+  "evidence_report": {
+    "schema_version": 1,
+    "tool": "calibration_bound",
+    "status": "VERIFIED",
+    "result": {
+      "groups": [
+        {
+          "id": "rho-minus0p8-amplitude",
+          "successes": 4057,
+          "trials": 4096,
+          "observed_coverage": 0.990478515625,
+          "lower_confidence_bound": 0.9851195109016864
+        },
+        {
+          "id": "rho-minus0p8-noise_variance",
+          "successes": 4058,
+          "trials": 4096,
+          "observed_coverage": 0.99072265625,
+          "lower_confidence_bound": 0.9854194111954748
+        },
+        {
+          "id": "rho-0-amplitude",
+          "successes": 4068,
+          "trials": 4096,
+          "observed_coverage": 0.9931640625,
+          "lower_confidence_bound": 0.9884650276397359
+        },
+        {
+          "id": "rho-0-noise_variance",
+          "successes": 4070,
+          "trials": 4096,
+          "observed_coverage": 0.99365234375,
+          "lower_confidence_bound": 0.9890864982533041
+        },
+        {
+          "id": "rho-0p8-amplitude",
+          "successes": 4059,
+          "trials": 4096,
+          "observed_coverage": 0.990966796875,
+          "lower_confidence_bound": 0.9857200570438556
+        },
+        {
+          "id": "rho-0p8-noise_variance",
+          "successes": 4050,
+          "trials": 4096,
+          "observed_coverage": 0.98876953125,
+          "lower_confidence_bound": 0.9830389647691857
+        }
+      ],
+      "family_confidence_level": 0.99,
+      "per_group_alpha": 0.001666666666666668,
+      "minimum_coverage": 0.98,
+      "evidence_source": "seeded-ar1-prior-predictive-71829",
+      "declared_scope": "Exact 99% reference posterior intervals, stationary Gaussian AR(1), three known correlations, proper declared NIG prior and fixed 64-sample constant template. Not empirical Gibbs-tail coverage or observational validation.",
+      "policy": {
+        "version": 1,
+        "method": "one-sided Clopper-Pearson lower bound; Bonferroni across declared groups",
+        "maximum_groups": 8,
+        "maximum_trials_per_group": 8192,
+        "maximum_total_trials": 32768,
+        "scope": "Conditional on authentic counts and independent, identically distributed fixed trials within each group. No universal scientific confidence score."
+      },
+      "universal_confidence_score": null
+    },
+    "checks": [
+      {
+        "name": "rho-minus0p8-amplitude_coverage_evidence",
+        "passed": true,
+        "detail": {
+          "lower_bound": 0.9851195109016864,
+          "required_strictly_above": 0.98
+        }
+      },
+      {
+        "name": "rho-minus0p8-noise_variance_coverage_evidence",
+        "passed": true,
+        "detail": {
+          "lower_bound": 0.9854194111954748,
+          "required_strictly_above": 0.98
+        }
+      },
+      {
+        "name": "rho-0-amplitude_coverage_evidence",
+        "passed": true,
+        "detail": {
+          "lower_bound": 0.9884650276397359,
+          "required_strictly_above": 0.98
+        }
+      },
+      {
+        "name": "rho-0-noise_variance_coverage_evidence",
+        "passed": true,
+        "detail": {
+          "lower_bound": 0.9890864982533041,
+          "required_strictly_above": 0.98
+        }
+      },
+      {
+        "name": "rho-0p8-amplitude_coverage_evidence",
+        "passed": true,
+        "detail": {
+          "lower_bound": 0.9857200570438556,
+          "required_strictly_above": 0.98
+        }
+      },
+      {
+        "name": "rho-0p8-noise_variance_coverage_evidence",
+        "passed": true,
+        "detail": {
+          "lower_bound": 0.9830389647691857,
+          "required_strictly_above": 0.98
+        }
+      }
+    ],
+    "contract": {
+      "arithmetic": "IEEE-754 binary64; log-domain binomial tail and bounded bisection",
+      "claim": "Declared fixed-trial coverage counts support the specified lower bound under the stated statistical assumptions.",
+      "limits": [
+        "Counts, preregistration and independence are declarations, not externally authenticated evidence.",
+        "A credible level, a confidence-bound coverage guarantee and scientific correctness are different quantities.",
+        "Bonferroni controls simultaneous lower bounds; it does not validate unspecified populations, models or adaptive trial selection.",
+        "A failed or insufficient lower bound is REJECTED, never replaced by the requested confidence percentage."
+      ]
+    },
+    "input_sha256": "a02ccdbebf4628b72a6f039f7745502b41956b2c7df49411cf61035acf06c8dd",
+    "arithmetic": "IEEE-754 binary64; log-domain binomial tail and bounded bisection",
+    "label_scope": "VERIFIED applies only to the stated contract, not to arbitrary scientific correctness."
+  },
+  "misspecified_white_report": {
+    "schema_version": 1,
+    "tool": "calibration_bound",
+    "status": "REJECTED",
+    "result": {
+      "groups": [
+        {
+          "id": "misspecified-white-amplitude",
+          "successes": 2440,
+          "trials": 4096,
+          "observed_coverage": 0.595703125,
+          "lower_confidence_bound": 0.5776565492807881
+        }
+      ],
+      "family_confidence_level": 0.99,
+      "per_group_alpha": 0.010000000000000009,
+      "minimum_coverage": 0.98,
+      "evidence_source": "seeded-ar1-prior-predictive-71829",
+      "declared_scope": "Exact 99% reference posterior intervals, stationary Gaussian AR(1), three known correlations, proper declared NIG prior and fixed 64-sample constant template. Not empirical Gibbs-tail coverage or observational validation.",
+      "policy": {
+        "version": 1,
+        "method": "one-sided Clopper-Pearson lower bound; Bonferroni across declared groups",
+        "maximum_groups": 8,
+        "maximum_trials_per_group": 8192,
+        "maximum_total_trials": 32768,
+        "scope": "Conditional on authentic counts and independent, identically distributed fixed trials within each group. No universal scientific confidence score."
+      },
+      "universal_confidence_score": null
+    },
+    "checks": [
+      {
+        "name": "misspecified-white-amplitude_coverage_evidence",
+        "passed": false,
+        "detail": {
+          "lower_bound": 0.5776565492807881,
+          "required_strictly_above": 0.98
+        }
+      }
+    ],
+    "contract": {
+      "arithmetic": "IEEE-754 binary64; log-domain binomial tail and bounded bisection",
+      "claim": "Declared fixed-trial coverage counts support the specified lower bound under the stated statistical assumptions.",
+      "limits": [
+        "Counts, preregistration and independence are declarations, not externally authenticated evidence.",
+        "A credible level, a confidence-bound coverage guarantee and scientific correctness are different quantities.",
+        "Bonferroni controls simultaneous lower bounds; it does not validate unspecified populations, models or adaptive trial selection.",
+        "A failed or insufficient lower bound is REJECTED, never replaced by the requested confidence percentage."
+      ]
+    },
+    "input_sha256": "46419e38db0de88900db4b3b632bcd0aa472b43ddc053d944491487f61791c07",
+    "arithmetic": "IEEE-754 binary64; log-domain binomial tail and bounded bisection",
+    "label_scope": "VERIFIED applies only to the stated contract, not to arbitrary scientific correctness."
+  },
+  "checks": {
+    "matrix_reference": true,
+    "gibbs_reference": true,
+    "exact_bound_reference": true,
+    "simultaneous_coverage_lower_bounds": true,
+    "correlation_misspecification_rejected": true,
+    "insufficient_evidence_rejected": true
+  },
+  "limits": [
+    "Exact-interval prior-predictive calibration is separate from six finite Gibbs-interval reference comparisons.",
+    "A declared 99% simultaneous confidence procedure does not establish universal 99% scientific correctness.",
+    "Fixed seeds test reproducibility; coverage interpretation assumes independent realizations of the declared population."
+  ]
+}

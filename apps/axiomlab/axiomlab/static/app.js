@@ -2,11 +2,11 @@
 const TOKEN=document.querySelector('meta[name=axiom-token]').content;const $=id=>document.getElementById(id);let current=null,active=null;
 const samples={tool:'fit_polynomial',degree:1,train:[{source:'fit-a',x:'0',y:'3'},{source:'fit-b',x:'1',y:'5'}],heldout:[{source:'check-a',x:'2',y:'7'},{source:'check-b',x:'3',y:'9'}],parents:{}};
 const examples={integral:{tool:'integrate_polynomial',coefficients:[{re:'1',im:'2'},'3'],lower:'0',upper:'1'},linear:{tool:'solve_linear',matrix:[['2','1'],['1','-1']],rhs:['1','2']},fit:samples,root:{tool:'root_bracket',coefficients:['-2','0','1'],lower:'1',upper:'2',steps:40},reject:{tool:'integrate_polynomial',coefficients:[{re:'1',im:'2'},'3'],lower:'0',upper:'1',candidate:{re:'5/2',im:'3'}},leak:{...samples,parents:{'fit-a':['shared-data'],'check-a':['shared-data']}}};
-async function loadExample(){const key=$('preset').value;$('error').hidden=true;$('run').disabled=true;try{const spec=key.startsWith('gw_')?await api('/api/examples/'+key):examples[key];if($('preset').value===key)$('spec').value=JSON.stringify(spec,null,2)}catch(e){showError(e)}finally{if(!active && $('preset').value===key)$('run').disabled=false}}
+async function loadExample(){const key=$('preset').value;$('error').hidden=true;$('run').disabled=true;try{const spec=(key.startsWith('gw_')||key.startsWith('calibration_'))?await api('/api/examples/'+key):examples[key];if($('preset').value===key)$('spec').value=JSON.stringify(spec,null,2)}catch(e){showError(e)}finally{if(!active && $('preset').value===key)$('run').disabled=false}}
 async function api(path,body,raw=false){const response=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json','X-Axiom-Token':TOKEN},body:raw?body:JSON.stringify(body)}:{});const data=await response.json();if(!response.ok)throw Error(data.error||'Request failed.');return data}
 function badge(node,status){node.textContent=status;node.className='badge '+status}
 function showError(error){$('error').textContent=error.message||String(error);$('error').hidden=false}
-function render(row){current=row;$('empty').hidden=true;$('evidence').hidden=false;badge($('status'),row.status);const report=row.report;renderSensitivity(report?.result);renderObservation(report?.result);$('checks').replaceChildren();$('feedback').textContent='';$('download').disabled=!report;$('replay').disabled=!report;
+function render(row){current=row;$('empty').hidden=true;$('evidence').hidden=false;badge($('status'),row.status);const report=row.report;renderSensitivity(report?.result);renderObservation(report?.result);renderCoverage(report?.result);$('checks').replaceChildren();$('feedback').textContent='';$('download').disabled=!report;$('replay').disabled=!report;
 if(!report){$('claim').textContent=row.status==='QUEUED'?'Waiting for an execution slot.':'Calculating and checking…';$('result').textContent='Scientific calculation worker';$('limits').textContent='The verification policy was recorded before calculation.';$('meta').textContent='Run '+row.id;$('raw').textContent='';return}
 $('claim').textContent=report.contract?.claim||report.error?.message||row.status;$('result').textContent=JSON.stringify(report.result||report.error,null,2);
 for(const c of report.checks||[])$('checks').append(checkItem(c));
@@ -71,4 +71,13 @@ function renderObservation(result){
  const link=document.createElement('a');link.href=result.source.url;link.textContent='Original GWOSC HDF5 source';link.target='_blank';link.rel='noopener';
  const provenance=document.createElement('p');provenance.textContent=result.origin_status+'. Source SHA-256: '+result.source.sha256;
  $('observation-source').append(link,provenance);
+}
+
+function renderCoverage(result){
+ const groups=result?.groups;
+ $('coverage-evidence').hidden=!Array.isArray(groups);$('coverage-rows').replaceChildren();
+ if(!Array.isArray(groups))return;
+ $('coverage-summary').textContent=(100*result.family_confidence_level).toFixed(2)+'% simultaneous confidence procedure. Required lower bound: strictly above '+(100*result.minimum_coverage).toFixed(2)+'%. Counts and trial assumptions remain declarations.';
+ $('coverage-scope').textContent=result.declared_scope;
+ for(const group of groups){const row=document.createElement('tr');for(const value of [group.id,(100*group.observed_coverage).toFixed(2)+'% ('+group.successes+'/'+group.trials+')',(100*group.lower_confidence_bound).toFixed(3)+'%']){const cell=document.createElement('td');cell.textContent=value;row.append(cell)}$('coverage-rows').append(row)}
 }

@@ -6,7 +6,7 @@
     "component": {
       "type": "application",
       "name": "AxiomLab",
-      "version": "0.7.0"
+      "version": "0.8.0"
     },
     "properties": [
       {
@@ -372,7 +372,7 @@
       "properties": [
         {
           "name": "axiomlab:declared-in-locks",
-          "value": "apps/axiomlab/requirements-gwosc-ci.lock"
+          "value": "requirements-hdf5-ci.lock,apps/axiomlab/requirements-gwosc-ci.lock"
         },
         {
           "name": "axiomlab:scope",

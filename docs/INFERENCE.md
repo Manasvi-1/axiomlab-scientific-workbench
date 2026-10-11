@@ -48,3 +48,7 @@ python scripts/validate_inference.py
 The reference lock contains platform-specific Linux wheels; the application remains dependency-free on Python 3.11+ including Windows. CI tests the core on Linux and Windows, runs the independent campaign separately and gates the checked release on both. `reports/inference-validation.json` records versions, tolerances, cases, coverage and the application source fingerprint. Existing campaigns are regenerated for the same implementation.
 
 Remaining roadmap gates include native scientific engines and unavailable data banks, spin/higher-order references, realistic correlated/observational inference, distributed orchestration and independent scientific/security/legal review. Worker resource bounds do not constitute a sandbox for arbitrary hostile code.
+
+## 0.8 extension
+
+The white-noise limitation above describes the 0.7 baseline. Version 0.8 additionally supports a separately declared known stationary AR(1) covariance and an exact coverage-evidence gate. See [current contract and explicit limits](CORRELATED_CONFIDENCE.md). Tapered and arbitrary covariance remain unsupported.

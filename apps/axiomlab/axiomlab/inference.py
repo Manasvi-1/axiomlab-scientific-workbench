@@ -6,12 +6,12 @@ from .core import InputError, check, digest, required, enforce_provenance
 from .diagnostics import diagnose, quantile
 from .gw import scalar, integer
 
-INFERENCE_POLICY={'version':1,'model':'iid white Gaussian time-domain noise; unknown variance',
+INFERENCE_POLICY={'version':2,'model':'white or declared stationary AR(1) Gaussian time-domain noise; unknown marginal variance',
     'prior':'proper Normal-Inverse-Gamma; shape > 2', 'chains':4,
     'diagnostics':'rank folded split R-hat < 1.01; bulk/tail ESS >= 400',
     'credible_intervals':'empirical equal-tail quantiles; finite Monte Carlo uncertainty'}
 FIELDS={'tool','data','template','data_source','prior_source','parents','noise_model',
-    'prior_mean','prior_precision','prior_shape','prior_scale','seed','draws','warmup','credible_level','probe_template'}
+    'prior_mean','prior_precision','prior_shape','prior_scale','seed','draws','warmup','credible_level','probe_template','noise_correlation','correlation_source'}
 
 
 def prepare(spec):
@@ -19,11 +19,21 @@ def prepare(spec):
     if not isinstance(data,list) or not isinstance(template,list) or not 32<=len(data)<=512 or len(template)!=len(data):
         raise InputError('Require equal data/template arrays with 32..512 samples.')
     data=[scalar(x,'data',-1e6,1e6) for x in data];template=[scalar(x,'template',-1e6,1e6) for x in template]
-    if required(spec,'noise_model')!='white_gaussian_unknown_variance':
-        raise InputError('Declare white_gaussian_unknown_variance; correlated or tapered noise is unsupported.')
+    model=required(spec,'noise_model')
     sources=[required(spec,k) for k in ('data_source','prior_source')]
-    if any(not isinstance(x,str) or not x.strip() or len(x)>256 for x in sources):raise InputError('Declare nonempty source identifiers.')
-    lineage=enforce_provenance([sources[1]],[sources[0]],spec.get('parents',{}))
+    if model=='stationary_gaussian_ar1_unknown_variance':
+        rho=scalar(required(spec,'noise_correlation'),'noise_correlation',-.95,.95)
+        correlation_source=required(spec,'correlation_source')
+        sources.append(correlation_source)
+        denominator=math.sqrt(1-rho*rho)
+        data=[data[0]]+[(data[i]-rho*data[i-1])/denominator for i in range(1,len(data))]
+        template=[template[0]]+[(template[i]-rho*template[i-1])/denominator for i in range(1,len(template))]
+    elif model=='white_gaussian_unknown_variance':
+        if 'noise_correlation' in spec or 'correlation_source' in spec:
+            raise InputError('Correlation fields require the declared AR(1) model.')
+    else:raise InputError('Declare white_gaussian_unknown_variance or stationary_gaussian_ar1_unknown_variance; tapered or arbitrary covariance is unsupported.')
+    if any(not isinstance(x,str) or not x.strip() or len(x)>64 for x in sources):raise InputError('Declare bounded nonempty source identifiers.')
+    lineage=enforce_provenance(sources[1:],[sources[0]],spec.get('parents',{}))
     mu=scalar(required(spec,'prior_mean'),'prior_mean',-1e6,1e6)
     k=scalar(required(spec,'prior_precision'),'prior_precision',1e-6,1e6)
     shape=scalar(required(spec,'prior_shape'),'prior_shape',2.000001,1e6)
@@ -81,8 +91,11 @@ def gw_joint_inference(spec):
         'amplitude_student_t_scale':math.sqrt(bn/(an*precision))},'sampling':summaries,'credible_level':level,
         'predictive':{'probe_template':probe,'credible_interval':[quantile(predictive,(1-level)/2),quantile(predictive,(1+level)/2)]},
         'draws_per_chain':draws,'seed':seed,'warmup_per_chain':warmup,'draws_sha256':digest([amplitude,noise]),
+        'noise_contract':{'model':spec['noise_model'],'known_correlation':spec.get('noise_correlation',0),
+            'variance_parameter':'original stationary marginal variance; not AR innovation variance',
+            'predictive_scope':'independent new noise realization at the declared template probe; not continuation of the observed time series'},
         'policy':INFERENCE_POLICY,'lineage':lineage,'detection_claim':None},checks,{
         'arithmetic':'IEEE-754 binary64; seeded finite Monte Carlo',
-        'claim':'Gibbs posterior agreement for one fixed amplitude and unknown iid white-noise variance.',
+        'claim':'Gibbs posterior agreement for one fixed amplitude and unknown Gaussian marginal variance and the declared white/AR(1) covariance.',
         'limits':['Equal-tail intervals are empirical and subject to Monte Carlo error.','The declared model and source ancestry are assumptions, not observational authentication.',
-        'Tapered, colored, nonstationary and astrophysical waveform-parameter inference are unsupported.','Finite-chain diagnostics do not prove convergence.']}
+        'Tapered, arbitrary colored, nonstationary and astrophysical waveform-parameter inference are unsupported. Known AR(1) correlation is not estimated from these data.','Finite-chain diagnostics do not prove convergence.']}

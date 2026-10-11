@@ -89,7 +89,7 @@ class ExperimentTests(unittest.TestCase):
             with self.assertRaises(InputError):save_checkpoint(link,run_experiment(manifest()))
             self.assertEqual(target.read_text(),'intact')
     def test_registry(self):
-        r=capabilities();self.assertEqual(len(r['tools']),13);self.assertEqual(len({t['id'] for t in r['tools']}),13)
+        r=capabilities();self.assertEqual(len(r['tools']),14);self.assertEqual(len({t['id'] for t in r['tools']}),14)
         self.assertIn('draws',next(t['accepted_fields'] for t in r['tools'] if t['id']=='gw_sampler'))
 
     def test_sixteen_array_stages_round_trip(self):

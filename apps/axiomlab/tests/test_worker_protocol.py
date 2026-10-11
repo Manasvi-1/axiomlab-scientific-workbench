@@ -1,15 +1,44 @@
-"""Checks that worker reports follow the expected JSON contract."""
+"""Regression checks for parsing bounded worker reports."""
+import subprocess
 import unittest
-from axiomlab.runtime import read_json
-from axiomlab.core import InputError
+from unittest.mock import patch
+
+from axiomlab.runtime import execute
+
+SPEC = {'tool': 'integrate_polynomial', 'coefficients': ['1'], 'lower': '0', 'upper': '1'}
+
 
 class WorkerProtocolTests(unittest.TestCase):
-    def test_json_object_required(self):
-        with self.assertRaises(InputError):
-            read_json('[]')
+    def emulate_output(self, text):
+        response = subprocess.CompletedProcess(['worker'], 0, text, '')
+        with patch('axiomlab.runtime.subprocess.run', return_value=response):
+            return execute(SPEC)
 
-    def test_status_field(self):
-        self.assertEqual(read_json('{"status":"VERIFIED"}')['status'], 'VERIFIED')
+    def test_malformed_json(self):
+        report = self.emulate_output('not-json')
+        self.assertEqual(report['error']['type'], 'WorkerProtocol')
+
+    def test_array_is_refused(self):
+        report = self.emulate_output('[]')
+        self.assertEqual(report['error']['type'], 'WorkerProtocol')
+
+    def test_duplicate_status_is_refused(self):
+        report = self.emulate_output('{"status":"VERIFIED","status":"ERROR"}')
+        self.assertEqual(report['error']['type'], 'WorkerProtocol')
+
+    def test_missing_status_is_refused(self):
+        report = self.emulate_output('{"result":1}')
+        self.assertEqual(report['error']['type'], 'WorkerProtocol')
+
+    def test_byte_limit_is_enforced(self):
+        with patch('axiomlab.runtime.MAX_RECEIPT_BYTES', 32):
+            report = self.emulate_output('{"status":"VERIFIED","other":"long-data"}')
+        self.assertEqual(report['error']['type'], 'WorkerProtocol')
+
+    def test_valid_status(self):
+        report = self.emulate_output('{"status":"VERIFIED"}')
+        self.assertEqual(report['status'], 'VERIFIED')
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -164,3 +164,7 @@ Browser automation for 0.3.0 is included but local execution was blocked: this h
 ## 0.4.0 validation
 
 107 application tests and 23 distribution tests pass locally. The robustness campaign completes 1,536 conditional inferences, including a deliberate noise-misspecification control. The preceding 0.3.0 GitHub run completed all four jobs successfully, resolving its previously pending browser check. Current-commit CI provides the browser verdict for the 0.4.0 strict-CSP and sensitivity changes. See ROBUSTNESS.md and reports/gw-robustness.json.
+
+## 0.5.0 observational import
+
+Local validation passed 133 application tests including 12 optional HDF5 tests, 23 distribution tests, and exact reproduction of the frozen 512-sample GW150914 H1 window from the source file. The dependency-free suite skips the 12 importer tests explicitly; a separate CI job installs their hash-pinned dependencies. See [observational validation](OBSERVATIONAL_DATA.md) and [machine-readable evidence](../reports/observational-validation.json). This adds import and quality checks, not an astrophysical detection pipeline.

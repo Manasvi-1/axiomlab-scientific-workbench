@@ -6,10 +6,10 @@ async function loadExample(){const key=$('preset').value;$('error').hidden=true;
 async function api(path,body){const response=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json','X-Axiom-Token':TOKEN},body:JSON.stringify(body)}:{});const data=await response.json();if(!response.ok)throw Error(data.error||'Request failed.');return data}
 function badge(node,status){node.textContent=status;node.className='badge '+status}
 function showError(error){$('error').textContent=error.message||String(error);$('error').hidden=false}
-function render(row){current=row;$('empty').hidden=true;$('evidence').hidden=false;badge($('status'),row.status);const report=row.report;renderSensitivity(report?.result);$('checks').replaceChildren();$('feedback').textContent='';$('download').disabled=!report;$('replay').disabled=!report;
+function render(row){current=row;$('empty').hidden=true;$('evidence').hidden=false;badge($('status'),row.status);const report=row.report;renderSensitivity(report?.result);renderObservation(report?.result);$('checks').replaceChildren();$('feedback').textContent='';$('download').disabled=!report;$('replay').disabled=!report;
 if(!report){$('claim').textContent=row.status==='QUEUED'?'Waiting for an execution slot.':'Calculating and checking…';$('result').textContent='Scientific calculation worker';$('limits').textContent='The verification policy was recorded before calculation.';$('meta').textContent='Run '+row.id;$('raw').textContent='';return}
 $('claim').textContent=report.contract?.claim||report.error?.message||row.status;$('result').textContent=JSON.stringify(report.result||report.error,null,2);
-for(const c of report.checks||[]){const li=document.createElement('li'),mark=document.createElement('span'),body=document.createElement('div'),name=document.createElement('strong'),detail=document.createElement('small');mark.className=c.passed?'checkmark':'failmark';mark.textContent=c.passed?'✓':'×';body.className='checkbody';name.textContent=c.name.replaceAll('_',' ');detail.textContent=typeof c.detail==='string'?c.detail:JSON.stringify(c.detail);body.append(name,detail);li.append(mark,body);$('checks').append(li)}
+for(const c of report.checks||[])$('checks').append(checkItem(c));
 $('limits').textContent=(report.contract?.limits||['This run did not produce a verified scientific result.']).join(' ') + (report.contract?.shared?' Shared foundations: '+report.contract.shared.join(', ')+'.':'');$('meta').textContent='Run '+row.id+'\n'+(report.runtime?.elapsed_ms??'—')+' ms · Python '+(report.runtime?.python||'—')+'\nInput SHA-256 '+(report.input_sha256||'not available');$('raw').textContent=JSON.stringify(report,null,2)}
 async function history(){const {runs}=await api('/api/runs');$('verified').textContent=runs.filter(r=>r.status==='VERIFIED').length;$('rejected').textContent=runs.filter(r=>!['VERIFIED','QUEUED','RUNNING'].includes(r.status)).length;const body=$('history');body.replaceChildren();if(!runs.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.className='small';td.textContent='No experiments yet.';tr.append(td);body.append(tr)}for(const r of runs){const tr=document.createElement('tr'),id=document.createElement('td'),tool=document.createElement('td'),state=document.createElement('td'),time=document.createElement('td'),button=document.createElement('button'),pill=document.createElement('span');button.className='open-run';button.textContent=r.id.slice(0,8);button.onclick=async()=>{try{render(await api('/api/runs/'+r.id))}catch(e){showError(e)}};id.append(button);tool.textContent=r.tool.replaceAll('_',' ');badge(pill,r.status);state.append(pill);time.textContent=new Date(r.created).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});tr.append(id,tool,state,time);body.append(tr)}}
 async function audit(){const a=await api('/api/audit');$('audit-state').textContent=a.ok?'Consistent':'Mismatch';$('audit-state').style.color=a.ok?'var(--green)':'var(--red)';return a}
@@ -39,4 +39,36 @@ function renderSensitivity(result){
   const tr=document.createElement('tr');for(const value of [row.psd_scale+'×',row.posterior_mean.toPrecision(5),row.credible_interval.map(v=>v.toPrecision(5)).join(' to ')]){const td=document.createElement('td');td.textContent=value;tr.append(td)}$('sensitivity-rows').append(tr);
  });
  $('sensitivity-plot').append(svg);
+}
+
+function checkItem(check){
+ const li=document.createElement('li'),mark=document.createElement('span'),body=document.createElement('div'),name=document.createElement('strong');
+ mark.className=check.passed?'checkmark':'failmark';mark.textContent=check.passed?'✓':'×';body.className='checkbody';name.textContent=String(check.name).replaceAll('_',' ');body.append(name);
+ if(Array.isArray(check.detail) && check.detail.every(c=>c && typeof c.name==='string' && typeof c.passed==='boolean')){
+  const details=document.createElement('details'),summary=document.createElement('summary'),list=document.createElement('ul');
+  summary.textContent=check.detail.filter(c=>c.passed).length+' of '+check.detail.length+' checks passed';list.className='checks nested-checks';
+  for(const item of check.detail)list.append(checkItem(item));details.append(summary,list);body.append(details);
+ }else{const detail=document.createElement('small');detail.textContent=typeof check.detail==='string'?check.detail:JSON.stringify(check.detail);body.append(detail)}
+ li.append(mark,body);return li;
+}
+$('request-file').onchange=async event=>{
+ const file=event.target.files[0];if(!file)return;
+ try{if(file.size>65536)throw Error('Request JSON must be at most 64 KiB.');if(active)throw Error('Wait for the current calculation to finish.');const text=await file.text();const parsed=JSON.parse(text);if(!parsed || Array.isArray(parsed) || typeof parsed.tool!=='string')throw Error('Choose a calculation request JSON with a tool field.');$('spec').value=text;$('error').hidden=true;$('feedback').textContent='Request loaded. Run verification to inspect it.'}catch(e){showError(e)}finally{event.target.value=''}
+};
+function renderObservation(result){
+ const preview=result?.preview;
+ $('observation').hidden=!preview;$('observation-plot').replaceChildren();$('observation-source').replaceChildren();
+ if(!preview)return;
+ $('observation-summary').textContent=result.detector+' · '+result.sample_count+' samples at '+result.sample_rate_hz+' Hz · GPS ['+result.gps_start+', '+result.gps_end_exclusive+') · '+(result.quality_passed?'All required flags pass.':'Quality policy failed.');
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),samples=preview.strain,times=preview.seconds_from_start;
+ svg.setAttribute('viewBox','0 0 540 260');svg.setAttribute('role','img');svg.setAttribute('aria-label','Raw dimensionless strain against seconds from the window start');
+ const lo=Math.min(...samples),hi=Math.max(...samples),span=hi-lo || Math.abs(hi) || 1;
+ const x=i=>84+436*i/(samples.length-1),y=v=>214-180*(v-lo)/span;
+ for(const [value,position] of [[hi,34],[lo,214]]){const t=document.createElementNS(ns,'text');t.setAttribute('x',4);t.setAttribute('y',position);t.textContent=value.toExponential(2);svg.append(t)}
+ const trace=document.createElementNS(ns,'polyline');trace.setAttribute('points',samples.map((v,i)=>x(i)+','+y(v)).join(' '));trace.setAttribute('fill','none');trace.setAttribute('stroke',result.quality_passed?'#1e644f':'#a34034');trace.setAttribute('stroke-width','1.5');svg.append(trace);
+ for(const [label,position] of [['0 s',84],[times.at(-1).toFixed(5)+' s',450]]){const t=document.createElementNS(ns,'text');t.setAttribute('x',position);t.setAttribute('y',244);t.textContent=label;svg.append(t)}
+ $('observation-plot').append(svg);
+ const link=document.createElement('a');link.href=result.source.url;link.textContent='Original GWOSC HDF5 source';link.target='_blank';link.rel='noopener';
+ const provenance=document.createElement('p');provenance.textContent=result.origin_status+'. Source SHA-256: '+result.source.sha256;
+ $('observation-source').append(link,provenance);
 }

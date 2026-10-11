@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 — 2026-10-11
+
+- Add bounded local GWOSC HDF5 import, hash checks, precise GPS timing and conservative quality/injection policy.
+- Include a CC BY-attributed public GW150914 H1 window, replay and original-file reproduction evidence.
+- Add raw strain visualization, request-file loading and collapsible nested checks.
+- Add 26 regression tests, bringing the application suite to 133 (12 require the optional importer dependency), plus a dedicated CI job.
+- Preserve the source-authenticity boundary and keep observational inspection separate from detection claims.
+
 ## 0.4.0 — 2026-10-10
 
 - Add PSD sensitivity scenarios, interval visualization and a 1,536-inference robustness campaign.

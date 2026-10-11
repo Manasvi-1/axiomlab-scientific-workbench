@@ -27,3 +27,9 @@ POST bodies must be JSON with one decimal Content-Length, one session token and 
 The dashboard loads scripts and styles from an explicit two-file allowlist. Its Content Security Policy excludes inline scripts, inline styles, plugins, framing, external connections and form submission. Browser tests attempt an inline script injection and require it to be blocked. API tests cover request smuggling ambiguity, admission recovery, cross-site requests, large receipts and invalid tool inputs.
 
 The session token is anti-CSRF protection, not a credential against another process running as the same user. The OS account, local files and upstream executable toolkit are outside this API's isolation boundary. No complete security audit or resistance to a hostile local administrator is claimed.
+
+## Optional HDF5 importer (0.5.0)
+
+Only the local CLI parses HDF5; the HTTP API accepts bounded JSON. A required expected SHA-256 is compared before opening the HDF5 bytes. The adapter limits input to 8 MiB, validates accessed dataset shapes and metadata, and refuses soft/external links, virtual datasets, external raw storage and custom filters. It reads a fixed sample window and requires complete quality coverage. Output creation is exclusive and does not overwrite an existing file.
+
+These controls do not sandbox the native h5py/HDF5 decoder. Use trusted source files and a known expected digest, not attacker-supplied arbitrary HDF5. Optional dependencies have a separate hash-pinned CI environment. A self-declared source URL/hash is not authentication; only the exact bundled reference payload receives the pinned-reference label.

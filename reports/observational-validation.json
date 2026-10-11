@@ -1,0 +1,47 @@
+{
+  "version": "0.5.0",
+  "python": "3.12.14",
+  "implementation": {
+    "files": {
+      "__init__.py": "ac495c29b650ac3b0737addd55dddd63ca55d26a1c354e5ea16707749c2ba719",
+      "__main__.py": "9807543bf8b2baef6ac5244791dc27e8862b5317fdb2485d92e36d3efd71ae9a",
+      "core.py": "12f8a91807eddd7cec1039933f1e51c7d2c51dc15054b7fb456f08f71c22343c",
+      "gw.py": "571eeed113cd2aa6d4ed6e516d96caa22d70d67ea638e5a22f8c2feb074e3894",
+      "gwosc_import.py": "c911f5a86772d9eca952318a1c7f9383c1ff30c865e28c228e80604e80e43189",
+      "lease.py": "490da47fd38faf8df08676f02dbe47e09b0146d2e073f165ac245aa5e88c5c08",
+      "observations.py": "8a111bbd6c83e55f3f49cb0f9b6655e173182406f08aad29b419af935635193d",
+      "runtime.py": "8dc083637251469d9f6c1ed58c942a105170888347b5bb11319bbb2e2e8b5bad",
+      "server.py": "90b6ff30097c2b6985a14e9e71cbd2e9438a2050feee74cc1cbf091916e6b153",
+      "store.py": "3bb687c348fa6752f9029a58ee85e34910a3a0ffec83402dc22a9055dffbd706",
+      "worker.py": "0cb125b74c79a773c1fa8cf4d4c736461ef6dbaa560258ab0f2fc3b743b5970c"
+    },
+    "sha256": "95b1f473a128d364ed32c16b667269b0b0d483f26bc4e947a2c945e1079aa9fe"
+  },
+  "source": {
+    "url": "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/H-H1_GWOSC_4KHZ_R1-1126259447-32.hdf5",
+    "sha256": "c5ea87beced5094b56b4d694f3a36e6d59f74d3a46e546b980a6a199d1f252a9",
+    "bytes": 1040781,
+    "format": "GWOSC-HDF5"
+  },
+  "payload_sha256": "f919d45d40eaacb7b6696ee2790ef3dad0d43a0785d3983242618bbc1732aab4",
+  "gps_start": "1126259462.3125",
+  "gps_end_exclusive": "1126259462.4375",
+  "sample_count": 512,
+  "source_reproduction": {
+    "performed": true,
+    "sha256": "c5ea87beced5094b56b4d694f3a36e6d59f74d3a46e546b980a6a199d1f252a9",
+    "bytes": 1040781,
+    "h5py": "3.16.0",
+    "hdf5": "2.0.0",
+    "shared_dependency": "Both extraction routes decode HDF5 through h5py."
+  },
+  "checks": {
+    "fixture_verified": true,
+    "receipt_reproduced": true,
+    "no_detection_claim": true,
+    "reimport_matches_frozen_fixture": true,
+    "direct_slice_matches_every_sample": true
+  },
+  "all_passed": true,
+  "scope": "Import integrity, quality policy and replay only; no astrophysical detection or parameter estimation."
+}

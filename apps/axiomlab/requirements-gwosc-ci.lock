@@ -1,0 +1,4 @@
+# Optional importer test environment: CPython 3.12, Linux x86_64.
+# Wheel hashes are pinned; the core application needs neither dependency.
+h5py==3.16.0 --hash=sha256:dfc21898ff025f1e8e67e194965a95a8d4754f452f83454538f98f8a3fcb207e
+numpy==2.2.6 --hash=sha256:fd83c01228a688733f1ded5201c678f0c53ecc1006ffbc404db9f7a899ac6249

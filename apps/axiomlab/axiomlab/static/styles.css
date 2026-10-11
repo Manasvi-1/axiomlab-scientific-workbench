@@ -9,3 +9,5 @@
 .fixed-style-3{margin-top:10px}
 
 #sensitivity{margin-top:20px}#sensitivity h3{font-size:14px}#sensitivity-plot svg{width:100%;height:auto}#sensitivity-plot text{font:12px system-ui;fill:#64736e}
+
+#observation-plot svg{width:100%;height:auto;background:#f3f6f0;border-radius:8px}#observation-plot text{font:11px ui-monospace,monospace;fill:#52645e}.source-note{font-size:12px;line-height:1.6;overflow-wrap:anywhere}.source-note a{color:var(--green)}#request-file{width:100%;font:inherit;font-size:12px}.nested-checks{margin-top:12px}.checkbody details{margin-top:6px}.checkbody summary{font-size:12px;color:var(--muted)}

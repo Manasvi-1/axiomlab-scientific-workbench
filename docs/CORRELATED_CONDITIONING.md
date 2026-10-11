@@ -48,12 +48,14 @@ variance within 10% and mean bias within four analytic standard errors.
 Ignoring correlation at rho=0.8 covers 2589/4096 and 2603/4096, approximately
 63%; both negative controls fail the coverage gate.
 
-The application suite contains 208 tests with zero skips. Eighteen `python -S`
-requests exercise all fourteen tools. Twenty-one browser presets include the
+The v0.11 application suite discovers 183 tests; the pinned CI environment runs
+the optional HDF5 adapter tests without skips. Nineteen `python -S` requests
+exercise all fourteen tools. Twenty-one browser presets include the
 covariance comparison table. Execution policy is version 7 and capability
 contract is version 5. CI requires this campaign before release packaging.
-The reports in the release are regenerated against the current Python-source
-fingerprint; browser validation evidence is also retained as a CI artifact.
+These reports preserve the v0.11 Python-source fingerprint; the current CI run
+regenerates validation artifacts against the tested commit. Browser validation
+evidence is retained as a CI artifact.
 
 ## General stationary covariance
 

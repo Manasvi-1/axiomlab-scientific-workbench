@@ -4,7 +4,7 @@
 
 **A local application for exact calculations, gravitational-wave numerical experiments, and reproducible evidence.**
 
-Built from scratch for Manasvi Gowda P. Version 0.11.0. Python 3.11+; no third-party runtime dependencies, paid service, model account, or API key required.
+Built from scratch for Manasvi Gowda P. Version 0.12.0. Python 3.11+; no third-party runtime dependencies, paid service, model account, or API key required.
 
 This release includes a Python calculation engine, browser dashboard, HTTP API, CLI, persistent SQLite run history, deadline-controlled workers, hash-linked audit records and automated tests. It does **not** reproduce BootLoops' 50 scientific packages, advanced physics engines or research results. Its demonstrated improvements concern two specific verification behaviors; overall scientific superiority has not been established.
 
@@ -158,3 +158,9 @@ Choose the AR(1) one-step forecast preset or set `prediction_mode` to `ar1_next_
 ## Stationary covariance taper variance (0.11.0)
 
 Choose the general stationary covariance preset. `gw_conditioning` accepts up to 128 samples with one declared normalized covariance value per lag, checks the implied Toeplitz matrix for strict positive definiteness, and requires independent correlation-source ancestry. The dashboard compares covariance-aware variance against two ignored-covariance assumptions. AR(1), white-noise behavior and linear correlations remain available. See [contracts and fixed calibration evidence](../../docs/CORRELATED_CONDITIONING.md).
+
+## Specialist waveform and filter comparisons (0.12.0)
+
+The optional `scripts/validate_reference.py` campaign retains 30 pinned, zero-spin Newtonian comparisons and adds eight aligned-spin TaylorF2 cases through 3.5PN phase order. The application reference module also computes a bounded PSD-weighted, phase-maximized overlap on declared aligned frequency bins. Spin cases are reported as model discrepancies because the AxiomLab waveform remains Newtonian and nonspinning; they do not validate an AxiomLab spin waveform. The filter comparison uses an explicitly flat PSD and does not maximize over time or represent detector noise.
+
+Install the pinned specialist wheel in its documented CPython 3.12 Linux x86_64 environment before running `python scripts/validate_reference.py`. The comparison is optional and is not loaded by dashboard requests or the core runtime.

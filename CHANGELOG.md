@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.0 — 2026-10-11
+
+- Expand the optional specialist LALSimulation comparison with eight aligned-spin TaylorF2 discrepancy cases through 3.5PN.
+- Add reusable PSD-weighted, phase-maximized overlap calculations and contract tests.
+- Report spin effects as model discrepancies; keep the production waveform explicitly nonspinning.
+- Turn missing optional reference dependencies into an actionable diagnostic instead of a traceback.
+- Bump application metadata and release archive naming to 0.12.0.
+
 ## 0.6.0 — 2026-10-11
 
 - Add optional hash-pinned LALSimulation waveform comparison across 30 declared cases and explicit perturbation controls.

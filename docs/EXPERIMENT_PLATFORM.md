@@ -48,3 +48,9 @@ This milestone delivers bounded implementations for roadmap phases 13–17 and a
 ## 0.7 diagnostics update
 
 The 0.6 ordinary-R-hat gate described above is historical. Version 0.7 uses rank-normalized folded split R-hat below 1.01 and bulk/tail ESS of at least 400, retaining the ordinary statistic for comparison. See [inference contracts](INFERENCE.md).
+
+## 0.12 specialist comparison expansion
+
+The optional pinned LALSimulation campaign now runs eight aligned-spin TaylorF2 cases across two mass ratios and declared component-spin pairs, at 3.5PN phase order and leading amplitude order. It compares those spectra with AxiomLab's Newtonian nonspinning waveform and records the result as a **model discrepancy**, never as a passed spin implementation. For each case it also records the spin-on versus zero-spin reference difference.
+
+The application reference module implements a PSD-weighted phase-maximized overlap for identical, preselected frequency bins. Its unit tests check phase invariance, PSD weighting, numerical bounds and invalid inputs. The campaign uses a declared flat PSD for this algorithmic comparison; it performs no time maximization and makes no detector-noise or detection claim. This does not yet satisfy independent matched-filter normalization against PyCBC, higher-mode comparisons, broader spin-grid coverage, or external scientific review. The new cases run in the hash-pinned `advanced-validation` CI job, whose artifact is the authoritative report; a local run without the optional wheel exits with a concise dependency diagnostic.

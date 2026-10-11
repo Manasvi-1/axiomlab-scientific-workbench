@@ -1,4 +1,29 @@
-# Baseline CI evidence — 11 October 2026
+# Current and historical CI evidence — 11 October 2026
+
+## Latest checked main build: v0.11.0
+
+GitHub Actions run [38164073297](https://github.com/Manasvi-1/axiomlab-scientific-workbench/actions/runs/38164073297)
+passed all 12 jobs for commit `f13127014887366cffee3a9e4dc489e0d80b4359`.
+This includes the complete application and distribution suites, HDF5 import,
+Linux/Python 3.11 and Windows/Python 3.12 portability, browser automation,
+scientific validation, Linux process batteries, Docker smoke checks, and the
+checked release archive. The v0.11 source discovers 183 application tests;
+the HDF5-dependent tests run in the pinned dependency job. The application
+contains 14 built-in tools and 19 dependency-free examples.
+
+The [checked v0.11 release artifact](https://github.com/Manasvi-1/axiomlab-scientific-workbench/actions/runs/38164073297/artifacts/11711218295)
+is the canonical package for that commit. Later v0.12 changes are pending their
+own CI run; the report numbers below are historical baseline evidence, not
+claims about the pending changes.
+
+The pending v0.12 checkout discovers 188 application tests and adds five
+reference-metric contract tests. The advanced-validation report must include
+all 30 existing nonspinning comparisons and eight new aligned-spin cases before
+that build can pass its scientific gate. This sandbox cannot bind localhost
+sockets and lacks the optional HDF5/LALSimulation wheels, so the complete v0.12
+app and specialist gates remain for GitHub CI.
+
+## Historical baseline run — 11 October 2026
 
 The [checked CI run](https://github.com/Manasvi-1/axiomlab-scientific-workbench/actions/runs/38138455059)
 exercised commit `17d228d044b5924860a7735c5c2fd82cab989e56`.
@@ -35,7 +60,7 @@ artifact contains a committed source ZIP and SHA-256 checksum. The packaging
 script requires a clean main branch, checks pinned sources, removes remote
 configuration from the bundled Git repository, and checks ZIP integrity.
 
-## Remaining release gates
+## Remaining release gates recorded by the historical baseline
 
 - Authentic FireFly reconstruction state, Kira reduction table and svalign
   reference bank for the three data-blocked packages.
@@ -48,3 +73,7 @@ configuration from the bundled Git repository, and checks ZIP integrity.
 
 These are incomplete requirements. CI success for the bounded baseline does
 not mark the roadmap's future scientific milestones complete.
+
+For current gaps, use the [versioned roadmap status](ROADMAP.md); later bounded
+milestones have closed several items from this historical list, while native
+engines, unavailable datasets and independent review remain open.

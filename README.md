@@ -2,7 +2,7 @@
 
 **Exact arithmetic, reproducible scientific workflows, and traceable results.**
 
-AxiomLab is a scientific computing workbench that brings calculation, verification, and execution records into one local workflow. Its browser dashboard, HTTP API, and command-line interface support four exact-arithmetic tools five gravitational-wave numerical experiments, and an observational strain checker. The GW tools cover inspiral timing, synthetic waveforms, matched filtering, conditional amplitude inference, and noise sensitivity. Calculation records preserve inputs, verification outcomes, and source fingerprints, so results can be reviewed, exported, and replayed.
+AxiomLab is a scientific computing workbench that brings calculation, verification, and execution records into one local workflow. Its browser dashboard, HTTP API, and command-line interface support four exact-arithmetic tools, five gravitational-wave numerical experiments, and an observational strain checker. The GW tools cover inspiral timing, synthetic waveforms, matched filtering, conditional amplitude inference, and noise sensitivity. Calculation records preserve inputs, verification outcomes, and source fingerprints, so results can be reviewed, exported, and replayed.
 
 For broader scientific work, the distribution includes all **50 BootLoops 1.0.1 packages** and **six pinned upstream repositories**. AxiomLab adds locked dependency setup, environment diagnostics, source integrity verification, isolated test execution, and structured validation reports. Upstream implementations, authorship, and licenses remain intact.
 
@@ -114,8 +114,8 @@ The scientific results combine a full Python run with separate Julia and PARI ru
 
 | Outcome | Packages |
 |---|---:|
-| Battery passed without detected skip notices | 19 |
-| Battery passed with skip notices | 26 |
+| Battery passed without detected skip notices | 18 |
+| Battery passed with skip notices | 27 |
 | Blocked by required research data | 3 |
 | Blocked by the test host's process isolation | 2 |
 

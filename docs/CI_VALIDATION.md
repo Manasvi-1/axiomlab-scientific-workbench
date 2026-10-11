@@ -25,10 +25,17 @@ checks. Its release-archive job was skipped because pull-request runs do not
 create main-branch release archives. The merge triggered the main-branch
 release workflow separately.
 
-The v0.13 work expands the aligned-spin campaign to 40 stratified cases. This
-local sandbox cannot bind localhost sockets and lacks optional HDF5 and
-LALSimulation wheels; its full application and specialist gates must be
-verified in GitHub CI before that build is complete.
+The merged v0.13 pull request run [38168491071](https://github.com/Manasvi-1/axiomlab-scientific-workbench/actions/runs/38168491071)
+passed all 11 executed validation jobs on final PR commit
+`0fcf1088111baaa78a70b9ddc9ad08aa24aa1da3`. It passed 214 application tests
+in the container and Linux/Windows matrices, all 29 distribution tests, the
+30-case nonspinning and 40-case aligned-spin specialist campaign, and the
+scientific, browser, observational-import, container and process checks. The
+PR-only release-archive job was skipped by design; a local checked archive was
+also built and its ZIP integrity and SHA-256 were verified. The local sandbox
+still cannot bind the application test-server socket or install the optional
+HDF5/LALSimulation wheels, so GitHub CI supplies the authoritative integration
+evidence.
 
 ## Historical baseline run — 11 October 2026
 

@@ -27,3 +27,7 @@ External packages installed from `requirements*.lock` are not copied into this r
 ## GWOSC observational fixture (0.5.0)
 
 `apps/axiomlab/examples/gw_strain_check.json` and its packaged copy within `apps/axiomlab/axiomlab/data/examples.json` contain a cropped public GW150914 H1 data window under CC BY 4.0. [The data notice](apps/axiomlab/axiomlab/data/GWOSC_NOTICE.md) identifies providers, source, license and modifications. The MIT application license does not relicense these data.
+
+## Optional specialist reference
+
+`requirements-reference.lock` pins an external LALSuite wheel for separate validation runs. Its installed distribution declares GPL-2.0-or-later. It is not bundled or relicensed by AxiomLab. Preserve and review the installed distribution's original license metadata when redistributing it. The generated CycloneDX inventory lists declarations and source revisions; it does not certify every component's license or native transitive dependencies.

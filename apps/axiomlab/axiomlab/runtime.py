@@ -12,10 +12,14 @@ from . import __version__
 from .core import InputError, canonical, digest
 from .gw import GW_POLICY
 from .observations import OBSERVATION_POLICY
+from .sampling import SAMPLER_POLICY
 
-POLICY={"version":2,"arithmetic":"per-tool-contract","exact_tool_tolerance":"zero",
+POLICY={"version":3,"arithmetic":"per-tool-contract","exact_tool_tolerance":"zero",
         "gravitational_wave":GW_POLICY,
         "observational_data":OBSERVATION_POLICY,
+        "sampling":SAMPLER_POLICY,
+        "worker_environment":"system-setting allowlist; no parent service credentials",
+        "worker_limits":"POSIX CPU, address space, file size and core limits; deadline on all platforms",
         "complex_components":["re","im"],"unexpected_exceptions":"ERROR",
         "missing_data":"MISSING_INPUT","fit_check_ancestry":"disjoint-declared",
         "skip_promotion":False}
@@ -77,14 +81,15 @@ def source_fingerprint():
 
 
 def execute(spec, timeout=8.0):
-    if not 0<timeout<=60:raise ValueError("timeout must be within (0,60].")
+    if isinstance(timeout,bool) or not isinstance(timeout,(int,float)) or not math.isfinite(timeout) or not 0<timeout<=60:raise ValueError("timeout must be within (0,60].")
     try:
         encoded=canonical(spec)
     except (ValueError, TypeError, RecursionError) as exc:
         raise InputError("Calculation inputs must be finite JSON values.") from exc
     read_json(encoded)
     started=time.monotonic()
-    env=dict(os.environ)
+    # Built-ins need interpreter/system settings, not service credentials.
+    env={key:os.environ[key] for key in ('PATH','SYSTEMROOT','WINDIR','TEMP','TMP','LANG','LC_ALL') if key in os.environ}
     env['PYTHONPATH']=str(Path(__file__).resolve().parent.parent)
     env['PYTHONHASHSEED']='0'
     try:
@@ -107,19 +112,19 @@ def execute(spec, timeout=8.0):
     return report
 
 
-def replay(receipt):
+def replay(receipt, timeout=8.0):
     if not isinstance(receipt,dict) or not isinstance(receipt.get('request'),dict) or not isinstance(receipt.get('report'),dict):
         raise InputError("Receipt requires request and report objects.")
     previous=receipt['report']
     if digest(receipt['request'])!=previous.get('input_sha256'):
         return {"reproduced":False,"reason":"Input digest mismatch."}
-    if previous.get('policy_sha256')!=digest(POLICY):
+    if previous.get('policy')!=POLICY or previous.get('policy_sha256')!=digest(POLICY):
         return {"reproduced":False,"reason":"Verification policy has changed."}
     implementation = previous.get('implementation')
-    if not isinstance(implementation, dict) or implementation.get('sha256')!=source_fingerprint()['sha256']:
+    if not isinstance(implementation, dict) or implementation!=source_fingerprint():
         return {"reproduced":False,"reason":"Implementation version differs; do not silently replay under different code."}
-    current=execute(receipt['request'])
-    keys=['status','result','checks','contract','error','input_sha256','policy_sha256']
+    current=execute(receipt['request'], timeout)
+    keys=['schema_version','tool','status','result','checks','contract','arithmetic','label_scope','error','input_sha256','policy_sha256']
     reproduced=all(previous.get(k)==current.get(k) for k in keys)
     return {"reproduced":reproduced,"status":current['status'],
             "reason":"Semantic report matches." if reproduced else "Semantic report differs.",

@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "seed": 65537,
+  "trials_per_case": 512,
+  "nominal_coverage": 0.9,
+  "implementation": {
+    "files": {
+      "__init__.py": "5816f36ecb2f295fe9d9822f9ba7238b5897216498c67622b554e1f943ee9b71",
+      "__main__.py": "9fcf20b82e30df86a99cfe49990baf4109b8c1bb32c1f21872aced002c2e97b4",
+      "anchors.py": "c0d43dcefcffcec5d19e9b26efd9e58a1cd8b3d5d84570520c79ae35a84a690b",
+      "capabilities.py": "fc671c3e8508760364c3817d1c6c97918bca1e33539ba9daa72a6f8a8c4dd3d9",
+      "core.py": "7c09cad607f78022152dcc8b5a4f003ed10277fa2045aba9eb453a746a1a49e1",
+      "experiments.py": "1af81acbc310bd06cd05e0d3332a53ed1e0f78476ad09d03d90121b8fd7b1d0e",
+      "gw.py": "571eeed113cd2aa6d4ed6e516d96caa22d70d67ea638e5a22f8c2feb074e3894",
+      "gwosc_import.py": "f7e437917e96472c2e03a8e46f76b17a09e645701ae3e57bd69bba7eb478fb45",
+      "lease.py": "490da47fd38faf8df08676f02dbe47e09b0146d2e073f165ac245aa5e88c5c08",
+      "observations.py": "8a111bbd6c83e55f3f49cb0f9b6655e173182406f08aad29b419af935635193d",
+      "reference.py": "1dc9e75abedc355c2c1e2bce07fe72d9c7dc8fbe791d82650c630bd8d4b51d32",
+      "runtime.py": "51e85d500844979aee8751c2e87543f198d62ff281f86647f611e9ea46c96c12",
+      "sampling.py": "212aeb2a383cbb5885fad995c350e5446f34edd1b9927c1f4d7c3cfc3f63bee0",
+      "server.py": "90b6ff30097c2b6985a14e9e71cbd2e9438a2050feee74cc1cbf091916e6b153",
+      "store.py": "c76ac0400b7f196a42f9cba3c379d3fa6068b31be5486777e7d95783a8aa1d90",
+      "worker.py": "8f9da5d1a42f3ed52fb75c44ff49482de3b34971e314b0a91da50212446e4b86"
+    },
+    "sha256": "06f5faddb166d0927ac0216f6b0e4cc2f95a655a8fd0245d18cca5de52dffdf2"
+  },
+  "cases": {
+    "gaussian_calibrated": {
+      "covered": 448,
+      "coverage": 0.875,
+      "coverage_wilson_95": [
+        0.8435314068192065,
+        0.9008833613886315
+      ],
+      "bias": -0.0013392053167565565,
+      "rmse": 0.16494653323571012,
+      "mean_posterior_sigma": 0.16196588709793422
+    },
+    "psd_drift_misspecified": {
+      "covered": 418,
+      "coverage": 0.81640625,
+      "coverage_wilson_95": [
+        0.780557332045865,
+        0.8475426286294983
+      ],
+      "bias": -0.002175208404513929,
+      "rmse": 0.19100787427123028,
+      "mean_posterior_sigma": 0.16196588709793422
+    },
+    "psd_drift_corrected": {
+      "covered": 448,
+      "coverage": 0.875,
+      "coverage_wilson_95": [
+        0.8435314068192065,
+        0.9008833613886315
+      ],
+      "bias": -0.0009383309091134774,
+      "rmse": 0.19091972864742673,
+      "mean_posterior_sigma": 0.18721300360356918
+    },
+    "heavy_tail_unit_variance": {
+      "covered": 469,
+      "coverage": 0.916015625,
+      "coverage_wilson_95": [
+        0.8887825040202595,
+        0.9370526294603108
+      ],
+      "bias": 0.004992262740557477,
+      "rmse": 0.1542870967806097,
+      "mean_posterior_sigma": 0.16196588709793422
+    },
+    "aligned_transient_glitch": {
+      "covered": 350,
+      "coverage": 0.68359375,
+      "coverage_wilson_95": [
+        0.6420693344375218,
+        0.7223837291642322
+      ],
+      "bias": 0.21357422595291814,
+      "rmse": 0.490606005357719,
+      "mean_posterior_sigma": 0.16196588709793422
+    },
+    "template_scale_mismatch": {
+      "covered": 384,
+      "coverage": 0.75,
+      "coverage_wilson_95": [
+        0.71072470186089,
+        0.7855518102776686
+      ],
+      "bias": -0.008859055870334927,
+      "rmse": 0.226332097167253,
+      "mean_posterior_sigma": 0.16196588709793422
+    }
+  },
+  "checks": {
+    "calibrated_nominal_coverage": true,
+    "corrected_drift_nominal_coverage": true,
+    "psd_negative_control": true,
+    "glitch_negative_control": true,
+    "waveform_negative_control": true
+  },
+  "scope": "Synthetic fixed-template amplitude. White time-domain draws, Fourier PSD drift, unit-variance Student-t(3) samples, aligned glitches and 20% template scaling mismatch. No real-detector false-alarm interpretation."
+}

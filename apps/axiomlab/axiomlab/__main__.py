@@ -21,9 +21,25 @@ def main():
     imp.add_argument('file');imp.add_argument('--source-url',required=True)
     imp.add_argument('--sha256',required=True);imp.add_argument('--offset-samples',type=int,required=True)
     imp.add_argument('--samples',type=int,default=512);imp.add_argument('--out',required=True)
+    sub.add_parser('capabilities',help='Inspect versioned built-in tool contracts')
+    graph=sub.add_parser('experiment',help='Run a bounded, replayable experiment graph')
+    graph.add_argument('file');graph.add_argument('--out',required=True);graph.add_argument('--resume',action='store_true')
+    er=sub.add_parser('replay-experiment');er.add_argument('file')
     args=parser.parse_args()
     try:
         if args.command=='serve':serve(args.port,args.db);return 0
+        if args.command=='capabilities':
+            from .capabilities import capabilities
+            print(json.dumps(capabilities(),indent=2));return 0
+        if args.command in ('experiment','replay-experiment'):
+            from .experiments import MAX_EXPERIMENT_BYTES,run_experiment,replay_experiment
+            source=read_file(args.file,MAX_EXPERIMENT_BYTES)
+            if args.command=='experiment':
+                checkpoint=read_file(args.out,MAX_EXPERIMENT_BYTES) if args.resume else None
+                result=run_experiment(source,checkpoint,args.out)
+                print(json.dumps({'status':result['status'],'stages':len(result['stages']),'sha256':result['sha256'],'output':args.out}))
+                return int(result['status']!='ACCEPTED')
+            result=replay_experiment(source);print(json.dumps(result));return int(not result['reproduced'])
         if args.command=='import-gwosc':
             from .gwosc_import import import_file
             spec=import_file(args.file,args.source_url,args.sha256,args.offset_samples,args.samples)

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0 — 2026-10-11
+
+- Add optional hash-pinned LALSimulation waveform comparison across 30 declared cases and explicit perturbation controls.
+- Add six-scenario prior-predictive uncertainty evidence and a four-chain amplitude sampler with analytic/direct-draw validation.
+- Add bounded experiment graphs, result bindings, atomic checkpoints, recovery with cached-stage semantic replay, and a capability registry.
+- Filter worker environments and apply POSIX resource limits in child workers only.
+- Add CycloneDX source/lock inventory and advanced-validation CI; release packaging waits for all validation jobs.
+- Discover 172 application tests (12 optional HDF5) and preserve all 29 distribution tests.
+
 ## Unreleased — audit consistency checks
 
 - Validate embedded request, policy and report digests in each hash-linked event.

@@ -1,0 +1,2299 @@
+{
+  "schema_version": 1,
+  "implementation": {
+    "files": {
+      "__init__.py": "5816f36ecb2f295fe9d9822f9ba7238b5897216498c67622b554e1f943ee9b71",
+      "__main__.py": "9fcf20b82e30df86a99cfe49990baf4109b8c1bb32c1f21872aced002c2e97b4",
+      "anchors.py": "c0d43dcefcffcec5d19e9b26efd9e58a1cd8b3d5d84570520c79ae35a84a690b",
+      "capabilities.py": "fc671c3e8508760364c3817d1c6c97918bca1e33539ba9daa72a6f8a8c4dd3d9",
+      "core.py": "7c09cad607f78022152dcc8b5a4f003ed10277fa2045aba9eb453a746a1a49e1",
+      "experiments.py": "1af81acbc310bd06cd05e0d3332a53ed1e0f78476ad09d03d90121b8fd7b1d0e",
+      "gw.py": "571eeed113cd2aa6d4ed6e516d96caa22d70d67ea638e5a22f8c2feb074e3894",
+      "gwosc_import.py": "f7e437917e96472c2e03a8e46f76b17a09e645701ae3e57bd69bba7eb478fb45",
+      "lease.py": "490da47fd38faf8df08676f02dbe47e09b0146d2e073f165ac245aa5e88c5c08",
+      "observations.py": "8a111bbd6c83e55f3f49cb0f9b6655e173182406f08aad29b419af935635193d",
+      "reference.py": "1dc9e75abedc355c2c1e2bce07fe72d9c7dc8fbe791d82650c630bd8d4b51d32",
+      "runtime.py": "51e85d500844979aee8751c2e87543f198d62ff281f86647f611e9ea46c96c12",
+      "sampling.py": "212aeb2a383cbb5885fad995c350e5446f34edd1b9927c1f4d7c3cfc3f63bee0",
+      "server.py": "90b6ff30097c2b6985a14e9e71cbd2e9438a2050feee74cc1cbf091916e6b153",
+      "store.py": "c76ac0400b7f196a42f9cba3c379d3fa6068b31be5486777e7d95783a8aa1d90",
+      "worker.py": "8f9da5d1a42f3ed52fb75c44ff49482de3b34971e314b0a91da50212446e4b86"
+    },
+    "sha256": "06f5faddb166d0927ac0216f6b0e4cc2f95a655a8fd0245d18cca5de52dffdf2"
+  },
+  "cases": [
+    {
+      "seed": 2026,
+      "prior_sigma": 0.5,
+      "report": {
+        "schema_version": 1,
+        "tool": "gw_sampler",
+        "status": "VERIFIED",
+        "result": {
+          "analytic": {
+            "posterior_mean": 1.3636363636363635,
+            "posterior_sigma": 0.15075567228888184,
+            "credible_interval": [
+              1.1156653492884887,
+              1.6116073779842384
+            ],
+            "credible_level": 0.9,
+            "prior": {
+              "distribution": "normal",
+              "mean": 0.0,
+              "sigma": 0.5
+            },
+            "log_bayes_factor_vs_zero_amplitude": 39.71014327269171,
+            "quadrature_log_bayes_factor": 39.710143272691674,
+            "amplitude_mle": 1.5,
+            "amplitude_standard_error": 0.158113883008419,
+            "residual_band_chi_square_at_posterior_mean": 0.7438016528925612,
+            "conditioning": "Fixed template, phase, time, band, known PSD and Gaussian noise. Signed dimensionless amplitude; proper normal prior.",
+            "uncertainty": {
+              "statistical": "Conditional Gaussian posterior.",
+              "systematic": "Waveform, calibration and PSD errors are not marginalized."
+            },
+            "detection_claim": null
+          },
+          "sampling": {
+            "split_rhat": 1.0011895446358157,
+            "mean_mcse_batch": 0.002473731719769214,
+            "mean": 1.3643091920113377,
+            "sigma": 0.15015164521508187,
+            "batch_size": 128,
+            "batch_count": 128
+          },
+          "seed": 2026,
+          "draws_per_chain": 4096,
+          "warmup_per_chain": 1024,
+          "acceptance_fraction": [
+            0.433349609375,
+            0.444580078125,
+            0.428955078125,
+            0.4453125
+          ],
+          "draws_sha256": "b719f1aa30a249a4eaa58c5a999aa0864a9d854277f1f2b9f3f6fcf8d70dc3d1",
+          "independent_normal_draw_mean": 1.3631143173188383,
+          "sampler_policy": {
+            "version": 1,
+            "chains": 4,
+            "target": "one signed amplitude; proper normal prior",
+            "sampler": "random-walk Metropolis with fixed proposal after initialization",
+            "diagnostic": "ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS",
+            "split_rhat_limit": 1.05,
+            "moment_sigma_tolerance": 0.08
+          },
+          "detection_claim": null
+        },
+        "checks": [
+          {
+            "name": "fft_vs_direct_dft",
+            "passed": true,
+            "detail": "Every active input bin is independently evaluated."
+          },
+          {
+            "name": "analytic_vs_quadrature_log_evidence",
+            "passed": true,
+            "detail": {
+              "analytic": 39.71014327269171,
+              "quadrature": 39.710143272691674,
+              "tail": "Truncated at nine posterior standard deviations; convergence check, not a certified bound."
+            }
+          },
+          {
+            "name": "posterior_stationary_point",
+            "passed": true,
+            "detail": "Posterior mean satisfies the independently evaluated normal equation."
+          },
+          {
+            "name": "negative_control",
+            "passed": true,
+            "detail": "The same tolerance rejects a perturbed log Bayes factor."
+          },
+          {
+            "name": "declared_psd_lineage",
+            "passed": true,
+            "detail": {
+              "fit_sources": [
+                "known-noise-model-v1"
+              ],
+              "check_sources": [
+                "synthetic-injection-v1"
+              ],
+              "parents": {},
+              "declared_ancestry_disjoint": true,
+              "limit": "User-supplied lineage is checked for consistency, not independently authenticated."
+            }
+          },
+          {
+            "name": "split_chain_agreement",
+            "passed": true,
+            "detail": {
+              "split_rhat": 1.0011895446358157,
+              "mean_mcse_batch": 0.002473731719769214,
+              "mean": 1.3643091920113377,
+              "sigma": 0.15015164521508187,
+              "batch_size": 128,
+              "batch_count": 128
+            }
+          },
+          {
+            "name": "mean_matches_analytic",
+            "passed": true,
+            "detail": {
+              "difference": 0.000672828374974177,
+              "six_mcse": 0.014842390318615284
+            }
+          },
+          {
+            "name": "width_matches_analytic",
+            "passed": true,
+            "detail": {
+              "ratio": 0.9959933376659783
+            }
+          },
+          {
+            "name": "direct_sampler_agreement",
+            "passed": true,
+            "detail": {
+              "direct_mean": 1.3631143173188383,
+              "direct_sigma": 0.1512125258596686
+            }
+          },
+          {
+            "name": "chains_move",
+            "passed": true,
+            "detail": {
+              "acceptance_fraction": [
+                0.433349609375,
+                0.444580078125,
+                0.428955078125,
+                0.4453125
+              ]
+            }
+          }
+        ],
+        "contract": {
+          "claim": "Sampler agreement for the declared fixed-template, one-amplitude Gaussian model.",
+          "routes": [
+            "Gaussian completion of square",
+            "independent direct-DFT likelihood",
+            "numerical integration of likelihood times normalized prior"
+          ],
+          "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+          "numerical_policy": {
+            "version": 1,
+            "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+            "agreement_rtol": 1e-09,
+            "max_samples": 512,
+            "endpoints": "exclude DC and Nyquist",
+            "transform": "dt times unnormalized forward DFT; periodic finite segment",
+            "noise": "stationary Gaussian, known one-sided PSD, conditional on declaration",
+            "no_detection_claim": true,
+            "constants": "IAU 2015 nominal solar GM and exact SI c; not measured solar mass"
+          },
+          "shared": [
+            "binary64 arithmetic",
+            "declared model and mathematical definitions"
+          ],
+          "limits": [
+            "This is not full binary parameter estimation; mass, spin, sky position and distance are not jointly inferred.",
+            "A Bayes factor is prior dependent and does not itself provide detection confidence.",
+            "Model mismatch and non-Gaussian noise can invalidate credible intervals.",
+            "Numerical comparisons are not certified error bounds or independent physical validation.",
+            "Diagnostics do not prove convergence in general models.",
+            "Batch MCSE and ordinary split R-hat are finite-draw diagnostics; no tail ESS claim.",
+            "Mass, distance, time, spin, waveform and PSD parameters are not sampled."
+          ]
+        },
+        "input_sha256": "d775b6347adccb7a747f6911580fb3f5457e99a67b69a63e8d09736850b10327",
+        "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+        "label_scope": "VERIFIED applies only to the stated contract, not to arbitrary scientific correctness."
+      }
+    },
+    {
+      "seed": 2026,
+      "prior_sigma": 1,
+      "report": {
+        "schema_version": 1,
+        "tool": "gw_sampler",
+        "status": "VERIFIED",
+        "result": {
+          "analytic": {
+            "posterior_mean": 1.4634146341463414,
+            "posterior_sigma": 0.1561737618886061,
+            "credible_interval": [
+              1.2065316554692123,
+              1.7202976128234706
+            ],
+            "credible_level": 0.9,
+            "prior": {
+              "distribution": "normal",
+              "mean": 0.0,
+              "sigma": 1.0
+            },
+            "log_bayes_factor_vs_zero_amplitude": 42.045652991038075,
+            "quadrature_log_bayes_factor": 42.04565299103804,
+            "amplitude_mle": 1.5,
+            "amplitude_standard_error": 0.158113883008419,
+            "residual_band_chi_square_at_posterior_mean": 0.05353955978584134,
+            "conditioning": "Fixed template, phase, time, band, known PSD and Gaussian noise. Signed dimensionless amplitude; proper normal prior.",
+            "uncertainty": {
+              "statistical": "Conditional Gaussian posterior.",
+              "systematic": "Waveform, calibration and PSD errors are not marginalized."
+            },
+            "detection_claim": null
+          },
+          "sampling": {
+            "split_rhat": 1.0011895446358154,
+            "mean_mcse_batch": 0.0025626365012603332,
+            "mean": 1.4641116436639916,
+            "sigma": 0.15554802635928455,
+            "batch_size": 128,
+            "batch_count": 128
+          },
+          "seed": 2026,
+          "draws_per_chain": 4096,
+          "warmup_per_chain": 1024,
+          "acceptance_fraction": [
+            0.433349609375,
+            0.444580078125,
+            0.428955078125,
+            0.4453125
+          ],
+          "draws_sha256": "ea300329481a3cc50d0e12222a591ebd78076486d2b2e6927b92543366f51c76",
+          "independent_normal_draw_mean": 1.4628738257240104,
+          "sampler_policy": {
+            "version": 1,
+            "chains": 4,
+            "target": "one signed amplitude; proper normal prior",
+            "sampler": "random-walk Metropolis with fixed proposal after initialization",
+            "diagnostic": "ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS",
+            "split_rhat_limit": 1.05,
+            "moment_sigma_tolerance": 0.08
+          },
+          "detection_claim": null
+        },
+        "checks": [
+          {
+            "name": "fft_vs_direct_dft",
+            "passed": true,
+            "detail": "Every active input bin is independently evaluated."
+          },
+          {
+            "name": "analytic_vs_quadrature_log_evidence",
+            "passed": true,
+            "detail": {
+              "analytic": 42.045652991038075,
+              "quadrature": 42.04565299103804,
+              "tail": "Truncated at nine posterior standard deviations; convergence check, not a certified bound."
+            }
+          },
+          {
+            "name": "posterior_stationary_point",
+            "passed": true,
+            "detail": "Posterior mean satisfies the independently evaluated normal equation."
+          },
+          {
+            "name": "negative_control",
+            "passed": true,
+            "detail": "The same tolerance rejects a perturbed log Bayes factor."
+          },
+          {
+            "name": "declared_psd_lineage",
+            "passed": true,
+            "detail": {
+              "fit_sources": [
+                "known-noise-model-v1"
+              ],
+              "check_sources": [
+                "synthetic-injection-v1"
+              ],
+              "parents": {},
+              "declared_ancestry_disjoint": true,
+              "limit": "User-supplied lineage is checked for consistency, not independently authenticated."
+            }
+          },
+          {
+            "name": "split_chain_agreement",
+            "passed": true,
+            "detail": {
+              "split_rhat": 1.0011895446358154,
+              "mean_mcse_batch": 0.0025626365012603332,
+              "mean": 1.4641116436639916,
+              "sigma": 0.15554802635928455,
+              "batch_size": 128,
+              "batch_count": 128
+            }
+          },
+          {
+            "name": "mean_matches_analytic",
+            "passed": true,
+            "detail": {
+              "difference": 0.0006970095176501712,
+              "six_mcse": 0.015375819007561999
+            }
+          },
+          {
+            "name": "width_matches_analytic",
+            "passed": true,
+            "detail": {
+              "ratio": 0.9959933376659783
+            }
+          },
+          {
+            "name": "direct_sampler_agreement",
+            "passed": true,
+            "detail": {
+              "direct_mean": 1.4628738257240104,
+              "direct_sigma": 0.15664703456683268
+            }
+          },
+          {
+            "name": "chains_move",
+            "passed": true,
+            "detail": {
+              "acceptance_fraction": [
+                0.433349609375,
+                0.444580078125,
+                0.428955078125,
+                0.4453125
+              ]
+            }
+          }
+        ],
+        "contract": {
+          "claim": "Sampler agreement for the declared fixed-template, one-amplitude Gaussian model.",
+          "routes": [
+            "Gaussian completion of square",
+            "independent direct-DFT likelihood",
+            "numerical integration of likelihood times normalized prior"
+          ],
+          "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+          "numerical_policy": {
+            "version": 1,
+            "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+            "agreement_rtol": 1e-09,
+            "max_samples": 512,
+            "endpoints": "exclude DC and Nyquist",
+            "transform": "dt times unnormalized forward DFT; periodic finite segment",
+            "noise": "stationary Gaussian, known one-sided PSD, conditional on declaration",
+            "no_detection_claim": true,
+            "constants": "IAU 2015 nominal solar GM and exact SI c; not measured solar mass"
+          },
+          "shared": [
+            "binary64 arithmetic",
+            "declared model and mathematical definitions"
+          ],
+          "limits": [
+            "This is not full binary parameter estimation; mass, spin, sky position and distance are not jointly inferred.",
+            "A Bayes factor is prior dependent and does not itself provide detection confidence.",
+            "Model mismatch and non-Gaussian noise can invalidate credible intervals.",
+            "Numerical comparisons are not certified error bounds or independent physical validation.",
+            "Diagnostics do not prove convergence in general models.",
+            "Batch MCSE and ordinary split R-hat are finite-draw diagnostics; no tail ESS claim.",
+            "Mass, distance, time, spin, waveform and PSD parameters are not sampled."
+          ]
+        },
+        "input_sha256": "d2fc7694a7109af7c5a3354c30aebe7f07c064b4dc0b40f3b177722b66f8ddca",
+        "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+        "label_scope": "VERIFIED applies only to the stated contract, not to arbitrary scientific correctness."
+      }
+    },
+    {
+      "seed": 2026,
+      "prior_sigma": 10,
+      "report": {
+        "schema_version": 1,
+        "tool": "gw_sampler",
+        "status": "VERIFIED",
+        "result": {
+          "analytic": {
+            "posterior_mean": 1.4996250937265685,
+            "posterior_sigma": 0.1580941224780652,
+            "credible_interval": [
+              1.2395834029688129,
+              1.7596667844843241
+            ],
+            "credible_level": 0.9,
+            "prior": {
+              "distribution": "normal",
+              "mean": 0.0,
+              "sigma": 10.0
+            },
+            "log_bayes_factor_vs_zero_amplitude": 40.84160300736842,
+            "quadrature_log_bayes_factor": 40.841603007368384,
+            "amplitude_mle": 1.5,
+            "amplitude_standard_error": 0.158113883008419,
+            "residual_band_chi_square_at_posterior_mean": 5.622188554326693e-06,
+            "conditioning": "Fixed template, phase, time, band, known PSD and Gaussian noise. Signed dimensionless amplitude; proper normal prior.",
+            "uncertainty": {
+              "statistical": "Conditional Gaussian posterior.",
+              "systematic": "Waveform, calibration and PSD errors are not marginalized."
+            },
+            "detection_claim": null
+          },
+          "sampling": {
+            "split_rhat": 1.0011895446358154,
+            "mean_mcse_batch": 0.002594147467523922,
+            "mean": 1.5003306738875328,
+            "sigma": 0.15746069271230215,
+            "batch_size": 128,
+            "batch_count": 128
+          },
+          "seed": 2026,
+          "draws_per_chain": 4096,
+          "warmup_per_chain": 1024,
+          "acceptance_fraction": [
+            0.433349609375,
+            0.444580078125,
+            0.428955078125,
+            0.4453125
+          ],
+          "draws_sha256": "6758163758a7998d1bdcf746c58dd1826ca470acfcd1969928b705a8cee348ee",
+          "independent_normal_draw_mean": 1.499077635357613,
+          "sampler_policy": {
+            "version": 1,
+            "chains": 4,
+            "target": "one signed amplitude; proper normal prior",
+            "sampler": "random-walk Metropolis with fixed proposal after initialization",
+            "diagnostic": "ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS",
+            "split_rhat_limit": 1.05,
+            "moment_sigma_tolerance": 0.08
+          },
+          "detection_claim": null
+        },
+        "checks": [
+          {
+            "name": "fft_vs_direct_dft",
+            "passed": true,
+            "detail": "Every active input bin is independently evaluated."
+          },
+          {
+            "name": "analytic_vs_quadrature_log_evidence",
+            "passed": true,
+            "detail": {
+              "analytic": 40.84160300736842,
+              "quadrature": 40.841603007368384,
+              "tail": "Truncated at nine posterior standard deviations; convergence check, not a certified bound."
+            }
+          },
+          {
+            "name": "posterior_stationary_point",
+            "passed": true,
+            "detail": "Posterior mean satisfies the independently evaluated normal equation."
+          },
+          {
+            "name": "negative_control",
+            "passed": true,
+            "detail": "The same tolerance rejects a perturbed log Bayes factor."
+          },
+          {
+            "name": "declared_psd_lineage",
+            "passed": true,
+            "detail": {
+              "fit_sources": [
+                "known-noise-model-v1"
+              ],
+              "check_sources": [
+                "synthetic-injection-v1"
+              ],
+              "parents": {},
+              "declared_ancestry_disjoint": true,
+              "limit": "User-supplied lineage is checked for consistency, not independently authenticated."
+            }
+          },
+          {
+            "name": "split_chain_agreement",
+            "passed": true,
+            "detail": {
+              "split_rhat": 1.0011895446358154,
+              "mean_mcse_batch": 0.002594147467523922,
+              "mean": 1.5003306738875328,
+              "sigma": 0.15746069271230215,
+              "batch_size": 128,
+              "batch_count": 128
+            }
+          },
+          {
+            "name": "mean_matches_analytic",
+            "passed": true,
+            "detail": {
+              "difference": 0.0007055801609643364,
+              "six_mcse": 0.015564884805143533
+            }
+          },
+          {
+            "name": "width_matches_analytic",
+            "passed": true,
+            "detail": {
+              "ratio": 0.9959933376659784
+            }
+          },
+          {
+            "name": "direct_sampler_agreement",
+            "passed": true,
+            "detail": {
+              "direct_mean": 1.499077635357613,
+              "direct_sigma": 0.15857321466264385
+            }
+          },
+          {
+            "name": "chains_move",
+            "passed": true,
+            "detail": {
+              "acceptance_fraction": [
+                0.433349609375,
+                0.444580078125,
+                0.428955078125,
+                0.4453125
+              ]
+            }
+          }
+        ],
+        "contract": {
+          "claim": "Sampler agreement for the declared fixed-template, one-amplitude Gaussian model.",
+          "routes": [
+            "Gaussian completion of square",
+            "independent direct-DFT likelihood",
+            "numerical integration of likelihood times normalized prior"
+          ],
+          "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+          "numerical_policy": {
+            "version": 1,
+            "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+            "agreement_rtol": 1e-09,
+            "max_samples": 512,
+            "endpoints": "exclude DC and Nyquist",
+            "transform": "dt times unnormalized forward DFT; periodic finite segment",
+            "noise": "stationary Gaussian, known one-sided PSD, conditional on declaration",
+            "no_detection_claim": true,
+            "constants": "IAU 2015 nominal solar GM and exact SI c; not measured solar mass"
+          },
+          "shared": [
+            "binary64 arithmetic",
+            "declared model and mathematical definitions"
+          ],
+          "limits": [
+            "This is not full binary parameter estimation; mass, spin, sky position and distance are not jointly inferred.",
+            "A Bayes factor is prior dependent and does not itself provide detection confidence.",
+            "Model mismatch and non-Gaussian noise can invalidate credible intervals.",
+            "Numerical comparisons are not certified error bounds or independent physical validation.",
+            "Diagnostics do not prove convergence in general models.",
+            "Batch MCSE and ordinary split R-hat are finite-draw diagnostics; no tail ESS claim.",
+            "Mass, distance, time, spin, waveform and PSD parameters are not sampled."
+          ]
+        },
+        "input_sha256": "9dbf2dc9d94e7c744c3145986e27c9501747a3bc0984e9f0394f65d023c96b0f",
+        "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+        "label_scope": "VERIFIED applies only to the stated contract, not to arbitrary scientific correctness."
+      }
+    },
+    {
+      "seed": 65537,
+      "prior_sigma": 0.5,
+      "report": {
+        "schema_version": 1,
+        "tool": "gw_sampler",
+        "status": "VERIFIED",
+        "result": {
+          "analytic": {
+            "posterior_mean": 1.3636363636363635,
+            "posterior_sigma": 0.15075567228888184,
+            "credible_interval": [
+              1.1156653492884887,
+              1.6116073779842384
+            ],
+            "credible_level": 0.9,
+            "prior": {
+              "distribution": "normal",
+              "mean": 0.0,
+              "sigma": 0.5
+            },
+            "log_bayes_factor_vs_zero_amplitude": 39.71014327269171,
+            "quadrature_log_bayes_factor": 39.710143272691674,
+            "amplitude_mle": 1.5,
+            "amplitude_standard_error": 0.158113883008419,
+            "residual_band_chi_square_at_posterior_mean": 0.7438016528925612,
+            "conditioning": "Fixed template, phase, time, band, known PSD and Gaussian noise. Signed dimensionless amplitude; proper normal prior.",
+            "uncertainty": {
+              "statistical": "Conditional Gaussian posterior.",
+              "systematic": "Waveform, calibration and PSD errors are not marginalized."
+            },
+            "detection_claim": null
+          },
+          "sampling": {
+            "split_rhat": 1.0015908306166306,
+            "mean_mcse_batch": 0.002548093939179188,
+            "mean": 1.362043963055025,
+            "sigma": 0.1521803938650264,
+            "batch_size": 128,
+            "batch_count": 128
+          },
+          "seed": 65537,
+          "draws_per_chain": 4096,
+          "warmup_per_chain": 1024,
+          "acceptance_fraction": [
+            0.447021484375,
+            0.44580078125,
+            0.4443359375,
+            0.427978515625
+          ],
+          "draws_sha256": "f244ceb5f39205463bf6d5c32eb85a3e4201100ff65552c662b3958d7adc884d",
+          "independent_normal_draw_mean": 1.363573233677281,
+          "sampler_policy": {
+            "version": 1,
+            "chains": 4,
+            "target": "one signed amplitude; proper normal prior",
+            "sampler": "random-walk Metropolis with fixed proposal after initialization",
+            "diagnostic": "ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS",
+            "split_rhat_limit": 1.05,
+            "moment_sigma_tolerance": 0.08
+          },
+          "detection_claim": null
+        },
+        "checks": [
+          {
+            "name": "fft_vs_direct_dft",
+            "passed": true,
+            "detail": "Every active input bin is independently evaluated."
+          },
+          {
+            "name": "analytic_vs_quadrature_log_evidence",
+            "passed": true,
+            "detail": {
+              "analytic": 39.71014327269171,
+              "quadrature": 39.710143272691674,
+              "tail": "Truncated at nine posterior standard deviations; convergence check, not a certified bound."
+            }
+          },
+          {
+            "name": "posterior_stationary_point",
+            "passed": true,
+            "detail": "Posterior mean satisfies the independently evaluated normal equation."
+          },
+          {
+            "name": "negative_control",
+            "passed": true,
+            "detail": "The same tolerance rejects a perturbed log Bayes factor."
+          },
+          {
+            "name": "declared_psd_lineage",
+            "passed": true,
+            "detail": {
+              "fit_sources": [
+                "known-noise-model-v1"
+              ],
+              "check_sources": [
+                "synthetic-injection-v1"
+              ],
+              "parents": {},
+              "declared_ancestry_disjoint": true,
+              "limit": "User-supplied lineage is checked for consistency, not independently authenticated."
+            }
+          },
+          {
+            "name": "split_chain_agreement",
+            "passed": true,
+            "detail": {
+              "split_rhat": 1.0015908306166306,
+              "mean_mcse_batch": 0.002548093939179188,
+              "mean": 1.362043963055025,
+              "sigma": 0.1521803938650264,
+              "batch_size": 128,
+              "batch_count": 128
+            }
+          },
+          {
+            "name": "mean_matches_analytic",
+            "passed": true,
+            "detail": {
+              "difference": -0.0015924005813385822,
+              "six_mcse": 0.015288563635075128
+            }
+          },
+          {
+            "name": "width_matches_analytic",
+            "passed": true,
+            "detail": {
+              "ratio": 1.0094505337975905
+            }
+          },
+          {
+            "name": "direct_sampler_agreement",
+            "passed": true,
+            "detail": {
+              "direct_mean": 1.363573233677281,
+              "direct_sigma": 0.15062869272012108
+            }
+          },
+          {
+            "name": "chains_move",
+            "passed": true,
+            "detail": {
+              "acceptance_fraction": [
+                0.447021484375,
+                0.44580078125,
+                0.4443359375,
+                0.427978515625
+              ]
+            }
+          }
+        ],
+        "contract": {
+          "claim": "Sampler agreement for the declared fixed-template, one-amplitude Gaussian model.",
+          "routes": [
+            "Gaussian completion of square",
+            "independent direct-DFT likelihood",
+            "numerical integration of likelihood times normalized prior"
+          ],
+          "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+          "numerical_policy": {
+            "version": 1,
+            "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+            "agreement_rtol": 1e-09,
+            "max_samples": 512,
+            "endpoints": "exclude DC and Nyquist",
+            "transform": "dt times unnormalized forward DFT; periodic finite segment",
+            "noise": "stationary Gaussian, known one-sided PSD, conditional on declaration",
+            "no_detection_claim": true,
+            "constants": "IAU 2015 nominal solar GM and exact SI c; not measured solar mass"
+          },
+          "shared": [
+            "binary64 arithmetic",
+            "declared model and mathematical definitions"
+          ],
+          "limits": [
+            "This is not full binary parameter estimation; mass, spin, sky position and distance are not jointly inferred.",
+            "A Bayes factor is prior dependent and does not itself provide detection confidence.",
+            "Model mismatch and non-Gaussian noise can invalidate credible intervals.",
+            "Numerical comparisons are not certified error bounds or independent physical validation.",
+            "Diagnostics do not prove convergence in general models.",
+            "Batch MCSE and ordinary split R-hat are finite-draw diagnostics; no tail ESS claim.",
+            "Mass, distance, time, spin, waveform and PSD parameters are not sampled."
+          ]
+        },
+        "input_sha256": "94aea033644711524b8600ef4eb668d6f3635226a7615876cde29e03c66bf063",
+        "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+        "label_scope": "VERIFIED applies only to the stated contract, not to arbitrary scientific correctness."
+      }
+    },
+    {
+      "seed": 65537,
+      "prior_sigma": 1,
+      "report": {
+        "schema_version": 1,
+        "tool": "gw_sampler",
+        "status": "VERIFIED",
+        "result": {
+          "analytic": {
+            "posterior_mean": 1.4634146341463414,
+            "posterior_sigma": 0.1561737618886061,
+            "credible_interval": [
+              1.2065316554692123,
+              1.7202976128234706
+            ],
+            "credible_level": 0.9,
+            "prior": {
+              "distribution": "normal",
+              "mean": 0.0,
+              "sigma": 1.0
+            },
+            "log_bayes_factor_vs_zero_amplitude": 42.045652991038075,
+            "quadrature_log_bayes_factor": 42.04565299103804,
+            "amplitude_mle": 1.5,
+            "amplitude_standard_error": 0.158113883008419,
+            "residual_band_chi_square_at_posterior_mean": 0.05353955978584134,
+            "conditioning": "Fixed template, phase, time, band, known PSD and Gaussian noise. Signed dimensionless amplitude; proper normal prior.",
+            "uncertainty": {
+              "statistical": "Conditional Gaussian posterior.",
+              "systematic": "Waveform, calibration and PSD errors are not marginalized."
+            },
+            "detection_claim": null
+          },
+          "sampling": {
+            "split_rhat": 1.0015908306166306,
+            "mean_mcse_batch": 0.0026396712646713405,
+            "mean": 1.4617650034197132,
+            "sigma": 0.15764968730363124,
+            "batch_size": 128,
+            "batch_count": 128
+          },
+          "seed": 65537,
+          "draws_per_chain": 4096,
+          "warmup_per_chain": 1024,
+          "acceptance_fraction": [
+            0.447021484375,
+            0.44580078125,
+            0.4443359375,
+            0.427978515625
+          ],
+          "draws_sha256": "30254da3a6affa9d84ea3c61f2cfadd6596ec3f63aab1b6be36ecd95952fa5c6",
+          "independent_normal_draw_mean": 1.4633492353255337,
+          "sampler_policy": {
+            "version": 1,
+            "chains": 4,
+            "target": "one signed amplitude; proper normal prior",
+            "sampler": "random-walk Metropolis with fixed proposal after initialization",
+            "diagnostic": "ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS",
+            "split_rhat_limit": 1.05,
+            "moment_sigma_tolerance": 0.08
+          },
+          "detection_claim": null
+        },
+        "checks": [
+          {
+            "name": "fft_vs_direct_dft",
+            "passed": true,
+            "detail": "Every active input bin is independently evaluated."
+          },
+          {
+            "name": "analytic_vs_quadrature_log_evidence",
+            "passed": true,
+            "detail": {
+              "analytic": 42.045652991038075,
+              "quadrature": 42.04565299103804,
+              "tail": "Truncated at nine posterior standard deviations; convergence check, not a certified bound."
+            }
+          },
+          {
+            "name": "posterior_stationary_point",
+            "passed": true,
+            "detail": "Posterior mean satisfies the independently evaluated normal equation."
+          },
+          {
+            "name": "negative_control",
+            "passed": true,
+            "detail": "The same tolerance rejects a perturbed log Bayes factor."
+          },
+          {
+            "name": "declared_psd_lineage",
+            "passed": true,
+            "detail": {
+              "fit_sources": [
+                "known-noise-model-v1"
+              ],
+              "check_sources": [
+                "synthetic-injection-v1"
+              ],
+              "parents": {},
+              "declared_ancestry_disjoint": true,
+              "limit": "User-supplied lineage is checked for consistency, not independently authenticated."
+            }
+          },
+          {
+            "name": "split_chain_agreement",
+            "passed": true,
+            "detail": {
+              "split_rhat": 1.0015908306166306,
+              "mean_mcse_batch": 0.0026396712646713405,
+              "mean": 1.4617650034197132,
+              "sigma": 0.15764968730363124,
+              "batch_size": 128,
+              "batch_count": 128
+            }
+          },
+          {
+            "name": "mean_matches_analytic",
+            "passed": true,
+            "detail": {
+              "difference": -0.0016496307266282706,
+              "six_mcse": 0.015838027588028044
+            }
+          },
+          {
+            "name": "width_matches_analytic",
+            "passed": true,
+            "detail": {
+              "ratio": 1.0094505337975905
+            }
+          },
+          {
+            "name": "direct_sampler_agreement",
+            "passed": true,
+            "detail": {
+              "direct_mean": 1.4633492353255337,
+              "direct_sigma": 0.15604221873248283
+            }
+          },
+          {
+            "name": "chains_move",
+            "passed": true,
+            "detail": {
+              "acceptance_fraction": [
+                0.447021484375,
+                0.44580078125,
+                0.4443359375,
+                0.427978515625
+              ]
+            }
+          }
+        ],
+        "contract": {
+          "claim": "Sampler agreement for the declared fixed-template, one-amplitude Gaussian model.",
+          "routes": [
+            "Gaussian completion of square",
+            "independent direct-DFT likelihood",
+            "numerical integration of likelihood times normalized prior"
+          ],
+          "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+          "numerical_policy": {
+            "version": 1,
+            "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+            "agreement_rtol": 1e-09,
+            "max_samples": 512,
+            "endpoints": "exclude DC and Nyquist",
+            "transform": "dt times unnormalized forward DFT; periodic finite segment",
+            "noise": "stationary Gaussian, known one-sided PSD, conditional on declaration",
+            "no_detection_claim": true,
+            "constants": "IAU 2015 nominal solar GM and exact SI c; not measured solar mass"
+          },
+          "shared": [
+            "binary64 arithmetic",
+            "declared model and mathematical definitions"
+          ],
+          "limits": [
+            "This is not full binary parameter estimation; mass, spin, sky position and distance are not jointly inferred.",
+            "A Bayes factor is prior dependent and does not itself provide detection confidence.",
+            "Model mismatch and non-Gaussian noise can invalidate credible intervals.",
+            "Numerical comparisons are not certified error bounds or independent physical validation.",
+            "Diagnostics do not prove convergence in general models.",
+            "Batch MCSE and ordinary split R-hat are finite-draw diagnostics; no tail ESS claim.",
+            "Mass, distance, time, spin, waveform and PSD parameters are not sampled."
+          ]
+        },
+        "input_sha256": "ff0afc8e30cece427f77727b5bb6711df16977d33ab9335a416660e74b2856a2",
+        "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+        "label_scope": "VERIFIED applies only to the stated contract, not to arbitrary scientific correctness."
+      }
+    },
+    {
+      "seed": 65537,
+      "prior_sigma": 10,
+      "report": {
+        "schema_version": 1,
+        "tool": "gw_sampler",
+        "status": "VERIFIED",
+        "result": {
+          "analytic": {
+            "posterior_mean": 1.4996250937265685,
+            "posterior_sigma": 0.1580941224780652,
+            "credible_interval": [
+              1.2395834029688129,
+              1.7596667844843241
+            ],
+            "credible_level": 0.9,
+            "prior": {
+              "distribution": "normal",
+              "mean": 0.0,
+              "sigma": 10.0
+            },
+            "log_bayes_factor_vs_zero_amplitude": 40.84160300736842,
+            "quadrature_log_bayes_factor": 40.841603007368384,
+            "amplitude_mle": 1.5,
+            "amplitude_standard_error": 0.158113883008419,
+            "residual_band_chi_square_at_posterior_mean": 5.622188554326693e-06,
+            "conditioning": "Fixed template, phase, time, band, known PSD and Gaussian noise. Signed dimensionless amplitude; proper normal prior.",
+            "uncertainty": {
+              "statistical": "Conditional Gaussian posterior.",
+              "systematic": "Waveform, calibration and PSD errors are not marginalized."
+            },
+            "detection_claim": null
+          },
+          "sampling": {
+            "split_rhat": 1.0015908306166306,
+            "mean_mcse_batch": 0.002672129474069012,
+            "mean": 1.4979551786333716,
+            "sigma": 0.15958819632574459,
+            "batch_size": 128,
+            "batch_count": 128
+          },
+          "seed": 65537,
+          "draws_per_chain": 4096,
+          "warmup_per_chain": 1024,
+          "acceptance_fraction": [
+            0.447021484375,
+            0.44580078125,
+            0.4443359375,
+            0.427978515625
+          ],
+          "draws_sha256": "3ab356ae7d13b834d5068de98bf56e9b7d0ca787893810a80fb87c495601cf92",
+          "independent_normal_draw_mean": 1.499558890741754,
+          "sampler_policy": {
+            "version": 1,
+            "chains": 4,
+            "target": "one signed amplitude; proper normal prior",
+            "sampler": "random-walk Metropolis with fixed proposal after initialization",
+            "diagnostic": "ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS",
+            "split_rhat_limit": 1.05,
+            "moment_sigma_tolerance": 0.08
+          },
+          "detection_claim": null
+        },
+        "checks": [
+          {
+            "name": "fft_vs_direct_dft",
+            "passed": true,
+            "detail": "Every active input bin is independently evaluated."
+          },
+          {
+            "name": "analytic_vs_quadrature_log_evidence",
+            "passed": true,
+            "detail": {
+              "analytic": 40.84160300736842,
+              "quadrature": 40.841603007368384,
+              "tail": "Truncated at nine posterior standard deviations; convergence check, not a certified bound."
+            }
+          },
+          {
+            "name": "posterior_stationary_point",
+            "passed": true,
+            "detail": "Posterior mean satisfies the independently evaluated normal equation."
+          },
+          {
+            "name": "negative_control",
+            "passed": true,
+            "detail": "The same tolerance rejects a perturbed log Bayes factor."
+          },
+          {
+            "name": "declared_psd_lineage",
+            "passed": true,
+            "detail": {
+              "fit_sources": [
+                "known-noise-model-v1"
+              ],
+              "check_sources": [
+                "synthetic-injection-v1"
+              ],
+              "parents": {},
+              "declared_ancestry_disjoint": true,
+              "limit": "User-supplied lineage is checked for consistency, not independently authenticated."
+            }
+          },
+          {
+            "name": "split_chain_agreement",
+            "passed": true,
+            "detail": {
+              "split_rhat": 1.0015908306166306,
+              "mean_mcse_batch": 0.002672129474069012,
+              "mean": 1.4979551786333716,
+              "sigma": 0.15958819632574459,
+              "batch_size": 128,
+              "batch_count": 128
+            }
+          },
+          {
+            "name": "mean_matches_analytic",
+            "passed": true,
+            "detail": {
+              "difference": -0.0016699150931969164,
+              "six_mcse": 0.016032776844414072
+            }
+          },
+          {
+            "name": "width_matches_analytic",
+            "passed": true,
+            "detail": {
+              "ratio": 1.0094505337975905
+            }
+          },
+          {
+            "name": "direct_sampler_agreement",
+            "passed": true,
+            "detail": {
+              "direct_mean": 1.499558890741754,
+              "direct_sigma": 0.1579609618268533
+            }
+          },
+          {
+            "name": "chains_move",
+            "passed": true,
+            "detail": {
+              "acceptance_fraction": [
+                0.447021484375,
+                0.44580078125,
+                0.4443359375,
+                0.427978515625
+              ]
+            }
+          }
+        ],
+        "contract": {
+          "claim": "Sampler agreement for the declared fixed-template, one-amplitude Gaussian model.",
+          "routes": [
+            "Gaussian completion of square",
+            "independent direct-DFT likelihood",
+            "numerical integration of likelihood times normalized prior"
+          ],
+          "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+          "numerical_policy": {
+            "version": 1,
+            "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+            "agreement_rtol": 1e-09,
+            "max_samples": 512,
+            "endpoints": "exclude DC and Nyquist",
+            "transform": "dt times unnormalized forward DFT; periodic finite segment",
+            "noise": "stationary Gaussian, known one-sided PSD, conditional on declaration",
+            "no_detection_claim": true,
+            "constants": "IAU 2015 nominal solar GM and exact SI c; not measured solar mass"
+          },
+          "shared": [
+            "binary64 arithmetic",
+            "declared model and mathematical definitions"
+          ],
+          "limits": [
+            "This is not full binary parameter estimation; mass, spin, sky position and distance are not jointly inferred.",
+            "A Bayes factor is prior dependent and does not itself provide detection confidence.",
+            "Model mismatch and non-Gaussian noise can invalidate credible intervals.",
+            "Numerical comparisons are not certified error bounds or independent physical validation.",
+            "Diagnostics do not prove convergence in general models.",
+            "Batch MCSE and ordinary split R-hat are finite-draw diagnostics; no tail ESS claim.",
+            "Mass, distance, time, spin, waveform and PSD parameters are not sampled."
+          ]
+        },
+        "input_sha256": "eba779fbceeb8caa9f702d00d87e3f9831151ef6a5b2557bc34a734b93e79482",
+        "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+        "label_scope": "VERIFIED applies only to the stated contract, not to arbitrary scientific correctness."
+      }
+    },
+    {
+      "seed": 104729,
+      "prior_sigma": 0.5,
+      "report": {
+        "schema_version": 1,
+        "tool": "gw_sampler",
+        "status": "VERIFIED",
+        "result": {
+          "analytic": {
+            "posterior_mean": 1.3636363636363635,
+            "posterior_sigma": 0.15075567228888184,
+            "credible_interval": [
+              1.1156653492884887,
+              1.6116073779842384
+            ],
+            "credible_level": 0.9,
+            "prior": {
+              "distribution": "normal",
+              "mean": 0.0,
+              "sigma": 0.5
+            },
+            "log_bayes_factor_vs_zero_amplitude": 39.71014327269171,
+            "quadrature_log_bayes_factor": 39.710143272691674,
+            "amplitude_mle": 1.5,
+            "amplitude_standard_error": 0.158113883008419,
+            "residual_band_chi_square_at_posterior_mean": 0.7438016528925612,
+            "conditioning": "Fixed template, phase, time, band, known PSD and Gaussian noise. Signed dimensionless amplitude; proper normal prior.",
+            "uncertainty": {
+              "statistical": "Conditional Gaussian posterior.",
+              "systematic": "Waveform, calibration and PSD errors are not marginalized."
+            },
+            "detection_claim": null
+          },
+          "sampling": {
+            "split_rhat": 1.001369740596994,
+            "mean_mcse_batch": 0.0025296128837603103,
+            "mean": 1.3633667882476532,
+            "sigma": 0.15045154812679126,
+            "batch_size": 128,
+            "batch_count": 128
+          },
+          "seed": 104729,
+          "draws_per_chain": 4096,
+          "warmup_per_chain": 1024,
+          "acceptance_fraction": [
+            0.44482421875,
+            0.4326171875,
+            0.451171875,
+            0.4345703125
+          ],
+          "draws_sha256": "8b39cb4ec04e020ea1b6289f3ee38b841a32f3f7c3680f2c20eeb9c210060a30",
+          "independent_normal_draw_mean": 1.3639143932247242,
+          "sampler_policy": {
+            "version": 1,
+            "chains": 4,
+            "target": "one signed amplitude; proper normal prior",
+            "sampler": "random-walk Metropolis with fixed proposal after initialization",
+            "diagnostic": "ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS",
+            "split_rhat_limit": 1.05,
+            "moment_sigma_tolerance": 0.08
+          },
+          "detection_claim": null
+        },
+        "checks": [
+          {
+            "name": "fft_vs_direct_dft",
+            "passed": true,
+            "detail": "Every active input bin is independently evaluated."
+          },
+          {
+            "name": "analytic_vs_quadrature_log_evidence",
+            "passed": true,
+            "detail": {
+              "analytic": 39.71014327269171,
+              "quadrature": 39.710143272691674,
+              "tail": "Truncated at nine posterior standard deviations; convergence check, not a certified bound."
+            }
+          },
+          {
+            "name": "posterior_stationary_point",
+            "passed": true,
+            "detail": "Posterior mean satisfies the independently evaluated normal equation."
+          },
+          {
+            "name": "negative_control",
+            "passed": true,
+            "detail": "The same tolerance rejects a perturbed log Bayes factor."
+          },
+          {
+            "name": "declared_psd_lineage",
+            "passed": true,
+            "detail": {
+              "fit_sources": [
+                "known-noise-model-v1"
+              ],
+              "check_sources": [
+                "synthetic-injection-v1"
+              ],
+              "parents": {},
+              "declared_ancestry_disjoint": true,
+              "limit": "User-supplied lineage is checked for consistency, not independently authenticated."
+            }
+          },
+          {
+            "name": "split_chain_agreement",
+            "passed": true,
+            "detail": {
+              "split_rhat": 1.001369740596994,
+              "mean_mcse_batch": 0.0025296128837603103,
+              "mean": 1.3633667882476532,
+              "sigma": 0.15045154812679126,
+              "batch_size": 128,
+              "batch_count": 128
+            }
+          },
+          {
+            "name": "mean_matches_analytic",
+            "passed": true,
+            "detail": {
+              "difference": -0.00026957538871030806,
+              "six_mcse": 0.015177677302561862
+            }
+          },
+          {
+            "name": "width_matches_analytic",
+            "passed": true,
+            "detail": {
+              "ratio": 0.9979826685293286
+            }
+          },
+          {
+            "name": "direct_sampler_agreement",
+            "passed": true,
+            "detail": {
+              "direct_mean": 1.3639143932247242,
+              "direct_sigma": 0.15177229573321116
+            }
+          },
+          {
+            "name": "chains_move",
+            "passed": true,
+            "detail": {
+              "acceptance_fraction": [
+                0.44482421875,
+                0.4326171875,
+                0.451171875,
+                0.4345703125
+              ]
+            }
+          }
+        ],
+        "contract": {
+          "claim": "Sampler agreement for the declared fixed-template, one-amplitude Gaussian model.",
+          "routes": [
+            "Gaussian completion of square",
+            "independent direct-DFT likelihood",
+            "numerical integration of likelihood times normalized prior"
+          ],
+          "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+          "numerical_policy": {
+            "version": 1,
+            "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+            "agreement_rtol": 1e-09,
+            "max_samples": 512,
+            "endpoints": "exclude DC and Nyquist",
+            "transform": "dt times unnormalized forward DFT; periodic finite segment",
+            "noise": "stationary Gaussian, known one-sided PSD, conditional on declaration",
+            "no_detection_claim": true,
+            "constants": "IAU 2015 nominal solar GM and exact SI c; not measured solar mass"
+          },
+          "shared": [
+            "binary64 arithmetic",
+            "declared model and mathematical definitions"
+          ],
+          "limits": [
+            "This is not full binary parameter estimation; mass, spin, sky position and distance are not jointly inferred.",
+            "A Bayes factor is prior dependent and does not itself provide detection confidence.",
+            "Model mismatch and non-Gaussian noise can invalidate credible intervals.",
+            "Numerical comparisons are not certified error bounds or independent physical validation.",
+            "Diagnostics do not prove convergence in general models.",
+            "Batch MCSE and ordinary split R-hat are finite-draw diagnostics; no tail ESS claim.",
+            "Mass, distance, time, spin, waveform and PSD parameters are not sampled."
+          ]
+        },
+        "input_sha256": "21074e04db1f178a7e11ed75592893c81e93bbf3a9ce77f398908f6dcbfbcd38",
+        "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+        "label_scope": "VERIFIED applies only to the stated contract, not to arbitrary scientific correctness."
+      }
+    },
+    {
+      "seed": 104729,
+      "prior_sigma": 1,
+      "report": {
+        "schema_version": 1,
+        "tool": "gw_sampler",
+        "status": "VERIFIED",
+        "result": {
+          "analytic": {
+            "posterior_mean": 1.4634146341463414,
+            "posterior_sigma": 0.1561737618886061,
+            "credible_interval": [
+              1.2065316554692123,
+              1.7202976128234706
+            ],
+            "credible_level": 0.9,
+            "prior": {
+              "distribution": "normal",
+              "mean": 0.0,
+              "sigma": 1.0
+            },
+            "log_bayes_factor_vs_zero_amplitude": 42.045652991038075,
+            "quadrature_log_bayes_factor": 42.04565299103804,
+            "amplitude_mle": 1.5,
+            "amplitude_standard_error": 0.158113883008419,
+            "residual_band_chi_square_at_posterior_mean": 0.05353955978584134,
+            "conditioning": "Fixed template, phase, time, band, known PSD and Gaussian noise. Signed dimensionless amplitude; proper normal prior.",
+            "uncertainty": {
+              "statistical": "Conditional Gaussian posterior.",
+              "systematic": "Waveform, calibration and PSD errors are not marginalized."
+            },
+            "detection_claim": null
+          },
+          "sampling": {
+            "split_rhat": 1.001369740596994,
+            "mean_mcse_batch": 0.0026205260086115405,
+            "mean": 1.4631353703420131,
+            "sigma": 0.1558587076438551,
+            "batch_size": 128,
+            "batch_count": 128
+          },
+          "seed": 104729,
+          "draws_per_chain": 4096,
+          "warmup_per_chain": 1024,
+          "acceptance_fraction": [
+            0.44482421875,
+            0.4326171875,
+            0.451171875,
+            0.4345703125
+          ],
+          "draws_sha256": "073c4214d37d959fd26d3dd89d199dc66154c01a3b110c595e88db4940f967d8",
+          "independent_normal_draw_mean": 1.4637026559903714,
+          "sampler_policy": {
+            "version": 1,
+            "chains": 4,
+            "target": "one signed amplitude; proper normal prior",
+            "sampler": "random-walk Metropolis with fixed proposal after initialization",
+            "diagnostic": "ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS",
+            "split_rhat_limit": 1.05,
+            "moment_sigma_tolerance": 0.08
+          },
+          "detection_claim": null
+        },
+        "checks": [
+          {
+            "name": "fft_vs_direct_dft",
+            "passed": true,
+            "detail": "Every active input bin is independently evaluated."
+          },
+          {
+            "name": "analytic_vs_quadrature_log_evidence",
+            "passed": true,
+            "detail": {
+              "analytic": 42.045652991038075,
+              "quadrature": 42.04565299103804,
+              "tail": "Truncated at nine posterior standard deviations; convergence check, not a certified bound."
+            }
+          },
+          {
+            "name": "posterior_stationary_point",
+            "passed": true,
+            "detail": "Posterior mean satisfies the independently evaluated normal equation."
+          },
+          {
+            "name": "negative_control",
+            "passed": true,
+            "detail": "The same tolerance rejects a perturbed log Bayes factor."
+          },
+          {
+            "name": "declared_psd_lineage",
+            "passed": true,
+            "detail": {
+              "fit_sources": [
+                "known-noise-model-v1"
+              ],
+              "check_sources": [
+                "synthetic-injection-v1"
+              ],
+              "parents": {},
+              "declared_ancestry_disjoint": true,
+              "limit": "User-supplied lineage is checked for consistency, not independently authenticated."
+            }
+          },
+          {
+            "name": "split_chain_agreement",
+            "passed": true,
+            "detail": {
+              "split_rhat": 1.001369740596994,
+              "mean_mcse_batch": 0.0026205260086115405,
+              "mean": 1.4631353703420131,
+              "sigma": 0.1558587076438551,
+              "batch_size": 128,
+              "batch_count": 128
+            }
+          },
+          {
+            "name": "mean_matches_analytic",
+            "passed": true,
+            "detail": {
+              "difference": -0.0002792638043283002,
+              "six_mcse": 0.015723156051669244
+            }
+          },
+          {
+            "name": "width_matches_analytic",
+            "passed": true,
+            "detail": {
+              "ratio": 0.9979826685293287
+            }
+          },
+          {
+            "name": "direct_sampler_agreement",
+            "passed": true,
+            "detail": {
+              "direct_mean": 1.4637026559903714,
+              "direct_sigma": 0.15722692231245286
+            }
+          },
+          {
+            "name": "chains_move",
+            "passed": true,
+            "detail": {
+              "acceptance_fraction": [
+                0.44482421875,
+                0.4326171875,
+                0.451171875,
+                0.4345703125
+              ]
+            }
+          }
+        ],
+        "contract": {
+          "claim": "Sampler agreement for the declared fixed-template, one-amplitude Gaussian model.",
+          "routes": [
+            "Gaussian completion of square",
+            "independent direct-DFT likelihood",
+            "numerical integration of likelihood times normalized prior"
+          ],
+          "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+          "numerical_policy": {
+            "version": 1,
+            "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+            "agreement_rtol": 1e-09,
+            "max_samples": 512,
+            "endpoints": "exclude DC and Nyquist",
+            "transform": "dt times unnormalized forward DFT; periodic finite segment",
+            "noise": "stationary Gaussian, known one-sided PSD, conditional on declaration",
+            "no_detection_claim": true,
+            "constants": "IAU 2015 nominal solar GM and exact SI c; not measured solar mass"
+          },
+          "shared": [
+            "binary64 arithmetic",
+            "declared model and mathematical definitions"
+          ],
+          "limits": [
+            "This is not full binary parameter estimation; mass, spin, sky position and distance are not jointly inferred.",
+            "A Bayes factor is prior dependent and does not itself provide detection confidence.",
+            "Model mismatch and non-Gaussian noise can invalidate credible intervals.",
+            "Numerical comparisons are not certified error bounds or independent physical validation.",
+            "Diagnostics do not prove convergence in general models.",
+            "Batch MCSE and ordinary split R-hat are finite-draw diagnostics; no tail ESS claim.",
+            "Mass, distance, time, spin, waveform and PSD parameters are not sampled."
+          ]
+        },
+        "input_sha256": "4caa820cf2db560c550664f1e7b70a8cba82e0b30d1ea0e6f5eb8ba48c9987e2",
+        "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+        "label_scope": "VERIFIED applies only to the stated contract, not to arbitrary scientific correctness."
+      }
+    },
+    {
+      "seed": 104729,
+      "prior_sigma": 10,
+      "report": {
+        "schema_version": 1,
+        "tool": "gw_sampler",
+        "status": "VERIFIED",
+        "result": {
+          "analytic": {
+            "posterior_mean": 1.4996250937265685,
+            "posterior_sigma": 0.1580941224780652,
+            "credible_interval": [
+              1.2395834029688129,
+              1.7596667844843241
+            ],
+            "credible_level": 0.9,
+            "prior": {
+              "distribution": "normal",
+              "mean": 0.0,
+              "sigma": 10.0
+            },
+            "log_bayes_factor_vs_zero_amplitude": 40.84160300736842,
+            "quadrature_log_bayes_factor": 40.841603007368384,
+            "amplitude_mle": 1.5,
+            "amplitude_standard_error": 0.158113883008419,
+            "residual_band_chi_square_at_posterior_mean": 5.622188554326693e-06,
+            "conditioning": "Fixed template, phase, time, band, known PSD and Gaussian noise. Signed dimensionless amplitude; proper normal prior.",
+            "uncertainty": {
+              "statistical": "Conditional Gaussian posterior.",
+              "systematic": "Waveform, calibration and PSD errors are not marginalized."
+            },
+            "detection_claim": null
+          },
+          "sampling": {
+            "split_rhat": 1.001369740596994,
+            "mean_mcse_batch": 0.0026527488020547793,
+            "mean": 1.4993423960086467,
+            "sigma": 0.15777519422946204,
+            "batch_size": 128,
+            "batch_count": 128
+          },
+          "seed": 104729,
+          "draws_per_chain": 4096,
+          "warmup_per_chain": 1024,
+          "acceptance_fraction": [
+            0.44482421875,
+            0.4326171875,
+            0.451171875,
+            0.4345703125
+          ],
+          "draws_sha256": "7a90c1570835fdbafbe440c3d87081742b57732bbd445757b00aada1a043b51f",
+          "independent_normal_draw_mean": 1.4999166571757407,
+          "sampler_policy": {
+            "version": 1,
+            "chains": 4,
+            "target": "one signed amplitude; proper normal prior",
+            "sampler": "random-walk Metropolis with fixed proposal after initialization",
+            "diagnostic": "ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS",
+            "split_rhat_limit": 1.05,
+            "moment_sigma_tolerance": 0.08
+          },
+          "detection_claim": null
+        },
+        "checks": [
+          {
+            "name": "fft_vs_direct_dft",
+            "passed": true,
+            "detail": "Every active input bin is independently evaluated."
+          },
+          {
+            "name": "analytic_vs_quadrature_log_evidence",
+            "passed": true,
+            "detail": {
+              "analytic": 40.84160300736842,
+              "quadrature": 40.841603007368384,
+              "tail": "Truncated at nine posterior standard deviations; convergence check, not a certified bound."
+            }
+          },
+          {
+            "name": "posterior_stationary_point",
+            "passed": true,
+            "detail": "Posterior mean satisfies the independently evaluated normal equation."
+          },
+          {
+            "name": "negative_control",
+            "passed": true,
+            "detail": "The same tolerance rejects a perturbed log Bayes factor."
+          },
+          {
+            "name": "declared_psd_lineage",
+            "passed": true,
+            "detail": {
+              "fit_sources": [
+                "known-noise-model-v1"
+              ],
+              "check_sources": [
+                "synthetic-injection-v1"
+              ],
+              "parents": {},
+              "declared_ancestry_disjoint": true,
+              "limit": "User-supplied lineage is checked for consistency, not independently authenticated."
+            }
+          },
+          {
+            "name": "split_chain_agreement",
+            "passed": true,
+            "detail": {
+              "split_rhat": 1.001369740596994,
+              "mean_mcse_batch": 0.0026527488020547793,
+              "mean": 1.4993423960086467,
+              "sigma": 0.15777519422946204,
+              "batch_size": 128,
+              "batch_count": 128
+            }
+          },
+          {
+            "name": "mean_matches_analytic",
+            "passed": true,
+            "detail": {
+              "difference": -0.000282697717921776,
+              "six_mcse": 0.015916492812328674
+            }
+          },
+          {
+            "name": "width_matches_analytic",
+            "passed": true,
+            "detail": {
+              "ratio": 0.9979826685293287
+            }
+          },
+          {
+            "name": "direct_sampler_agreement",
+            "passed": true,
+            "detail": {
+              "direct_mean": 1.4999166571757407,
+              "direct_sigma": 0.15916023288626194
+            }
+          },
+          {
+            "name": "chains_move",
+            "passed": true,
+            "detail": {
+              "acceptance_fraction": [
+                0.44482421875,
+                0.4326171875,
+                0.451171875,
+                0.4345703125
+              ]
+            }
+          }
+        ],
+        "contract": {
+          "claim": "Sampler agreement for the declared fixed-template, one-amplitude Gaussian model.",
+          "routes": [
+            "Gaussian completion of square",
+            "independent direct-DFT likelihood",
+            "numerical integration of likelihood times normalized prior"
+          ],
+          "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+          "numerical_policy": {
+            "version": 1,
+            "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+            "agreement_rtol": 1e-09,
+            "max_samples": 512,
+            "endpoints": "exclude DC and Nyquist",
+            "transform": "dt times unnormalized forward DFT; periodic finite segment",
+            "noise": "stationary Gaussian, known one-sided PSD, conditional on declaration",
+            "no_detection_claim": true,
+            "constants": "IAU 2015 nominal solar GM and exact SI c; not measured solar mass"
+          },
+          "shared": [
+            "binary64 arithmetic",
+            "declared model and mathematical definitions"
+          ],
+          "limits": [
+            "This is not full binary parameter estimation; mass, spin, sky position and distance are not jointly inferred.",
+            "A Bayes factor is prior dependent and does not itself provide detection confidence.",
+            "Model mismatch and non-Gaussian noise can invalidate credible intervals.",
+            "Numerical comparisons are not certified error bounds or independent physical validation.",
+            "Diagnostics do not prove convergence in general models.",
+            "Batch MCSE and ordinary split R-hat are finite-draw diagnostics; no tail ESS claim.",
+            "Mass, distance, time, spin, waveform and PSD parameters are not sampled."
+          ]
+        },
+        "input_sha256": "ef8636dda08e215fd9ca670c878f8fcf139115bdf40c80f8082376768cf42772",
+        "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+        "label_scope": "VERIFIED applies only to the stated contract, not to arbitrary scientific correctness."
+      }
+    },
+    {
+      "seed": 8675309,
+      "prior_sigma": 0.5,
+      "report": {
+        "schema_version": 1,
+        "tool": "gw_sampler",
+        "status": "VERIFIED",
+        "result": {
+          "analytic": {
+            "posterior_mean": 1.3636363636363635,
+            "posterior_sigma": 0.15075567228888184,
+            "credible_interval": [
+              1.1156653492884887,
+              1.6116073779842384
+            ],
+            "credible_level": 0.9,
+            "prior": {
+              "distribution": "normal",
+              "mean": 0.0,
+              "sigma": 0.5
+            },
+            "log_bayes_factor_vs_zero_amplitude": 39.71014327269171,
+            "quadrature_log_bayes_factor": 39.710143272691674,
+            "amplitude_mle": 1.5,
+            "amplitude_standard_error": 0.158113883008419,
+            "residual_band_chi_square_at_posterior_mean": 0.7438016528925612,
+            "conditioning": "Fixed template, phase, time, band, known PSD and Gaussian noise. Signed dimensionless amplitude; proper normal prior.",
+            "uncertainty": {
+              "statistical": "Conditional Gaussian posterior.",
+              "systematic": "Waveform, calibration and PSD errors are not marginalized."
+            },
+            "detection_claim": null
+          },
+          "sampling": {
+            "split_rhat": 1.0007373160287414,
+            "mean_mcse_batch": 0.002350726472233284,
+            "mean": 1.3672459408568038,
+            "sigma": 0.147438074191149,
+            "batch_size": 128,
+            "batch_count": 128
+          },
+          "seed": 8675309,
+          "draws_per_chain": 4096,
+          "warmup_per_chain": 1024,
+          "acceptance_fraction": [
+            0.439208984375,
+            0.43603515625,
+            0.44677734375,
+            0.43603515625
+          ],
+          "draws_sha256": "5bae02b5af32ef77dff97fd338121fd972b7b9233a82c1650826d1bb48b39678",
+          "independent_normal_draw_mean": 1.3615281075299415,
+          "sampler_policy": {
+            "version": 1,
+            "chains": 4,
+            "target": "one signed amplitude; proper normal prior",
+            "sampler": "random-walk Metropolis with fixed proposal after initialization",
+            "diagnostic": "ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS",
+            "split_rhat_limit": 1.05,
+            "moment_sigma_tolerance": 0.08
+          },
+          "detection_claim": null
+        },
+        "checks": [
+          {
+            "name": "fft_vs_direct_dft",
+            "passed": true,
+            "detail": "Every active input bin is independently evaluated."
+          },
+          {
+            "name": "analytic_vs_quadrature_log_evidence",
+            "passed": true,
+            "detail": {
+              "analytic": 39.71014327269171,
+              "quadrature": 39.710143272691674,
+              "tail": "Truncated at nine posterior standard deviations; convergence check, not a certified bound."
+            }
+          },
+          {
+            "name": "posterior_stationary_point",
+            "passed": true,
+            "detail": "Posterior mean satisfies the independently evaluated normal equation."
+          },
+          {
+            "name": "negative_control",
+            "passed": true,
+            "detail": "The same tolerance rejects a perturbed log Bayes factor."
+          },
+          {
+            "name": "declared_psd_lineage",
+            "passed": true,
+            "detail": {
+              "fit_sources": [
+                "known-noise-model-v1"
+              ],
+              "check_sources": [
+                "synthetic-injection-v1"
+              ],
+              "parents": {},
+              "declared_ancestry_disjoint": true,
+              "limit": "User-supplied lineage is checked for consistency, not independently authenticated."
+            }
+          },
+          {
+            "name": "split_chain_agreement",
+            "passed": true,
+            "detail": {
+              "split_rhat": 1.0007373160287414,
+              "mean_mcse_batch": 0.002350726472233284,
+              "mean": 1.3672459408568038,
+              "sigma": 0.147438074191149,
+              "batch_size": 128,
+              "batch_count": 128
+            }
+          },
+          {
+            "name": "mean_matches_analytic",
+            "passed": true,
+            "detail": {
+              "difference": 0.0036095772204403076,
+              "six_mcse": 0.014104358833399704
+            }
+          },
+          {
+            "name": "width_matches_analytic",
+            "passed": true,
+            "detail": {
+              "ratio": 0.9779935438092466
+            }
+          },
+          {
+            "name": "direct_sampler_agreement",
+            "passed": true,
+            "detail": {
+              "direct_mean": 1.3615281075299415,
+              "direct_sigma": 0.15072315201625905
+            }
+          },
+          {
+            "name": "chains_move",
+            "passed": true,
+            "detail": {
+              "acceptance_fraction": [
+                0.439208984375,
+                0.43603515625,
+                0.44677734375,
+                0.43603515625
+              ]
+            }
+          }
+        ],
+        "contract": {
+          "claim": "Sampler agreement for the declared fixed-template, one-amplitude Gaussian model.",
+          "routes": [
+            "Gaussian completion of square",
+            "independent direct-DFT likelihood",
+            "numerical integration of likelihood times normalized prior"
+          ],
+          "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+          "numerical_policy": {
+            "version": 1,
+            "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+            "agreement_rtol": 1e-09,
+            "max_samples": 512,
+            "endpoints": "exclude DC and Nyquist",
+            "transform": "dt times unnormalized forward DFT; periodic finite segment",
+            "noise": "stationary Gaussian, known one-sided PSD, conditional on declaration",
+            "no_detection_claim": true,
+            "constants": "IAU 2015 nominal solar GM and exact SI c; not measured solar mass"
+          },
+          "shared": [
+            "binary64 arithmetic",
+            "declared model and mathematical definitions"
+          ],
+          "limits": [
+            "This is not full binary parameter estimation; mass, spin, sky position and distance are not jointly inferred.",
+            "A Bayes factor is prior dependent and does not itself provide detection confidence.",
+            "Model mismatch and non-Gaussian noise can invalidate credible intervals.",
+            "Numerical comparisons are not certified error bounds or independent physical validation.",
+            "Diagnostics do not prove convergence in general models.",
+            "Batch MCSE and ordinary split R-hat are finite-draw diagnostics; no tail ESS claim.",
+            "Mass, distance, time, spin, waveform and PSD parameters are not sampled."
+          ]
+        },
+        "input_sha256": "19585342d142675f64148305027e79766319600f322f526bb34bfdb63df69b6e",
+        "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+        "label_scope": "VERIFIED applies only to the stated contract, not to arbitrary scientific correctness."
+      }
+    },
+    {
+      "seed": 8675309,
+      "prior_sigma": 1,
+      "report": {
+        "schema_version": 1,
+        "tool": "gw_sampler",
+        "status": "VERIFIED",
+        "result": {
+          "analytic": {
+            "posterior_mean": 1.4634146341463414,
+            "posterior_sigma": 0.1561737618886061,
+            "credible_interval": [
+              1.2065316554692123,
+              1.7202976128234706
+            ],
+            "credible_level": 0.9,
+            "prior": {
+              "distribution": "normal",
+              "mean": 0.0,
+              "sigma": 1.0
+            },
+            "log_bayes_factor_vs_zero_amplitude": 42.045652991038075,
+            "quadrature_log_bayes_factor": 42.04565299103804,
+            "amplitude_mle": 1.5,
+            "amplitude_standard_error": 0.158113883008419,
+            "residual_band_chi_square_at_posterior_mean": 0.05353955978584134,
+            "conditioning": "Fixed template, phase, time, band, known PSD and Gaussian noise. Signed dimensionless amplitude; proper normal prior.",
+            "uncertainty": {
+              "statistical": "Conditional Gaussian posterior.",
+              "systematic": "Waveform, calibration and PSD errors are not marginalized."
+            },
+            "detection_claim": null
+          },
+          "sampling": {
+            "split_rhat": 1.0007373160287414,
+            "mean_mcse_batch": 0.002435210501640799,
+            "mean": 1.4671539379137206,
+            "sigma": 0.15273693083945933,
+            "batch_size": 128,
+            "batch_count": 128
+          },
+          "seed": 8675309,
+          "draws_per_chain": 4096,
+          "warmup_per_chain": 1024,
+          "acceptance_fraction": [
+            0.439208984375,
+            0.43603515625,
+            0.44677734375,
+            0.43603515625
+          ],
+          "draws_sha256": "fa92afa07f9a5c474a406588bc89eabd845ba4dead80784c509b8281e536dc3c",
+          "independent_normal_draw_mean": 1.4612306082840598,
+          "sampler_policy": {
+            "version": 1,
+            "chains": 4,
+            "target": "one signed amplitude; proper normal prior",
+            "sampler": "random-walk Metropolis with fixed proposal after initialization",
+            "diagnostic": "ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS",
+            "split_rhat_limit": 1.05,
+            "moment_sigma_tolerance": 0.08
+          },
+          "detection_claim": null
+        },
+        "checks": [
+          {
+            "name": "fft_vs_direct_dft",
+            "passed": true,
+            "detail": "Every active input bin is independently evaluated."
+          },
+          {
+            "name": "analytic_vs_quadrature_log_evidence",
+            "passed": true,
+            "detail": {
+              "analytic": 42.045652991038075,
+              "quadrature": 42.04565299103804,
+              "tail": "Truncated at nine posterior standard deviations; convergence check, not a certified bound."
+            }
+          },
+          {
+            "name": "posterior_stationary_point",
+            "passed": true,
+            "detail": "Posterior mean satisfies the independently evaluated normal equation."
+          },
+          {
+            "name": "negative_control",
+            "passed": true,
+            "detail": "The same tolerance rejects a perturbed log Bayes factor."
+          },
+          {
+            "name": "declared_psd_lineage",
+            "passed": true,
+            "detail": {
+              "fit_sources": [
+                "known-noise-model-v1"
+              ],
+              "check_sources": [
+                "synthetic-injection-v1"
+              ],
+              "parents": {},
+              "declared_ancestry_disjoint": true,
+              "limit": "User-supplied lineage is checked for consistency, not independently authenticated."
+            }
+          },
+          {
+            "name": "split_chain_agreement",
+            "passed": true,
+            "detail": {
+              "split_rhat": 1.0007373160287414,
+              "mean_mcse_batch": 0.002435210501640799,
+              "mean": 1.4671539379137206,
+              "sigma": 0.15273693083945933,
+              "batch_size": 128,
+              "batch_count": 128
+            }
+          },
+          {
+            "name": "mean_matches_analytic",
+            "passed": true,
+            "detail": {
+              "difference": 0.0037393037673791873,
+              "six_mcse": 0.014611263009844794
+            }
+          },
+          {
+            "name": "width_matches_analytic",
+            "passed": true,
+            "detail": {
+              "ratio": 0.9779935438092465
+            }
+          },
+          {
+            "name": "direct_sampler_agreement",
+            "passed": true,
+            "detail": {
+              "direct_mean": 1.4612306082840598,
+              "direct_sigma": 0.15614007285232617
+            }
+          },
+          {
+            "name": "chains_move",
+            "passed": true,
+            "detail": {
+              "acceptance_fraction": [
+                0.439208984375,
+                0.43603515625,
+                0.44677734375,
+                0.43603515625
+              ]
+            }
+          }
+        ],
+        "contract": {
+          "claim": "Sampler agreement for the declared fixed-template, one-amplitude Gaussian model.",
+          "routes": [
+            "Gaussian completion of square",
+            "independent direct-DFT likelihood",
+            "numerical integration of likelihood times normalized prior"
+          ],
+          "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+          "numerical_policy": {
+            "version": 1,
+            "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+            "agreement_rtol": 1e-09,
+            "max_samples": 512,
+            "endpoints": "exclude DC and Nyquist",
+            "transform": "dt times unnormalized forward DFT; periodic finite segment",
+            "noise": "stationary Gaussian, known one-sided PSD, conditional on declaration",
+            "no_detection_claim": true,
+            "constants": "IAU 2015 nominal solar GM and exact SI c; not measured solar mass"
+          },
+          "shared": [
+            "binary64 arithmetic",
+            "declared model and mathematical definitions"
+          ],
+          "limits": [
+            "This is not full binary parameter estimation; mass, spin, sky position and distance are not jointly inferred.",
+            "A Bayes factor is prior dependent and does not itself provide detection confidence.",
+            "Model mismatch and non-Gaussian noise can invalidate credible intervals.",
+            "Numerical comparisons are not certified error bounds or independent physical validation.",
+            "Diagnostics do not prove convergence in general models.",
+            "Batch MCSE and ordinary split R-hat are finite-draw diagnostics; no tail ESS claim.",
+            "Mass, distance, time, spin, waveform and PSD parameters are not sampled."
+          ]
+        },
+        "input_sha256": "3865591d23e8873298cb65d72deaaf3a01276e368ff6f9aa00237062850f34f0",
+        "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+        "label_scope": "VERIFIED applies only to the stated contract, not to arbitrary scientific correctness."
+      }
+    },
+    {
+      "seed": 8675309,
+      "prior_sigma": 10,
+      "report": {
+        "schema_version": 1,
+        "tool": "gw_sampler",
+        "status": "VERIFIED",
+        "result": {
+          "analytic": {
+            "posterior_mean": 1.4996250937265685,
+            "posterior_sigma": 0.1580941224780652,
+            "credible_interval": [
+              1.2395834029688129,
+              1.7596667844843241
+            ],
+            "credible_level": 0.9,
+            "prior": {
+              "distribution": "normal",
+              "mean": 0.0,
+              "sigma": 10.0
+            },
+            "log_bayes_factor_vs_zero_amplitude": 40.84160300736842,
+            "quadrature_log_bayes_factor": 40.841603007368384,
+            "amplitude_mle": 1.5,
+            "amplitude_standard_error": 0.158113883008419,
+            "residual_band_chi_square_at_posterior_mean": 5.622188554326693e-06,
+            "conditioning": "Fixed template, phase, time, band, known PSD and Gaussian noise. Signed dimensionless amplitude; proper normal prior.",
+            "uncertainty": {
+              "statistical": "Conditional Gaussian posterior.",
+              "systematic": "Waveform, calibration and PSD errors are not marginalized."
+            },
+            "detection_claim": null
+          },
+          "sampling": {
+            "split_rhat": 1.0007373160287414,
+            "mean_mcse_batch": 0.002465154598637858,
+            "mean": 1.5034103771226641,
+            "sigma": 0.15461503109773606,
+            "batch_size": 128,
+            "batch_count": 128
+          },
+          "seed": 8675309,
+          "draws_per_chain": 4096,
+          "warmup_per_chain": 1024,
+          "acceptance_fraction": [
+            0.439208984375,
+            0.43603515625,
+            0.44677734375,
+            0.43603515625
+          ],
+          "draws_sha256": "13ed294237583e40d6532d2887958baba064ea401de6218251ccf5cc3e79dc37",
+          "independent_normal_draw_mean": 1.4974142124108383,
+          "sampler_policy": {
+            "version": 1,
+            "chains": 4,
+            "target": "one signed amplitude; proper normal prior",
+            "sampler": "random-walk Metropolis with fixed proposal after initialization",
+            "diagnostic": "ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS",
+            "split_rhat_limit": 1.05,
+            "moment_sigma_tolerance": 0.08
+          },
+          "detection_claim": null
+        },
+        "checks": [
+          {
+            "name": "fft_vs_direct_dft",
+            "passed": true,
+            "detail": "Every active input bin is independently evaluated."
+          },
+          {
+            "name": "analytic_vs_quadrature_log_evidence",
+            "passed": true,
+            "detail": {
+              "analytic": 40.84160300736842,
+              "quadrature": 40.841603007368384,
+              "tail": "Truncated at nine posterior standard deviations; convergence check, not a certified bound."
+            }
+          },
+          {
+            "name": "posterior_stationary_point",
+            "passed": true,
+            "detail": "Posterior mean satisfies the independently evaluated normal equation."
+          },
+          {
+            "name": "negative_control",
+            "passed": true,
+            "detail": "The same tolerance rejects a perturbed log Bayes factor."
+          },
+          {
+            "name": "declared_psd_lineage",
+            "passed": true,
+            "detail": {
+              "fit_sources": [
+                "known-noise-model-v1"
+              ],
+              "check_sources": [
+                "synthetic-injection-v1"
+              ],
+              "parents": {},
+              "declared_ancestry_disjoint": true,
+              "limit": "User-supplied lineage is checked for consistency, not independently authenticated."
+            }
+          },
+          {
+            "name": "split_chain_agreement",
+            "passed": true,
+            "detail": {
+              "split_rhat": 1.0007373160287414,
+              "mean_mcse_batch": 0.002465154598637858,
+              "mean": 1.5034103771226641,
+              "sigma": 0.15461503109773606,
+              "batch_size": 128,
+              "batch_count": 128
+            }
+          },
+          {
+            "name": "mean_matches_analytic",
+            "passed": true,
+            "detail": {
+              "difference": 0.003785283396095629,
+              "six_mcse": 0.014790927591827147
+            }
+          },
+          {
+            "name": "width_matches_analytic",
+            "passed": true,
+            "detail": {
+              "ratio": 0.9779935438092466
+            }
+          },
+          {
+            "name": "direct_sampler_agreement",
+            "passed": true,
+            "detail": {
+              "direct_mean": 1.4974142124108383,
+              "direct_sigma": 0.158060019191038
+            }
+          },
+          {
+            "name": "chains_move",
+            "passed": true,
+            "detail": {
+              "acceptance_fraction": [
+                0.439208984375,
+                0.43603515625,
+                0.44677734375,
+                0.43603515625
+              ]
+            }
+          }
+        ],
+        "contract": {
+          "claim": "Sampler agreement for the declared fixed-template, one-amplitude Gaussian model.",
+          "routes": [
+            "Gaussian completion of square",
+            "independent direct-DFT likelihood",
+            "numerical integration of likelihood times normalized prior"
+          ],
+          "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+          "numerical_policy": {
+            "version": 1,
+            "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+            "agreement_rtol": 1e-09,
+            "max_samples": 512,
+            "endpoints": "exclude DC and Nyquist",
+            "transform": "dt times unnormalized forward DFT; periodic finite segment",
+            "noise": "stationary Gaussian, known one-sided PSD, conditional on declaration",
+            "no_detection_claim": true,
+            "constants": "IAU 2015 nominal solar GM and exact SI c; not measured solar mass"
+          },
+          "shared": [
+            "binary64 arithmetic",
+            "declared model and mathematical definitions"
+          ],
+          "limits": [
+            "This is not full binary parameter estimation; mass, spin, sky position and distance are not jointly inferred.",
+            "A Bayes factor is prior dependent and does not itself provide detection confidence.",
+            "Model mismatch and non-Gaussian noise can invalidate credible intervals.",
+            "Numerical comparisons are not certified error bounds or independent physical validation.",
+            "Diagnostics do not prove convergence in general models.",
+            "Batch MCSE and ordinary split R-hat are finite-draw diagnostics; no tail ESS claim.",
+            "Mass, distance, time, spin, waveform and PSD parameters are not sampled."
+          ]
+        },
+        "input_sha256": "0b8a6ad264087d336bc41e2534f3b59cb74b2f2cb1bba7d6f22b3f17821c99d0",
+        "arithmetic": "IEEE-754 binary64 with separate numerical comparisons",
+        "label_scope": "VERIFIED applies only to the stated contract, not to arbitrary scientific correctness."
+      }
+    }
+  ],
+  "checks": {
+    "reference_matrix": true,
+    "stuck_sampler_rejected": true
+  },
+  "scope": "One-amplitude normal likelihood/prior; four Metropolis chains, moment and split-chain diagnostics, independent Normal draws. No multidimensional convergence claim."
+}

@@ -15,11 +15,11 @@
       "reference.py": "1dc9e75abedc355c2c1e2bce07fe72d9c7dc8fbe791d82650c630bd8d4b51d32",
       "runtime.py": "51e85d500844979aee8751c2e87543f198d62ff281f86647f611e9ea46c96c12",
       "sampling.py": "212aeb2a383cbb5885fad995c350e5446f34edd1b9927c1f4d7c3cfc3f63bee0",
-      "server.py": "90b6ff30097c2b6985a14e9e71cbd2e9438a2050feee74cc1cbf091916e6b153",
+      "server.py": "3078fdf4cb537efaf76a4b08a45a01f5db8b26ca3f422bd21079d00fe596da97",
       "store.py": "c76ac0400b7f196a42f9cba3c379d3fa6068b31be5486777e7d95783a8aa1d90",
       "worker.py": "8f9da5d1a42f3ed52fb75c44ff49482de3b34971e314b0a91da50212446e4b86"
     },
-    "sha256": "06f5faddb166d0927ac0216f6b0e4cc2f95a655a8fd0245d18cca5de52dffdf2"
+    "sha256": "1bbcbce74f501c15466cd06d5b9fa5007de80b077c4d9dd7552e0002bd2206b3"
   },
   "checks": {
     "pipeline_accepted": true,
@@ -423,11 +423,11 @@
         "reference.py": "1dc9e75abedc355c2c1e2bce07fe72d9c7dc8fbe791d82650c630bd8d4b51d32",
         "runtime.py": "51e85d500844979aee8751c2e87543f198d62ff281f86647f611e9ea46c96c12",
         "sampling.py": "212aeb2a383cbb5885fad995c350e5446f34edd1b9927c1f4d7c3cfc3f63bee0",
-        "server.py": "90b6ff30097c2b6985a14e9e71cbd2e9438a2050feee74cc1cbf091916e6b153",
+        "server.py": "3078fdf4cb537efaf76a4b08a45a01f5db8b26ca3f422bd21079d00fe596da97",
         "store.py": "c76ac0400b7f196a42f9cba3c379d3fa6068b31be5486777e7d95783a8aa1d90",
         "worker.py": "8f9da5d1a42f3ed52fb75c44ff49482de3b34971e314b0a91da50212446e4b86"
       },
-      "sha256": "06f5faddb166d0927ac0216f6b0e4cc2f95a655a8fd0245d18cca5de52dffdf2"
+      "sha256": "1bbcbce74f501c15466cd06d5b9fa5007de80b077c4d9dd7552e0002bd2206b3"
     },
     "policy": {
       "version": 1,
@@ -525,11 +525,11 @@
                 "reference.py": "1dc9e75abedc355c2c1e2bce07fe72d9c7dc8fbe791d82650c630bd8d4b51d32",
                 "runtime.py": "51e85d500844979aee8751c2e87543f198d62ff281f86647f611e9ea46c96c12",
                 "sampling.py": "212aeb2a383cbb5885fad995c350e5446f34edd1b9927c1f4d7c3cfc3f63bee0",
-                "server.py": "90b6ff30097c2b6985a14e9e71cbd2e9438a2050feee74cc1cbf091916e6b153",
+                "server.py": "3078fdf4cb537efaf76a4b08a45a01f5db8b26ca3f422bd21079d00fe596da97",
                 "store.py": "c76ac0400b7f196a42f9cba3c379d3fa6068b31be5486777e7d95783a8aa1d90",
                 "worker.py": "8f9da5d1a42f3ed52fb75c44ff49482de3b34971e314b0a91da50212446e4b86"
               },
-              "sha256": "06f5faddb166d0927ac0216f6b0e4cc2f95a655a8fd0245d18cca5de52dffdf2"
+              "sha256": "1bbcbce74f501c15466cd06d5b9fa5007de80b077c4d9dd7552e0002bd2206b3"
             },
             "input_sha256": "864ea89732a4f53b0da9a6d07b8a505d33963341f63cf45e7bba0b116783bd9f",
             "label_scope": "VERIFIED applies only to the stated contract, not to arbitrary scientific correctness.",
@@ -721,7 +721,7 @@
             },
             "runtime": {
               "axiomlab": "0.6.0",
-              "elapsed_ms": 48.677,
+              "elapsed_ms": 50.224,
               "platform": "Linux",
               "python": "3.12.14",
               "timeout_seconds": 8
@@ -741,12 +741,12 @@
             "tool": "gw_waveform"
           }
         },
-        "sha256": "8cdd758b13b324492a78ed08f68e5feebe7881367025328f630ccd397fab01c7",
+        "sha256": "d3bf7be80e7913df41f6fef3f01badea6d6db8cde29caa0287468509f01702bb",
         "state": "ACCEPTED"
       },
       {
         "id": "recovery",
-        "previous_sha256": "8cdd758b13b324492a78ed08f68e5feebe7881367025328f630ccd397fab01c7",
+        "previous_sha256": "d3bf7be80e7913df41f6fef3f01badea6d6db8cde29caa0287468509f01702bb",
         "expected_status": "VERIFIED",
         "receipt": {
           "request": {
@@ -1649,26 +1649,26 @@
                 "reference.py": "1dc9e75abedc355c2c1e2bce07fe72d9c7dc8fbe791d82650c630bd8d4b51d32",
                 "runtime.py": "51e85d500844979aee8751c2e87543f198d62ff281f86647f611e9ea46c96c12",
                 "sampling.py": "212aeb2a383cbb5885fad995c350e5446f34edd1b9927c1f4d7c3cfc3f63bee0",
-                "server.py": "90b6ff30097c2b6985a14e9e71cbd2e9438a2050feee74cc1cbf091916e6b153",
+                "server.py": "3078fdf4cb537efaf76a4b08a45a01f5db8b26ca3f422bd21079d00fe596da97",
                 "store.py": "c76ac0400b7f196a42f9cba3c379d3fa6068b31be5486777e7d95783a8aa1d90",
                 "worker.py": "8f9da5d1a42f3ed52fb75c44ff49482de3b34971e314b0a91da50212446e4b86"
               },
-              "sha256": "06f5faddb166d0927ac0216f6b0e4cc2f95a655a8fd0245d18cca5de52dffdf2"
+              "sha256": "1bbcbce74f501c15466cd06d5b9fa5007de80b077c4d9dd7552e0002bd2206b3"
             },
             "runtime": {
               "python": "3.12.14",
               "platform": "Linux",
               "axiomlab": "0.6.0",
-              "elapsed_ms": 113.938,
+              "elapsed_ms": 73.29,
               "timeout_seconds": 8
             }
           }
         },
         "state": "ACCEPTED",
-        "sha256": "491e5f24529e8f0692b4895b1290c67fb484f1f861f5869ed1c99a125fc4f2a9"
+        "sha256": "900e1d3ee3154999a9c7c44a620c1a94214ec908b8f0af532774668fefcbe767"
       }
     ],
-    "sha256": "7b4537c2abbdf98eb318da23a4b2b9d10307435ac8524bf68135d70f7fafd88f",
+    "sha256": "fccce5072ccd0551b6ece98cfac6459131515695083db714891757acadf8beb5",
     "limits": "Local replay and consistency evidence, not authenticated history or unrestricted scientific proof."
   }
 }

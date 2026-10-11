@@ -41,6 +41,6 @@ Worker processes inherit only a system-setting allowlist, excluding parent servi
 
 ## Evidence and remaining gates
 
-The application suite discovers 172 tests; 160 run without optional HDF5 dependencies and the 12 importer tests are exercised separately in CI. Distribution tests remain 29. Advanced CI runs the specialist, uncertainty, sampler, graph and inventory scripts. Reports retain their exact application source fingerprint. Prior reports remain historical records.
+The application suite discovers 173 tests; 161 run without optional HDF5 dependencies and the 12 importer tests are exercised separately in CI. Distribution tests remain 29. Advanced CI runs the specialist, uncertainty, sampler, graph and inventory scripts. Reports retain their exact application source fingerprint. Prior reports remain historical records.
 
 This milestone delivers bounded implementations for roadmap phases 13–17 and a phase-18 inventory. It does not close the three unavailable toolkit data banks, establish native AMFlow/Kira/Blade solver validation, supply independent external review, validate a general multidimensional sampler, or establish the unrestricted stable scientific release. Those prerequisites remain explicit in `docs/CI_VALIDATION.md` and the roadmap.

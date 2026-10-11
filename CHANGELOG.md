@@ -5,9 +5,10 @@
 - Add optional hash-pinned LALSimulation waveform comparison across 30 declared cases and explicit perturbation controls.
 - Add six-scenario prior-predictive uncertainty evidence and a four-chain amplitude sampler with analytic/direct-draw validation.
 - Add bounded experiment graphs, result bindings, atomic checkpoints, recovery with cached-stage semantic replay, and a capability registry.
+- Preserve overload HTTP responses on Windows with a bounded half-close/drain path.
 - Filter worker environments and apply POSIX resource limits in child workers only.
 - Add CycloneDX source/lock inventory and advanced-validation CI; release packaging waits for all validation jobs.
-- Discover 172 application tests (12 optional HDF5) and preserve all 29 distribution tests.
+- Discover 173 application tests (12 optional HDF5) and preserve all 29 distribution tests.
 
 ## Unreleased — audit consistency checks
 

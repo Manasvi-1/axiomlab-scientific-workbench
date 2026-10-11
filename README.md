@@ -62,7 +62,7 @@ A 512-trial prior-predictive campaign recovered 90.04% coverage for nominal 90% 
 
 ## Validated experiment platform
 
-Version 0.6.0 adds a four-chain amplitude sampler, bounded experiment graphs with atomic checkpoints and semantic recovery, optional pinned LALSimulation comparison, six-scenario uncertainty validation, credential-filtered workers and a CycloneDX source/lock inventory. See [contracts, commands and evidence](docs/EXPERIMENT_PLATFORM.md). The new application suite discovers 172 tests; optional HDF5 tests run separately in CI.
+Version 0.6.0 adds a four-chain amplitude sampler, bounded experiment graphs with atomic checkpoints and semantic recovery, optional pinned LALSimulation comparison, six-scenario uncertainty validation, credential-filtered workers and a CycloneDX source/lock inventory. See [contracts, commands and evidence](docs/EXPERIMENT_PLATFORM.md). The new application suite discovers 173 tests; optional HDF5 tests run separately in CI.
 
 ## Public observational data
 

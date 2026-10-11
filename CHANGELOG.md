@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — audit consistency checks
+
+- Validate embedded request, policy and report digests in each hash-linked event.
+- Reject invalid run state transitions, duplicate creation events and gaps in event sequence numbers.
+- Add adversarial tests where event hashes are reconstructed to match manipulated payloads.
+
 ## Unreleased — integrated observational and audit hardening
 
 - Add externally retained event-chain checkpoints with guarded SQLite snapshot creation and verification.

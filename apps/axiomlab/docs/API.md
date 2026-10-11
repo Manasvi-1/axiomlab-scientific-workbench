@@ -55,3 +55,9 @@ The same run/export/replay API accepts `gw_inspiral`, `gw_waveform`, `gw_matched
 ## PSD sensitivity (0.4.0)
 
 `gw_sensitivity` uses the amplitude inputs plus `psd_scales`. Supply 3–9 distinct finite scales from 0.25 to 4, including 1. It returns conditional posteriors, the baseline, a scenario envelope and numerical comparison checks. See [Robustness](../../../docs/ROBUSTNESS.md). `GET /api/health` now reports admission and byte limits. Unknown tool identifiers are rejected before queue admission.
+
+## Observational strain (0.5.0)
+
+`gw_strain_check` accepts `source`, `segment` and `payload_sha256`; the complete schema is illustrated by `examples/gw_strain_check.json`. `GET /api/examples/gw_strain_check` serves the frozen public example. Run, export and replay use the same bounded JSON routes. Source metadata, exact GPS bounds, per-second quality checks, raw descriptive statistics and all preview samples appear in the report. `detection_claim` remains null. A recomputed digest of changed data cannot acquire the bundled-reference label.
+
+The server never downloads the source URL or reads an HDF5 path. Use the CLI-only `import-gwosc` command to produce JSON, then load that file in the dashboard. See [the import guide](../../../docs/OBSERVATIONAL_DATA.md) for supported profiles and refusal behavior.

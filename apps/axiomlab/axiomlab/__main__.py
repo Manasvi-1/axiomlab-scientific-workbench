@@ -5,6 +5,7 @@ import sys
 from .runtime import execute,read_file,replay,MAX_RECEIPT_BYTES
 from .server import serve
 from .store import Store
+from .anchors import create_anchor, verify_anchor
 
 
 def main():
@@ -14,15 +15,30 @@ def main():
     run=sub.add_parser('run');run.add_argument('file');run.add_argument('--out');run.add_argument('--timeout',type=float,default=8)
     verify=sub.add_parser('replay');verify.add_argument('file')
     audit=sub.add_parser('audit');audit.add_argument('--db',default='axiomlab-data.sqlite3')
+    anchor=sub.add_parser('anchor');anchor.add_argument('--db',default='axiomlab-data.sqlite3');anchor.add_argument('--out',required=True)
+    va=sub.add_parser('verify-anchor');va.add_argument('--db',default='axiomlab-data.sqlite3');va.add_argument('--anchor',required=True)
+    imp=sub.add_parser('import-gwosc',help='Import a bounded local GWOSC HDF5 window')
+    imp.add_argument('file');imp.add_argument('--source-url',required=True)
+    imp.add_argument('--sha256',required=True);imp.add_argument('--offset-samples',type=int,required=True)
+    imp.add_argument('--samples',type=int,default=512);imp.add_argument('--out',required=True)
     args=parser.parse_args()
     try:
         if args.command=='serve':serve(args.port,args.db);return 0
+        if args.command=='import-gwosc':
+            from .gwosc_import import import_file
+            spec=import_file(args.file,args.source_url,args.sha256,args.offset_samples,args.samples)
+            # Exclusive creation keeps an existing request or the input HDF5 intact.
+            with Path(args.out).open('x',encoding='utf-8') as stream:
+                stream.write(json.dumps(spec,indent=2,allow_nan=False)+'\n')
+            print(json.dumps({'output':args.out,'payload_sha256':spec['payload_sha256']}));return 0
         if args.command=='run':
             spec=read_file(args.file)
             report=execute(spec,args.timeout);result={'request':spec,'report':report}
             code=0 if report['status']=='VERIFIED' else 1
         elif args.command=='replay':result=replay(read_file(args.file,MAX_RECEIPT_BYTES));code=0 if result['reproduced'] else 1
-        else:result=Store(args.db).audit();code=0 if result['ok'] else 1
+        elif args.command=='audit':result=Store(args.db).audit();code=0 if result['ok'] else 1
+        elif args.command=='anchor':result=create_anchor(args.db,args.out);code=0
+        else:result=verify_anchor(args.db,args.anchor);code=0 if result['verified'] else 1
         text=json.dumps(result,indent=2,allow_nan=False)
         if getattr(args,'out',None):Path(args.out).write_text(text+'\n')
         else:print(text)

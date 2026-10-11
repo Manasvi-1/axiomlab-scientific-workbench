@@ -23,3 +23,7 @@ The included GPL source and license texts remain available in full. They are not
 External packages installed from `requirements*.lock` are not copied into this repository. Their installed distributions carry their own license metadata. Native-engine installers may fetch further third-party dependencies; these are not covered by the root license. Fermat, Mathematica, model subscriptions, and unavailable reference banks are not bundled or represented as freely redistributable.
 
 `scripts/release_check.py` verifies the presence and bytes of the included upstream license records. That automated check cannot establish patent clearance, trademark permission, or the provenance of every original upstream contribution.
+
+## GWOSC observational fixture (0.5.0)
+
+`apps/axiomlab/examples/gw_strain_check.json` and its packaged copy within `apps/axiomlab/axiomlab/data/examples.json` contain a cropped public GW150914 H1 data window under CC BY 4.0. [The data notice](apps/axiomlab/axiomlab/data/GWOSC_NOTICE.md) identifies providers, source, license and modifications. The MIT application license does not relicense these data.

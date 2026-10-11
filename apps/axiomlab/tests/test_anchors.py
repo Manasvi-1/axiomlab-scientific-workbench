@@ -1,5 +1,6 @@
 """Regression checks for independently retained audit checkpoints."""
 import json
+import sqlite3
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -63,6 +64,34 @@ class AnchorTests(unittest.TestCase):
             conn.execute("DELETE FROM runs WHERE id NOT IN (SELECT run_id FROM events)")
         self.assertTrue(self.store.audit()["ok"])
         self.assertFalse(verify_anchor(self.db, self.anchor)["verified"])
+
+    def test_existing_database_required(self):
+        self.store.create(SPEC)
+        create_anchor(self.db, self.anchor)
+        missing = Path(self.temp.name) / "missing.db"
+        with self.assertRaises(InputError):
+            create_anchor(missing, Path(self.temp.name) / "other-anchor.json")
+        with self.assertRaises(InputError):
+            verify_anchor(missing, self.anchor)
+
+    def test_snapshot_prevents_concurrent_sqlite_writes(self):
+        from unittest.mock import patch
+        original = Store.audit
+
+        def blocked_writer(store):
+            # Called after create_anchor or verify_anchor has reserved the writer.
+            writer = sqlite3.connect(self.db, timeout=0.05)
+            try:
+                with self.assertRaises(sqlite3.OperationalError):
+                    writer.execute("BEGIN IMMEDIATE")
+            finally:
+                writer.close()
+            return original(store)
+
+        self.store.create(SPEC)
+        with patch.object(Store, "audit", blocked_writer):
+            create_anchor(self.db, self.anchor)
+            self.assertTrue(verify_anchor(self.db, self.anchor)["verified"])
 
     def test_bad_anchor_inputs(self):
         self.store.create(SPEC)

@@ -1,4 +1,4 @@
-# AxiomLab Scientific Workbench 0.4.0
+# AxiomLab Scientific Workbench 0.5.0
 
 This repository contains the complete published source snapshots of six
 BootLoops projects, all 50 toolkit packages, and the separate AxiomLab

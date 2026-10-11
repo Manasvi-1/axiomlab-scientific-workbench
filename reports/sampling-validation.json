@@ -19,12 +19,12 @@
       "reference.py": "1dc9e75abedc355c2c1e2bce07fe72d9c7dc8fbe791d82650c630bd8d4b51d32",
       "runtime.py": "777e34f4da7138292c20ca65b851b6a87923f9c6956c407f7e1a8f7547fe9bdc",
       "sampling.py": "268916b2b7a98ecf05f8fed74305db5c931c4682f6e5bb27f8e05a3ccc8ead67",
-      "server.py": "3078fdf4cb537efaf76a4b08a45a01f5db8b26ca3f422bd21079d00fe596da97",
+      "server.py": "c5e817c88107596a8cc5834a26c1655ecb022b67aa337a33a663f69259134d1a",
       "store.py": "c76ac0400b7f196a42f9cba3c379d3fa6068b31be5486777e7d95783a8aa1d90",
       "student_t.py": "387f8ed04ec1572ad91d51fca5bed5eebf5fcc856e8b9803d002ffe9d55ff664",
       "worker.py": "8f9da5d1a42f3ed52fb75c44ff49482de3b34971e314b0a91da50212446e4b86"
     },
-    "sha256": "3b486386d843b0be4cb37457f55fac1bce9461d7592344a9812603365fe2022e"
+    "sha256": "4d2b5813a2cfd9735e0f0b823f040218b0d03479efb165fa36985b5182bcfbc0"
   },
   "cases": [
     {

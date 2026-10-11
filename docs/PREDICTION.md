@@ -57,7 +57,7 @@ Its fixed design was declared before inspecting the campaign results.
   and fails the coverage gate.
 
 Application execution policy is version 6; inference policy and capability
-contract are version 3. The application suite has 198 tests with zero skips.
+contract are version 3. The application suite has 200 tests with zero skips.
 Seventeen `python -S` examples exercise all fourteen tools; nineteen browser
 presets check the new interval display alongside replay, export and CSP.
 CI requires the new campaign before a main-branch archive can be produced.
@@ -67,3 +67,12 @@ noise, arbitrary colored covariance, estimated correlation, multi-step paths,
 full astrophysical parameter inference or universal scientific correctness.
 External review and the broader roadmap gates remain recorded in
 [ROADMAP.md](ROADMAP.md).
+
+## Portable rejection responses
+
+A Windows CI regression exposed immediate close of rejected POST requests while
+body bytes could still arrive. Every connection now half-closes the response
+before draining at most 1 MiB for at most 50 ms, then closes. Authentication
+remains required before parsing or executing a body. Tests cover non-ASCII and
+invalid tokens with large rejected bodies and explicitly exercise the drain
+byte budget. This replaces the former overload-only drain path.

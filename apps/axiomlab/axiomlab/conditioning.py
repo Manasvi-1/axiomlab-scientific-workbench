@@ -1,9 +1,9 @@
 """Explicit taper and linear-correlation checks, with covariance-aware projection."""
 import math
-from .core import InputError, check, required
+from .core import InputError, check, required, enforce_provenance
 from .gw import scalar, fft
 
-FIELDS={'tool','data','template','taper_alpha','noise_variance','noise_model','data_source'}
+FIELDS={'tool','data','template','taper_alpha','noise_variance','noise_model','data_source','noise_correlation','correlation_source','parents'}
 
 
 def tukey(n,alpha):
@@ -18,6 +18,15 @@ def tukey(n,alpha):
     return result
 
 
+def ar1_quadratic(weights,rho):
+    """Positive innovation-factor evaluation of b' R b, R[i,j]=rho**|i-j|."""
+    tail=0.0;terms=[]
+    for index in range(len(weights)-1,-1,-1):
+        tail=weights[index]+rho*tail
+        terms.append(tail*tail*(1 if index==0 else 1-rho*rho))
+    return math.fsum(terms)
+
+
 def gw_conditioning(spec):
     data=required(spec,'data');template=required(spec,'template')
     if not isinstance(data,list) or not isinstance(template,list) or not 32<=len(data)<=512 or len(data)!=len(template):
@@ -25,7 +34,15 @@ def gw_conditioning(spec):
     d=[scalar(x,'data',-1e6,1e6) for x in data];h=[scalar(x,'template',-1e6,1e6) for x in template]
     source=required(spec,'data_source')
     if not isinstance(source,str) or not source.strip() or len(source)>256:raise InputError('Declare a nonempty data_source.')
-    if required(spec,'noise_model')!='white_gaussian_known_variance':raise InputError('Declare white_gaussian_known_variance for the original, untapered samples.')
+    model=required(spec,'noise_model');rho=0.0;lineage=None
+    if model=='stationary_gaussian_ar1_known_variance':
+        rho=scalar(required(spec,'noise_correlation'),'noise_correlation',-.95,.95)
+        covariance_source=required(spec,'correlation_source')
+        if not isinstance(covariance_source,str) or not covariance_source.strip() or len(covariance_source)>256:raise InputError('Declare a bounded correlation_source.')
+        lineage=enforce_provenance([covariance_source],[source],spec.get('parents',{}))
+    elif model=='white_gaussian_known_variance':
+        if any(key in spec for key in ('noise_correlation','correlation_source','parents')):raise InputError('Correlation fields require the declared AR(1) model.')
+    else:raise InputError('Declare white_gaussian_known_variance or stationary_gaussian_ar1_known_variance for the original samples.')
     noise=scalar(required(spec,'noise_variance'),'noise_variance',1e-12,1e12)
     alpha=scalar(spec.get('taper_alpha',.25),'taper_alpha',0,1);n=len(d);w=tukey(n,alpha)
     wd=[a*b for a,b in zip(w,d)];wh=[a*b for a,b in zip(w,h)]
@@ -37,15 +54,22 @@ def gw_conditioning(spec):
     norm=math.fsum(x*x for x in wh);original_norm=math.fsum(x*x for x in h)
     if norm<=1e-24 or original_norm<=1e-24:raise InputError('The original and tapered template norms must be resolved.')
     estimate=math.fsum(a*b for a,b in zip(wd,wh))/norm
-    actual_variance=noise*math.fsum(wi**4*hi**2 for wi,hi in zip(w,h))/norm**2
+    weights=[wi*wi*hi for wi,hi in zip(w,h)]
+    quadratic=ar1_quadratic(weights,rho)
+    direct_quadratic=math.fsum([x*x for x in weights]+[2*weights[i]*weights[j]*rho**(j-i) for i in range(n) for j in range(i+1,n)])
+    actual_variance=noise*quadratic/norm**2
+    white_taper_variance=noise*math.fsum(x*x for x in weights)/norm**2
     error=max(abs(a-b) for a,b in zip(correlation,direct));scale=max(max(abs(x) for x in direct),1e-24)
     return {'window':w,'tapered_data':wd,'tapered_template':wh,'lags_samples':lags,'linear_correlation':correlation,
         'fft_length':size,'maximum_direct_error':error,'projection_amplitude':estimate,
         'projection_variance_covariance_aware':actual_variance,'projection_variance_if_covariance_ignored':noise/norm,
+        'projection_variance_if_correlations_ignored':white_taper_variance,
+        'noise_contract':{'model':model,'known_correlation':rho,'variance_parameter':'original stationary marginal variance','correlation_source':spec.get('correlation_source'),'lineage':lineage},
         'template_norm_fraction':norm/original_norm,'equivalent_noise_bandwidth_bins':n*math.fsum(x*x for x in w)/math.fsum(w)**2,
         'detection_claim':None},[check('all_linear_lags_match_direct',error<=1e-9*scale,{'absolute_error':error,'scale':scale}),
+        check('projection_covariance_matches_direct',abs(quadratic-direct_quadratic)<=1e-9*quadratic and quadratic>0,{'innovation_quadratic':quadratic,'direct_quadratic':direct_quadratic}),
         check('padding_prevents_wrap',size>=2*n-1,{'fft_length':size,'required':2*n-1})],{
         'arithmetic':'IEEE-754 binary64; independent compensated direct sums',
         'claim':'Symmetric Tukey taper and zero-padded linear correlation agree with direct sums; zero-lag projection variance accounts for taper covariance.',
         'limits':['Correlation is unnormalized and is not a detection statistic.','Tapered samples have heteroscedastic noise and must not enter the iid unknown-variance model.',
-            'Known white-noise variance applies to original samples; no PSD whitening or colored-noise claim.','Window endpoints discard information; tapering can change amplitude precision.']}
+            'Known variance and white or AR(1) covariance apply to original samples. Correlation and source ancestry are declared, not estimated or authenticated; arbitrary colored covariance and PSD whitening remain unsupported.','Window endpoints discard information; tapering can change amplitude precision.']}

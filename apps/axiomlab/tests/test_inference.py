@@ -82,3 +82,31 @@ class InferenceTests(unittest.TestCase):
         self.assertEqual(parameters[1],0)
         self.assertEqual(parameters[5],1-rho*rho)
         self.assertAlmostEqual(parameters[4],rho*spec['data'][-1])
+
+    def test_correlated_taper_closed_form(self):
+        spec={**self.spec('gw_conditioning'),'data':[1.5]*32,'template':[1]*32,'taper_alpha':0,'noise_model':'stationary_gaussian_ar1_known_variance','noise_correlation':.8,'correlation_source':'independent-covariance'}
+        out=calculate(spec)['result'];expected=spec['noise_variance']/32**2*(32+2*math.fsum((32-k)*.8**k for k in range(1,32)))
+        self.assertAlmostEqual(out['projection_variance_covariance_aware'],expected)
+        self.assertAlmostEqual(out['projection_amplitude'],1.5)
+    def test_correlated_taper_zero_matches_white(self):
+        spec=self.spec('gw_conditioning');white=calculate(spec)['result'];ar=calculate({**spec,'noise_model':'stationary_gaussian_ar1_known_variance','noise_correlation':0,'correlation_source':'independent-covariance'})['result']
+        for key in ('projection_amplitude','projection_variance_covariance_aware','linear_correlation'):self.assertEqual(white[key],ar[key])
+    def test_correlated_taper_rejects_bad_declarations(self):
+        spec={**self.spec('gw_conditioning'),'noise_model':'stationary_gaussian_ar1_known_variance','noise_correlation':.8,'correlation_source':'independent-covariance'}
+        for key,value in (('noise_correlation',True),('noise_correlation',.951),('noise_correlation',-.951),('noise_correlation',float('nan')),('correlation_source',''),('correlation_source',[]),('noise_model','arbitrary_covariance')):
+            with self.subTest(key=key,value=value),self.assertRaises(InputError):calculate({**spec,key:value})
+        with self.assertRaises(InputError):calculate({**self.spec('gw_conditioning'),'noise_correlation':0})
+    def test_correlated_taper_lineage(self):
+        spec={**self.spec('gw_conditioning'),'noise_model':'stationary_gaussian_ar1_known_variance','noise_correlation':.8}
+        with self.assertRaises(ProvenanceError):calculate({**spec,'correlation_source':spec['data_source']})
+        with self.assertRaises(ProvenanceError):calculate({**spec,'correlation_source':'cov','parents':{'cov':['shared'],'inference-laboratory-v1':['shared'],spec['data_source']:['shared']}})
+    def test_correlated_taper_negative_rho_positive(self):
+        from axiomlab.conditioning import ar1_quadratic
+        for rho in (-.95,-.8,.8,.95):
+            weights=[(-1)**i*(i+1) for i in range(32)]
+            expected=math.fsum(x*y*rho**abs(i-j) for i,x in enumerate(weights) for j,y in enumerate(weights))
+            self.assertGreater(ar1_quadratic(weights,rho),0)
+            self.assertAlmostEqual(ar1_quadratic(weights,rho)/expected,1,places=11)
+    def test_correlated_conditioning_replay(self):
+        spec=self.spec('gw_correlated_conditioning');report=execute(spec)
+        self.assertEqual(report['status'],'VERIFIED');self.assertTrue(replay({'request':spec,'report':report})['reproduced'])

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.0 — 2026-10-11
+
+- Expand aligned-spin TaylorF2 discrepancy coverage from 8 to 40 cases across five mass pairs and eight representative component-spin pairs.
+- Keep the comparison bounded to the pinned LALSimulation model and report discrepancies without claiming production spin support.
+- Version the specialist validation report schema, bind the campaign script with SHA-256, and expose spin-case count in the CLI summary.
+
 ## 0.12.0 — 2026-10-11
 
 - Expand the optional specialist LALSimulation comparison with eight aligned-spin TaylorF2 discrepancy cases through 3.5PN.

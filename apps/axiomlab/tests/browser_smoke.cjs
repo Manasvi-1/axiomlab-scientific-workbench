@@ -12,11 +12,12 @@ const fs=require('fs');
  if(!policy || policy.includes('unsafe-inline'))throw Error('Strict CSP missing');
  await page.locator('#audit-state').filter({hasText:'Consistent'}).waitFor();
  const results=[];
- for(const [preset,status] of [['gw_correlated_inference','VERIFIED'],['calibration_bound','VERIFIED'],['calibration_reject','REJECTED'],['gw_joint_inference','VERIFIED'],['gw_conditioning','VERIFIED'],['gw_sampler','VERIFIED'],['gw_strain_check','VERIFIED'],['gw_sensitivity','VERIFIED'],['gw_inspiral','VERIFIED'],['gw_waveform','VERIFIED'],['gw_matched_filter','VERIFIED'],['gw_amplitude','VERIFIED'],['integral','VERIFIED'],['linear','VERIFIED'],['fit','VERIFIED'],['root','VERIFIED'],['reject','REJECTED'],['leak','PROVENANCE_ERROR']]){
-  await page.selectOption('#preset',preset);await page.waitForFunction(key=>JSON.parse(document.querySelector('#spec').value).tool===({'gw_correlated_inference':'gw_joint_inference','calibration_reject':'calibration_bound'}[key]||key) || !(key.startsWith('gw_')||key.startsWith('calibration_')),preset);await page.click('#run');
+ for(const [preset,status] of [['gw_forecast','VERIFIED'],['gw_correlated_inference','VERIFIED'],['calibration_bound','VERIFIED'],['calibration_reject','REJECTED'],['gw_joint_inference','VERIFIED'],['gw_conditioning','VERIFIED'],['gw_sampler','VERIFIED'],['gw_strain_check','VERIFIED'],['gw_sensitivity','VERIFIED'],['gw_inspiral','VERIFIED'],['gw_waveform','VERIFIED'],['gw_matched_filter','VERIFIED'],['gw_amplitude','VERIFIED'],['integral','VERIFIED'],['linear','VERIFIED'],['fit','VERIFIED'],['root','VERIFIED'],['reject','REJECTED'],['leak','PROVENANCE_ERROR']]){
+  await page.selectOption('#preset',preset);await page.waitForFunction(key=>JSON.parse(document.querySelector('#spec').value).tool===({'gw_forecast':'gw_joint_inference','gw_correlated_inference':'gw_joint_inference','calibration_reject':'calibration_bound'}[key]||key) || !(key.startsWith('gw_')||key.startsWith('calibration_')),preset);await page.click('#run');
   await page.waitForFunction(()=>!document.querySelector('#run').disabled);
   const actual=await page.locator('#status').innerText();
   if(actual!==status)throw Error(preset+': '+actual+' != '+status);
+  if(preset==='gw_forecast'){if(await page.locator('#prediction-rows tr').count()!==2)throw Error('Forecast intervals missing');if(!(await page.locator('#prediction-scope').innerText()).includes('one next sample'))throw Error('Forecast scope missing')}
   if(preset==='calibration_bound'){if(await page.locator('#coverage-rows tr').count()!==6)throw Error('Coverage evidence rows missing');if(!(await page.locator('#coverage-summary').innerText()).includes('99.00%'))throw Error('Confidence procedure label missing')}
   if(preset==='calibration_reject'){if((await page.locator('#coverage-rows tr').count())!==1)throw Error('Rejected evidence row missing')}
   if(preset==='gw_sensitivity'){if(await page.locator('#sensitivity-rows tr').count()!==4)throw Error('Sensitivity rows missing');if(!await page.locator('#sensitivity svg').isVisible())throw Error('Sensitivity plot missing')}
@@ -44,6 +45,6 @@ const fs=require('fs');
  if(!blocked)throw Error('Inline script injection was not blocked');
  if(errors.length)throw Error(errors.join('\n'));
  fs.writeFileSync('docs/browser-results.json',JSON.stringify({preset_results:results,replay:true,download:true,audit:true,duplicate_keys_refused:true,json_file_import:true,public_window_replay:true,csp_blocks_inline_script:true,mobile_overflow:false,page_errors:errors},null,2));
- console.log('Browser checks passed: eighteen presets, replay, download, audit, mobile layout.');
+ console.log('Browser checks passed: nineteen presets, replay, download, audit, mobile layout.');
  await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});

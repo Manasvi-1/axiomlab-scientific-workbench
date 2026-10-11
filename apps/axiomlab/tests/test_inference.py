@@ -35,3 +35,50 @@ class InferenceTests(unittest.TestCase):
     def test_diagnostic_invalid(self):
         for chains in ([[1]*64,[1]*64],[[True]*64,[2]*64],[[float('inf')]*64,[2]*64],[[1]*64,[2]*65]):
             with self.assertRaises(InputError):diagnose(chains)
+
+    def test_forecast_conditional_moments(self):
+        spec={**self.spec('gw_correlated_inference'),'prediction_mode':'ar1_next_sample','probe_template':.7}
+        result=calculate(spec)['result'];a=result['analytic'];p=result['predictive'];rho=spec['noise_correlation']
+        x=.7-rho*spec['template'][-1]
+        self.assertAlmostEqual(p['analytic_mean'],rho*spec['data'][-1]+a['amplitude_mean']*x)
+        self.assertAlmostEqual(p['analytic_variance'],a['noise_variance_mean']*(1-rho*rho+x*x/a['posterior_precision']))
+        self.assertLess(p['analytic_credible_interval'][0],p['analytic_mean'])
+        self.assertGreater(p['analytic_credible_interval'][1],p['analytic_mean'])
+    def test_prediction_mode_rejects_unsupported(self):
+        for mode in ('multi_step',True,[],{}):
+            with self.subTest(mode=mode),self.assertRaises(InputError):calculate({**self.spec('gw_joint_inference'),'prediction_mode':mode})
+        with self.assertRaises(InputError):calculate({**self.spec('gw_joint_inference'),'prediction_mode':'ar1_next_sample'})
+    def test_independent_probe_backward_contract(self):
+        out=calculate(self.spec('gw_joint_inference'))['result'];p=out['predictive'];a=out['analytic']
+        self.assertEqual(p['mode'],'independent_probe')
+        self.assertAlmostEqual(p['analytic_mean'],a['amplitude_mean']*p['probe_template'])
+        self.assertAlmostEqual(p['analytic_variance'],a['noise_variance_mean']*(1+p['probe_template']**2/a['posterior_precision']))
+        self.assertEqual(len(p['credible_interval']),2)
+    def test_student_t_validation_and_symmetry(self):
+        from axiomlab.student_t import student_t_cdf,student_t_quantile
+        for p,df in ((True,64),(.004,64),(.996,64),(.9,True),(.9,35),(.9,2000513),(.9,float('nan'))):
+            with self.subTest(p=p,df=df),self.assertRaises(InputError):student_t_quantile(p,df)
+        for x in (True,float('nan'),9):
+            with self.assertRaises(InputError):student_t_cdf(x,64)
+        self.assertEqual(student_t_quantile(.5,64),0)
+        for df in (36,128,2000512):
+            q=student_t_quantile(.995,df)
+            self.assertAlmostEqual(student_t_quantile(.005,df),-q,places=11)
+            self.assertAlmostEqual(student_t_cdf(q,df),.995,places=11)
+
+    def test_forecast_zero_correlation_matches_probe(self):
+        from axiomlab.inference import prepare,predictive_parameters
+        spec={**self.spec('gw_correlated_inference'),'noise_correlation':0}
+        *_,mn,kn,an,bn,lineage=prepare(spec)
+        independent=predictive_parameters(spec,mn,kn,an,bn,.7,.99)
+        forecast=predictive_parameters({**spec,'prediction_mode':'ar1_next_sample'},mn,kn,an,bn,.7,.99)
+        self.assertEqual(independent[1:],forecast[1:])
+    def test_forecast_cancelled_template_uncertainty(self):
+        from axiomlab.inference import prepare,predictive_parameters
+        spec={**self.spec('gw_correlated_inference'),'prediction_mode':'ar1_next_sample'}
+        *_,mn,kn,an,bn,lineage=prepare(spec)
+        rho=spec['noise_correlation'];probe=rho*spec['template'][-1]
+        parameters=predictive_parameters(spec,mn,kn,an,bn,probe,.99)
+        self.assertEqual(parameters[1],0)
+        self.assertEqual(parameters[5],1-rho*rho)
+        self.assertAlmostEqual(parameters[4],rho*spec['data'][-1])

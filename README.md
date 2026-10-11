@@ -184,3 +184,5 @@ Read [NOTICE](NOTICE) and [THIRD_PARTY.md](THIRD_PARTY.md) for the attribution a
 Version 0.7.0 adds two-parameter amplitude/noise Gibbs inference, rank-normalized folded diagnostics with bulk/tail ESS, and covariance-aware taper/linear-correlation checks. Independent pinned ArviZ/SciPy validation and prior-predictive calibration are described in [INFERENCE.md](docs/INFERENCE.md). These bounded models do not complete general astrophysical parameter inference.
 
 Version 0.8.0 adds declared AR(1) joint inference and exact simultaneous coverage bounds. The fixed synthetic campaign supports coverage above 98% under a 99% confidence procedure, while wrong-noise and insufficient-evidence controls fail. See [scope, evidence and complete test gates](docs/CORRELATED_CONFIDENCE.md). No universal confidence percentage is claimed.
+
+Version 0.9.0 adds conditional one-step AR(1) prediction and numerically evaluated Student-t amplitude/predictive intervals, retaining finite-draw intervals. The fixed forecast campaign has 99% simultaneous coverage lower bounds above 98%; its omitted-conditioning control fails. See [contracts and evidence](docs/PREDICTION.md).

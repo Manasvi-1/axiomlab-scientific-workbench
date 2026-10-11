@@ -12,7 +12,7 @@ import unittest
 from unittest.mock import patch
 from axiomlab.core import InputError
 from axiomlab.runtime import read_json, execute, MAX_REQUEST_BYTES, MAX_RECEIPT_BYTES
-from axiomlab.server import make_server, MAX_CONNECTIONS
+from axiomlab.server import make_server, MAX_CONNECTIONS, BoundedHTTPServer
 
 class JSONBoundaryTests(unittest.TestCase):
     def test_exponent_overflow(self):
@@ -76,6 +76,31 @@ class HTTPBoundaryTests(unittest.TestCase):
 
     def test_non_ascii_token(self):
         self.assertEqual(self.request('/api/runs','{}',[('X-Axiom-Token','é')],omit=['X-Axiom-Token'])[0],403)
+
+    def test_rejected_body_preserves_response(self):
+        for token in ('é','invalid'):
+            with self.subTest(token=token):
+                self.assertEqual(self.request('/api/replay','x'*MAX_RECEIPT_BYTES,[('X-Axiom-Token',token)],omit=['X-Axiom-Token'])[0],403)
+
+    def test_half_close_drain_is_bounded(self):
+        class Incoming:
+            def __init__(self):self.events=[];self.read_bytes=0
+            def shutdown(self,how):self.events.append(('shutdown',how))
+            def settimeout(self,value):self.events.append(('timeout',value))
+            def recv(self,count):self.read_bytes+=count;return b'x'*count
+            def close(self):self.events.append(('close',None))
+        incoming=Incoming()
+        with patch('axiomlab.server.time.monotonic',return_value=1):
+            self.server.shutdown_request(incoming)
+        self.assertEqual(incoming.events[0],('shutdown',socket.SHUT_WR))
+        self.assertEqual(incoming.read_bytes,MAX_RECEIPT_BYTES)
+        self.assertEqual(incoming.events[-1],('close',None))
+        self.assertTrue(all(0<value<=.051 for event,value in incoming.events if event=='timeout'))
+        incoming=Incoming()
+        with patch('axiomlab.server.time.monotonic',side_effect=[1,1.02,1.03,1.06]):
+            self.server.shutdown_request(incoming)
+        self.assertEqual(incoming.read_bytes,4096)
+        self.assertEqual(incoming.events[-1],('close',None))
 
     def test_ambiguous_framing(self):
         for extra in [[('Content-Length','2')],[('Transfer-Encoding','chunked')]]:

@@ -39,17 +39,6 @@ class BoundedHTTPServer(ThreadingHTTPServer):
                 request.sendall(b'HTTP/1.0 503 Service Unavailable\r\n'
                                 b'Content-Length: 0\r\nRetry-After: 1\r\n'
                                 b'Connection: close\r\n\r\n')
-                # Half-close the response, then drain a bounded amount of input.
-                # Closing unread TCP input immediately can reset the response
-                # on Windows. Do not create another thread or wait indefinitely.
-                request.shutdown(socket.SHUT_WR)
-                deadline=time.monotonic()+.05
-                remaining_bytes=MAX_REQUEST_BYTES
-                while remaining_bytes and time.monotonic()<deadline:
-                    request.settimeout(max(.001,deadline-time.monotonic()))
-                    chunk=request.recv(min(4096,remaining_bytes))
-                    if not chunk:break
-                    remaining_bytes-=len(chunk)
             except OSError:
                 pass
             finally:
@@ -60,6 +49,24 @@ class BoundedHTTPServer(ThreadingHTTPServer):
         except Exception:
             self.connection_slots.release()
             raise
+
+    def shutdown_request(self, request):
+        # Return a complete response before bounded input draining. Rejected
+        # POSTs can still have body bytes arriving after header validation;
+        # immediate close with unread TCP input may reset responses on Windows.
+        try:
+            request.shutdown(socket.SHUT_WR)
+            deadline=time.monotonic()+.05
+            remaining_bytes=MAX_RECEIPT_BYTES
+            while remaining_bytes and time.monotonic()<deadline:
+                request.settimeout(max(.001,deadline-time.monotonic()))
+                chunk=request.recv(min(4096,remaining_bytes))
+                if not chunk:break
+                remaining_bytes-=len(chunk)
+        except OSError:
+            pass
+        finally:
+            super().shutdown_request(request)
 
     def process_request_thread(self, request, client_address):
         try:

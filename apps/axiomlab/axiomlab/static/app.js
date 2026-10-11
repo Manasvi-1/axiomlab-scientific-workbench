@@ -96,7 +96,7 @@ function renderConditioning(result){
  const known=result?.projection_variance_covariance_aware;
  $('conditioning-evidence').hidden=!Number.isFinite(known);$('conditioning-rows').replaceChildren();
  if(!Number.isFinite(known))return;
- $('conditioning-scope').textContent=result.noise_contract.model+'; declared correlation '+result.noise_contract.known_correlation+'. Variance refers to the original stationary samples.';
+ const contract=result.noise_contract;const covariance=contract.known_covariance_lags?'declared stationary covariance ('+contract.known_covariance_lags.length+' lags)':'declared correlation '+contract.known_correlation;$('conditioning-scope').textContent=contract.model+'; '+covariance+'. Variance refers to the original stationary samples.';
  for(const [label,value] of [['Declared covariance and taper',known],['Ignore correlation; retain taper',result.projection_variance_if_correlations_ignored],['Ignore correlation and taper covariance',result.projection_variance_if_covariance_ignored]]){
   const tr=document.createElement('tr');for(const text of [label,value.toPrecision(6),(value/known).toPrecision(5)]){const td=document.createElement('td');td.textContent=text;tr.append(td)}$('conditioning-rows').append(tr);
  }

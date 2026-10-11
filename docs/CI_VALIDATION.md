@@ -16,7 +16,7 @@ is the canonical package for that commit. Later v0.12 changes are pending their
 own CI run; the report numbers below are historical baseline evidence, not
 claims about the pending changes.
 
-The pending v0.12 checkout discovers 188 application tests and adds five
+The pending v0.12 checkout discovers 189 application tests and adds six
 reference-metric contract tests. The advanced-validation report must include
 all 30 existing nonspinning comparisons and eight new aligned-spin cases before
 that build can pass its scientific gate. This sandbox cannot bind localhost

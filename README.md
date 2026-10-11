@@ -112,7 +112,7 @@ This configures the package's Python paths and forwards the remaining arguments.
 
 ## Validation and test coverage
 
-The latest completed main-branch [CI run](https://github.com/Manasvi-1/axiomlab-scientific-workbench/actions/runs/38164073297) passed all 12 jobs on v0.11.0, including the complete application suite, separate HDF5 importer checks, dashboard browser smoke tests, selected toolkit batteries, container checks, and release packaging. The current v0.12 checkout discovers 188 application tests and 29 distribution tests; the 12 optional HDF5 tests require the pinned importer environment. CI also verifies all 4,038 pinned upstream files. The run's scope and remaining gates are summarized in [CI validation](docs/CI_VALIDATION.md).
+The latest completed main-branch [CI run](https://github.com/Manasvi-1/axiomlab-scientific-workbench/actions/runs/38164073297) passed all 12 jobs on v0.11.0, including the complete application suite, separate HDF5 importer checks, dashboard browser smoke tests, selected toolkit batteries, container checks, and release packaging. The current v0.12 checkout discovers 189 application tests and 29 distribution tests; the 12 optional HDF5 tests require the pinned importer environment. CI also verifies all 4,038 pinned upstream files. The run's scope and remaining gates are summarized in [CI validation](docs/CI_VALIDATION.md).
 
 The scientific results combine a full Python run with separate Julia and PARI runs:
 

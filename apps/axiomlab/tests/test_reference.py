@@ -21,12 +21,17 @@ class SpecialistReferenceTests(unittest.TestCase):
         self.assertGreater(low_second_bin['phase_maximized_overlap'],
                            high_second_bin['phase_maximized_overlap'])
 
+    def test_weighted_overlap_handles_large_finite_norms(self):
+        result = psd_weighted_overlap([1e154, 0], [1e154, 0], [1, 1])
+        self.assertAlmostEqual(result['phase_maximized_overlap'], 1.0)
+
     def test_weighted_overlap_rejects_bad_contracts(self):
         for actual, reference, psd in (
             ([1], [1], [1]),
             ([1, 2], [1, 2], [1]),
             ([1, 2], [1, 2], [1, 0]),
             ([1, 2], [1, 2], [1, True]),
+            ([1, 2], [1, 2], [1, 5e-324]),
             ([1, 2], [1, 2], [1, float('nan')]),
             ([1, complex(float('inf'), 0)], [1, 2], [1, 1]),
             ([0, 0], [1, 2], [1, 1]),

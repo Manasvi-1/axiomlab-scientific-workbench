@@ -49,8 +49,12 @@ def psd_weighted_overlap(actual, reference, psd):
         raise InputError('PSD values must be finite and strictly positive.')
     try:
         weights = [1.0 / float(s) for s in psd]
+        if any(not math.isfinite(w) or w <= 0 for w in weights):
+            raise InputError('PSD inverse weights exceed the finite numeric range.')
         aa = math.fsum(w * abs(a)**2 for w, a in zip(weights, actual))
         bb = math.fsum(w * abs(b)**2 for w, b in zip(weights, reference))
+    except InputError:
+        raise
     except (OverflowError, ValueError) as exc:
         raise InputError('Weighted overlap exceeds the finite numeric range.') from exc
     if min(aa, bb) <= 0:
@@ -62,7 +66,7 @@ def psd_weighted_overlap(actual, reference, psd):
                          for w, a, b in zip(weights, actual, reference))
     except (OverflowError, ValueError) as exc:
         raise InputError('Weighted overlap exceeds the finite numeric range.') from exc
-    return {'phase_maximized_overlap': min(1.0, math.hypot(real, imag) / math.sqrt(aa * bb)),
+    return {'phase_maximized_overlap': min(1.0, math.hypot(real, imag) / (math.sqrt(aa) * math.sqrt(bb))),
             'actual_weighted_norm': math.sqrt(aa),
             'reference_weighted_norm': math.sqrt(bb),
             'time_shift_maximized': False,

@@ -119,7 +119,7 @@ The scientific results combine a full Python run with separate Julia and PARI ru
 | Blocked by required research data | 3 |
 | Blocked by the test host's process isolation | 2 |
 
-That is **45 successful battery exits out of 50**, with incomplete scientific coverage. Some external-engine checks were skipped, and the separate JaCKandJill suite has no completed overall verdict. A successful battery establishes what its recorded checks exercised; it does not validate every computation the package can perform.
+That historical record has **45 successful battery exits out of 50**. The [updated evidence-closure record](reports/evidence-closure/combined-results.json) adds compatible-host process runs and now has **47/50 successful exits**: 18 PASS, 29 PASS_WITH_NOTICES and 3 BLOCKED_DATA. Scientific coverage remains incomplete. Some external-engine checks were skipped, and the separate JaCKandJill suite has no completed overall verdict. A successful battery establishes what its recorded checks exercised; it does not validate every computation the package can perform.
 
 The [validation report](docs/VALIDATION.md) contains every package result, the exact environments, raw logs, and remaining limitations. Its [combined JSON record](reports/delivery/combined-results.json) can be inspected programmatically.
 

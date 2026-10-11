@@ -15,11 +15,15 @@ its original inputs, logs or timestamps.
 | Dashboard | Browser smoke job passed |
 | GW calibration and robustness | Calibration job passed |
 | Linux process identity | Matching Python and /proc PID check passed |
-| amflow-kit | PASS_WITH_NOTICES on compatible Linux host |
-| seedling | PASS_WITH_NOTICES on compatible Linux host |
+| amflow-kit | PASS_WITH_NOTICES: 50 passed, 3 skipped; [log](../reports/linux-process-ci/amflow-kit.log) |
+| seedling | PASS_WITH_NOTICES: 51 passed, 3 skipped; [log](../reports/linux-process-ci/seedling.log) |
 | Docker | Image built; non-root identity and pinned-source checks passed; core application suite passed with the same 12 optional skips |
 
-The process reports are retained in the run's `linux-process-batteries` artifact.
+The process reports and full logs are archived in [the repository](../reports/linux-process-ci/results.json)
+and retained in the run's `linux-process-batteries` artifact.
+The [updated combined record](../reports/evidence-closure/combined-results.json)
+now has 47 successful battery exits: 18 PASS, 29 PASS_WITH_NOTICES and 3 BLOCKED_DATA.
+Historical source reports remain unchanged.
 Those two batteries are no longer exclusively evidenced as host-blocked.
 Their notices still limit coverage: a zero exit is not complete native-solver,
 real-cgroup, model-artifact or historical-data validation.

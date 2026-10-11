@@ -1,0 +1,71 @@
+{
+  "all_selected_pass_without_notices": false,
+  "counts": {
+    "PASS_WITH_NOTICES": 2
+  },
+  "coverage_note": "PASS means the declared battery exited zero; it does not prove every numerical branch or external engine works. Notices are detected conservatively from output.",
+  "environment": {
+    "core_ready": true,
+    "engines": {
+      "Singular": null,
+      "amflow_cli": null,
+      "cmake": "/usr/local/bin/cmake",
+      "fer64": null,
+      "fflowcli": null,
+      "form": null,
+      "gp": null,
+      "julia": "/usr/bin/julia",
+      "kira": null,
+      "msolve": null
+    },
+    "note": "Presence checks do not validate engine versions or numerical correctness.",
+    "packages": {
+      "PyYAML": "6.0.3",
+      "cypari2": null,
+      "dynesty": "3.0.0",
+      "gmpy2": "2.2.1",
+      "mpmath": "1.3.0",
+      "msprime": null,
+      "networkx": "3.5",
+      "numba": null,
+      "numpy": "2.3.3",
+      "pytest": "8.4.2",
+      "python-flint": "0.8.0",
+      "scipy": "1.16.2",
+      "sympy": "1.14.0",
+      "tskit": null
+    },
+    "platform": "Linux-6.17.0-1022-azure-x86_64-with-glibc2.39",
+    "proc_pid_matches_python": true,
+    "python": "3.12.15 (main, Oct  1 2026, 02:35:59) [GCC 13.3.0]"
+  },
+  "finished_utc": "2026-10-11T12:14:25.813737+00:00",
+  "results": {
+    "amflow-kit": {
+      "command": "python3 selftest.py && python3 -m pytest tests -q -rs -p no:cacheprovider",
+      "log": "amflow-kit.log",
+      "package": "amflow-kit",
+      "returncode": 0,
+      "seconds": 9.402,
+      "status": "PASS_WITH_NOTICES",
+      "tail": "[PASS] lint of the shipped vacuum fixture (rc=0)\n[PASS] compare ref-vs-ref (rc=0)\n[PASS] smoke fails closed without a vendor binary (named FATAL) (rc=2)\n[PASS] keypred selftest (fixture + mutation + salt battery) (rc=0)\n[PASS] import amflow_kit; memfence fuse arithmetic 48 -> 120 GiB on a planted no-leaf fixture\nOVERALL: PASS (public legs; the full smoke needs a built amflow_cli; the memfence process legs and the comparator rules run under pytest tests/)\n.s............s......................s...............                    [100%]\n=========================== short test summary info ============================\nSKIPPED [1] tests/test_cgroup_procs_size.py:118: live leaf refused: mkdir /sys/fs/cgroup/system.slice/hosted-compute-agent.service/memfence-cgsize-2055: errno 13 EACCES (Permission denied)\nSKIPPED [1] tests/test_compare_amflow_json.py:380: COMPARE_AMFLOW_JSON_PREVIOUS unset: the previous tool's file is not named\nSKIPPED [1] tests/test_compare_amflow_json.py:687: COMPARE_AMFLOW_JSON_PREVIOUS unset: the previous tool's file is not named\n50 passed, 3 skipped in 8.72s\n",
+      "verification_class": "partial"
+    },
+    "seedling": {
+      "command": "python3 -m pytest tools/seedling -x -q -rs -p no:cacheprovider",
+      "log": "seedling.log",
+      "package": "seedling",
+      "returncode": 0,
+      "seconds": 15.411,
+      "status": "PASS_WITH_NOTICES",
+      "tail": "..............s..............ss.......................                   [100%]\n=========================== short test summary info ============================\nSKIPPED [1] tools/seedling/tests/test_cgroup_law.py:397: live leaf refused: mkdir /sys/fs/cgroup/system.slice/hosted-compute-agent.service/seedling-cgsize-2056: errno 13 EACCES (Permission denied)\nSKIPPED [1] tools/seedling/tests/test_contracts.py:214: registered frozen model + labels not provided (set SEEDLING_ML_DIR and SEEDLING_LABELS)\nSKIPPED [1] tools/seedling/tests/test_contracts.py:238: registered frozen model + labels not provided (set SEEDLING_ML_DIR and SEEDLING_LABELS)\n51 passed, 3 skipped in 14.61s\n",
+      "verification_class": "partial"
+    }
+  },
+  "schema": 1,
+  "selected_packages": [
+    "amflow-kit",
+    "seedling"
+  ],
+  "started_utc": "2026-10-11T12:14:09.960287+00:00"
+}

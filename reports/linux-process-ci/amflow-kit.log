@@ -1,0 +1,12 @@
+[PASS] lint of the shipped vacuum fixture (rc=0)
+[PASS] compare ref-vs-ref (rc=0)
+[PASS] smoke fails closed without a vendor binary (named FATAL) (rc=2)
+[PASS] keypred selftest (fixture + mutation + salt battery) (rc=0)
+[PASS] import amflow_kit; memfence fuse arithmetic 48 -> 120 GiB on a planted no-leaf fixture
+OVERALL: PASS (public legs; the full smoke needs a built amflow_cli; the memfence process legs and the comparator rules run under pytest tests/)
+.s............s......................s...............                    [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_cgroup_procs_size.py:118: live leaf refused: mkdir /sys/fs/cgroup/system.slice/hosted-compute-agent.service/memfence-cgsize-2055: errno 13 EACCES (Permission denied)
+SKIPPED [1] tests/test_compare_amflow_json.py:380: COMPARE_AMFLOW_JSON_PREVIOUS unset: the previous tool's file is not named
+SKIPPED [1] tests/test_compare_amflow_json.py:687: COMPARE_AMFLOW_JSON_PREVIOUS unset: the previous tool's file is not named
+50 passed, 3 skipped in 8.72s

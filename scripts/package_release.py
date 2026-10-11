@@ -22,7 +22,7 @@ def git(*args, cwd=ROOT):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "dist" / "AxiomLab_Scientific_Workbench_v0.12.0.zip")
+    parser.add_argument("--output", type=Path, default=ROOT / "dist" / "AxiomLab_Scientific_Workbench_v0.13.0.zip")
     args = parser.parse_args()
     subprocess.run([sys.executable, str(ROOT / "scripts/release_check.py")], check=True)
     if git("status", "--porcelain", "--untracked-files=all"):

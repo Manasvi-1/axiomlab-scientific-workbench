@@ -187,4 +187,4 @@ Version 0.8.0 adds declared AR(1) joint inference and exact simultaneous coverag
 
 Version 0.9.0 adds conditional one-step AR(1) prediction and numerically evaluated Student-t amplitude/predictive intervals, retaining finite-draw intervals. The fixed forecast campaign has 99% simultaneous coverage lower bounds above 98%; its omitted-conditioning control fails. See [contracts and evidence](docs/PREDICTION.md).
 
-Version 0.10.0 adds covariance-aware Tukey projection variance for declared AR(1) noise, an independent per-request check, and a dashboard comparison of variance assumptions. See [contracts and calibration evidence](docs/CORRELATED_CONDITIONING.md).
+Version 0.11.0 adds bounded stationary covariance-lag support for tapered projections, positive-definiteness checks, independent full-matrix references and synthetic coverage calibration. See [contracts and calibration evidence](docs/CORRELATED_CONDITIONING.md).

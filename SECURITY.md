@@ -33,3 +33,5 @@ The session token is anti-CSRF protection, not a credential against another proc
 Only the local CLI parses HDF5; the HTTP API accepts bounded JSON. A required expected SHA-256 is compared before opening the HDF5 bytes. The adapter limits input to 8 MiB, validates accessed dataset shapes and metadata, and refuses soft/external links, virtual datasets, external raw storage and custom filters. It reads a fixed sample window and requires complete quality coverage. Output creation is exclusive and does not overwrite an existing file.
 
 These controls do not sandbox the native h5py/HDF5 decoder. Use trusted source files and a known expected digest, not attacker-supplied arbitrary HDF5. Optional dependencies have a separate hash-pinned CI environment. A self-declared source URL/hash is not authentication; only the exact bundled reference payload receives the pinned-reference label.
+
+The dashboard forwards the original request JSON text to the API so duplicate-key rejection also applies to pasted and loaded requests.

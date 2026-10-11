@@ -27,7 +27,7 @@ def import_file(path, url, expected_sha256, offset_samples, samples=512):
     try:
         import h5py
     except ImportError as exc:
-        raise InputError('HDF5 import needs the optional dependency: pip install "axiomlab-local[gwosc]"') from exc
+        raise InputError('HDF5 import needs the optional dependency: pip install "h5py>=3.16,<4"') from exc
 
     def text(value):
         if isinstance(value, bytes):

@@ -7,7 +7,7 @@
       "__main__.py": "9807543bf8b2baef6ac5244791dc27e8862b5317fdb2485d92e36d3efd71ae9a",
       "core.py": "12f8a91807eddd7cec1039933f1e51c7d2c51dc15054b7fb456f08f71c22343c",
       "gw.py": "571eeed113cd2aa6d4ed6e516d96caa22d70d67ea638e5a22f8c2feb074e3894",
-      "gwosc_import.py": "c911f5a86772d9eca952318a1c7f9383c1ff30c865e28c228e80604e80e43189",
+      "gwosc_import.py": "f7e437917e96472c2e03a8e46f76b17a09e645701ae3e57bd69bba7eb478fb45",
       "lease.py": "490da47fd38faf8df08676f02dbe47e09b0146d2e073f165ac245aa5e88c5c08",
       "observations.py": "8a111bbd6c83e55f3f49cb0f9b6655e173182406f08aad29b419af935635193d",
       "runtime.py": "8dc083637251469d9f6c1ed58c942a105170888347b5bb11319bbb2e2e8b5bad",
@@ -15,7 +15,7 @@
       "store.py": "3bb687c348fa6752f9029a58ee85e34910a3a0ffec83402dc22a9055dffbd706",
       "worker.py": "0cb125b74c79a773c1fa8cf4d4c736461ef6dbaa560258ab0f2fc3b743b5970c"
     },
-    "sha256": "95b1f473a128d364ed32c16b667269b0b0d483f26bc4e947a2c945e1079aa9fe"
+    "sha256": "3ab6b79eb8ecac4ce1e87d8234c9366d783d150b268a41dfe785560032c8d322"
   },
   "source": {
     "url": "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/H-H1_GWOSC_4KHZ_R1-1126259447-32.hdf5",

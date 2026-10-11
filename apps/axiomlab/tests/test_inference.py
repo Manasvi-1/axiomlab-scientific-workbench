@@ -107,6 +107,23 @@ class InferenceTests(unittest.TestCase):
             expected=math.fsum(x*y*rho**abs(i-j) for i,x in enumerate(weights) for j,y in enumerate(weights))
             self.assertGreater(ar1_quadratic(weights,rho),0)
             self.assertAlmostEqual(ar1_quadratic(weights,rho)/expected,1,places=11)
+    def test_stationary_covariance_lags_match_independent_quadratic(self):
+        from axiomlab.conditioning import stationary_covariance_cholesky
+        base=self.spec('gw_conditioning');n=len(base['data'])
+        lags=[.65**k*.7+(-.25)**k*.3 for k in range(n)]
+        spec={**base,'noise_model':'stationary_gaussian_known_covariance','noise_covariance_lags':lags,'correlation_source':'independent-covariance'}
+        out=calculate(spec)['result'];b=[w*w*h for w,h in zip(out['window'],spec['template'])]
+        quadratic=math.fsum(b[i]*b[j]*lags[abs(i-j)] for i in range(n) for j in range(n))
+        norm=math.fsum((w*h)**2 for w,h in zip(out['window'],spec['template']))
+        self.assertAlmostEqual(out['projection_variance_covariance_aware'],spec['noise_variance']*quadratic/norm**2,places=14)
+        self.assertEqual(len(stationary_covariance_cholesky(lags)),n)
+    def test_stationary_covariance_rejects_invalid_and_inherited_models(self):
+        base=self.spec('gw_conditioning');n=len(base['data']);lags=[.65**k*.7+(-.25)**k*.3 for k in range(n)]
+        spec={**base,'noise_model':'stationary_gaussian_known_covariance','noise_covariance_lags':lags,'correlation_source':'independent-covariance'}
+        for values in ([1]+[0]*(n-2),[1,2]+[0]*(n-2),[0]+[0]*(n-1),[1,.9,-.9]+[0]*(n-3)):
+            with self.subTest(values=values[:3]),self.assertRaises(InputError):calculate({**spec,'noise_covariance_lags':values})
+        with self.assertRaises(InputError):calculate({**spec,'noise_correlation':.2})
+        with self.assertRaises(ProvenanceError):calculate({**spec,'correlation_source':spec['data_source']})
     def test_correlated_conditioning_replay(self):
         spec=self.spec('gw_correlated_conditioning');report=execute(spec)
         self.assertEqual(report['status'],'VERIFIED');self.assertTrue(replay({'request':spec,'report':report})['reproduced'])

@@ -4,7 +4,7 @@
 
 **A local application for exact calculations, gravitational-wave numerical experiments, and reproducible evidence.**
 
-Built from scratch for Manasvi Gowda P. Version 0.10.0. Python 3.11+; no third-party runtime dependencies, paid service, model account, or API key required.
+Built from scratch for Manasvi Gowda P. Version 0.11.0. Python 3.11+; no third-party runtime dependencies, paid service, model account, or API key required.
 
 This release includes a Python calculation engine, browser dashboard, HTTP API, CLI, persistent SQLite run history, deadline-controlled workers, hash-linked audit records and automated tests. It does **not** reproduce BootLoops' 50 scientific packages, advanced physics engines or research results. Its demonstrated improvements concern two specific verification behaviors; overall scientific superiority has not been established.
 
@@ -155,6 +155,6 @@ The joint inference model accepts a separately declared known AR(1) correlation.
 
 Choose the AR(1) one-step forecast preset or set `prediction_mode` to `ar1_next_sample` in `gw_joint_inference`. `probe_template` is the next template sample; the correlation must be declared. `analytic_credible_interval` evaluates the analytic Student-t distribution numerically, while `credible_interval` retains the finite-draw estimate. The dashboard shows both. See [prediction contracts and measured evidence](../../docs/PREDICTION.md).
 
-## Correlated taper variance (0.10.0)
+## Stationary covariance taper variance (0.11.0)
 
-Choose the correlated taper variance preset. `gw_conditioning` now accepts declared stationary AR(1) covariance with known original marginal variance and independent correlation-source ancestry. The dashboard compares correct covariance against two ignored-covariance assumptions. See [contracts and fixed calibration evidence](../../docs/CORRELATED_CONDITIONING.md).
+Choose the general stationary covariance preset. `gw_conditioning` accepts up to 128 samples with one declared normalized covariance value per lag, checks the implied Toeplitz matrix for strict positive definiteness, and requires independent correlation-source ancestry. The dashboard compares covariance-aware variance against two ignored-covariance assumptions. AR(1), white-noise behavior and linear correlations remain available. See [contracts and fixed calibration evidence](../../docs/CORRELATED_CONDITIONING.md).

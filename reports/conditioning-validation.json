@@ -2,11 +2,11 @@
   "schema_version": 1,
   "implementation": {
     "files": {
-      "__init__.py": "ce5a053d43d83afe95a9f3b807830e027bf7e903187fc8d2339007790e2130c0",
+      "__init__.py": "5eebdebe693394ba72746b790f152d46e7a658f02a642d826600c0b2f41b0e23",
       "__main__.py": "24a0b814e5ec543ec667216935f7bc1a5153b6723e7efadbae7e7f105a8492e2",
       "anchors.py": "c0d43dcefcffcec5d19e9b26efd9e58a1cd8b3d5d84570520c79ae35a84a690b",
-      "capabilities.py": "90c6ff186c5f0fa249a0c682adf3208453aa5051412a31deceab9355f96199e5",
-      "conditioning.py": "647d52440b3a90645c27b7624a3e2855dbb7918a3e7e6b71c9594569839cf809",
+      "capabilities.py": "02ea725b77fed2a4ce16bf87a15e4895a11d32fe383a0079afe09698bd06e2af",
+      "conditioning.py": "fd4f462b8d4624fe5413a05824cf55ecee5a1b207d4168e2b55f08bac3e51e14",
       "confidence.py": "d7eee9cda9c386472752f98d07517b13b1fd5dceb54106b5c2bb9da31b4edd4c",
       "core.py": "0ee9ae8de0994dca5f2176a5e5936aa20ee4db950d41b8e55e78e196ad02916c",
       "diagnostics.py": "b6546c99d7ae89c7cf934f28ee608e64ee1f346993c6cf07d4b032308ec5d2c9",
@@ -24,11 +24,13 @@
       "student_t.py": "387f8ed04ec1572ad91d51fca5bed5eebf5fcc856e8b9803d002ffe9d55ff664",
       "worker.py": "8f9da5d1a42f3ed52fb75c44ff49482de3b34971e314b0a91da50212446e4b86"
     },
-    "sha256": "830ac96d37a71cbfbee9d48a8f6174ab07bc68ecfb5518bb45cd398156067490"
+    "sha256": "f5567a0febbd5f0ba7431c3c2714d2eb2446a7651f3d4a83f4d27d524e4fea72"
   },
   "fixed_design": {
     "seed": 318271,
     "trials_per_group": 4096,
+    "general_covariance_seed": 318272,
+    "general_covariance_trials_per_group": 4096,
     "rho_grid": [
       -0.8,
       0,
@@ -530,6 +532,327 @@
       "passed": true
     }
   ],
+  "general_covariance_reference": [
+    {
+      "n": 32,
+      "mixture": {
+        "positive_decay": 0.7,
+        "negative_decay": 0.3
+      },
+      "relative_error": 2.220446049250313e-16,
+      "status": "VERIFIED",
+      "passed": true
+    },
+    {
+      "n": 32,
+      "mixture": {
+        "positive_decay": 0.2,
+        "negative_decay": 0.8
+      },
+      "relative_error": 2.220446049250313e-16,
+      "status": "VERIFIED",
+      "passed": true
+    },
+    {
+      "n": 32,
+      "mixture": {
+        "positive_decay": 0.5,
+        "negative_decay": -0.35
+      },
+      "relative_error": 2.220446049250313e-16,
+      "status": "VERIFIED",
+      "passed": true
+    },
+    {
+      "n": 63,
+      "mixture": {
+        "positive_decay": 0.7,
+        "negative_decay": 0.3
+      },
+      "relative_error": 5.551115123125783e-16,
+      "status": "VERIFIED",
+      "passed": true
+    },
+    {
+      "n": 63,
+      "mixture": {
+        "positive_decay": 0.2,
+        "negative_decay": 0.8
+      },
+      "relative_error": 4.440892098500626e-16,
+      "status": "VERIFIED",
+      "passed": true
+    },
+    {
+      "n": 63,
+      "mixture": {
+        "positive_decay": 0.5,
+        "negative_decay": -0.35
+      },
+      "relative_error": 3.3306690738754696e-16,
+      "status": "VERIFIED",
+      "passed": true
+    },
+    {
+      "n": 128,
+      "mixture": {
+        "positive_decay": 0.7,
+        "negative_decay": 0.3
+      },
+      "relative_error": 4.440892098500626e-16,
+      "status": "VERIFIED",
+      "passed": true
+    },
+    {
+      "n": 128,
+      "mixture": {
+        "positive_decay": 0.2,
+        "negative_decay": 0.8
+      },
+      "relative_error": 2.220446049250313e-16,
+      "status": "VERIFIED",
+      "passed": true
+    },
+    {
+      "n": 128,
+      "mixture": {
+        "positive_decay": 0.5,
+        "negative_decay": -0.35
+      },
+      "relative_error": 4.440892098500626e-16,
+      "status": "VERIFIED",
+      "passed": true
+    }
+  ],
+  "general_covariance_projection_statistics": [
+    {
+      "mixture": {
+        "positive_decay": 0.7,
+        "negative_decay": 0.3
+      },
+      "taper_alpha": 0,
+      "analytic_variance": 0.031916232639036424,
+      "empirical_variance_ratio": 0.965360550677959,
+      "bias": -0.0011275582238445825,
+      "bias_in_standard_errors": -0.4039365387918215,
+      "passed": true
+    },
+    {
+      "mixture": {
+        "positive_decay": 0.2,
+        "negative_decay": 0.8
+      },
+      "taper_alpha": 0.25,
+      "analytic_variance": 0.03510056227435169,
+      "empirical_variance_ratio": 1.0148348522577637,
+      "bias": 0.005102196610277998,
+      "bias_in_standard_errors": 1.7429307301165777,
+      "passed": true
+    },
+    {
+      "mixture": {
+        "positive_decay": 0.5,
+        "negative_decay": -0.35
+      },
+      "taper_alpha": 1,
+      "analytic_variance": 0.03171744620967003,
+      "empirical_variance_ratio": 0.9785902799950225,
+      "bias": 0.006002322044350805,
+      "bias_in_standard_errors": 2.1570000790704595,
+      "passed": true
+    }
+  ],
+  "general_covariance_evidence_request": {
+    "tool": "calibration_bound",
+    "groups": [
+      {
+        "id": "general-covariance-0",
+        "successes": 4061,
+        "trials": 4096
+      },
+      {
+        "id": "general-covariance-1",
+        "successes": 4054,
+        "trials": 4096
+      },
+      {
+        "id": "general-covariance-2",
+        "successes": 4057,
+        "trials": 4096
+      }
+    ],
+    "family_confidence_level": 0.99,
+    "minimum_coverage": 0.98,
+    "evidence_source": "fixed-general-covariance-318272",
+    "trial_assumption": "independent_fixed_trials_per_group",
+    "scope": "99% Gaussian zero-lag tapered projection intervals; fixed 64-sample constant template, amplitude 1.5, marginal variance 0.49, three declared stationary non-AR(1) covariance mixtures and fixed tapers. Synthetic population only."
+  },
+  "general_covariance_evidence_report": {
+    "schema_version": 1,
+    "tool": "calibration_bound",
+    "status": "VERIFIED",
+    "result": {
+      "groups": [
+        {
+          "id": "general-covariance-0",
+          "successes": 4061,
+          "trials": 4096,
+          "observed_coverage": 0.991455078125,
+          "lower_confidence_bound": 0.9867509814729386
+        },
+        {
+          "id": "general-covariance-1",
+          "successes": 4054,
+          "trials": 4096,
+          "observed_coverage": 0.98974609375,
+          "lower_confidence_bound": 0.9846803980449834
+        },
+        {
+          "id": "general-covariance-2",
+          "successes": 4057,
+          "trials": 4096,
+          "observed_coverage": 0.990478515625,
+          "lower_confidence_bound": 0.9855637414085077
+        }
+      ],
+      "family_confidence_level": 0.99,
+      "per_group_alpha": 0.003333333333333336,
+      "minimum_coverage": 0.98,
+      "evidence_source": "fixed-general-covariance-318272",
+      "declared_scope": "99% Gaussian zero-lag tapered projection intervals; fixed 64-sample constant template, amplitude 1.5, marginal variance 0.49, three declared stationary non-AR(1) covariance mixtures and fixed tapers. Synthetic population only.",
+      "policy": {
+        "version": 1,
+        "method": "one-sided Clopper-Pearson lower bound; Bonferroni across declared groups",
+        "maximum_groups": 8,
+        "maximum_trials_per_group": 8192,
+        "maximum_total_trials": 32768,
+        "scope": "Conditional on authentic counts and independent, identically distributed fixed trials within each group. No universal scientific confidence score."
+      },
+      "universal_confidence_score": null
+    },
+    "checks": [
+      {
+        "name": "general-covariance-0_coverage_evidence",
+        "passed": true,
+        "detail": {
+          "lower_bound": 0.9867509814729386,
+          "required_strictly_above": 0.98
+        }
+      },
+      {
+        "name": "general-covariance-1_coverage_evidence",
+        "passed": true,
+        "detail": {
+          "lower_bound": 0.9846803980449834,
+          "required_strictly_above": 0.98
+        }
+      },
+      {
+        "name": "general-covariance-2_coverage_evidence",
+        "passed": true,
+        "detail": {
+          "lower_bound": 0.9855637414085077,
+          "required_strictly_above": 0.98
+        }
+      }
+    ],
+    "contract": {
+      "arithmetic": "IEEE-754 binary64; log-domain binomial tail and bounded bisection",
+      "claim": "Declared fixed-trial coverage counts support the specified lower bound under the stated statistical assumptions.",
+      "limits": [
+        "Counts, preregistration and independence are declarations, not externally authenticated evidence.",
+        "A credible level, a confidence-bound coverage guarantee and scientific correctness are different quantities.",
+        "Bonferroni controls simultaneous lower bounds; it does not validate unspecified populations, models or adaptive trial selection.",
+        "A failed or insufficient lower bound is REJECTED, never replaced by the requested confidence percentage."
+      ]
+    },
+    "input_sha256": "544f4dbcd3a7abb53e9079acc43aa17512f796bedb6ddc9072b73be54a298c3b",
+    "arithmetic": "IEEE-754 binary64; log-domain binomial tail and bounded bisection",
+    "label_scope": "VERIFIED applies only to the stated contract, not to arbitrary scientific correctness."
+  },
+  "ignored_general_covariance_report": {
+    "schema_version": 1,
+    "tool": "calibration_bound",
+    "status": "REJECTED",
+    "result": {
+      "groups": [
+        {
+          "id": "ignored-general-covariance-0",
+          "successes": 3263,
+          "trials": 4096,
+          "observed_coverage": 0.796630859375,
+          "lower_confidence_bound": 0.7790694897835648
+        },
+        {
+          "id": "ignored-general-covariance-1",
+          "successes": 3265,
+          "trials": 4096,
+          "observed_coverage": 0.797119140625,
+          "lower_confidence_bound": 0.779572393257111
+        },
+        {
+          "id": "ignored-general-covariance-2",
+          "successes": 3803,
+          "trials": 4096,
+          "observed_coverage": 0.928466796875,
+          "lower_confidence_bound": 0.9168616815020854
+        }
+      ],
+      "family_confidence_level": 0.99,
+      "per_group_alpha": 0.003333333333333336,
+      "minimum_coverage": 0.98,
+      "evidence_source": "fixed-general-covariance-318272",
+      "declared_scope": "99% Gaussian zero-lag tapered projection intervals; fixed 64-sample constant template, amplitude 1.5, marginal variance 0.49, three declared stationary non-AR(1) covariance mixtures and fixed tapers. Synthetic population only.",
+      "policy": {
+        "version": 1,
+        "method": "one-sided Clopper-Pearson lower bound; Bonferroni across declared groups",
+        "maximum_groups": 8,
+        "maximum_trials_per_group": 8192,
+        "maximum_total_trials": 32768,
+        "scope": "Conditional on authentic counts and independent, identically distributed fixed trials within each group. No universal scientific confidence score."
+      },
+      "universal_confidence_score": null
+    },
+    "checks": [
+      {
+        "name": "ignored-general-covariance-0_coverage_evidence",
+        "passed": false,
+        "detail": {
+          "lower_bound": 0.7790694897835648,
+          "required_strictly_above": 0.98
+        }
+      },
+      {
+        "name": "ignored-general-covariance-1_coverage_evidence",
+        "passed": false,
+        "detail": {
+          "lower_bound": 0.779572393257111,
+          "required_strictly_above": 0.98
+        }
+      },
+      {
+        "name": "ignored-general-covariance-2_coverage_evidence",
+        "passed": false,
+        "detail": {
+          "lower_bound": 0.9168616815020854,
+          "required_strictly_above": 0.98
+        }
+      }
+    ],
+    "contract": {
+      "arithmetic": "IEEE-754 binary64; log-domain binomial tail and bounded bisection",
+      "claim": "Declared fixed-trial coverage counts support the specified lower bound under the stated statistical assumptions.",
+      "limits": [
+        "Counts, preregistration and independence are declarations, not externally authenticated evidence.",
+        "A credible level, a confidence-bound coverage guarantee and scientific correctness are different quantities.",
+        "Bonferroni controls simultaneous lower bounds; it does not validate unspecified populations, models or adaptive trial selection.",
+        "A failed or insufficient lower bound is REJECTED, never replaced by the requested confidence percentage."
+      ]
+    },
+    "input_sha256": "7a5235ac1c3a775072b9fca885a9fbb9ba84a634d66b21209058817467a64457",
+    "arithmetic": "IEEE-754 binary64; log-domain binomial tail and bounded bisection",
+    "label_scope": "VERIFIED applies only to the stated contract, not to arbitrary scientific correctness."
+  },
   "projection_statistics": [
     {
       "rho": -0.8,
@@ -824,13 +1147,17 @@
   },
   "checks": {
     "matrix_reference": true,
+    "general_covariance_reference": true,
     "variance_and_bias": true,
+    "general_covariance_variance_and_bias": true,
     "simultaneous_coverage_lower_bounds": true,
-    "ignored_correlation_rejected": true
+    "general_covariance_coverage_lower_bounds": true,
+    "ignored_correlation_rejected": true,
+    "ignored_general_covariance_rejected": true
   },
   "limits": [
-    "Known stationary covariance and fixed synthetic population only.",
-    "Projection is not generalized least squares or a detection statistic.",
-    "No observational authentication, arbitrary covariance, PSD whitening or lag-search false-alarm claim."
+    "Declared stationary covariance and fixed synthetic populations only.",
+    "Projection is not generalized least squares, nonstationary covariance support, PSD whitening or a detection statistic.",
+    "No observational authentication, lag-search false-alarm claim or universal scientific correctness."
   ]
 }

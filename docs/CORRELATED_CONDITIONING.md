@@ -1,4 +1,4 @@
-# Correlated taper variance — 0.10.0
+# Stationary covariance taper variance — 0.11.0
 
 `gw_conditioning` accepts `stationary_gaussian_ar1_known_variance`, a declared
 `noise_correlation` in [-0.95, 0.95], and an independent `correlation_source`.
@@ -33,7 +33,9 @@ lags against direct sums, and makes no circular observational search claim.
 
 Run `python scripts/validate_conditioning.py` in the pinned inference reference
 environment. [The checked report](../reports/conditioning-validation.json)
-contains 60 independent NumPy full-matrix cases: lengths 32, 63, 128, 512;
+contains 60 AR(1) and nine general stationary covariance NumPy full-matrix
+cases. The general covariance cases use lengths 32, 63 and 128; the AR(1)
+cases use lengths 32, 63, 128 and 512;
 correlations -0.95, -0.8, 0, 0.8, 0.95; and Tukey alpha 0, 0.25, 1.
 
 The fixed synthetic campaign uses seed 318271, 4096 trials in each of six
@@ -46,15 +48,35 @@ variance within 10% and mean bias within four analytic standard errors.
 Ignoring correlation at rho=0.8 covers 2589/4096 and 2603/4096, approximately
 63%; both negative controls fail the coverage gate.
 
-The application suite contains 206 tests with zero skips. Eighteen `python -S`
-requests exercise all fourteen tools. Twenty browser presets include the
+The application suite contains 208 tests with zero skips. Eighteen `python -S`
+requests exercise all fourteen tools. Twenty-one browser presets include the
 covariance comparison table. Execution policy is version 7 and capability
-contract is version 4. CI requires this campaign before release packaging.
+contract is version 5. CI requires this campaign before release packaging.
 The reports in the release are regenerated against the current Python-source
 fingerprint; browser validation evidence is also retained as a CI artifact.
 
-This is a fixed synthetic covariance check, not general colored-noise whitening,
-generalized least squares, real detector calibration, estimated correlation,
-lag-search false-alarm calibration or universal scientific correctness. The
-observational, native-engine, multi-parameter and independent-review gates remain
-in [ROADMAP.md](ROADMAP.md).
+## General stationary covariance
+
+Version 0.11.0 adds `stationary_gaussian_known_covariance` for requests with at
+most 128 samples. `noise_covariance_lags[k]` is the declared covariance at lag
+`k` divided by the original marginal variance; lag zero must equal one and the
+array length must equal the sample count. The implied Toeplitz covariance must
+be strictly positive definite under a bounded Cholesky factorization. The
+projection variance then uses the declared lag values directly. The model
+requires a separate `correlation_source` with ancestry checked against the data
+source. The AR(1) and white-noise contracts reject fields from the other models.
+
+The checked report adds nine NumPy full-matrix comparisons for three
+non-AR(1) covariance mixtures at lengths 32, 63 and 128. Maximum relative
+variance error is below 6e-16. Three additional fixed synthetic calibration
+groups use a NumPy Cholesky factor and 4096 independent draws per group; all
+99% simultaneous one-sided lower bounds exceed 98.4%. Ignoring covariance gives
+coverage between 79% and 93% for these groups and fails the same bound. These
+are fixed-design checks under declared stationary Gaussian populations, not
+observational performance claims.
+
+This is not generalized least squares, nonstationary covariance support, PSD
+whitening, real detector calibration, estimated covariance, lag-search
+false-alarm calibration or universal scientific correctness. The observational,
+native-engine, multi-parameter and independent-review gates remain in
+[ROADMAP.md](ROADMAP.md).

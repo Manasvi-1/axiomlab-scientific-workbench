@@ -16,7 +16,7 @@ from .sampling import SAMPLER_POLICY
 from .inference import INFERENCE_POLICY
 from .confidence import CONFIDENCE_POLICY
 
-POLICY={"version":5,"arithmetic":"per-tool-contract","exact_tool_tolerance":"zero",
+POLICY={"version":6,"arithmetic":"per-tool-contract","exact_tool_tolerance":"zero",
         "gravitational_wave":GW_POLICY,
         "observational_data":OBSERVATION_POLICY,
         "sampling":SAMPLER_POLICY,"joint_inference":INFERENCE_POLICY,"calibration_evidence":CONFIDENCE_POLICY,

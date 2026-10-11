@@ -100,6 +100,7 @@ jobs:
       - run: "python -m pip install --only-binary=:all: --require-hashes -r requirements-inference-ci.lock"
       - run: python scripts/validate_inference.py --output reports/ci/inference-validation.json
       - run: python scripts/validate_correlated.py --output reports/ci/correlated-confidence.json
+      - run: python scripts/validate_prediction.py --output reports/ci/prediction-validation.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -107,6 +108,7 @@ jobs:
           path: |
             reports/ci/inference-validation.json
             reports/ci/correlated-confidence.json
+            reports/ci/prediction-validation.json
 
   browser-dashboard:
     runs-on: ubuntu-24.04
@@ -223,9 +225,9 @@ jobs:
       - name: Package checked commit and checksum
         run: |
           python scripts/package_release.py
-          sha256sum dist/AxiomLab_Scientific_Workbench_v0.8.0.zip > dist/AxiomLab_Scientific_Workbench_v0.8.0.zip.sha256
+          sha256sum dist/AxiomLab_Scientific_Workbench_v0.9.0.zip > dist/AxiomLab_Scientific_Workbench_v0.9.0.zip.sha256
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: axiomlab-checked-release
-          path: dist/AxiomLab_Scientific_Workbench_v0.8.0.zip*
+          path: dist/AxiomLab_Scientific_Workbench_v0.9.0.zip*
           if-no-files-found: error

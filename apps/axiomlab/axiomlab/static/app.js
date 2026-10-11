@@ -6,7 +6,7 @@ async function loadExample(){const key=$('preset').value;$('error').hidden=true;
 async function api(path,body,raw=false){const response=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json','X-Axiom-Token':TOKEN},body:raw?body:JSON.stringify(body)}:{});const data=await response.json();if(!response.ok)throw Error(data.error||'Request failed.');return data}
 function badge(node,status){node.textContent=status;node.className='badge '+status}
 function showError(error){$('error').textContent=error.message||String(error);$('error').hidden=false}
-function render(row){current=row;$('empty').hidden=true;$('evidence').hidden=false;badge($('status'),row.status);const report=row.report;renderSensitivity(report?.result);renderObservation(report?.result);renderCoverage(report?.result);$('checks').replaceChildren();$('feedback').textContent='';$('download').disabled=!report;$('replay').disabled=!report;
+function render(row){current=row;$('empty').hidden=true;$('evidence').hidden=false;badge($('status'),row.status);const report=row.report;renderSensitivity(report?.result);renderObservation(report?.result);renderCoverage(report?.result);renderPrediction(report?.result);$('checks').replaceChildren();$('feedback').textContent='';$('download').disabled=!report;$('replay').disabled=!report;
 if(!report){$('claim').textContent=row.status==='QUEUED'?'Waiting for an execution slot.':'Calculating and checking…';$('result').textContent='Scientific calculation worker';$('limits').textContent='The verification policy was recorded before calculation.';$('meta').textContent='Run '+row.id;$('raw').textContent='';return}
 $('claim').textContent=report.contract?.claim||report.error?.message||row.status;$('result').textContent=JSON.stringify(report.result||report.error,null,2);
 for(const c of report.checks||[])$('checks').append(checkItem(c));
@@ -80,4 +80,14 @@ function renderCoverage(result){
  $('coverage-summary').textContent=(100*result.family_confidence_level).toFixed(2)+'% simultaneous confidence procedure. Required lower bound: strictly above '+(100*result.minimum_coverage).toFixed(2)+'%. Counts and trial assumptions remain declarations.';
  $('coverage-scope').textContent=result.declared_scope;
  for(const group of groups){const row=document.createElement('tr');for(const value of [group.id,(100*group.observed_coverage).toFixed(2)+'% ('+group.successes+'/'+group.trials+')',(100*group.lower_confidence_bound).toFixed(3)+'%']){const cell=document.createElement('td');cell.textContent=value;row.append(cell)}$('coverage-rows').append(row)}
+}
+
+function renderPrediction(result){
+ const prediction=result?.predictive;
+ $('prediction-evidence').hidden=!prediction?.analytic_credible_interval;$('prediction-rows').replaceChildren();
+ if(!prediction?.analytic_credible_interval)return;
+ $('prediction-scope').textContent=(100*result.credible_level).toFixed(2)+'% equal-tail intervals. '+result.noise_contract.predictive_scope+'.';
+ for(const [name,row] of [['Amplitude',result.sampling.amplitude],[prediction.mode==='ar1_next_sample'?'Next sample':'Independent probe',prediction]]){
+  const tr=document.createElement('tr');for(const value of [name,...[row.analytic_credible_interval,row.credible_interval].map(interval=>interval.map(v=>v.toPrecision(6)).join(' to '))]){const td=document.createElement('td');td.textContent=value;tr.append(td)}$('prediction-rows').append(tr);
+ }
 }

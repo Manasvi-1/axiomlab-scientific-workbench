@@ -12,16 +12,23 @@ the HDF5-dependent tests run in the pinned dependency job. The application
 contains 14 built-in tools and 19 dependency-free examples.
 
 The [checked v0.11 release artifact](https://github.com/Manasvi-1/axiomlab-scientific-workbench/actions/runs/38164073297/artifacts/11711218295)
-is the canonical package for that commit. Later v0.12 changes are pending their
-own CI run; the report numbers below are historical baseline evidence, not
-claims about the pending changes.
+is the canonical package for that commit. The report numbers below are
+historical baseline evidence, not claims about later versions.
 
-The pending v0.12 checkout discovers 214 application tests and adds six
-reference-metric contract tests. The advanced-validation report must include
-all 30 existing nonspinning comparisons and eight new aligned-spin cases before
-that build can pass its scientific gate. This sandbox cannot bind localhost
-sockets and lacks the optional HDF5/LALSimulation wheels, so the complete v0.12
-app and specialist gates remain for GitHub CI.
+The v0.12 pull request run [38167554313](https://github.com/Manasvi-1/axiomlab-scientific-workbench/actions/runs/38167554313)
+passed all 11 executed validation jobs on commit
+`abd0fe2a7f1d0a0b599031d71a96767eddd45be7`, including 214 application tests
+on Ubuntu/Python 3.11 and Windows/Python 3.12, 29 distribution tests, the
+30-case nonspinning and eight-case aligned-spin LALSimulation campaign,
+scientific-toolkit batteries, browser, HDF5 import, container and process
+checks. Its release-archive job was skipped because pull-request runs do not
+create main-branch release archives. The merge triggered the main-branch
+release workflow separately.
+
+The v0.13 work expands the aligned-spin campaign to 40 stratified cases. This
+local sandbox cannot bind localhost sockets and lacks optional HDF5 and
+LALSimulation wheels; its full application and specialist gates must be
+verified in GitHub CI before that build is complete.
 
 ## Historical baseline run — 11 October 2026
 

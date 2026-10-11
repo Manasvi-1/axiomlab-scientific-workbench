@@ -7,7 +7,7 @@ passed all 12 jobs for commit `f13127014887366cffee3a9e4dc489e0d80b4359`.
 This includes the complete application and distribution suites, HDF5 import,
 Linux/Python 3.11 and Windows/Python 3.12 portability, browser automation,
 scientific validation, Linux process batteries, Docker smoke checks, and the
-checked release archive. The v0.11 source discovers 183 application tests;
+checked release archive. The v0.11 source discovers 208 application tests;
 the HDF5-dependent tests run in the pinned dependency job. The application
 contains 14 built-in tools and 19 dependency-free examples.
 
@@ -16,7 +16,7 @@ is the canonical package for that commit. Later v0.12 changes are pending their
 own CI run; the report numbers below are historical baseline evidence, not
 claims about the pending changes.
 
-The pending v0.12 checkout discovers 189 application tests and adds six
+The pending v0.12 checkout discovers 214 application tests and adds six
 reference-metric contract tests. The advanced-validation report must include
 all 30 existing nonspinning comparisons and eight new aligned-spin cases before
 that build can pass its scientific gate. This sandbox cannot bind localhost

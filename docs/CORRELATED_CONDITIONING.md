@@ -48,7 +48,7 @@ variance within 10% and mean bias within four analytic standard errors.
 Ignoring correlation at rho=0.8 covers 2589/4096 and 2603/4096, approximately
 63%; both negative controls fail the coverage gate.
 
-The v0.11 application suite discovers 183 tests; the pinned CI environment runs
+The v0.11 application suite discovers 208 tests; the pinned CI environment runs
 the optional HDF5 adapter tests without skips. Nineteen `python -S` requests
 exercise all fourteen tools. Twenty-one browser presets include the
 covariance comparison table. Execution policy is version 7 and capability

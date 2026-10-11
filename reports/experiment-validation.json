@@ -2,24 +2,27 @@
   "schema_version": 1,
   "implementation": {
     "files": {
-      "__init__.py": "5816f36ecb2f295fe9d9822f9ba7238b5897216498c67622b554e1f943ee9b71",
+      "__init__.py": "3ff18573a7ddb80ce8782f26f92a4be92793613e7fdc903c374effd2c1e3fe33",
       "__main__.py": "24a0b814e5ec543ec667216935f7bc1a5153b6723e7efadbae7e7f105a8492e2",
       "anchors.py": "c0d43dcefcffcec5d19e9b26efd9e58a1cd8b3d5d84570520c79ae35a84a690b",
       "capabilities.py": "fc671c3e8508760364c3817d1c6c97918bca1e33539ba9daa72a6f8a8c4dd3d9",
-      "core.py": "7c09cad607f78022152dcc8b5a4f003ed10277fa2045aba9eb453a746a1a49e1",
+      "conditioning.py": "d856f51b4e85037e1ac87f3eec43aef6aca0130f4cdeb21a053ef224a8ad503c",
+      "core.py": "b9637561b9575c7b632e7ba89561a490e982d2ce46ac42df59e599481a13e6fe",
+      "diagnostics.py": "b6546c99d7ae89c7cf934f28ee608e64ee1f346993c6cf07d4b032308ec5d2c9",
       "experiments.py": "947f73e7d172983e6f7b7395aa5115a8a367e55f39fa8390aa75b3005672ff41",
       "gw.py": "571eeed113cd2aa6d4ed6e516d96caa22d70d67ea638e5a22f8c2feb074e3894",
       "gwosc_import.py": "f7e437917e96472c2e03a8e46f76b17a09e645701ae3e57bd69bba7eb478fb45",
+      "inference.py": "645e98db3acb5573bea273d9b8ac2e599e098ed00727847de2adb79c85cbed02",
       "lease.py": "490da47fd38faf8df08676f02dbe47e09b0146d2e073f165ac245aa5e88c5c08",
       "observations.py": "8a111bbd6c83e55f3f49cb0f9b6655e173182406f08aad29b419af935635193d",
       "reference.py": "1dc9e75abedc355c2c1e2bce07fe72d9c7dc8fbe791d82650c630bd8d4b51d32",
-      "runtime.py": "46c86717bd736dd67f6e899818be653f509dc8333411993a1372f11eef571cef",
-      "sampling.py": "212aeb2a383cbb5885fad995c350e5446f34edd1b9927c1f4d7c3cfc3f63bee0",
+      "runtime.py": "fb9ac44b8586b1772415b14169e8d9e758ba689b551bb9c3ee6e6ba13ddc789f",
+      "sampling.py": "268916b2b7a98ecf05f8fed74305db5c931c4682f6e5bb27f8e05a3ccc8ead67",
       "server.py": "3078fdf4cb537efaf76a4b08a45a01f5db8b26ca3f422bd21079d00fe596da97",
       "store.py": "c76ac0400b7f196a42f9cba3c379d3fa6068b31be5486777e7d95783a8aa1d90",
       "worker.py": "8f9da5d1a42f3ed52fb75c44ff49482de3b34971e314b0a91da50212446e4b86"
     },
-    "sha256": "8a691b8fba753a088cd13a37b8e98d139e65806d495da36a2de03e04a46ec60b"
+    "sha256": "380b2134f6268a5520cec83c3bca41c33b5c3a848c07a2e99a51c003268abb0d"
   },
   "checks": {
     "pipeline_accepted": true,
@@ -410,24 +413,27 @@
     "manifest_sha256": "00afc70463d65232894f904577c3c906c6dfb2f48737d6212bbff44bd59be01a",
     "implementation": {
       "files": {
-        "__init__.py": "5816f36ecb2f295fe9d9822f9ba7238b5897216498c67622b554e1f943ee9b71",
+        "__init__.py": "3ff18573a7ddb80ce8782f26f92a4be92793613e7fdc903c374effd2c1e3fe33",
         "__main__.py": "24a0b814e5ec543ec667216935f7bc1a5153b6723e7efadbae7e7f105a8492e2",
         "anchors.py": "c0d43dcefcffcec5d19e9b26efd9e58a1cd8b3d5d84570520c79ae35a84a690b",
         "capabilities.py": "fc671c3e8508760364c3817d1c6c97918bca1e33539ba9daa72a6f8a8c4dd3d9",
-        "core.py": "7c09cad607f78022152dcc8b5a4f003ed10277fa2045aba9eb453a746a1a49e1",
+        "conditioning.py": "d856f51b4e85037e1ac87f3eec43aef6aca0130f4cdeb21a053ef224a8ad503c",
+        "core.py": "b9637561b9575c7b632e7ba89561a490e982d2ce46ac42df59e599481a13e6fe",
+        "diagnostics.py": "b6546c99d7ae89c7cf934f28ee608e64ee1f346993c6cf07d4b032308ec5d2c9",
         "experiments.py": "947f73e7d172983e6f7b7395aa5115a8a367e55f39fa8390aa75b3005672ff41",
         "gw.py": "571eeed113cd2aa6d4ed6e516d96caa22d70d67ea638e5a22f8c2feb074e3894",
         "gwosc_import.py": "f7e437917e96472c2e03a8e46f76b17a09e645701ae3e57bd69bba7eb478fb45",
+        "inference.py": "645e98db3acb5573bea273d9b8ac2e599e098ed00727847de2adb79c85cbed02",
         "lease.py": "490da47fd38faf8df08676f02dbe47e09b0146d2e073f165ac245aa5e88c5c08",
         "observations.py": "8a111bbd6c83e55f3f49cb0f9b6655e173182406f08aad29b419af935635193d",
         "reference.py": "1dc9e75abedc355c2c1e2bce07fe72d9c7dc8fbe791d82650c630bd8d4b51d32",
-        "runtime.py": "46c86717bd736dd67f6e899818be653f509dc8333411993a1372f11eef571cef",
-        "sampling.py": "212aeb2a383cbb5885fad995c350e5446f34edd1b9927c1f4d7c3cfc3f63bee0",
+        "runtime.py": "fb9ac44b8586b1772415b14169e8d9e758ba689b551bb9c3ee6e6ba13ddc789f",
+        "sampling.py": "268916b2b7a98ecf05f8fed74305db5c931c4682f6e5bb27f8e05a3ccc8ead67",
         "server.py": "3078fdf4cb537efaf76a4b08a45a01f5db8b26ca3f422bd21079d00fe596da97",
         "store.py": "c76ac0400b7f196a42f9cba3c379d3fa6068b31be5486777e7d95783a8aa1d90",
         "worker.py": "8f9da5d1a42f3ed52fb75c44ff49482de3b34971e314b0a91da50212446e4b86"
       },
-      "sha256": "8a691b8fba753a088cd13a37b8e98d139e65806d495da36a2de03e04a46ec60b"
+      "sha256": "380b2134f6268a5520cec83c3bca41c33b5c3a848c07a2e99a51c003268abb0d"
     },
     "policy": {
       "version": 2,
@@ -514,24 +520,27 @@
             },
             "implementation": {
               "files": {
-                "__init__.py": "5816f36ecb2f295fe9d9822f9ba7238b5897216498c67622b554e1f943ee9b71",
+                "__init__.py": "3ff18573a7ddb80ce8782f26f92a4be92793613e7fdc903c374effd2c1e3fe33",
                 "__main__.py": "24a0b814e5ec543ec667216935f7bc1a5153b6723e7efadbae7e7f105a8492e2",
                 "anchors.py": "c0d43dcefcffcec5d19e9b26efd9e58a1cd8b3d5d84570520c79ae35a84a690b",
                 "capabilities.py": "fc671c3e8508760364c3817d1c6c97918bca1e33539ba9daa72a6f8a8c4dd3d9",
-                "core.py": "7c09cad607f78022152dcc8b5a4f003ed10277fa2045aba9eb453a746a1a49e1",
+                "conditioning.py": "d856f51b4e85037e1ac87f3eec43aef6aca0130f4cdeb21a053ef224a8ad503c",
+                "core.py": "b9637561b9575c7b632e7ba89561a490e982d2ce46ac42df59e599481a13e6fe",
+                "diagnostics.py": "b6546c99d7ae89c7cf934f28ee608e64ee1f346993c6cf07d4b032308ec5d2c9",
                 "experiments.py": "947f73e7d172983e6f7b7395aa5115a8a367e55f39fa8390aa75b3005672ff41",
                 "gw.py": "571eeed113cd2aa6d4ed6e516d96caa22d70d67ea638e5a22f8c2feb074e3894",
                 "gwosc_import.py": "f7e437917e96472c2e03a8e46f76b17a09e645701ae3e57bd69bba7eb478fb45",
+                "inference.py": "645e98db3acb5573bea273d9b8ac2e599e098ed00727847de2adb79c85cbed02",
                 "lease.py": "490da47fd38faf8df08676f02dbe47e09b0146d2e073f165ac245aa5e88c5c08",
                 "observations.py": "8a111bbd6c83e55f3f49cb0f9b6655e173182406f08aad29b419af935635193d",
                 "reference.py": "1dc9e75abedc355c2c1e2bce07fe72d9c7dc8fbe791d82650c630bd8d4b51d32",
-                "runtime.py": "46c86717bd736dd67f6e899818be653f509dc8333411993a1372f11eef571cef",
-                "sampling.py": "212aeb2a383cbb5885fad995c350e5446f34edd1b9927c1f4d7c3cfc3f63bee0",
+                "runtime.py": "fb9ac44b8586b1772415b14169e8d9e758ba689b551bb9c3ee6e6ba13ddc789f",
+                "sampling.py": "268916b2b7a98ecf05f8fed74305db5c931c4682f6e5bb27f8e05a3ccc8ead67",
                 "server.py": "3078fdf4cb537efaf76a4b08a45a01f5db8b26ca3f422bd21079d00fe596da97",
                 "store.py": "c76ac0400b7f196a42f9cba3c379d3fa6068b31be5486777e7d95783a8aa1d90",
                 "worker.py": "8f9da5d1a42f3ed52fb75c44ff49482de3b34971e314b0a91da50212446e4b86"
               },
-              "sha256": "8a691b8fba753a088cd13a37b8e98d139e65806d495da36a2de03e04a46ec60b"
+              "sha256": "380b2134f6268a5520cec83c3bca41c33b5c3a848c07a2e99a51c003268abb0d"
             },
             "input_sha256": "864ea89732a4f53b0da9a6d07b8a505d33963341f63cf45e7bba0b116783bd9f",
             "label_scope": "VERIFIED applies only to the stated contract, not to arbitrary scientific correctness.",
@@ -554,6 +563,14 @@
                 "transform": "dt times unnormalized forward DFT; periodic finite segment",
                 "version": 1
               },
+              "joint_inference": {
+                "chains": 4,
+                "credible_intervals": "empirical equal-tail quantiles; finite Monte Carlo uncertainty",
+                "diagnostics": "rank folded split R-hat < 1.01; bulk/tail ESS >= 400",
+                "model": "iid white Gaussian time-domain noise; unknown variance",
+                "prior": "proper Normal-Inverse-Gamma; shape > 2",
+                "version": 1
+              },
               "missing_data": "MISSING_INPUT",
               "observational_data": {
                 "max_samples": 512,
@@ -565,20 +582,21 @@
               },
               "sampling": {
                 "chains": 4,
-                "diagnostic": "ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS",
+                "diagnostic": "rank-normalized folded split R-hat, bulk/tail ESS and batch-means mean MCSE",
+                "minimum_ess": 400,
                 "moment_sigma_tolerance": 0.08,
+                "rank_rhat_limit": 1.01,
                 "sampler": "random-walk Metropolis with fixed proposal after initialization",
-                "split_rhat_limit": 1.05,
                 "target": "one signed amplitude; proper normal prior",
-                "version": 1
+                "version": 2
               },
               "skip_promotion": false,
               "unexpected_exceptions": "ERROR",
-              "version": 3,
+              "version": 4,
               "worker_environment": "system-setting allowlist; no parent service credentials",
               "worker_limits": "POSIX CPU, address space, file size and core limits; deadline on all platforms"
             },
-            "policy_sha256": "c37b061c79ca0f3d74594f8cdafb27f9a16ea8a40cbee2305ab252a8926bd791",
+            "policy_sha256": "5d85b37214eca4dec55854a7b7a13cd7021204a393e788bb4ca178129b5b890f",
             "result": {
               "active_bins": 21,
               "chirp_mass_solar": 26.116516898883724,
@@ -722,8 +740,8 @@
               ]
             },
             "runtime": {
-              "axiomlab": "0.6.0",
-              "elapsed_ms": 50.426,
+              "axiomlab": "0.7.0",
+              "elapsed_ms": 50.848,
               "platform": "Linux",
               "python": "3.12.14",
               "timeout_seconds": 8
@@ -743,12 +761,12 @@
             "tool": "gw_waveform"
           }
         },
-        "sha256": "766504ddeacbe91fee833de119bef898ac56d1356ecb7142d32998f04ab3d894",
+        "sha256": "018200029245ffbd9ec6fe922cfd3116fc4a60635edc20201ef7e35efa05bf81",
         "state": "ACCEPTED"
       },
       {
         "id": "recovery",
-        "previous_sha256": "766504ddeacbe91fee833de119bef898ac56d1356ecb7142d32998f04ab3d894",
+        "previous_sha256": "018200029245ffbd9ec6fe922cfd3116fc4a60635edc20201ef7e35efa05bf81",
         "expected_status": "VERIFIED",
         "receipt": {
           "request": {
@@ -1592,9 +1610,9 @@
             "schema_version": 1,
             "status": "VERIFIED",
             "tool": "gw_matched_filter",
-            "policy_sha256": "c37b061c79ca0f3d74594f8cdafb27f9a16ea8a40cbee2305ab252a8926bd791",
+            "policy_sha256": "5d85b37214eca4dec55854a7b7a13cd7021204a393e788bb4ca178129b5b890f",
             "policy": {
-              "version": 3,
+              "version": 4,
               "arithmetic": "per-tool-contract",
               "exact_tool_tolerance": "zero",
               "gravitational_wave": {
@@ -1617,13 +1635,22 @@
                 "timing": "exact integer sample indices on a declared regular grid"
               },
               "sampling": {
-                "version": 1,
+                "version": 2,
                 "chains": 4,
                 "target": "one signed amplitude; proper normal prior",
                 "sampler": "random-walk Metropolis with fixed proposal after initialization",
-                "diagnostic": "ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS",
-                "split_rhat_limit": 1.05,
+                "diagnostic": "rank-normalized folded split R-hat, bulk/tail ESS and batch-means mean MCSE",
+                "rank_rhat_limit": 1.01,
+                "minimum_ess": 400,
                 "moment_sigma_tolerance": 0.08
+              },
+              "joint_inference": {
+                "version": 1,
+                "model": "iid white Gaussian time-domain noise; unknown variance",
+                "prior": "proper Normal-Inverse-Gamma; shape > 2",
+                "chains": 4,
+                "diagnostics": "rank folded split R-hat < 1.01; bulk/tail ESS >= 400",
+                "credible_intervals": "empirical equal-tail quantiles; finite Monte Carlo uncertainty"
               },
               "worker_environment": "system-setting allowlist; no parent service credentials",
               "worker_limits": "POSIX CPU, address space, file size and core limits; deadline on all platforms",
@@ -1638,39 +1665,42 @@
             },
             "implementation": {
               "files": {
-                "__init__.py": "5816f36ecb2f295fe9d9822f9ba7238b5897216498c67622b554e1f943ee9b71",
+                "__init__.py": "3ff18573a7ddb80ce8782f26f92a4be92793613e7fdc903c374effd2c1e3fe33",
                 "__main__.py": "24a0b814e5ec543ec667216935f7bc1a5153b6723e7efadbae7e7f105a8492e2",
                 "anchors.py": "c0d43dcefcffcec5d19e9b26efd9e58a1cd8b3d5d84570520c79ae35a84a690b",
                 "capabilities.py": "fc671c3e8508760364c3817d1c6c97918bca1e33539ba9daa72a6f8a8c4dd3d9",
-                "core.py": "7c09cad607f78022152dcc8b5a4f003ed10277fa2045aba9eb453a746a1a49e1",
+                "conditioning.py": "d856f51b4e85037e1ac87f3eec43aef6aca0130f4cdeb21a053ef224a8ad503c",
+                "core.py": "b9637561b9575c7b632e7ba89561a490e982d2ce46ac42df59e599481a13e6fe",
+                "diagnostics.py": "b6546c99d7ae89c7cf934f28ee608e64ee1f346993c6cf07d4b032308ec5d2c9",
                 "experiments.py": "947f73e7d172983e6f7b7395aa5115a8a367e55f39fa8390aa75b3005672ff41",
                 "gw.py": "571eeed113cd2aa6d4ed6e516d96caa22d70d67ea638e5a22f8c2feb074e3894",
                 "gwosc_import.py": "f7e437917e96472c2e03a8e46f76b17a09e645701ae3e57bd69bba7eb478fb45",
+                "inference.py": "645e98db3acb5573bea273d9b8ac2e599e098ed00727847de2adb79c85cbed02",
                 "lease.py": "490da47fd38faf8df08676f02dbe47e09b0146d2e073f165ac245aa5e88c5c08",
                 "observations.py": "8a111bbd6c83e55f3f49cb0f9b6655e173182406f08aad29b419af935635193d",
                 "reference.py": "1dc9e75abedc355c2c1e2bce07fe72d9c7dc8fbe791d82650c630bd8d4b51d32",
-                "runtime.py": "46c86717bd736dd67f6e899818be653f509dc8333411993a1372f11eef571cef",
-                "sampling.py": "212aeb2a383cbb5885fad995c350e5446f34edd1b9927c1f4d7c3cfc3f63bee0",
+                "runtime.py": "fb9ac44b8586b1772415b14169e8d9e758ba689b551bb9c3ee6e6ba13ddc789f",
+                "sampling.py": "268916b2b7a98ecf05f8fed74305db5c931c4682f6e5bb27f8e05a3ccc8ead67",
                 "server.py": "3078fdf4cb537efaf76a4b08a45a01f5db8b26ca3f422bd21079d00fe596da97",
                 "store.py": "c76ac0400b7f196a42f9cba3c379d3fa6068b31be5486777e7d95783a8aa1d90",
                 "worker.py": "8f9da5d1a42f3ed52fb75c44ff49482de3b34971e314b0a91da50212446e4b86"
               },
-              "sha256": "8a691b8fba753a088cd13a37b8e98d139e65806d495da36a2de03e04a46ec60b"
+              "sha256": "380b2134f6268a5520cec83c3bca41c33b5c3a848c07a2e99a51c003268abb0d"
             },
             "runtime": {
               "python": "3.12.14",
               "platform": "Linux",
-              "axiomlab": "0.6.0",
-              "elapsed_ms": 75.267,
+              "axiomlab": "0.7.0",
+              "elapsed_ms": 71.709,
               "timeout_seconds": 8
             }
           }
         },
         "state": "ACCEPTED",
-        "sha256": "c0438dadc2d0756ab155aeffa4b8ce592556e76b0141f36923e2a6747f78881d"
+        "sha256": "82d0a824a791c6cf8203e6209afddf20d8c3db7725d0c34e6b28cf4eafd7b0a1"
       }
     ],
-    "sha256": "1f546c7db2d3dd5508ff21d77ace17cd729ddc2cd6deca992beb682384e0b7b1",
+    "sha256": "a99b9d81c5eece8b7405aeb2fe497e542f597f82bbd95cac55f9fcc4e0d0fda6",
     "limits": "Local replay and consistency evidence, not authenticated history or unrestricted scientific proof."
   }
 }

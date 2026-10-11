@@ -65,7 +65,7 @@ class APITests(unittest.TestCase):
         return status,json.loads(raw) if path!='/' else raw.decode()
     def test_dashboard(self):
         status,html=self.call('/');self.assertEqual(status,200);self.assertIn('Experiment bench',html);self.assertNotIn('__TOKEN__',html)
-    def test_health(self):self.assertEqual(len(self.call('/api/health')[1]['tools']),11)
+    def test_health(self):self.assertEqual(len(self.call('/api/health')[1]['tools']),13)
     def test_run_export_replay_audit(self):
         status,result=self.call('/api/runs','POST',SPEC);self.assertEqual(status,202)
         for _ in range(100):

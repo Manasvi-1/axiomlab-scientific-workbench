@@ -2,24 +2,27 @@
   "schema_version": 1,
   "implementation": {
     "files": {
-      "__init__.py": "5816f36ecb2f295fe9d9822f9ba7238b5897216498c67622b554e1f943ee9b71",
+      "__init__.py": "3ff18573a7ddb80ce8782f26f92a4be92793613e7fdc903c374effd2c1e3fe33",
       "__main__.py": "24a0b814e5ec543ec667216935f7bc1a5153b6723e7efadbae7e7f105a8492e2",
       "anchors.py": "c0d43dcefcffcec5d19e9b26efd9e58a1cd8b3d5d84570520c79ae35a84a690b",
       "capabilities.py": "fc671c3e8508760364c3817d1c6c97918bca1e33539ba9daa72a6f8a8c4dd3d9",
-      "core.py": "7c09cad607f78022152dcc8b5a4f003ed10277fa2045aba9eb453a746a1a49e1",
+      "conditioning.py": "d856f51b4e85037e1ac87f3eec43aef6aca0130f4cdeb21a053ef224a8ad503c",
+      "core.py": "b9637561b9575c7b632e7ba89561a490e982d2ce46ac42df59e599481a13e6fe",
+      "diagnostics.py": "b6546c99d7ae89c7cf934f28ee608e64ee1f346993c6cf07d4b032308ec5d2c9",
       "experiments.py": "947f73e7d172983e6f7b7395aa5115a8a367e55f39fa8390aa75b3005672ff41",
       "gw.py": "571eeed113cd2aa6d4ed6e516d96caa22d70d67ea638e5a22f8c2feb074e3894",
       "gwosc_import.py": "f7e437917e96472c2e03a8e46f76b17a09e645701ae3e57bd69bba7eb478fb45",
+      "inference.py": "645e98db3acb5573bea273d9b8ac2e599e098ed00727847de2adb79c85cbed02",
       "lease.py": "490da47fd38faf8df08676f02dbe47e09b0146d2e073f165ac245aa5e88c5c08",
       "observations.py": "8a111bbd6c83e55f3f49cb0f9b6655e173182406f08aad29b419af935635193d",
       "reference.py": "1dc9e75abedc355c2c1e2bce07fe72d9c7dc8fbe791d82650c630bd8d4b51d32",
-      "runtime.py": "46c86717bd736dd67f6e899818be653f509dc8333411993a1372f11eef571cef",
-      "sampling.py": "212aeb2a383cbb5885fad995c350e5446f34edd1b9927c1f4d7c3cfc3f63bee0",
+      "runtime.py": "fb9ac44b8586b1772415b14169e8d9e758ba689b551bb9c3ee6e6ba13ddc789f",
+      "sampling.py": "268916b2b7a98ecf05f8fed74305db5c931c4682f6e5bb27f8e05a3ccc8ead67",
       "server.py": "3078fdf4cb537efaf76a4b08a45a01f5db8b26ca3f422bd21079d00fe596da97",
       "store.py": "c76ac0400b7f196a42f9cba3c379d3fa6068b31be5486777e7d95783a8aa1d90",
       "worker.py": "8f9da5d1a42f3ed52fb75c44ff49482de3b34971e314b0a91da50212446e4b86"
     },
-    "sha256": "8a691b8fba753a088cd13a37b8e98d139e65806d495da36a2de03e04a46ec60b"
+    "sha256": "380b2134f6268a5520cec83c3bca41c33b5c3a848c07a2e99a51c003268abb0d"
   },
   "cases": [
     {
@@ -57,6 +60,11 @@
           },
           "sampling": {
             "split_rhat": 1.0011895446358157,
+            "rank_normalized_rhat": 1.001197723415021,
+            "rank_split_rhat": 1.001197723415021,
+            "folded_split_rhat": 1.0000002413381934,
+            "ess_bulk": 3550.224025370689,
+            "ess_tail": 3795.8237506076553,
             "mean_mcse_batch": 0.002473731719769214,
             "mean": 1.3643091920113377,
             "sigma": 0.15015164521508187,
@@ -75,12 +83,13 @@
           "draws_sha256": "b719f1aa30a249a4eaa58c5a999aa0864a9d854277f1f2b9f3f6fcf8d70dc3d1",
           "independent_normal_draw_mean": 1.3631143173188383,
           "sampler_policy": {
-            "version": 1,
+            "version": 2,
             "chains": 4,
             "target": "one signed amplitude; proper normal prior",
             "sampler": "random-walk Metropolis with fixed proposal after initialization",
-            "diagnostic": "ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS",
-            "split_rhat_limit": 1.05,
+            "diagnostic": "rank-normalized folded split R-hat, bulk/tail ESS and batch-means mean MCSE",
+            "rank_rhat_limit": 1.01,
+            "minimum_ess": 400,
             "moment_sigma_tolerance": 0.08
           },
           "detection_claim": null
@@ -126,10 +135,32 @@
             }
           },
           {
-            "name": "split_chain_agreement",
+            "name": "rank_chain_agreement",
             "passed": true,
             "detail": {
               "split_rhat": 1.0011895446358157,
+              "rank_normalized_rhat": 1.001197723415021,
+              "rank_split_rhat": 1.001197723415021,
+              "folded_split_rhat": 1.0000002413381934,
+              "ess_bulk": 3550.224025370689,
+              "ess_tail": 3795.8237506076553,
+              "mean_mcse_batch": 0.002473731719769214,
+              "mean": 1.3643091920113377,
+              "sigma": 0.15015164521508187,
+              "batch_size": 128,
+              "batch_count": 128
+            }
+          },
+          {
+            "name": "effective_draws",
+            "passed": true,
+            "detail": {
+              "split_rhat": 1.0011895446358157,
+              "rank_normalized_rhat": 1.001197723415021,
+              "rank_split_rhat": 1.001197723415021,
+              "folded_split_rhat": 1.0000002413381934,
+              "ess_bulk": 3550.224025370689,
+              "ess_tail": 3795.8237506076553,
               "mean_mcse_batch": 0.002473731719769214,
               "mean": 1.3643091920113377,
               "sigma": 0.15015164521508187,
@@ -202,7 +233,7 @@
             "Model mismatch and non-Gaussian noise can invalidate credible intervals.",
             "Numerical comparisons are not certified error bounds or independent physical validation.",
             "Diagnostics do not prove convergence in general models.",
-            "Batch MCSE and ordinary split R-hat are finite-draw diagnostics; no tail ESS claim.",
+            "Rank R-hat, bulk/tail ESS and batch MCSE are finite-draw diagnostics, not convergence proofs.",
             "Mass, distance, time, spin, waveform and PSD parameters are not sampled."
           ]
         },
@@ -246,6 +277,11 @@
           },
           "sampling": {
             "split_rhat": 1.0011895446358154,
+            "rank_normalized_rhat": 1.001197723415021,
+            "rank_split_rhat": 1.001197723415021,
+            "folded_split_rhat": 1.0000007756031228,
+            "ess_bulk": 3550.224025370689,
+            "ess_tail": 3795.8237506076553,
             "mean_mcse_batch": 0.0025626365012603332,
             "mean": 1.4641116436639916,
             "sigma": 0.15554802635928455,
@@ -264,12 +300,13 @@
           "draws_sha256": "ea300329481a3cc50d0e12222a591ebd78076486d2b2e6927b92543366f51c76",
           "independent_normal_draw_mean": 1.4628738257240104,
           "sampler_policy": {
-            "version": 1,
+            "version": 2,
             "chains": 4,
             "target": "one signed amplitude; proper normal prior",
             "sampler": "random-walk Metropolis with fixed proposal after initialization",
-            "diagnostic": "ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS",
-            "split_rhat_limit": 1.05,
+            "diagnostic": "rank-normalized folded split R-hat, bulk/tail ESS and batch-means mean MCSE",
+            "rank_rhat_limit": 1.01,
+            "minimum_ess": 400,
             "moment_sigma_tolerance": 0.08
           },
           "detection_claim": null
@@ -315,10 +352,32 @@
             }
           },
           {
-            "name": "split_chain_agreement",
+            "name": "rank_chain_agreement",
             "passed": true,
             "detail": {
               "split_rhat": 1.0011895446358154,
+              "rank_normalized_rhat": 1.001197723415021,
+              "rank_split_rhat": 1.001197723415021,
+              "folded_split_rhat": 1.0000007756031228,
+              "ess_bulk": 3550.224025370689,
+              "ess_tail": 3795.8237506076553,
+              "mean_mcse_batch": 0.0025626365012603332,
+              "mean": 1.4641116436639916,
+              "sigma": 0.15554802635928455,
+              "batch_size": 128,
+              "batch_count": 128
+            }
+          },
+          {
+            "name": "effective_draws",
+            "passed": true,
+            "detail": {
+              "split_rhat": 1.0011895446358154,
+              "rank_normalized_rhat": 1.001197723415021,
+              "rank_split_rhat": 1.001197723415021,
+              "folded_split_rhat": 1.0000007756031228,
+              "ess_bulk": 3550.224025370689,
+              "ess_tail": 3795.8237506076553,
               "mean_mcse_batch": 0.0025626365012603332,
               "mean": 1.4641116436639916,
               "sigma": 0.15554802635928455,
@@ -391,7 +450,7 @@
             "Model mismatch and non-Gaussian noise can invalidate credible intervals.",
             "Numerical comparisons are not certified error bounds or independent physical validation.",
             "Diagnostics do not prove convergence in general models.",
-            "Batch MCSE and ordinary split R-hat are finite-draw diagnostics; no tail ESS claim.",
+            "Rank R-hat, bulk/tail ESS and batch MCSE are finite-draw diagnostics, not convergence proofs.",
             "Mass, distance, time, spin, waveform and PSD parameters are not sampled."
           ]
         },
@@ -435,6 +494,11 @@
           },
           "sampling": {
             "split_rhat": 1.0011895446358154,
+            "rank_normalized_rhat": 1.001197723415021,
+            "rank_split_rhat": 1.001197723415021,
+            "folded_split_rhat": 1.000001076723463,
+            "ess_bulk": 3550.224025370689,
+            "ess_tail": 3795.8237506076553,
             "mean_mcse_batch": 0.002594147467523922,
             "mean": 1.5003306738875328,
             "sigma": 0.15746069271230215,
@@ -453,12 +517,13 @@
           "draws_sha256": "6758163758a7998d1bdcf746c58dd1826ca470acfcd1969928b705a8cee348ee",
           "independent_normal_draw_mean": 1.499077635357613,
           "sampler_policy": {
-            "version": 1,
+            "version": 2,
             "chains": 4,
             "target": "one signed amplitude; proper normal prior",
             "sampler": "random-walk Metropolis with fixed proposal after initialization",
-            "diagnostic": "ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS",
-            "split_rhat_limit": 1.05,
+            "diagnostic": "rank-normalized folded split R-hat, bulk/tail ESS and batch-means mean MCSE",
+            "rank_rhat_limit": 1.01,
+            "minimum_ess": 400,
             "moment_sigma_tolerance": 0.08
           },
           "detection_claim": null
@@ -504,10 +569,32 @@
             }
           },
           {
-            "name": "split_chain_agreement",
+            "name": "rank_chain_agreement",
             "passed": true,
             "detail": {
               "split_rhat": 1.0011895446358154,
+              "rank_normalized_rhat": 1.001197723415021,
+              "rank_split_rhat": 1.001197723415021,
+              "folded_split_rhat": 1.000001076723463,
+              "ess_bulk": 3550.224025370689,
+              "ess_tail": 3795.8237506076553,
+              "mean_mcse_batch": 0.002594147467523922,
+              "mean": 1.5003306738875328,
+              "sigma": 0.15746069271230215,
+              "batch_size": 128,
+              "batch_count": 128
+            }
+          },
+          {
+            "name": "effective_draws",
+            "passed": true,
+            "detail": {
+              "split_rhat": 1.0011895446358154,
+              "rank_normalized_rhat": 1.001197723415021,
+              "rank_split_rhat": 1.001197723415021,
+              "folded_split_rhat": 1.000001076723463,
+              "ess_bulk": 3550.224025370689,
+              "ess_tail": 3795.8237506076553,
               "mean_mcse_batch": 0.002594147467523922,
               "mean": 1.5003306738875328,
               "sigma": 0.15746069271230215,
@@ -580,7 +667,7 @@
             "Model mismatch and non-Gaussian noise can invalidate credible intervals.",
             "Numerical comparisons are not certified error bounds or independent physical validation.",
             "Diagnostics do not prove convergence in general models.",
-            "Batch MCSE and ordinary split R-hat are finite-draw diagnostics; no tail ESS claim.",
+            "Rank R-hat, bulk/tail ESS and batch MCSE are finite-draw diagnostics, not convergence proofs.",
             "Mass, distance, time, spin, waveform and PSD parameters are not sampled."
           ]
         },
@@ -624,6 +711,11 @@
           },
           "sampling": {
             "split_rhat": 1.0015908306166306,
+            "rank_normalized_rhat": 1.0015817518199173,
+            "rank_split_rhat": 1.0015817518199173,
+            "folded_split_rhat": 1.0008180161341031,
+            "ess_bulk": 3552.8493224488893,
+            "ess_tail": 4163.131584507672,
             "mean_mcse_batch": 0.002548093939179188,
             "mean": 1.362043963055025,
             "sigma": 0.1521803938650264,
@@ -642,12 +734,13 @@
           "draws_sha256": "f244ceb5f39205463bf6d5c32eb85a3e4201100ff65552c662b3958d7adc884d",
           "independent_normal_draw_mean": 1.363573233677281,
           "sampler_policy": {
-            "version": 1,
+            "version": 2,
             "chains": 4,
             "target": "one signed amplitude; proper normal prior",
             "sampler": "random-walk Metropolis with fixed proposal after initialization",
-            "diagnostic": "ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS",
-            "split_rhat_limit": 1.05,
+            "diagnostic": "rank-normalized folded split R-hat, bulk/tail ESS and batch-means mean MCSE",
+            "rank_rhat_limit": 1.01,
+            "minimum_ess": 400,
             "moment_sigma_tolerance": 0.08
           },
           "detection_claim": null
@@ -693,10 +786,32 @@
             }
           },
           {
-            "name": "split_chain_agreement",
+            "name": "rank_chain_agreement",
             "passed": true,
             "detail": {
               "split_rhat": 1.0015908306166306,
+              "rank_normalized_rhat": 1.0015817518199173,
+              "rank_split_rhat": 1.0015817518199173,
+              "folded_split_rhat": 1.0008180161341031,
+              "ess_bulk": 3552.8493224488893,
+              "ess_tail": 4163.131584507672,
+              "mean_mcse_batch": 0.002548093939179188,
+              "mean": 1.362043963055025,
+              "sigma": 0.1521803938650264,
+              "batch_size": 128,
+              "batch_count": 128
+            }
+          },
+          {
+            "name": "effective_draws",
+            "passed": true,
+            "detail": {
+              "split_rhat": 1.0015908306166306,
+              "rank_normalized_rhat": 1.0015817518199173,
+              "rank_split_rhat": 1.0015817518199173,
+              "folded_split_rhat": 1.0008180161341031,
+              "ess_bulk": 3552.8493224488893,
+              "ess_tail": 4163.131584507672,
               "mean_mcse_batch": 0.002548093939179188,
               "mean": 1.362043963055025,
               "sigma": 0.1521803938650264,
@@ -769,7 +884,7 @@
             "Model mismatch and non-Gaussian noise can invalidate credible intervals.",
             "Numerical comparisons are not certified error bounds or independent physical validation.",
             "Diagnostics do not prove convergence in general models.",
-            "Batch MCSE and ordinary split R-hat are finite-draw diagnostics; no tail ESS claim.",
+            "Rank R-hat, bulk/tail ESS and batch MCSE are finite-draw diagnostics, not convergence proofs.",
             "Mass, distance, time, spin, waveform and PSD parameters are not sampled."
           ]
         },
@@ -813,6 +928,11 @@
           },
           "sampling": {
             "split_rhat": 1.0015908306166306,
+            "rank_normalized_rhat": 1.0015817518199173,
+            "rank_split_rhat": 1.0015817518199173,
+            "folded_split_rhat": 1.0008180161341031,
+            "ess_bulk": 3552.8493224488893,
+            "ess_tail": 4163.131584507672,
             "mean_mcse_batch": 0.0026396712646713405,
             "mean": 1.4617650034197132,
             "sigma": 0.15764968730363124,
@@ -831,12 +951,13 @@
           "draws_sha256": "30254da3a6affa9d84ea3c61f2cfadd6596ec3f63aab1b6be36ecd95952fa5c6",
           "independent_normal_draw_mean": 1.4633492353255337,
           "sampler_policy": {
-            "version": 1,
+            "version": 2,
             "chains": 4,
             "target": "one signed amplitude; proper normal prior",
             "sampler": "random-walk Metropolis with fixed proposal after initialization",
-            "diagnostic": "ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS",
-            "split_rhat_limit": 1.05,
+            "diagnostic": "rank-normalized folded split R-hat, bulk/tail ESS and batch-means mean MCSE",
+            "rank_rhat_limit": 1.01,
+            "minimum_ess": 400,
             "moment_sigma_tolerance": 0.08
           },
           "detection_claim": null
@@ -882,10 +1003,32 @@
             }
           },
           {
-            "name": "split_chain_agreement",
+            "name": "rank_chain_agreement",
             "passed": true,
             "detail": {
               "split_rhat": 1.0015908306166306,
+              "rank_normalized_rhat": 1.0015817518199173,
+              "rank_split_rhat": 1.0015817518199173,
+              "folded_split_rhat": 1.0008180161341031,
+              "ess_bulk": 3552.8493224488893,
+              "ess_tail": 4163.131584507672,
+              "mean_mcse_batch": 0.0026396712646713405,
+              "mean": 1.4617650034197132,
+              "sigma": 0.15764968730363124,
+              "batch_size": 128,
+              "batch_count": 128
+            }
+          },
+          {
+            "name": "effective_draws",
+            "passed": true,
+            "detail": {
+              "split_rhat": 1.0015908306166306,
+              "rank_normalized_rhat": 1.0015817518199173,
+              "rank_split_rhat": 1.0015817518199173,
+              "folded_split_rhat": 1.0008180161341031,
+              "ess_bulk": 3552.8493224488893,
+              "ess_tail": 4163.131584507672,
               "mean_mcse_batch": 0.0026396712646713405,
               "mean": 1.4617650034197132,
               "sigma": 0.15764968730363124,
@@ -958,7 +1101,7 @@
             "Model mismatch and non-Gaussian noise can invalidate credible intervals.",
             "Numerical comparisons are not certified error bounds or independent physical validation.",
             "Diagnostics do not prove convergence in general models.",
-            "Batch MCSE and ordinary split R-hat are finite-draw diagnostics; no tail ESS claim.",
+            "Rank R-hat, bulk/tail ESS and batch MCSE are finite-draw diagnostics, not convergence proofs.",
             "Mass, distance, time, spin, waveform and PSD parameters are not sampled."
           ]
         },
@@ -1002,6 +1145,11 @@
           },
           "sampling": {
             "split_rhat": 1.0015908306166306,
+            "rank_normalized_rhat": 1.0015817518199173,
+            "rank_split_rhat": 1.0015817518199173,
+            "folded_split_rhat": 1.0008180161341031,
+            "ess_bulk": 3552.8493224488893,
+            "ess_tail": 4163.131584507672,
             "mean_mcse_batch": 0.002672129474069012,
             "mean": 1.4979551786333716,
             "sigma": 0.15958819632574459,
@@ -1020,12 +1168,13 @@
           "draws_sha256": "3ab356ae7d13b834d5068de98bf56e9b7d0ca787893810a80fb87c495601cf92",
           "independent_normal_draw_mean": 1.499558890741754,
           "sampler_policy": {
-            "version": 1,
+            "version": 2,
             "chains": 4,
             "target": "one signed amplitude; proper normal prior",
             "sampler": "random-walk Metropolis with fixed proposal after initialization",
-            "diagnostic": "ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS",
-            "split_rhat_limit": 1.05,
+            "diagnostic": "rank-normalized folded split R-hat, bulk/tail ESS and batch-means mean MCSE",
+            "rank_rhat_limit": 1.01,
+            "minimum_ess": 400,
             "moment_sigma_tolerance": 0.08
           },
           "detection_claim": null
@@ -1071,10 +1220,32 @@
             }
           },
           {
-            "name": "split_chain_agreement",
+            "name": "rank_chain_agreement",
             "passed": true,
             "detail": {
               "split_rhat": 1.0015908306166306,
+              "rank_normalized_rhat": 1.0015817518199173,
+              "rank_split_rhat": 1.0015817518199173,
+              "folded_split_rhat": 1.0008180161341031,
+              "ess_bulk": 3552.8493224488893,
+              "ess_tail": 4163.131584507672,
+              "mean_mcse_batch": 0.002672129474069012,
+              "mean": 1.4979551786333716,
+              "sigma": 0.15958819632574459,
+              "batch_size": 128,
+              "batch_count": 128
+            }
+          },
+          {
+            "name": "effective_draws",
+            "passed": true,
+            "detail": {
+              "split_rhat": 1.0015908306166306,
+              "rank_normalized_rhat": 1.0015817518199173,
+              "rank_split_rhat": 1.0015817518199173,
+              "folded_split_rhat": 1.0008180161341031,
+              "ess_bulk": 3552.8493224488893,
+              "ess_tail": 4163.131584507672,
               "mean_mcse_batch": 0.002672129474069012,
               "mean": 1.4979551786333716,
               "sigma": 0.15958819632574459,
@@ -1147,7 +1318,7 @@
             "Model mismatch and non-Gaussian noise can invalidate credible intervals.",
             "Numerical comparisons are not certified error bounds or independent physical validation.",
             "Diagnostics do not prove convergence in general models.",
-            "Batch MCSE and ordinary split R-hat are finite-draw diagnostics; no tail ESS claim.",
+            "Rank R-hat, bulk/tail ESS and batch MCSE are finite-draw diagnostics, not convergence proofs.",
             "Mass, distance, time, spin, waveform and PSD parameters are not sampled."
           ]
         },
@@ -1191,6 +1362,11 @@
           },
           "sampling": {
             "split_rhat": 1.001369740596994,
+            "rank_normalized_rhat": 1.0013461853584453,
+            "rank_split_rhat": 1.0013461853584453,
+            "folded_split_rhat": 1.0001291823520793,
+            "ess_bulk": 3543.3693238616174,
+            "ess_tail": 4147.129341981943,
             "mean_mcse_batch": 0.0025296128837603103,
             "mean": 1.3633667882476532,
             "sigma": 0.15045154812679126,
@@ -1209,12 +1385,13 @@
           "draws_sha256": "8b39cb4ec04e020ea1b6289f3ee38b841a32f3f7c3680f2c20eeb9c210060a30",
           "independent_normal_draw_mean": 1.3639143932247242,
           "sampler_policy": {
-            "version": 1,
+            "version": 2,
             "chains": 4,
             "target": "one signed amplitude; proper normal prior",
             "sampler": "random-walk Metropolis with fixed proposal after initialization",
-            "diagnostic": "ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS",
-            "split_rhat_limit": 1.05,
+            "diagnostic": "rank-normalized folded split R-hat, bulk/tail ESS and batch-means mean MCSE",
+            "rank_rhat_limit": 1.01,
+            "minimum_ess": 400,
             "moment_sigma_tolerance": 0.08
           },
           "detection_claim": null
@@ -1260,10 +1437,32 @@
             }
           },
           {
-            "name": "split_chain_agreement",
+            "name": "rank_chain_agreement",
             "passed": true,
             "detail": {
               "split_rhat": 1.001369740596994,
+              "rank_normalized_rhat": 1.0013461853584453,
+              "rank_split_rhat": 1.0013461853584453,
+              "folded_split_rhat": 1.0001291823520793,
+              "ess_bulk": 3543.3693238616174,
+              "ess_tail": 4147.129341981943,
+              "mean_mcse_batch": 0.0025296128837603103,
+              "mean": 1.3633667882476532,
+              "sigma": 0.15045154812679126,
+              "batch_size": 128,
+              "batch_count": 128
+            }
+          },
+          {
+            "name": "effective_draws",
+            "passed": true,
+            "detail": {
+              "split_rhat": 1.001369740596994,
+              "rank_normalized_rhat": 1.0013461853584453,
+              "rank_split_rhat": 1.0013461853584453,
+              "folded_split_rhat": 1.0001291823520793,
+              "ess_bulk": 3543.3693238616174,
+              "ess_tail": 4147.129341981943,
               "mean_mcse_batch": 0.0025296128837603103,
               "mean": 1.3633667882476532,
               "sigma": 0.15045154812679126,
@@ -1336,7 +1535,7 @@
             "Model mismatch and non-Gaussian noise can invalidate credible intervals.",
             "Numerical comparisons are not certified error bounds or independent physical validation.",
             "Diagnostics do not prove convergence in general models.",
-            "Batch MCSE and ordinary split R-hat are finite-draw diagnostics; no tail ESS claim.",
+            "Rank R-hat, bulk/tail ESS and batch MCSE are finite-draw diagnostics, not convergence proofs.",
             "Mass, distance, time, spin, waveform and PSD parameters are not sampled."
           ]
         },
@@ -1380,6 +1579,11 @@
           },
           "sampling": {
             "split_rhat": 1.001369740596994,
+            "rank_normalized_rhat": 1.0013461853584453,
+            "rank_split_rhat": 1.0013461853584453,
+            "folded_split_rhat": 1.0001291823520793,
+            "ess_bulk": 3543.3693238616174,
+            "ess_tail": 4147.129341981943,
             "mean_mcse_batch": 0.0026205260086115405,
             "mean": 1.4631353703420131,
             "sigma": 0.1558587076438551,
@@ -1398,12 +1602,13 @@
           "draws_sha256": "073c4214d37d959fd26d3dd89d199dc66154c01a3b110c595e88db4940f967d8",
           "independent_normal_draw_mean": 1.4637026559903714,
           "sampler_policy": {
-            "version": 1,
+            "version": 2,
             "chains": 4,
             "target": "one signed amplitude; proper normal prior",
             "sampler": "random-walk Metropolis with fixed proposal after initialization",
-            "diagnostic": "ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS",
-            "split_rhat_limit": 1.05,
+            "diagnostic": "rank-normalized folded split R-hat, bulk/tail ESS and batch-means mean MCSE",
+            "rank_rhat_limit": 1.01,
+            "minimum_ess": 400,
             "moment_sigma_tolerance": 0.08
           },
           "detection_claim": null
@@ -1449,10 +1654,32 @@
             }
           },
           {
-            "name": "split_chain_agreement",
+            "name": "rank_chain_agreement",
             "passed": true,
             "detail": {
               "split_rhat": 1.001369740596994,
+              "rank_normalized_rhat": 1.0013461853584453,
+              "rank_split_rhat": 1.0013461853584453,
+              "folded_split_rhat": 1.0001291823520793,
+              "ess_bulk": 3543.3693238616174,
+              "ess_tail": 4147.129341981943,
+              "mean_mcse_batch": 0.0026205260086115405,
+              "mean": 1.4631353703420131,
+              "sigma": 0.1558587076438551,
+              "batch_size": 128,
+              "batch_count": 128
+            }
+          },
+          {
+            "name": "effective_draws",
+            "passed": true,
+            "detail": {
+              "split_rhat": 1.001369740596994,
+              "rank_normalized_rhat": 1.0013461853584453,
+              "rank_split_rhat": 1.0013461853584453,
+              "folded_split_rhat": 1.0001291823520793,
+              "ess_bulk": 3543.3693238616174,
+              "ess_tail": 4147.129341981943,
               "mean_mcse_batch": 0.0026205260086115405,
               "mean": 1.4631353703420131,
               "sigma": 0.1558587076438551,
@@ -1525,7 +1752,7 @@
             "Model mismatch and non-Gaussian noise can invalidate credible intervals.",
             "Numerical comparisons are not certified error bounds or independent physical validation.",
             "Diagnostics do not prove convergence in general models.",
-            "Batch MCSE and ordinary split R-hat are finite-draw diagnostics; no tail ESS claim.",
+            "Rank R-hat, bulk/tail ESS and batch MCSE are finite-draw diagnostics, not convergence proofs.",
             "Mass, distance, time, spin, waveform and PSD parameters are not sampled."
           ]
         },
@@ -1569,6 +1796,11 @@
           },
           "sampling": {
             "split_rhat": 1.001369740596994,
+            "rank_normalized_rhat": 1.0013461853584453,
+            "rank_split_rhat": 1.0013461853584453,
+            "folded_split_rhat": 1.0001291823520793,
+            "ess_bulk": 3543.3693238616174,
+            "ess_tail": 4147.129341981943,
             "mean_mcse_batch": 0.0026527488020547793,
             "mean": 1.4993423960086467,
             "sigma": 0.15777519422946204,
@@ -1587,12 +1819,13 @@
           "draws_sha256": "7a90c1570835fdbafbe440c3d87081742b57732bbd445757b00aada1a043b51f",
           "independent_normal_draw_mean": 1.4999166571757407,
           "sampler_policy": {
-            "version": 1,
+            "version": 2,
             "chains": 4,
             "target": "one signed amplitude; proper normal prior",
             "sampler": "random-walk Metropolis with fixed proposal after initialization",
-            "diagnostic": "ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS",
-            "split_rhat_limit": 1.05,
+            "diagnostic": "rank-normalized folded split R-hat, bulk/tail ESS and batch-means mean MCSE",
+            "rank_rhat_limit": 1.01,
+            "minimum_ess": 400,
             "moment_sigma_tolerance": 0.08
           },
           "detection_claim": null
@@ -1638,10 +1871,32 @@
             }
           },
           {
-            "name": "split_chain_agreement",
+            "name": "rank_chain_agreement",
             "passed": true,
             "detail": {
               "split_rhat": 1.001369740596994,
+              "rank_normalized_rhat": 1.0013461853584453,
+              "rank_split_rhat": 1.0013461853584453,
+              "folded_split_rhat": 1.0001291823520793,
+              "ess_bulk": 3543.3693238616174,
+              "ess_tail": 4147.129341981943,
+              "mean_mcse_batch": 0.0026527488020547793,
+              "mean": 1.4993423960086467,
+              "sigma": 0.15777519422946204,
+              "batch_size": 128,
+              "batch_count": 128
+            }
+          },
+          {
+            "name": "effective_draws",
+            "passed": true,
+            "detail": {
+              "split_rhat": 1.001369740596994,
+              "rank_normalized_rhat": 1.0013461853584453,
+              "rank_split_rhat": 1.0013461853584453,
+              "folded_split_rhat": 1.0001291823520793,
+              "ess_bulk": 3543.3693238616174,
+              "ess_tail": 4147.129341981943,
               "mean_mcse_batch": 0.0026527488020547793,
               "mean": 1.4993423960086467,
               "sigma": 0.15777519422946204,
@@ -1714,7 +1969,7 @@
             "Model mismatch and non-Gaussian noise can invalidate credible intervals.",
             "Numerical comparisons are not certified error bounds or independent physical validation.",
             "Diagnostics do not prove convergence in general models.",
-            "Batch MCSE and ordinary split R-hat are finite-draw diagnostics; no tail ESS claim.",
+            "Rank R-hat, bulk/tail ESS and batch MCSE are finite-draw diagnostics, not convergence proofs.",
             "Mass, distance, time, spin, waveform and PSD parameters are not sampled."
           ]
         },
@@ -1758,6 +2013,11 @@
           },
           "sampling": {
             "split_rhat": 1.0007373160287414,
+            "rank_normalized_rhat": 1.0007208810249557,
+            "rank_split_rhat": 1.0007208810249557,
+            "folded_split_rhat": 1.0005865174617496,
+            "ess_bulk": 3861.2108142224993,
+            "ess_tail": 4226.71961769596,
             "mean_mcse_batch": 0.002350726472233284,
             "mean": 1.3672459408568038,
             "sigma": 0.147438074191149,
@@ -1776,12 +2036,13 @@
           "draws_sha256": "5bae02b5af32ef77dff97fd338121fd972b7b9233a82c1650826d1bb48b39678",
           "independent_normal_draw_mean": 1.3615281075299415,
           "sampler_policy": {
-            "version": 1,
+            "version": 2,
             "chains": 4,
             "target": "one signed amplitude; proper normal prior",
             "sampler": "random-walk Metropolis with fixed proposal after initialization",
-            "diagnostic": "ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS",
-            "split_rhat_limit": 1.05,
+            "diagnostic": "rank-normalized folded split R-hat, bulk/tail ESS and batch-means mean MCSE",
+            "rank_rhat_limit": 1.01,
+            "minimum_ess": 400,
             "moment_sigma_tolerance": 0.08
           },
           "detection_claim": null
@@ -1827,10 +2088,32 @@
             }
           },
           {
-            "name": "split_chain_agreement",
+            "name": "rank_chain_agreement",
             "passed": true,
             "detail": {
               "split_rhat": 1.0007373160287414,
+              "rank_normalized_rhat": 1.0007208810249557,
+              "rank_split_rhat": 1.0007208810249557,
+              "folded_split_rhat": 1.0005865174617496,
+              "ess_bulk": 3861.2108142224993,
+              "ess_tail": 4226.71961769596,
+              "mean_mcse_batch": 0.002350726472233284,
+              "mean": 1.3672459408568038,
+              "sigma": 0.147438074191149,
+              "batch_size": 128,
+              "batch_count": 128
+            }
+          },
+          {
+            "name": "effective_draws",
+            "passed": true,
+            "detail": {
+              "split_rhat": 1.0007373160287414,
+              "rank_normalized_rhat": 1.0007208810249557,
+              "rank_split_rhat": 1.0007208810249557,
+              "folded_split_rhat": 1.0005865174617496,
+              "ess_bulk": 3861.2108142224993,
+              "ess_tail": 4226.71961769596,
               "mean_mcse_batch": 0.002350726472233284,
               "mean": 1.3672459408568038,
               "sigma": 0.147438074191149,
@@ -1903,7 +2186,7 @@
             "Model mismatch and non-Gaussian noise can invalidate credible intervals.",
             "Numerical comparisons are not certified error bounds or independent physical validation.",
             "Diagnostics do not prove convergence in general models.",
-            "Batch MCSE and ordinary split R-hat are finite-draw diagnostics; no tail ESS claim.",
+            "Rank R-hat, bulk/tail ESS and batch MCSE are finite-draw diagnostics, not convergence proofs.",
             "Mass, distance, time, spin, waveform and PSD parameters are not sampled."
           ]
         },
@@ -1947,6 +2230,11 @@
           },
           "sampling": {
             "split_rhat": 1.0007373160287414,
+            "rank_normalized_rhat": 1.0007208810249557,
+            "rank_split_rhat": 1.0007208810249557,
+            "folded_split_rhat": 1.0005865174617496,
+            "ess_bulk": 3861.2108142224993,
+            "ess_tail": 4226.71961769596,
             "mean_mcse_batch": 0.002435210501640799,
             "mean": 1.4671539379137206,
             "sigma": 0.15273693083945933,
@@ -1965,12 +2253,13 @@
           "draws_sha256": "fa92afa07f9a5c474a406588bc89eabd845ba4dead80784c509b8281e536dc3c",
           "independent_normal_draw_mean": 1.4612306082840598,
           "sampler_policy": {
-            "version": 1,
+            "version": 2,
             "chains": 4,
             "target": "one signed amplitude; proper normal prior",
             "sampler": "random-walk Metropolis with fixed proposal after initialization",
-            "diagnostic": "ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS",
-            "split_rhat_limit": 1.05,
+            "diagnostic": "rank-normalized folded split R-hat, bulk/tail ESS and batch-means mean MCSE",
+            "rank_rhat_limit": 1.01,
+            "minimum_ess": 400,
             "moment_sigma_tolerance": 0.08
           },
           "detection_claim": null
@@ -2016,10 +2305,32 @@
             }
           },
           {
-            "name": "split_chain_agreement",
+            "name": "rank_chain_agreement",
             "passed": true,
             "detail": {
               "split_rhat": 1.0007373160287414,
+              "rank_normalized_rhat": 1.0007208810249557,
+              "rank_split_rhat": 1.0007208810249557,
+              "folded_split_rhat": 1.0005865174617496,
+              "ess_bulk": 3861.2108142224993,
+              "ess_tail": 4226.71961769596,
+              "mean_mcse_batch": 0.002435210501640799,
+              "mean": 1.4671539379137206,
+              "sigma": 0.15273693083945933,
+              "batch_size": 128,
+              "batch_count": 128
+            }
+          },
+          {
+            "name": "effective_draws",
+            "passed": true,
+            "detail": {
+              "split_rhat": 1.0007373160287414,
+              "rank_normalized_rhat": 1.0007208810249557,
+              "rank_split_rhat": 1.0007208810249557,
+              "folded_split_rhat": 1.0005865174617496,
+              "ess_bulk": 3861.2108142224993,
+              "ess_tail": 4226.71961769596,
               "mean_mcse_batch": 0.002435210501640799,
               "mean": 1.4671539379137206,
               "sigma": 0.15273693083945933,
@@ -2092,7 +2403,7 @@
             "Model mismatch and non-Gaussian noise can invalidate credible intervals.",
             "Numerical comparisons are not certified error bounds or independent physical validation.",
             "Diagnostics do not prove convergence in general models.",
-            "Batch MCSE and ordinary split R-hat are finite-draw diagnostics; no tail ESS claim.",
+            "Rank R-hat, bulk/tail ESS and batch MCSE are finite-draw diagnostics, not convergence proofs.",
             "Mass, distance, time, spin, waveform and PSD parameters are not sampled."
           ]
         },
@@ -2136,6 +2447,11 @@
           },
           "sampling": {
             "split_rhat": 1.0007373160287414,
+            "rank_normalized_rhat": 1.0007208810249557,
+            "rank_split_rhat": 1.0007208810249557,
+            "folded_split_rhat": 1.000588070584211,
+            "ess_bulk": 3861.2108142224993,
+            "ess_tail": 4226.71961769596,
             "mean_mcse_batch": 0.002465154598637858,
             "mean": 1.5034103771226641,
             "sigma": 0.15461503109773606,
@@ -2154,12 +2470,13 @@
           "draws_sha256": "13ed294237583e40d6532d2887958baba064ea401de6218251ccf5cc3e79dc37",
           "independent_normal_draw_mean": 1.4974142124108383,
           "sampler_policy": {
-            "version": 1,
+            "version": 2,
             "chains": 4,
             "target": "one signed amplitude; proper normal prior",
             "sampler": "random-walk Metropolis with fixed proposal after initialization",
-            "diagnostic": "ordinary split R-hat and batch-means mean MCSE; not rank-normalized R-hat or tail ESS",
-            "split_rhat_limit": 1.05,
+            "diagnostic": "rank-normalized folded split R-hat, bulk/tail ESS and batch-means mean MCSE",
+            "rank_rhat_limit": 1.01,
+            "minimum_ess": 400,
             "moment_sigma_tolerance": 0.08
           },
           "detection_claim": null
@@ -2205,10 +2522,32 @@
             }
           },
           {
-            "name": "split_chain_agreement",
+            "name": "rank_chain_agreement",
             "passed": true,
             "detail": {
               "split_rhat": 1.0007373160287414,
+              "rank_normalized_rhat": 1.0007208810249557,
+              "rank_split_rhat": 1.0007208810249557,
+              "folded_split_rhat": 1.000588070584211,
+              "ess_bulk": 3861.2108142224993,
+              "ess_tail": 4226.71961769596,
+              "mean_mcse_batch": 0.002465154598637858,
+              "mean": 1.5034103771226641,
+              "sigma": 0.15461503109773606,
+              "batch_size": 128,
+              "batch_count": 128
+            }
+          },
+          {
+            "name": "effective_draws",
+            "passed": true,
+            "detail": {
+              "split_rhat": 1.0007373160287414,
+              "rank_normalized_rhat": 1.0007208810249557,
+              "rank_split_rhat": 1.0007208810249557,
+              "folded_split_rhat": 1.000588070584211,
+              "ess_bulk": 3861.2108142224993,
+              "ess_tail": 4226.71961769596,
               "mean_mcse_batch": 0.002465154598637858,
               "mean": 1.5034103771226641,
               "sigma": 0.15461503109773606,
@@ -2281,7 +2620,7 @@
             "Model mismatch and non-Gaussian noise can invalidate credible intervals.",
             "Numerical comparisons are not certified error bounds or independent physical validation.",
             "Diagnostics do not prove convergence in general models.",
-            "Batch MCSE and ordinary split R-hat are finite-draw diagnostics; no tail ESS claim.",
+            "Rank R-hat, bulk/tail ESS and batch MCSE are finite-draw diagnostics, not convergence proofs.",
             "Mass, distance, time, spin, waveform and PSD parameters are not sampled."
           ]
         },

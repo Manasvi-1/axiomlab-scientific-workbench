@@ -5,20 +5,30 @@
   "python": "3.12.14",
   "implementation": {
     "files": {
-      "__init__.py": "7af28b730f7ce8bbbd2fba04959211e2d043feb624a5f6a7bdd8ce684b48ed92",
-      "__main__.py": "d5f981803cf8629384f45c0293a37960a4506cad5e92e2e4d274848f62ecb0e7",
-      "core.py": "e65e8ab89cccfc53df65b2d114067b2e7f97b3827a5b931ea1f35f2bd2caeaaf",
-      "gw.py": "ec666e9087d6d6e6039e03dc99a0a4907439a01da0b40c913b2f4cd189f0cd41",
+      "__init__.py": "3ff18573a7ddb80ce8782f26f92a4be92793613e7fdc903c374effd2c1e3fe33",
+      "__main__.py": "24a0b814e5ec543ec667216935f7bc1a5153b6723e7efadbae7e7f105a8492e2",
+      "anchors.py": "c0d43dcefcffcec5d19e9b26efd9e58a1cd8b3d5d84570520c79ae35a84a690b",
+      "capabilities.py": "fc671c3e8508760364c3817d1c6c97918bca1e33539ba9daa72a6f8a8c4dd3d9",
+      "conditioning.py": "d856f51b4e85037e1ac87f3eec43aef6aca0130f4cdeb21a053ef224a8ad503c",
+      "core.py": "b9637561b9575c7b632e7ba89561a490e982d2ce46ac42df59e599481a13e6fe",
+      "diagnostics.py": "b6546c99d7ae89c7cf934f28ee608e64ee1f346993c6cf07d4b032308ec5d2c9",
+      "experiments.py": "947f73e7d172983e6f7b7395aa5115a8a367e55f39fa8390aa75b3005672ff41",
+      "gw.py": "571eeed113cd2aa6d4ed6e516d96caa22d70d67ea638e5a22f8c2feb074e3894",
+      "gwosc_import.py": "f7e437917e96472c2e03a8e46f76b17a09e645701ae3e57bd69bba7eb478fb45",
+      "inference.py": "645e98db3acb5573bea273d9b8ac2e599e098ed00727847de2adb79c85cbed02",
       "lease.py": "490da47fd38faf8df08676f02dbe47e09b0146d2e073f165ac245aa5e88c5c08",
-      "runtime.py": "f9b0968ba1292a3f76f3bedb9169fecc3f18462c8749669cbbf1f0b2afe88187",
-      "server.py": "33b896633788e6f2935ec9a7310179f67c1e3bf294e30e6f78eb42786317bbb9",
-      "store.py": "66572f9a40e139c24974de01a1c9c06722ee9881c9f58cd8e121d18e1f98dec2",
-      "worker.py": "85fb155cc64de4d5f6a2174fa564745b5de008c5933869d4e6b03b7ae28d8aac"
+      "observations.py": "8a111bbd6c83e55f3f49cb0f9b6655e173182406f08aad29b419af935635193d",
+      "reference.py": "1dc9e75abedc355c2c1e2bce07fe72d9c7dc8fbe791d82650c630bd8d4b51d32",
+      "runtime.py": "fb9ac44b8586b1772415b14169e8d9e758ba689b551bb9c3ee6e6ba13ddc789f",
+      "sampling.py": "268916b2b7a98ecf05f8fed74305db5c931c4682f6e5bb27f8e05a3ccc8ead67",
+      "server.py": "3078fdf4cb537efaf76a4b08a45a01f5db8b26ca3f422bd21079d00fe596da97",
+      "store.py": "c76ac0400b7f196a42f9cba3c379d3fa6068b31be5486777e7d95783a8aa1d90",
+      "worker.py": "8f9da5d1a42f3ed52fb75c44ff49482de3b34971e314b0a91da50212446e4b86"
     },
-    "sha256": "1361df100b656492a7cbf5fd4f3c64cb458667b4867ecaa1d8abb03ba64adb72"
+    "sha256": "380b2134f6268a5520cec83c3bca41c33b5c3a848c07a2e99a51c003268abb0d"
   },
   "policy": {
-    "version": 2,
+    "version": 4,
     "arithmetic": "per-tool-contract",
     "exact_tool_tolerance": "zero",
     "gravitational_wave": {
@@ -32,6 +42,34 @@
       "no_detection_claim": true,
       "constants": "IAU 2015 nominal solar GM and exact SI c; not measured solar mass"
     },
+    "observational_data": {
+      "schema": 1,
+      "max_samples": 512,
+      "source_duration_seconds": 32,
+      "required_quality_bits": 127,
+      "required_no_injection_bits": 31,
+      "timing": "exact integer sample indices on a declared regular grid"
+    },
+    "sampling": {
+      "version": 2,
+      "chains": 4,
+      "target": "one signed amplitude; proper normal prior",
+      "sampler": "random-walk Metropolis with fixed proposal after initialization",
+      "diagnostic": "rank-normalized folded split R-hat, bulk/tail ESS and batch-means mean MCSE",
+      "rank_rhat_limit": 1.01,
+      "minimum_ess": 400,
+      "moment_sigma_tolerance": 0.08
+    },
+    "joint_inference": {
+      "version": 1,
+      "model": "iid white Gaussian time-domain noise; unknown variance",
+      "prior": "proper Normal-Inverse-Gamma; shape > 2",
+      "chains": 4,
+      "diagnostics": "rank folded split R-hat < 1.01; bulk/tail ESS >= 400",
+      "credible_intervals": "empirical equal-tail quantiles; finite Monte Carlo uncertainty"
+    },
+    "worker_environment": "system-setting allowlist; no parent service credentials",
+    "worker_limits": "POSIX CPU, address space, file size and core limits; deadline on all platforms",
     "complex_components": [
       "re",
       "im"

@@ -6,7 +6,7 @@
     "component": {
       "type": "application",
       "name": "AxiomLab",
-      "version": "0.6.0"
+      "version": "0.7.0"
     },
     "properties": [
       {
@@ -178,6 +178,23 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:pypi/arviz@0.22.0",
+      "name": "arviz",
+      "version": "0.22.0",
+      "purl": "pkg:pypi/arviz@0.22.0",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-inference-ci.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:pypi/attrs@26.1.0",
       "name": "attrs",
       "version": "26.1.0",
@@ -202,7 +219,7 @@
       "properties": [
         {
           "name": "axiomlab:declared-in-locks",
-          "value": "requirements-simulation.lock,requirements.lock"
+          "value": "requirements-inference-ci.lock,requirements-simulation.lock,requirements.lock"
         },
         {
           "name": "axiomlab:scope",
@@ -219,7 +236,7 @@
       "properties": [
         {
           "name": "axiomlab:declared-in-locks",
-          "value": "requirements-simulation.lock,requirements.lock"
+          "value": "requirements-inference-ci.lock,requirements-simulation.lock,requirements.lock"
         },
         {
           "name": "axiomlab:scope",
@@ -304,7 +321,7 @@
       "properties": [
         {
           "name": "axiomlab:declared-in-locks",
-          "value": "requirements-simulation.lock,requirements.lock"
+          "value": "requirements-inference-ci.lock,requirements-simulation.lock,requirements.lock"
         },
         {
           "name": "axiomlab:scope",
@@ -322,6 +339,23 @@
         {
           "name": "axiomlab:declared-in-locks",
           "value": "requirements-simulation.lock,requirements.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/h5netcdf@1.8.1",
+      "name": "h5netcdf",
+      "version": "1.8.1",
+      "purl": "pkg:pypi/h5netcdf@1.8.1",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-inference-ci.lock"
         },
         {
           "name": "axiomlab:scope",
@@ -406,7 +440,7 @@
       "properties": [
         {
           "name": "axiomlab:declared-in-locks",
-          "value": "requirements-simulation.lock,requirements.lock"
+          "value": "requirements-inference-ci.lock,requirements-simulation.lock,requirements.lock"
         },
         {
           "name": "axiomlab:scope",
@@ -464,7 +498,7 @@
       "properties": [
         {
           "name": "axiomlab:declared-in-locks",
-          "value": "requirements-simulation.lock,requirements.lock"
+          "value": "requirements-inference-ci.lock,requirements-simulation.lock,requirements.lock"
         },
         {
           "name": "axiomlab:scope",
@@ -593,6 +627,23 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:pypi/numpy@2.5.4",
+      "name": "numpy",
+      "version": "2.5.4",
+      "purl": "pkg:pypi/numpy@2.5.4",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-inference-ci.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:pypi/packaging@26.3",
       "name": "packaging",
       "version": "26.3",
@@ -600,7 +651,24 @@
       "properties": [
         {
           "name": "axiomlab:declared-in-locks",
-          "value": "requirements-simulation.lock,requirements.lock"
+          "value": "requirements-inference-ci.lock,requirements-simulation.lock,requirements.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pandas@3.0.6",
+      "name": "pandas",
+      "version": "3.0.6",
+      "purl": "pkg:pypi/pandas@3.0.6",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-inference-ci.lock"
         },
         {
           "name": "axiomlab:scope",
@@ -617,7 +685,7 @@
       "properties": [
         {
           "name": "axiomlab:declared-in-locks",
-          "value": "requirements-simulation.lock,requirements.lock"
+          "value": "requirements-inference-ci.lock,requirements-simulation.lock,requirements.lock"
         },
         {
           "name": "axiomlab:scope",
@@ -668,7 +736,7 @@
       "properties": [
         {
           "name": "axiomlab:declared-in-locks",
-          "value": "requirements-simulation.lock,requirements.lock"
+          "value": "requirements-inference-ci.lock,requirements-simulation.lock,requirements.lock"
         },
         {
           "name": "axiomlab:scope",
@@ -702,7 +770,7 @@
       "properties": [
         {
           "name": "axiomlab:declared-in-locks",
-          "value": "requirements-simulation.lock,requirements.lock"
+          "value": "requirements-inference-ci.lock,requirements-simulation.lock,requirements.lock"
         },
         {
           "name": "axiomlab:scope",
@@ -814,6 +882,40 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:pypi/scipy@1.18.1",
+      "name": "scipy",
+      "version": "1.18.1",
+      "purl": "pkg:pypi/scipy@1.18.1",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-inference-ci.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/setuptools@84.0.0",
+      "name": "setuptools",
+      "version": "84.0.0",
+      "purl": "pkg:pypi/setuptools@84.0.0",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-inference-ci.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:pypi/six@1.17.0",
       "name": "six",
       "version": "1.17.0",
@@ -821,7 +923,7 @@
       "properties": [
         {
           "name": "axiomlab:declared-in-locks",
-          "value": "requirements-simulation.lock,requirements.lock"
+          "value": "requirements-inference-ci.lock,requirements-simulation.lock,requirements.lock"
         },
         {
           "name": "axiomlab:scope",
@@ -872,7 +974,41 @@
       "properties": [
         {
           "name": "axiomlab:declared-in-locks",
-          "value": "requirements-simulation.lock"
+          "value": "requirements-inference-ci.lock,requirements-simulation.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/xarray@2026.9.0",
+      "name": "xarray",
+      "version": "2026.9.0",
+      "purl": "pkg:pypi/xarray@2026.9.0",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-inference-ci.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/xarray-einstats@0.11.0",
+      "name": "xarray-einstats",
+      "version": "0.11.0",
+      "purl": "pkg:pypi/xarray-einstats@0.11.0",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-inference-ci.lock"
         },
         {
           "name": "axiomlab:scope",

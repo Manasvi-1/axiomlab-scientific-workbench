@@ -227,9 +227,9 @@ jobs:
       - name: Package checked commit and checksum
         run: |
           python scripts/package_release.py
-          sha256sum dist/AxiomLab_Scientific_Workbench_v0.12.0.zip > dist/AxiomLab_Scientific_Workbench_v0.12.0.zip.sha256
+          sha256sum dist/AxiomLab_Scientific_Workbench_v0.13.0.zip > dist/AxiomLab_Scientific_Workbench_v0.13.0.zip.sha256
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: axiomlab-checked-release
-          path: dist/AxiomLab_Scientific_Workbench_v0.12.0.zip*
+          path: dist/AxiomLab_Scientific_Workbench_v0.13.0.zip*
           if-no-files-found: error

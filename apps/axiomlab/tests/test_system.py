@@ -63,6 +63,15 @@ class APITests(unittest.TestCase):
         conn.request(method,path,json.dumps(data) if data is not None else None,hdr)
         r=conn.getresponse();raw=r.read();status=r.status;conn.close()
         return status,json.loads(raw) if path!='/' else raw.decode()
+    def replay_when_available(self,receipt):
+        # A terminal run is persisted immediately before its worker releases
+        # the shared execution slot. Retry the documented busy response in
+        # that brief interval rather than treating it as a replay mismatch.
+        for _ in range(100):
+            status,result=self.call('/api/replay','POST',receipt)
+            if status!=429:return status,result
+            time.sleep(.01)
+        return status,result
     def test_dashboard(self):
         status,html=self.call('/');self.assertEqual(status,200);self.assertIn('Experiment bench',html);self.assertNotIn('__TOKEN__',html)
     def test_health(self):self.assertEqual(len(self.call('/api/health')[1]['tools']),14)
@@ -73,7 +82,9 @@ class APITests(unittest.TestCase):
             if run['status'] not in ['QUEUED','RUNNING']:break
             time.sleep(.02)
         self.assertEqual(run['status'],'VERIFIED');self.assertEqual(run['report']['result']['value']['re'],'1/3')
-        self.assertTrue(self.call('/api/replay','POST',run)[1]['reproduced'])
+        status,replay=self.replay_when_available(run)
+        self.assertEqual(status,200)
+        self.assertTrue(replay['reproduced'])
         self.assertTrue(self.call('/api/audit')[1]['ok'])
         self.assertEqual(self.call('/api/runs/'+result['id']+'/report')[1]['id'],result['id'])
     def test_gw_examples_run_and_replay(self):
@@ -85,7 +96,9 @@ class APITests(unittest.TestCase):
                 if run['status'] not in ['QUEUED','RUNNING']:break
                 time.sleep(.02)
             self.assertEqual(run['status'],'VERIFIED')
-            self.assertTrue(self.call('/api/replay','POST',run)[1]['reproduced'])
+            status,replay=self.replay_when_available(run)
+            self.assertEqual(status,200)
+            self.assertTrue(replay['reproduced'])
     def test_research_snapshot(self):
         status,data=self.call('/api/research');self.assertEqual(status,200)
         self.assertEqual(data['checked_on'],'2026-10-10');self.assertEqual(len(data['papers']),4)

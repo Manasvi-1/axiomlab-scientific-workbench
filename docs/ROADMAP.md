@@ -15,12 +15,12 @@ Each milestone must leave runnable examples and evidence. Completion means passi
 
 The bundled BootLoops toolkit retains its recorded partial scientific coverage. Application additions do not remove missing research datasets or upstream engine requirements. Ownership and licenses remain with their credited authors.
 
-## Complete-build roadmap status at 0.12.0
+## Complete-build roadmap status at 0.13.0
 
 | Phase | Delivered | Remaining gate |
 |---|---|---|
 | 12 validation closure | Process batteries validated; explicit skip/data records | Three unavailable data banks and native scientific engine builds |
-| 13 specialist comparison | 30 pinned LALSimulation Newtonian waveform comparisons; eight aligned-spin TaylorF2 discrepancy cases through 3.5PN; tested PSD-weighted phase-maximized overlap | Independent PyCBC/LAL filtering normalization, higher-mode comparisons, broader spin grid and independent review |
+| 13 specialist comparison | 30 pinned LALSimulation Newtonian waveform comparisons; 40 aligned-spin TaylorF2 discrepancy cases across five mass pairs and eight component-spin pairs through 3.5PN; tested PSD-weighted phase-maximized overlap | Independent PyCBC/LAL filtering normalization, higher-mode comparisons and independent review |
 | 14 uncertainty | Six noise, PSD, glitch and waveform mismatch scenarios | Tukey/padding and covariance-aware projection delivered for white, declared AR(1), and bounded stationary Toeplitz covariance; exact synthetic coverage bounds delivered; observational and nonstationary covariance validation remain |
 | 15 inference | One-amplitude Metropolis and amplitude/noise Gibbs models; rank R-hat, bulk/tail ESS; ArviZ/SciPy references; analytic Student-t intervals and one-step AR(1) predictive calibration | Astrophysical waveform-parameter/Bilby integration and broader calibration |
 | 16 orchestration | Bounded DAGs, result bindings, atomic checkpoint recovery and replay | Distributed orchestration and external side-effect contracts |

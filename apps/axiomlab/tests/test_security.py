@@ -1,3 +1,4 @@
+import socket
 """HTTP admission, hostile inputs, and exported receipt regressions."""
 import http.client
 import json
@@ -99,6 +100,21 @@ class HTTPBoundaryTests(unittest.TestCase):
         try:
             status,headers,_=self.request('/api/health')
             self.assertEqual(status,503);self.assertEqual(headers['Retry-After'],'1')
+        finally:
+            for _ in range(MAX_CONNECTIONS):slots.release()
+        self.assertEqual(self.request('/api/health')[0],200)
+
+    def test_overload_idle_client_has_bounded_close(self):
+        slots=self.server.connection_slots
+        for _ in range(MAX_CONNECTIONS):slots.acquire()
+        try:
+            with socket.create_connection(('127.0.0.1',self.port),timeout=1) as client:
+                response=b''
+                while True:
+                    part=client.recv(4096)
+                    if not part:break
+                    response+=part
+                self.assertIn(b'503 Service Unavailable',response)
         finally:
             for _ in range(MAX_CONNECTIONS):slots.release()
         self.assertEqual(self.request('/api/health')[0],200)

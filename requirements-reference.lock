@@ -1,0 +1,3 @@
+# Optional CPython 3.12 Linux x86_64 specialist reference wheel.
+# Install requirements.lock first, then this file with --no-deps.
+lalsuite==7.26.16 --hash=sha256:63ab618cff277ce680e37397edb20cf080ef11379f18986fd01626ad3dcc44c9

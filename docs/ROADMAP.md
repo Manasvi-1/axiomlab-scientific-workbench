@@ -14,3 +14,19 @@ Each milestone must leave runnable examples and evidence. Completion means passi
 | Sustainable releases | Contribution fixtures, release evidence, archived configurations and reviewed claims | Reproducible CI artifacts; no unmeasured speedup, novelty or universal error-free claims |
 
 The bundled BootLoops toolkit retains its recorded partial scientific coverage. Application additions do not remove missing research datasets or upstream engine requirements. Ownership and licenses remain with their credited authors.
+
+## Complete-build roadmap status at 0.6.0
+
+| Phase | Delivered | Remaining gate |
+|---|---|---|
+| 12 validation closure | Process batteries validated; explicit skip/data records | Three unavailable data banks and native scientific engine builds |
+| 13 specialist comparison | 30 pinned LALSimulation Newtonian waveform comparisons | Spin/higher-order/filtering expansion and independent review |
+| 14 uncertainty | Six noise, PSD, glitch and waveform mismatch scenarios | Broader taper/padding, observational and correlated-noise validation |
+| 15 inference | Four-chain one-amplitude Metropolis sampler; analytic and independent-draw references | Multidimensional/Bilby integration and stronger general diagnostics |
+| 16 orchestration | Bounded DAGs, result bindings, atomic checkpoint recovery and replay | Distributed orchestration and external side-effect contracts |
+| 17 extensions/isolation | Versioned built-in registry; credential filtering and POSIX resource bounds | Reviewed third-party plugins and true untrusted-code sandboxing |
+| 18 review | CycloneDX source/lock inventory; reproducible CI evidence | Independent scientific/security/legal reviewers and complete native dependency inventory |
+| 19 stable release | Checked milestone archives | Stable scientific claims require the above gates |
+| 20 sustained expansion | Documented contribution and contract process | Ongoing research, not a finite completion claim |
+
+See [0.6 contracts and evidence](EXPERIMENT_PLATFORM.md). Phases describe delivered scope and remaining gates separately; a milestone release does not mark the entire scientific roadmap complete.

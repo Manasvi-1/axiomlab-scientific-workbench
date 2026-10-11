@@ -1,0 +1,1528 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "implementation": {
+    "files": {
+      "__init__.py": "5816f36ecb2f295fe9d9822f9ba7238b5897216498c67622b554e1f943ee9b71",
+      "__main__.py": "24a0b814e5ec543ec667216935f7bc1a5153b6723e7efadbae7e7f105a8492e2",
+      "anchors.py": "c0d43dcefcffcec5d19e9b26efd9e58a1cd8b3d5d84570520c79ae35a84a690b",
+      "capabilities.py": "fc671c3e8508760364c3817d1c6c97918bca1e33539ba9daa72a6f8a8c4dd3d9",
+      "core.py": "7c09cad607f78022152dcc8b5a4f003ed10277fa2045aba9eb453a746a1a49e1",
+      "experiments.py": "947f73e7d172983e6f7b7395aa5115a8a367e55f39fa8390aa75b3005672ff41",
+      "gw.py": "571eeed113cd2aa6d4ed6e516d96caa22d70d67ea638e5a22f8c2feb074e3894",
+      "gwosc_import.py": "f7e437917e96472c2e03a8e46f76b17a09e645701ae3e57bd69bba7eb478fb45",
+      "lease.py": "490da47fd38faf8df08676f02dbe47e09b0146d2e073f165ac245aa5e88c5c08",
+      "observations.py": "8a111bbd6c83e55f3f49cb0f9b6655e173182406f08aad29b419af935635193d",
+      "reference.py": "1dc9e75abedc355c2c1e2bce07fe72d9c7dc8fbe791d82650c630bd8d4b51d32",
+      "runtime.py": "46c86717bd736dd67f6e899818be653f509dc8333411993a1372f11eef571cef",
+      "sampling.py": "212aeb2a383cbb5885fad995c350e5446f34edd1b9927c1f4d7c3cfc3f63bee0",
+      "server.py": "3078fdf4cb537efaf76a4b08a45a01f5db8b26ca3f422bd21079d00fe596da97",
+      "store.py": "c76ac0400b7f196a42f9cba3c379d3fa6068b31be5486777e7d95783a8aa1d90",
+      "worker.py": "8f9da5d1a42f3ed52fb75c44ff49482de3b34971e314b0a91da50212446e4b86"
+    },
+    "sha256": "8a691b8fba753a088cd13a37b8e98d139e65806d495da36a2de03e04a46ec60b"
+  },
+  "cases": [
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 1.4,
+        "mass2_solar": 1.4,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 128,
+        "sample_rate_hz": 256,
+        "distance_mpc": 10
+      },
+      "input_sha256": "364635a32053c8c1694e346b984772f114586c8c475b406244728a1fb6157866",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 21,
+      "comparison": {
+        "complex_relative_error": 1.1564761497814195e-11,
+        "phase_maximized_overlap": 1.0,
+        "norm_ratio": 1.0
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.9981913002584988,
+        "phase_maximized_overlap": 0.3317260182597525,
+        "norm_ratio": 0.9999999999999999
+      },
+      "spectrum_sha256": "937239895d6d8b8516b076c1a458422ddfb2fb97a1c213455c79171f19fee18e",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 1.4,
+        "mass2_solar": 1.4,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 128,
+        "sample_rate_hz": 256,
+        "distance_mpc": 500
+      },
+      "input_sha256": "dc8e50d092766613ad175bf5bd671f15a97114e6b0a1d344edab9c995039acef",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 21,
+      "comparison": {
+        "complex_relative_error": 1.1564853104643873e-11,
+        "phase_maximized_overlap": 1.0,
+        "norm_ratio": 0.9999999999999999
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.9981913002584988,
+        "phase_maximized_overlap": 0.33172601825975256,
+        "norm_ratio": 0.9999999999999999
+      },
+      "spectrum_sha256": "899ccadcb740f21c7826ccd445ab9c2359ac2207d37c21e5faeb64dc2aed1962",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 1.4,
+        "mass2_solar": 1.4,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 256,
+        "sample_rate_hz": 256,
+        "distance_mpc": 10
+      },
+      "input_sha256": "1c3d0e66feb26f3b3b0f399a8c1b696e968b77adf3696954b822aa0a377b9f53",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 41,
+      "comparison": {
+        "complex_relative_error": 1.0396655832574511e-11,
+        "phase_maximized_overlap": 0.9999999999999993,
+        "norm_ratio": 1.0000000000000013
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.9999401116347622,
+        "phase_maximized_overlap": 0.12078460848741282,
+        "norm_ratio": 1.0000000000000013
+      },
+      "spectrum_sha256": "9f03f3c3d3b2a8d9d44c72336d90ebaa2f63f0f4fdaf47ba8d687b5405aed583",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 1.4,
+        "mass2_solar": 1.4,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 256,
+        "sample_rate_hz": 256,
+        "distance_mpc": 500
+      },
+      "input_sha256": "1a577b959b54b6ae53ea114cf1827cb8d05adb596a01e7c65855f9c3cd9d5568",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 41,
+      "comparison": {
+        "complex_relative_error": 1.0396666507791149e-11,
+        "phase_maximized_overlap": 0.9999999999999998,
+        "norm_ratio": 1.0000000000000013
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.999940111634762,
+        "phase_maximized_overlap": 0.12078460848741293,
+        "norm_ratio": 1.0000000000000013
+      },
+      "spectrum_sha256": "3eca38026b72d3af80f70d2100c0b8d91f2cfdf8200ffae86421c6af1ee3145d",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 1.4,
+        "mass2_solar": 1.4,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 512,
+        "sample_rate_hz": 256,
+        "distance_mpc": 10
+      },
+      "input_sha256": "62b4caa2c52de0f6e2f31e675f266fdecdc3159ecff87ae718e28e7bffbbd0d1",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 81,
+      "comparison": {
+        "complex_relative_error": 1.1858226825205593e-11,
+        "phase_maximized_overlap": 1.0,
+        "norm_ratio": 0.9999999999999978
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.9999401116347604,
+        "phase_maximized_overlap": 0.15825373152580188,
+        "norm_ratio": 0.9999999999999978
+      },
+      "spectrum_sha256": "afa404f3181ad05de6d44a5866f60e8ff9110cec7a952871145132213257d906",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 1.4,
+        "mass2_solar": 1.4,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 512,
+        "sample_rate_hz": 256,
+        "distance_mpc": 500
+      },
+      "input_sha256": "b7e0cdad54b54c0818b3d6b18a628bf2673f34d93dd045d83ec7f19ea0049093",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 81,
+      "comparison": {
+        "complex_relative_error": 1.185823740268266e-11,
+        "phase_maximized_overlap": 0.9999999999999998,
+        "norm_ratio": 0.9999999999999978
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.9999401116347606,
+        "phase_maximized_overlap": 0.15825373152580186,
+        "norm_ratio": 0.9999999999999978
+      },
+      "spectrum_sha256": "9763c52f5432ac81ccbfac9ab8fa456eeaa33d29b6ae81b8578698a295d4407e",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 1.4,
+        "mass2_solar": 10,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 128,
+        "sample_rate_hz": 256,
+        "distance_mpc": 10
+      },
+      "input_sha256": "6864f0438ef8c7c716cdbed8148fa712e726e4a018782612c5419152d1aa9458",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 21,
+      "comparison": {
+        "complex_relative_error": 1.3114657695944836e-12,
+        "phase_maximized_overlap": 1.0,
+        "norm_ratio": 1.0
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.989894148027558,
+        "phase_maximized_overlap": 0.3669678079952271,
+        "norm_ratio": 1.0
+      },
+      "spectrum_sha256": "832fd66a7104f91b3049eb1d7fd3ec79a4c904081358212b422e7088f862beb5",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 1.4,
+        "mass2_solar": 10,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 128,
+        "sample_rate_hz": 256,
+        "distance_mpc": 500
+      },
+      "input_sha256": "eed94b081cba74f4ca2dbf0468bbc1b9027c60d2b98d368231e11485e15f33f1",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 21,
+      "comparison": {
+        "complex_relative_error": 1.311614092223201e-12,
+        "phase_maximized_overlap": 1.0,
+        "norm_ratio": 0.9999999999999998
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.9898941480275574,
+        "phase_maximized_overlap": 0.36696780799522716,
+        "norm_ratio": 0.9999999999999998
+      },
+      "spectrum_sha256": "cf4a322217fb1cd1fc77dd9cd9030c78eaf6737b83e1a06b9ba98cd4e67ee205",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 1.4,
+        "mass2_solar": 10,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 256,
+        "sample_rate_hz": 256,
+        "distance_mpc": 10
+      },
+      "input_sha256": "35e557adfc8a82bc1f829c6adab8b2549335d1117b052ee3298ed34913203bd7",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 41,
+      "comparison": {
+        "complex_relative_error": 1.2586667607206447e-12,
+        "phase_maximized_overlap": 1.0,
+        "norm_ratio": 1.0000000000000016
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.9898941480275665,
+        "phase_maximized_overlap": 0.3364865739283327,
+        "norm_ratio": 1.0000000000000016
+      },
+      "spectrum_sha256": "8c8f4354910aa9a5d7a1be5d5c154b24b46591a263cfa9bd57aae811a42912a0",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 1.4,
+        "mass2_solar": 10,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 256,
+        "sample_rate_hz": 256,
+        "distance_mpc": 500
+      },
+      "input_sha256": "adfb00662b6f3f0769e13b6a814e0dcbf4ed3e214920ee15dd62427577cbed5e",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 41,
+      "comparison": {
+        "complex_relative_error": 1.2587190354993518e-12,
+        "phase_maximized_overlap": 0.9999999999999997,
+        "norm_ratio": 1.000000000000001
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.9898941480275665,
+        "phase_maximized_overlap": 0.33648657392833264,
+        "norm_ratio": 1.000000000000001
+      },
+      "spectrum_sha256": "1914a8c53db560f7bce959e421f53230faf0ed3a8604cc9e3de66dac19b556b2",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 1.4,
+        "mass2_solar": 10,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 512,
+        "sample_rate_hz": 256,
+        "distance_mpc": 10
+      },
+      "input_sha256": "e3dc188438274bd66fa50ae867c765c80fc5a48dfacfcebf9f29b3bcd09050bf",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 81,
+      "comparison": {
+        "complex_relative_error": 3.1037067458666444e-12,
+        "phase_maximized_overlap": 0.9999999999999999,
+        "norm_ratio": 0.9999999999999978
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.9974867150701117,
+        "phase_maximized_overlap": 0.3212077602838394,
+        "norm_ratio": 0.9999999999999978
+      },
+      "spectrum_sha256": "5914d126930a0fdd270d1a422bf19af0a2d94fa6dfe5e043fcc2cf67867c521c",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 1.4,
+        "mass2_solar": 10,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 512,
+        "sample_rate_hz": 256,
+        "distance_mpc": 500
+      },
+      "input_sha256": "468e724039bcd94998909e12b0458f97b52900b7dbdb429a5ec1845fdcb861b9",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 81,
+      "comparison": {
+        "complex_relative_error": 3.1037574524712726e-12,
+        "phase_maximized_overlap": 1.0,
+        "norm_ratio": 0.9999999999999976
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.997486715070111,
+        "phase_maximized_overlap": 0.32120776028383924,
+        "norm_ratio": 0.9999999999999976
+      },
+      "spectrum_sha256": "3d8b68bbfb561d45c65573ccddfe1c07f15d18beba989ed571d67c9878b7fa95",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 10,
+        "mass2_solar": 10,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 128,
+        "sample_rate_hz": 256,
+        "distance_mpc": 10
+      },
+      "input_sha256": "41fa84b0b0c1aa4fa7c05fefd144d723c031d2d3dcf3626e7bdd883821dafb6d",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 21,
+      "comparison": {
+        "complex_relative_error": 6.013336514703359e-13,
+        "phase_maximized_overlap": 1.0,
+        "norm_ratio": 1.0
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.9988333173605197,
+        "phase_maximized_overlap": 0.3808114679321274,
+        "norm_ratio": 0.9999999999999999
+      },
+      "spectrum_sha256": "38873cadf4adf022c394bdfc09ef046a84eacffe6d4e1adde8aebaffd3c39abb",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 10,
+        "mass2_solar": 10,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 128,
+        "sample_rate_hz": 256,
+        "distance_mpc": 500
+      },
+      "input_sha256": "b331f0f23eb38d59dc86d30376d9b81678f6a6c5eb246d77d8de1ef5bb06e620",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 21,
+      "comparison": {
+        "complex_relative_error": 6.013556756208238e-13,
+        "phase_maximized_overlap": 1.0,
+        "norm_ratio": 1.0
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.99883331736052,
+        "phase_maximized_overlap": 0.38081146793212756,
+        "norm_ratio": 0.9999999999999999
+      },
+      "spectrum_sha256": "f510a5035ea078d8a808ae9cfc0a9750aa4ea152d0bbc962962448d91b0a4a64",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 10,
+        "mass2_solar": 10,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 256,
+        "sample_rate_hz": 256,
+        "distance_mpc": 10
+      },
+      "input_sha256": "0f66aa3922b301ff871355f72ec9f7a8673c22409303d267c7f7fc631fee0ef6",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 41,
+      "comparison": {
+        "complex_relative_error": 6.051278301340086e-13,
+        "phase_maximized_overlap": 1.0,
+        "norm_ratio": 1.0000000000000009
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.9988333173605202,
+        "phase_maximized_overlap": 0.35718153169701355,
+        "norm_ratio": 1.0000000000000009
+      },
+      "spectrum_sha256": "07794a017e2830b75f67c44503bcc9646981cadacaadf1e8614b1ccf499d1970",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 10,
+        "mass2_solar": 10,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 256,
+        "sample_rate_hz": 256,
+        "distance_mpc": 500
+      },
+      "input_sha256": "2282ad1b0f2ee8ca3e2e85f36e6907b4f35f8c276dc522f4ffa339118b652b86",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 41,
+      "comparison": {
+        "complex_relative_error": 6.052953559910975e-13,
+        "phase_maximized_overlap": 1.0,
+        "norm_ratio": 1.0000000000000009
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.99883331736052,
+        "phase_maximized_overlap": 0.35718153169701344,
+        "norm_ratio": 1.0000000000000009
+      },
+      "spectrum_sha256": "b7e9d47d90d3946429dc420a2af53123deb13cf52d45c3dfd351071d84625a25",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 10,
+        "mass2_solar": 10,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 512,
+        "sample_rate_hz": 256,
+        "distance_mpc": 10
+      },
+      "input_sha256": "fc1b657a78dff7a25b4defa137fb50e1d312e7d4936c0c720fa44282a1708e13",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 81,
+      "comparison": {
+        "complex_relative_error": 6.127269044424742e-13,
+        "phase_maximized_overlap": 1.0,
+        "norm_ratio": 0.9999999999999973
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.9997035588769319,
+        "phase_maximized_overlap": 0.3453720557922547,
+        "norm_ratio": 0.9999999999999973
+      },
+      "spectrum_sha256": "ccae55236c14824cc0b90cedad09110c67a7e178d0c69a369323163e55d49bb4",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 10,
+        "mass2_solar": 10,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 512,
+        "sample_rate_hz": 256,
+        "distance_mpc": 500
+      },
+      "input_sha256": "20b6193843e99e11fcf4abed346622d583c60bd3ec815ce11a4370742e7e607f",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 81,
+      "comparison": {
+        "complex_relative_error": 6.128098247756797e-13,
+        "phase_maximized_overlap": 0.9999999999999998,
+        "norm_ratio": 0.9999999999999974
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.999703558876932,
+        "phase_maximized_overlap": 0.3453720557922544,
+        "norm_ratio": 0.9999999999999974
+      },
+      "spectrum_sha256": "b044d00fbd3f4bda56374c18a66da7c2bd0d4875053f97aa8e7819fe67d06e5f",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 30,
+        "mass2_solar": 20,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 128,
+        "sample_rate_hz": 256,
+        "distance_mpc": 10
+      },
+      "input_sha256": "580a1fbfa3e096e2a5fee5028fc5411bc78d7434b74a6c992f64b4458579ae75",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 21,
+      "comparison": {
+        "complex_relative_error": 1.6849670712767e-13,
+        "phase_maximized_overlap": 1.0,
+        "norm_ratio": 0.9999999999999997
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.9988966826654184,
+        "phase_maximized_overlap": 0.11598424792491745,
+        "norm_ratio": 0.9999999999999997
+      },
+      "spectrum_sha256": "dc2793513709028a25b3b2b5f2136dfdb9c6f2bf213738e1bccea67c3216f687",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 30,
+        "mass2_solar": 20,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 128,
+        "sample_rate_hz": 256,
+        "distance_mpc": 500
+      },
+      "input_sha256": "ee53cce8b354e112d9b288b4cf052aac02689eceb66f45257e7e1c4319fe1b25",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 21,
+      "comparison": {
+        "complex_relative_error": 1.684009905133421e-13,
+        "phase_maximized_overlap": 0.9999999999999998,
+        "norm_ratio": 0.9999999999999997
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.9988966826654184,
+        "phase_maximized_overlap": 0.11598424792491749,
+        "norm_ratio": 0.9999999999999997
+      },
+      "spectrum_sha256": "3e42b260ae54dd3314362d624ee190310df052eb12d6398096b4dc74d7da3efb",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 30,
+        "mass2_solar": 20,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 256,
+        "sample_rate_hz": 256,
+        "distance_mpc": 10
+      },
+      "input_sha256": "af29a878f2059b09d698094d930c4ced4afbf808baf762d973a63fa12172b950",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 41,
+      "comparison": {
+        "complex_relative_error": 1.6946614477508633e-13,
+        "phase_maximized_overlap": 1.0,
+        "norm_ratio": 1.0000000000000009
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.9988966826654182,
+        "phase_maximized_overlap": 0.11246740472735571,
+        "norm_ratio": 1.0000000000000009
+      },
+      "spectrum_sha256": "ec4013e2e0abd421fbc798187d9d690d0bf2cf25ec3f3070b2cd4074dfb87174",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 30,
+        "mass2_solar": 20,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 256,
+        "sample_rate_hz": 256,
+        "distance_mpc": 500
+      },
+      "input_sha256": "22f166cb491814b566a6787d642daa065d6b89bd93b482e605c310279caa7bf3",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 41,
+      "comparison": {
+        "complex_relative_error": 1.6910378008726418e-13,
+        "phase_maximized_overlap": 1.0,
+        "norm_ratio": 1.000000000000001
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.9988966826654184,
+        "phase_maximized_overlap": 0.11246740472735578,
+        "norm_ratio": 1.000000000000001
+      },
+      "spectrum_sha256": "0a45702bc5a88f37824ab31191275134219f43d99a391d70d0c742af3a3c42e9",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 30,
+        "mass2_solar": 20,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 512,
+        "sample_rate_hz": 256,
+        "distance_mpc": 10
+      },
+      "input_sha256": "0518e7c6ad81c56d9928bc090c58c78a4fba12d4306ea99a0b962bc3cd3e0e33",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 81,
+      "comparison": {
+        "complex_relative_error": 1.6094158957695078e-13,
+        "phase_maximized_overlap": 1.0,
+        "norm_ratio": 0.9999999999999977
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.9988966826654184,
+        "phase_maximized_overlap": 0.11244247033863014,
+        "norm_ratio": 0.9999999999999977
+      },
+      "spectrum_sha256": "316ab3f684f923469e29481655737bfab10e760bd37704113275509f9e8c721d",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 30,
+        "mass2_solar": 20,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 512,
+        "sample_rate_hz": 256,
+        "distance_mpc": 500
+      },
+      "input_sha256": "257bf0a1e4dce612ffda27bcd9d9a54772349ebb2f5bab48a33ef6d7c0deceb2",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 81,
+      "comparison": {
+        "complex_relative_error": 1.6083953974738743e-13,
+        "phase_maximized_overlap": 1.0,
+        "norm_ratio": 0.9999999999999979
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.9988966826654189,
+        "phase_maximized_overlap": 0.11244247033863014,
+        "norm_ratio": 0.9999999999999979
+      },
+      "spectrum_sha256": "365defba4c170b40fa660b2b1282d729ea4165ac2f846038f9b949d19dbe1bf0",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 60,
+        "mass2_solar": 5,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 128,
+        "sample_rate_hz": 256,
+        "distance_mpc": 10
+      },
+      "input_sha256": "2c1bad9a61a3817539f10ac9d0e52458ccce6c2c7f5ab8ed9432c6c747202b1b",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 21,
+      "comparison": {
+        "complex_relative_error": 1.5526654335398938e-13,
+        "phase_maximized_overlap": 0.9999999999999998,
+        "norm_ratio": 0.9999999999999994
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.99818323851643,
+        "phase_maximized_overlap": 0.15847283753163952,
+        "norm_ratio": 0.9999999999999994
+      },
+      "spectrum_sha256": "4349401937612d6d5b6502a9f16e79b9df8d468023d39ad95f7f7c22b38176c8",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 60,
+        "mass2_solar": 5,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 128,
+        "sample_rate_hz": 256,
+        "distance_mpc": 500
+      },
+      "input_sha256": "4e90c934771cdf4d8a3e36eb8b48aefb19898620972fdb61d1c73dd7b79b2e1b",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 21,
+      "comparison": {
+        "complex_relative_error": 1.5537976170955696e-13,
+        "phase_maximized_overlap": 1.0,
+        "norm_ratio": 0.9999999999999997
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.99818323851643,
+        "phase_maximized_overlap": 0.15847283753163952,
+        "norm_ratio": 0.9999999999999996
+      },
+      "spectrum_sha256": "c254cad4e9df31f1c783596e084361903eaaa57791195e2bdbe6e12adb0fcb81",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 60,
+        "mass2_solar": 5,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 256,
+        "sample_rate_hz": 256,
+        "distance_mpc": 10
+      },
+      "input_sha256": "74854e1d15986ffe0f9d1acd613800e9fb048781185bc8272e05b0e89e865ee1",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 41,
+      "comparison": {
+        "complex_relative_error": 1.486727072081797e-13,
+        "phase_maximized_overlap": 1.0,
+        "norm_ratio": 1.0000000000000009
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.9991625572011529,
+        "phase_maximized_overlap": 0.08139782696993358,
+        "norm_ratio": 1.0000000000000009
+      },
+      "spectrum_sha256": "cae43a17fb8b2192120555076aff90e7d1b13e78b80d72f4e725f3bc191b2fdf",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 60,
+        "mass2_solar": 5,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 256,
+        "sample_rate_hz": 256,
+        "distance_mpc": 500
+      },
+      "input_sha256": "fdda512ecb13a02f7e523ff9d11ca36321a68a4b013939edb72230d1858a1300",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 41,
+      "comparison": {
+        "complex_relative_error": 1.4876416187380266e-13,
+        "phase_maximized_overlap": 1.0,
+        "norm_ratio": 1.0000000000000009
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.9991625572011535,
+        "phase_maximized_overlap": 0.08139782696993354,
+        "norm_ratio": 1.0000000000000009
+      },
+      "spectrum_sha256": "86606db9bfc72a73b692ad9339f01ec2dfd71c629f5f7fa4a5622f2183c3a2f3",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 60,
+        "mass2_solar": 5,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 512,
+        "sample_rate_hz": 256,
+        "distance_mpc": 10
+      },
+      "input_sha256": "a61ad00e49e87ba4a5eeaf1b39d18e0de779636f02326217b7fd96a6c0dbdff0",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 81,
+      "comparison": {
+        "complex_relative_error": 1.730331594388016e-13,
+        "phase_maximized_overlap": 0.9999999999999998,
+        "norm_ratio": 0.9999999999999976
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.9993597118014825,
+        "phase_maximized_overlap": 0.020076502043592705,
+        "norm_ratio": 0.9999999999999974
+      },
+      "spectrum_sha256": "3168b6d03cb28d7457043c235b854d8f229d971b2cdff67a1179811ee0b5feb6",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    },
+    {
+      "status": "PASS",
+      "request": {
+        "mass1_solar": 60,
+        "mass2_solar": 5,
+        "f_low_hz": 20,
+        "f_high_hz": 60,
+        "samples": 512,
+        "sample_rate_hz": 256,
+        "distance_mpc": 500
+      },
+      "input_sha256": "771957003d917e968bc2c13bc7b4f6be4597c931a20747d2719a5ccad2821df3",
+      "policy": {
+        "version": 1,
+        "reference": "LALSimulation TaylorF2",
+        "lalsuite_version": "7.26.16",
+        "phase_order": 0,
+        "amplitude_order": 0,
+        "complex_relative_tolerance": 1e-08,
+        "conversion": "negative complex conjugation of LAL TaylorF2; no fitted alignment",
+        "masses": "nominal solar GM / LAL G_SI, preserving gravitational mass",
+        "scope": "Newtonian nonspinning face-on waveform on identical interior bins"
+      },
+      "reference_versions": {
+        "lalsuite": "7.26.16",
+        "lal": "7.7.1",
+        "lalsimulation": "6.2.1"
+      },
+      "active_bins": 81,
+      "comparison": {
+        "complex_relative_error": 1.729381146000846e-13,
+        "phase_maximized_overlap": 0.9999999999999994,
+        "norm_ratio": 0.9999999999999976
+      },
+      "negative_controls": {
+        "amplitude_perturbation_rejected": true,
+        "opposite_phase_rejected": true
+      },
+      "higher_order_model_difference": {
+        "complex_relative_error": 1.9993597118014828,
+        "phase_maximized_overlap": 0.020076502043592733,
+        "norm_ratio": 0.9999999999999976
+      },
+      "spectrum_sha256": "80a02de813625d1edbce7b3149293bee4f10abb2ee59abd84ef63fa3ba8fa0ec",
+      "limits": [
+        "Agreement at common Newtonian order does not establish accuracy of that model.",
+        "3.5PN differences are reported, not hidden through phase/time fitting.",
+        "No spin, merger, ringdown, observational detection or specialist sampler validation."
+      ]
+    }
+  ],
+  "scope": "30 declared nonspinning Newtonian waveform comparisons; no observational validity claim."
+}

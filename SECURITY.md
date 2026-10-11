@@ -35,3 +35,7 @@ Only the local CLI parses HDF5; the HTTP API accepts bounded JSON. A required ex
 These controls do not sandbox the native h5py/HDF5 decoder. Use trusted source files and a known expected digest, not attacker-supplied arbitrary HDF5. Optional dependencies have a separate hash-pinned CI environment. A self-declared source URL/hash is not authentication; only the exact bundled reference payload receives the pinned-reference label.
 
 The dashboard forwards the original request JSON text to the API so duplicate-key rejection also applies to pasted and loaded requests.
+
+## Worker containment (0.6.0)
+
+Built-in child workers receive a system-setting environment allowlist, excluding parent service credentials. POSIX workers apply resource bounds; all platforms have deadlines. These controls are not a malicious-code sandbox or filesystem/network isolation. Experiment manifests select only registered built-ins. Resume reproduces cached semantic results before they authorize downstream stages. CLI checkpoint paths and the local workspace remain user-controlled trust boundaries.

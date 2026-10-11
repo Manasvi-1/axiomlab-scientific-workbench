@@ -324,15 +324,21 @@ FIELDS={
 def get_tools():
     from .gw import GW_TOOLS
     from .observations import OBSERVATION_TOOLS
-    return {**TOOLS, **GW_TOOLS, **OBSERVATION_TOOLS}
+    from .sampling import SAMPLER_TOOLS
+    return {**TOOLS, **GW_TOOLS, **OBSERVATION_TOOLS, **SAMPLER_TOOLS}
+
+
+def get_fields():
+    from .gw import GW_FIELDS
+    from .observations import OBSERVATION_FIELDS
+    from .sampling import SAMPLER_FIELDS
+    return {**FIELDS, **GW_FIELDS, **OBSERVATION_FIELDS, **SAMPLER_FIELDS}
 
 
 def calculate(spec):
     if not isinstance(spec,dict):raise InputError("Request must be a JSON object.")
-    from .gw import GW_FIELDS
-    from .observations import OBSERVATION_FIELDS
     tools = get_tools()
-    fields = {**FIELDS, **GW_FIELDS, **OBSERVATION_FIELDS}
+    fields = get_fields()
     tool=required(spec,"tool")
     if not isinstance(tool,str) or tool not in tools:raise InputError("Unknown tool; choose one of: "+", ".join(tools))
     extra=set(spec)-fields[tool]

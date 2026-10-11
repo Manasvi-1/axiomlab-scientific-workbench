@@ -2,7 +2,7 @@
 
 **Exact arithmetic, reproducible scientific workflows, and traceable results.**
 
-AxiomLab is a scientific computing workbench that brings calculation, verification, and execution records into one local workflow. Its browser dashboard, HTTP API, and command-line interface support four exact-arithmetic tools, five gravitational-wave numerical experiments, and an observational strain checker. The GW tools cover inspiral timing, synthetic waveforms, matched filtering, conditional amplitude inference, and noise sensitivity. Calculation records preserve inputs, verification outcomes, and source fingerprints, so results can be reviewed, exported, and replayed.
+AxiomLab is a scientific computing workbench that brings calculation, verification, and execution records into one local workflow. Its browser dashboard, HTTP API, and command-line interface support four exact-arithmetic tools, six gravitational-wave numerical experiments, and an observational strain checker. The GW tools cover inspiral timing, synthetic waveforms, matched filtering, conditional amplitude inference, and noise sensitivity. Calculation records preserve inputs, verification outcomes, and source fingerprints, so results can be reviewed, exported, and replayed.
 
 For broader scientific work, the distribution includes all **50 BootLoops 1.0.1 packages** and **six pinned upstream repositories**. AxiomLab adds locked dependency setup, environment diagnostics, source integrity verification, isolated test execution, and structured validation reports. Upstream implementations, authorship, and licenses remain intact.
 
@@ -46,7 +46,7 @@ Open [localhost:8765](http://127.0.0.1:8765). The application needs **Python 3.1
 
 Run history is stored locally in SQLite. Reports include the inputs, verification outcome, and information needed to replay the calculation. See the [application guide](apps/axiomlab/README.md) and [API reference](apps/axiomlab/docs/API.md).
 
-The dashboard covers all ten tools, with downloadable receipts and independent numerical comparisons for the GW experiments. The full toolkit uses the Python, Julia, and native interfaces documented by each scientific package.
+The dashboard covers all eleven tools, with downloadable receipts and independent numerical comparisons for the GW experiments. The full toolkit uses the Python, Julia, and native interfaces documented by each scientific package.
 
 ## Gravitational-wave experiments
 
@@ -59,6 +59,10 @@ python -m axiomlab replay receipt.json
 ```
 
 A 512-trial prior-predictive campaign recovered 90.04% coverage for nominal 90% amplitude intervals under its declared Gaussian model. Deliberately wrong timing, SNR and evidence are rejected. See [methods and validation](docs/GRAVITATIONAL_WAVES.md), [recent research](docs/RESEARCH.md), and the [development roadmap](docs/ROADMAP.md).
+
+## Validated experiment platform
+
+Version 0.6.0 adds a four-chain amplitude sampler, bounded experiment graphs with atomic checkpoints and semantic recovery, optional pinned LALSimulation comparison, six-scenario uncertainty validation, credential-filtered workers and a CycloneDX source/lock inventory. See [contracts, commands and evidence](docs/EXPERIMENT_PLATFORM.md). The new application suite discovers 174 tests; optional HDF5 tests run separately in CI.
 
 ## Public observational data
 

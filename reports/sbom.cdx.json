@@ -1,0 +1,884 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "AxiomLab",
+      "version": "0.6.0"
+    },
+    "properties": [
+      {
+        "name": "axiomlab:scope",
+        "value": "Pinned source snapshots and direct lock declarations. Not a resolved native-engine dependency graph, installed-environment inventory, license clearance or vulnerability scan."
+      },
+      {
+        "name": "axiomlab:source-lock-sha256",
+        "value": "82f31815bb5b2bed0bad8f385aab3baf41a381553e1032e074066c6ee4ef278d"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "source:bootloops",
+      "name": "bootloops",
+      "version": "e16ba2820a6cdfffd0f0ce970163b867c554db41",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/BootLoops-ai/bootloops"
+        }
+      ],
+      "properties": [
+        {
+          "name": "axiomlab:source-path",
+          "value": "vendor/bootloops"
+        },
+        {
+          "name": "axiomlab:pinned-files",
+          "value": "2115"
+        },
+        {
+          "name": "axiomlab:license-map",
+          "value": "THIRD_PARTY.md; component notices control"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "source:skills",
+      "name": "skills",
+      "version": "ca892277dcf0468d995f0036f3bd6d753a8afe7d",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/BootLoops-ai/skills"
+        }
+      ],
+      "properties": [
+        {
+          "name": "axiomlab:source-path",
+          "value": "vendor/skills"
+        },
+        {
+          "name": "axiomlab:pinned-files",
+          "value": "47"
+        },
+        {
+          "name": "axiomlab:license-map",
+          "value": "THIRD_PARTY.md; component notices control"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "source:kira",
+      "name": "kira",
+      "version": "31057b471e948a7ff7b80932a85a61194ded708b",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/BootLoops-ai/kira"
+        }
+      ],
+      "properties": [
+        {
+          "name": "axiomlab:source-path",
+          "value": "vendor/kira"
+        },
+        {
+          "name": "axiomlab:pinned-files",
+          "value": "286"
+        },
+        {
+          "name": "axiomlab:license-map",
+          "value": "THIRD_PARTY.md; component notices control"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "source:blade",
+      "name": "blade",
+      "version": "1013a7578a0f71783ab141f680a17115b3b88fe5",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/BootLoops-ai/blade"
+        }
+      ],
+      "properties": [
+        {
+          "name": "axiomlab:source-path",
+          "value": "vendor/blade"
+        },
+        {
+          "name": "axiomlab:pinned-files",
+          "value": "148"
+        },
+        {
+          "name": "axiomlab:license-map",
+          "value": "THIRD_PARTY.md; component notices control"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "source:amflow-cpp",
+      "name": "amflow-cpp",
+      "version": "3599533b8132b4d00e9074ad6b0ea7fa9b413aeb",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/BootLoops-ai/amflow-cpp"
+        }
+      ],
+      "properties": [
+        {
+          "name": "axiomlab:source-path",
+          "value": "vendor/amflow-cpp"
+        },
+        {
+          "name": "axiomlab:pinned-files",
+          "value": "976"
+        },
+        {
+          "name": "axiomlab:license-map",
+          "value": "THIRD_PARTY.md; component notices control"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "source:jackandjill",
+      "name": "jackandjill",
+      "version": "e0ccb07554d62b12634d5573da6328cf9dbbec32",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/BootLoops-ai/jackandjill"
+        }
+      ],
+      "properties": [
+        {
+          "name": "axiomlab:source-path",
+          "value": "vendor/jackandjill"
+        },
+        {
+          "name": "axiomlab:pinned-files",
+          "value": "466"
+        },
+        {
+          "name": "axiomlab:license-map",
+          "value": "THIRD_PARTY.md; component notices control"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/attrs@26.1.0",
+      "name": "attrs",
+      "version": "26.1.0",
+      "purl": "pkg:pypi/attrs@26.1.0",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/contourpy@1.4.0",
+      "name": "contourpy",
+      "version": "1.4.0",
+      "purl": "pkg:pypi/contourpy@1.4.0",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock,requirements.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cycler@0.12.1",
+      "name": "cycler",
+      "version": "0.12.1",
+      "purl": "pkg:pypi/cycler@0.12.1",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock,requirements.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cypari2@2.2.4",
+      "name": "cypari2",
+      "version": "2.2.4",
+      "purl": "pkg:pypi/cypari2@2.2.4",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-pari.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cysignals@1.12.6",
+      "name": "cysignals",
+      "version": "1.12.6",
+      "purl": "pkg:pypi/cysignals@1.12.6",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-pari.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/demes@0.2.3",
+      "name": "demes",
+      "version": "0.2.3",
+      "purl": "pkg:pypi/demes@0.2.3",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/dynesty@3.0.0",
+      "name": "dynesty",
+      "version": "3.0.0",
+      "purl": "pkg:pypi/dynesty@3.0.0",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock,requirements.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/fonttools@4.66.1",
+      "name": "fonttools",
+      "version": "4.66.1",
+      "purl": "pkg:pypi/fonttools@4.66.1",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock,requirements.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/gmpy2@2.2.1",
+      "name": "gmpy2",
+      "version": "2.2.1",
+      "purl": "pkg:pypi/gmpy2@2.2.1",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock,requirements.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/h5py@3.16.0",
+      "name": "h5py",
+      "version": "3.16.0",
+      "purl": "pkg:pypi/h5py@3.16.0",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "apps/axiomlab/requirements-gwosc-ci.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/iniconfig@2.3.1",
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "purl": "pkg:pypi/iniconfig@2.3.1",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock,requirements.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/jsonschema@4.26.0",
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "purl": "pkg:pypi/jsonschema@4.26.0",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/jsonschema-specifications@2025.9.1",
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "purl": "pkg:pypi/jsonschema-specifications@2025.9.1",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/kiwisolver@1.5.1",
+      "name": "kiwisolver",
+      "version": "1.5.1",
+      "purl": "pkg:pypi/kiwisolver@1.5.1",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock,requirements.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/lalsuite@7.26.16",
+      "name": "lalsuite",
+      "version": "7.26.16",
+      "purl": "pkg:pypi/lalsuite@7.26.16",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-reference.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/llvmlite@0.50.0",
+      "name": "llvmlite",
+      "version": "0.50.0",
+      "purl": "pkg:pypi/llvmlite@0.50.0",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/matplotlib@3.11.2",
+      "name": "matplotlib",
+      "version": "3.11.2",
+      "purl": "pkg:pypi/matplotlib@3.11.2",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock,requirements.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/mpmath@1.3.0",
+      "name": "mpmath",
+      "version": "1.3.0",
+      "purl": "pkg:pypi/mpmath@1.3.0",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock,requirements.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/msprime@1.4.4",
+      "name": "msprime",
+      "version": "1.4.4",
+      "purl": "pkg:pypi/msprime@1.4.4",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/networkx@3.5",
+      "name": "networkx",
+      "version": "3.5",
+      "purl": "pkg:pypi/networkx@3.5",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock,requirements.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/newick@1.11.0",
+      "name": "newick",
+      "version": "1.11.0",
+      "purl": "pkg:pypi/newick@1.11.0",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/numba@0.68.0",
+      "name": "numba",
+      "version": "0.68.0",
+      "purl": "pkg:pypi/numba@0.68.0",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/numpy@2.2.6",
+      "name": "numpy",
+      "version": "2.2.6",
+      "purl": "pkg:pypi/numpy@2.2.6",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "apps/axiomlab/requirements-gwosc-ci.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/numpy@2.3.3",
+      "name": "numpy",
+      "version": "2.3.3",
+      "purl": "pkg:pypi/numpy@2.3.3",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock,requirements.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/packaging@26.3",
+      "name": "packaging",
+      "version": "26.3",
+      "purl": "pkg:pypi/packaging@26.3",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock,requirements.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pillow@12.3.0",
+      "name": "pillow",
+      "version": "12.3.0",
+      "purl": "pkg:pypi/pillow@12.3.0",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock,requirements.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pluggy@1.6.0",
+      "name": "pluggy",
+      "version": "1.6.0",
+      "purl": "pkg:pypi/pluggy@1.6.0",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock,requirements.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pygments@2.21.0",
+      "name": "pygments",
+      "version": "2.21.0",
+      "purl": "pkg:pypi/pygments@2.21.0",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock,requirements.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyparsing@3.3.3",
+      "name": "pyparsing",
+      "version": "3.3.3",
+      "purl": "pkg:pypi/pyparsing@3.3.3",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock,requirements.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pytest@8.4.2",
+      "name": "pytest",
+      "version": "8.4.2",
+      "purl": "pkg:pypi/pytest@8.4.2",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock,requirements.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/python-dateutil@2.9.0.post0",
+      "name": "python-dateutil",
+      "version": "2.9.0.post0",
+      "purl": "pkg:pypi/python-dateutil@2.9.0.post0",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock,requirements.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/python-flint@0.8.0",
+      "name": "python-flint",
+      "version": "0.8.0",
+      "purl": "pkg:pypi/python-flint@0.8.0",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock,requirements.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyyaml@6.0.3",
+      "name": "pyyaml",
+      "version": "6.0.3",
+      "purl": "pkg:pypi/pyyaml@6.0.3",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock,requirements.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/referencing@0.37.0",
+      "name": "referencing",
+      "version": "0.37.0",
+      "purl": "pkg:pypi/referencing@0.37.0",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/rpds-py@2026.9.1",
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "purl": "pkg:pypi/rpds-py@2026.9.1",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/ruamel-yaml@0.19.1",
+      "name": "ruamel-yaml",
+      "version": "0.19.1",
+      "purl": "pkg:pypi/ruamel-yaml@0.19.1",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/scipy@1.16.2",
+      "name": "scipy",
+      "version": "1.16.2",
+      "purl": "pkg:pypi/scipy@1.16.2",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock,requirements.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/six@1.17.0",
+      "name": "six",
+      "version": "1.17.0",
+      "purl": "pkg:pypi/six@1.17.0",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock,requirements.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/sympy@1.14.0",
+      "name": "sympy",
+      "version": "1.14.0",
+      "purl": "pkg:pypi/sympy@1.14.0",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock,requirements.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/tskit@1.0.3",
+      "name": "tskit",
+      "version": "1.0.3",
+      "purl": "pkg:pypi/tskit@1.0.3",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/typing-extensions@4.16.0",
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "properties": [
+        {
+          "name": "axiomlab:declared-in-locks",
+          "value": "requirements-simulation.lock"
+        },
+        {
+          "name": "axiomlab:scope",
+          "value": "declared optional or toolkit dependency; not necessarily installed"
+        }
+      ]
+    }
+  ]
+}

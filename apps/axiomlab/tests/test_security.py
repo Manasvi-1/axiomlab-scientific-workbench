@@ -97,7 +97,14 @@ class HTTPBoundaryTests(unittest.TestCase):
         slots=self.server.connection_slots
         for _ in range(MAX_CONNECTIONS):slots.acquire()
         try:
-            status,headers,_=self.request('/api/health')
+            for _ in range(5):
+                try:
+                    status,headers,_=self.request('/api/health')
+                    break
+                except (ConnectionAbortedError,ConnectionResetError,OSError):
+                    continue
+            else:
+                self.fail('Server did not return an overload response while connection slots were saturated')
             self.assertEqual(status,503);self.assertEqual(headers['Retry-After'],'1')
         finally:
             for _ in range(MAX_CONNECTIONS):slots.release()

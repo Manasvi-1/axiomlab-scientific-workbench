@@ -7,6 +7,7 @@ from pathlib import Path
 import platform
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 from . import __version__
@@ -84,16 +85,21 @@ def source_fingerprint():
 
 
 def _run_worker(encoded, timeout, env, cwd):
-    """Run the reviewed worker while bounding captured stdout."""
-    proc = subprocess.Popen([sys.executable, '-m', 'axiomlab.worker'],
-                            stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                            stderr=subprocess.DEVNULL, env=env, cwd=cwd)
+    """Run the reviewed worker while keeping captured stdout within the receipt limit."""
+    # A bounded request file avoids blocking on a pipe when a worker never reads
+    # stdin. The child inherits its own handle, so the parent can close this one.
+    with tempfile.TemporaryFile() as request:
+        request.write(encoded.encode('utf-8'))
+        request.seek(0)
+        proc = subprocess.Popen([sys.executable, '-m', 'axiomlab.worker'],
+                                stdin=request, stdout=subprocess.PIPE,
+                                stderr=subprocess.DEVNULL, env=env, cwd=cwd)
     output = bytearray()
     overflow = threading.Event()
 
     def drain_stdout():
         while True:
-            chunk = proc.stdout.read(65536)
+            chunk = proc.stdout.read1(65536)
             if not chunk:
                 return
             remaining = MAX_RECEIPT_BYTES - len(output)
@@ -112,8 +118,6 @@ def _run_worker(encoded, timeout, env, cwd):
     reader.start()
     started = time.monotonic()
     try:
-        proc.stdin.write(encoded.encode('utf-8'))
-        proc.stdin.close()
         remaining = timeout - (time.monotonic() - started)
         if remaining <= 0:
             raise subprocess.TimeoutExpired(proc.args, timeout)

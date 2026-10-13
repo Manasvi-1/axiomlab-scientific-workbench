@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — worker report validation
+
+- Validate JSON returned by calculation workers before recording it; reject malformed payloads, duplicate keys, non-object envelopes, missing status fields and oversized stdout.
+- Add regression tests for malformed reports, duplicate keys, byte bounds, output overflow, timeouts and environment isolation.
+
 ## Unreleased — discrete PSD match reference
 
 - Add a bounded direct time-and-phase-maximized PSD overlap reference over an explicit integer circular-shift grid.

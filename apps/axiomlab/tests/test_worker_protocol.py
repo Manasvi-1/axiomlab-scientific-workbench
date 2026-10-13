@@ -1,10 +1,11 @@
-"""Regression checks for parsing bounded worker reports."""
+"""Regression checks for bounded parsing of worker reports."""
 import subprocess
 import sys
+import time
 import unittest
 from unittest.mock import patch
 
-from axiomlab.runtime import execute
+from axiomlab.runtime import execute, _run_worker
 
 SPEC = {'tool': 'integrate_polynomial', 'coefficients': ['1'], 'lower': '0', 'upper': '1'}
 
@@ -60,13 +61,36 @@ class WorkerProtocolTests(unittest.TestCase):
 
     def test_worker_timeout_still_kills_child(self):
         original_popen = subprocess.Popen
+        children = []
 
         def slow_worker(*args, **kwargs):
-            return original_popen([sys.executable, '-c', 'import time; time.sleep(5)'], **kwargs)
+            child = original_popen([sys.executable, '-c', 'import time; time.sleep(5)'], **kwargs)
+            children.append(child)
+            return child
 
         with patch('axiomlab.runtime.subprocess.Popen', side_effect=slow_worker):
-            report = execute(SPEC, timeout=0.05)
+            started = time.monotonic()
+            report = execute(dict(SPEC, padding='x' * 60000), timeout=0.05)
         self.assertEqual(report['status'], 'TIMEOUT')
+        self.assertLess(time.monotonic() - started, 3)
+        self.assertIsNotNone(children[0].poll())
+
+    def test_small_overflow_terminates_before_worker_finishes(self):
+        original_popen = subprocess.Popen
+        children = []
+
+        def stalled_worker(*args, **kwargs):
+            script = 'import sys,time; sys.stdout.buffer.write(b"x" * 1025); sys.stdout.buffer.flush(); time.sleep(10)'
+            child = original_popen([sys.executable, '-c', script], **kwargs)
+            children.append(child)
+            return child
+
+        with patch('axiomlab.runtime.MAX_RECEIPT_BYTES', 1024), \
+             patch('axiomlab.runtime.subprocess.Popen', side_effect=stalled_worker):
+            _, output, overflow = _run_worker('{}', 5, None, None)
+        self.assertTrue(overflow)
+        self.assertEqual(len(output), 1024)
+        self.assertIsNotNone(children[0].poll())
 
 
 if __name__ == '__main__':

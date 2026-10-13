@@ -82,6 +82,52 @@ def psd_weighted_overlap(actual, reference, psd):
             'psd_model': 'caller-declared one-sided PSD on supplied bins'}
 
 
+def time_phase_maximized_overlap(actual, reference, psd, frequency_bins, sample_count):
+    """Directly maximize a one-sided PSD overlap over phase and circular sample shifts.
+
+    Arrays contain frequency-domain values at the supplied positive-frequency
+    bin indices. The finite, periodic segment and integer-sample shift grid are
+    explicit; this is not a zero-padded, edge-safe, or continuous-time search.
+    The O(N * number_of_bins) implementation is deliberately bounded and is
+    intended as a transparent normalization reference.
+    """
+    if (type(sample_count) is not int or sample_count < 32 or sample_count > 4096
+            or sample_count & (sample_count - 1)):
+        raise InputError('sample_count must be a power of two in 32..4096.')
+    if not isinstance(frequency_bins, (list, tuple)) or len(frequency_bins) != len(actual):
+        raise InputError('frequency_bins must identify each supplied spectrum bin.')
+    previous = 0
+    for index in frequency_bins:
+        if type(index) is not int or not previous < index < sample_count // 2:
+            raise InputError('frequency_bins must be strictly increasing interior positive bins.')
+        previous = index
+    base = psd_weighted_overlap(actual, reference, psd)
+    actual_norm = base['actual_weighted_norm']
+    reference_norm = base['reference_weighted_norm']
+    whitened_actual = [(a / actual_norm) * math.sqrt(1.0 / float(s))
+                       for a, s in zip(actual, psd)]
+    whitened_reference = [(b / reference_norm) * math.sqrt(1.0 / float(s))
+                          for b, s in zip(reference, psd)]
+    correlations = []
+    for lag in range(sample_count):
+        real_terms, imag_terms = [], []
+        for k, a, b in zip(frequency_bins, whitened_actual, whitened_reference):
+            cross = a * b.conjugate()
+            angle = 2 * math.pi * k * lag / sample_count
+            cosine, sine = math.cos(angle), math.sin(angle)
+            real_terms.append(cross.real * cosine - cross.imag * sine)
+            imag_terms.append(cross.real * sine + cross.imag * cosine)
+        correlations.append(complex(math.fsum(real_terms), math.fsum(imag_terms)))
+    peak_lag = max(range(sample_count), key=lambda lag: abs(correlations[lag]))
+    return {'time_phase_maximized_overlap': min(1.0, abs(correlations[peak_lag])),
+            'zero_lag_phase_maximized_overlap': base['phase_maximized_overlap'],
+            'maximized_lag_samples': peak_lag,
+            'sample_count': sample_count,
+            'time_shift_maximized': True,
+            'shift_grid': 'all integer circular shifts of the declared periodic segment',
+            'psd_model': base['psd_model']}
+
+
 def _load_lalsuite():
     try:
         installed = version('lalsuite')

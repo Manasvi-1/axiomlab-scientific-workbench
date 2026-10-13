@@ -3,7 +3,8 @@ import unittest
 from unittest.mock import patch
 
 from axiomlab.core import InputError
-from axiomlab.reference import _load_lalsuite, compare_aligned_spin, psd_weighted_overlap
+from axiomlab.reference import (_load_lalsuite, compare_aligned_spin,
+                               psd_weighted_overlap, time_phase_maximized_overlap)
 
 
 class SpecialistReferenceTests(unittest.TestCase):
@@ -20,6 +21,33 @@ class SpecialistReferenceTests(unittest.TestCase):
         high_second_bin = psd_weighted_overlap([1, 1], [1, 0], [100, 1])
         self.assertGreater(low_second_bin['phase_maximized_overlap'],
                            high_second_bin['phase_maximized_overlap'])
+
+    def test_time_phase_overlap_recovers_integer_circular_shift(self):
+        reference = [1 + 0.5j, 0.25 - 2j, -1 + 0.75j]
+        bins = [2, 5, 9]
+        shift = 7
+        phase = complex(math.cos(0.41), math.sin(0.41))
+        actual = [value * phase * complex(math.cos(-2 * math.pi * k * shift / 64),
+                                           math.sin(-2 * math.pi * k * shift / 64))
+                  for k, value in zip(bins, reference)]
+        psd = [0.5, 2.0, 8.0]
+        result = time_phase_maximized_overlap(actual, reference, psd, bins, 64)
+        self.assertAlmostEqual(result['time_phase_maximized_overlap'], 1.0, places=14)
+        self.assertEqual(result['maximized_lag_samples'], shift)
+        self.assertLess(result['zero_lag_phase_maximized_overlap'], 1.0)
+        self.assertTrue(result['time_shift_maximized'])
+
+    def test_time_phase_overlap_refuses_unbounded_or_misaligned_grids(self):
+        for args in (
+            ([1, 2], [1, 2], [1, 1], [1], 64),
+            ([1, 2], [1, 2], [1, 1], [1, 1], 64),
+            ([1, 2], [1, 2], [1, 1], [0, 1], 64),
+            ([1, 2], [1, 2], [1, 1], [1, 32], 64),
+            ([1, 2], [1, 2], [1, 1], [1, 2], 8192),
+            ([1, 2], [1, 2], [1, 1], [1, 2], 63),
+        ):
+            with self.subTest(args=args), self.assertRaises(InputError):
+                time_phase_maximized_overlap(*args)
 
     def test_weighted_overlap_handles_large_finite_norms(self):
         result = psd_weighted_overlap([1e154, 0], [1e154, 0], [1, 1])

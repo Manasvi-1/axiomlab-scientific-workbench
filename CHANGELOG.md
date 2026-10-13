@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — discrete PSD match reference
+
+- Add a bounded direct time-and-phase-maximized PSD overlap reference over an explicit integer circular-shift grid.
+- Report the no-time-shift overlap alongside the maximized result and reject oversized or misaligned grids.
+- Add planted-shift and invalid-grid regressions; the external PyCBC adapter and parity campaign remain separate follow-up work.
+
 ## 0.13.0 — 2026-10-11
 
 - Expand aligned-spin TaylorF2 discrepancy coverage from 8 to 40 cases across five mass pairs and eight representative component-spin pairs.

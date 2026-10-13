@@ -10,9 +10,14 @@ SPEC = {'tool': 'integrate_polynomial', 'coefficients': ['1'], 'lower': '0', 'up
 
 
 class WorkerProtocolTests(unittest.TestCase):
-    def emulate_output(self, text):
-        response = subprocess.CompletedProcess(['worker'], 0, text, '')
-        with patch('axiomlab.runtime.subprocess.run', return_value=response):
+    def emulate_output(self, output):
+        original_popen = subprocess.Popen
+
+        def output_worker(*args, **kwargs):
+            script = 'import sys; sys.stdin.buffer.read(); sys.stdout.buffer.write(sys.argv[1].encode())'
+            return original_popen([sys.executable, '-c', script, output], **kwargs)
+
+        with patch('axiomlab.runtime.subprocess.Popen', side_effect=output_worker):
             return execute(SPEC)
 
     def test_malformed_json(self):

@@ -3,8 +3,7 @@
 ## Unreleased — worker report validation
 
 - Validate JSON returned by calculation workers before recording it; reject malformed payloads, duplicate keys, non-object envelopes, missing status fields and oversized stdout.
-- Add worker response regression tests with mocked subprocess results.
-- Stream worker stdout into a fixed-size buffer, terminate on overflow, and test oversized output and child timeouts.
+- Add regression tests for malformed reports, duplicate keys, byte bounds, output overflow, timeouts and environment isolation.
 
 ## 0.13.0 — 2026-10-11
 

@@ -7,6 +7,7 @@ from pathlib import Path
 import platform
 import subprocess
 import sys
+import threading
 import time
 from . import __version__
 from .core import InputError, canonical, digest
@@ -82,6 +83,58 @@ def source_fingerprint():
     return {"files":files,"sha256":digest(files)}
 
 
+def _run_worker(encoded, timeout, env, cwd):
+    """Run the reviewed worker while bounding captured stdout."""
+    proc = subprocess.Popen([sys.executable, '-m', 'axiomlab.worker'],
+                            stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                            stderr=subprocess.DEVNULL, env=env, cwd=cwd)
+    output = bytearray()
+    overflow = threading.Event()
+
+    def drain_stdout():
+        while True:
+            chunk = proc.stdout.read(65536)
+            if not chunk:
+                return
+            remaining = MAX_RECEIPT_BYTES - len(output)
+            if len(chunk) > remaining:
+                if remaining > 0:
+                    output.extend(chunk[:remaining])
+                overflow.set()
+                try:
+                    proc.kill()
+                except OSError:
+                    pass
+            elif not overflow.is_set():
+                output.extend(chunk)
+
+    reader = threading.Thread(target=drain_stdout, name='axiomlab-worker-output', daemon=True)
+    reader.start()
+    started = time.monotonic()
+    try:
+        proc.stdin.write(encoded.encode('utf-8'))
+        proc.stdin.close()
+        remaining = timeout - (time.monotonic() - started)
+        if remaining <= 0:
+            raise subprocess.TimeoutExpired(proc.args, timeout)
+        returncode = proc.wait(timeout=remaining)
+    except (BrokenPipeError, OSError):
+        if proc.poll() is None:
+            proc.kill()
+        proc.wait()
+        raise
+    except subprocess.TimeoutExpired:
+        if proc.poll() is None:
+            proc.kill()
+        proc.wait()
+        raise
+    finally:
+        reader.join()
+        if proc.stdout:
+            proc.stdout.close()
+    return returncode, bytes(output), overflow.is_set()
+
+
 def execute(spec, timeout=8.0):
     if isinstance(timeout,bool) or not isinstance(timeout,(int,float)) or not math.isfinite(timeout) or not 0<timeout<=60:raise ValueError("timeout must be within (0,60].")
     try:
@@ -95,16 +148,15 @@ def execute(spec, timeout=8.0):
     env['PYTHONPATH']=str(Path(__file__).resolve().parent.parent)
     env['PYTHONHASHSEED']='0'
     try:
-        proc=subprocess.run([sys.executable,'-m','axiomlab.worker'],input=encoded,
-            text=True,capture_output=True,timeout=timeout,env=env,
-            cwd=str(Path(__file__).resolve().parent.parent))
-        if proc.returncode!=0:
-            report={"status":"ERROR","error":{"type":"WorkerExit","message":f"Worker exited with code {proc.returncode}."}}
-        elif len(proc.stdout.encode('utf-8')) > MAX_RECEIPT_BYTES:
+        returncode, stdout, overflow = _run_worker(
+            encoded, timeout, env, str(Path(__file__).resolve().parent.parent))
+        if overflow:
             report={"status":"ERROR","error":{"type":"WorkerProtocol","message":"Worker report exceeds the allowed receipt size."}}
+        elif returncode!=0:
+            report={"status":"ERROR","error":{"type":"WorkerExit","message":f"Worker exited with code {returncode}."}}
         else:
             try:
-                report=read_json(proc.stdout,max_bytes=MAX_RECEIPT_BYTES)
+                report=read_json(stdout.decode('utf-8'),max_bytes=MAX_RECEIPT_BYTES)
                 if not isinstance(report.get('status'),str):
                     raise InputError("Worker report has no string status.")
             except (InputError,UnicodeError,ValueError,TypeError):

@@ -4,7 +4,7 @@
 
 - Validate JSON returned by calculation workers before recording it; reject malformed payloads, duplicate keys, non-object envelopes, missing status fields and oversized stdout.
 - Add worker response regression tests with mocked subprocess results.
-- Accepted output size is bounded after subprocess completion; peak pipe-buffer memory is not yet independently capped.
+- Stream worker stdout into a fixed-size buffer, terminate on overflow, and test oversized output and child timeouts.
 
 ## 0.13.0 — 2026-10-11
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — worker report validation
+
+- Validate JSON returned by calculation workers before recording it; reject malformed payloads, duplicate keys, non-object envelopes, missing status fields and oversized stdout.
+- Add regression tests for malformed reports, duplicate keys, byte bounds, output overflow, timeouts and environment isolation.
+
 ## 0.13.0 — 2026-10-11
 
 - Expand aligned-spin TaylorF2 discrepancy coverage from 8 to 40 cases across five mass pairs and eight representative component-spin pairs.

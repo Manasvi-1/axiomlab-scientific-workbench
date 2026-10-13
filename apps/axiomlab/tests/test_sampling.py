@@ -20,9 +20,9 @@ class SamplingTests(unittest.TestCase):
     def test_constant_chains(self):
         with self.assertRaises(InputError):diagnose([[1]*64,[1]*64])
     def test_worker_credentials(self):
-        original=subprocess.run;captured={}
-        def run(*args,**kwargs):captured.update(kwargs['env']);return original(*args,**kwargs)
-        with patch.dict(os.environ,{'AXIOMLAB_TEST_SECRET':'private','OPENAI_API_KEY':'dummy'}),patch('axiomlab.runtime.subprocess.run',side_effect=run):
+        original=subprocess.Popen;captured={}
+        def popen(*args,**kwargs):captured.update(kwargs['env']);return original(*args,**kwargs)
+        with patch.dict(os.environ,{'AXIOMLAB_TEST_SECRET':'private','OPENAI_API_KEY':'dummy'}),patch('axiomlab.runtime.subprocess.Popen',side_effect=popen):
             report=execute({'tool':'integrate_polynomial','coefficients':['1'],'lower':'0','upper':'1'})
         self.assertEqual(report['status'],'VERIFIED');self.assertNotIn('AXIOMLAB_TEST_SECRET',captured);self.assertNotIn('OPENAI_API_KEY',captured)
         if os.name=='posix':self.assertEqual(report['containment']['platform_resource_limits']['RLIMIT_CORE'],0)

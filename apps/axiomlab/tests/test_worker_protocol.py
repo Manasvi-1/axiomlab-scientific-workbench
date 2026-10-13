@@ -1,5 +1,6 @@
 """Regression checks for parsing bounded worker reports."""
 import subprocess
+import sys
 import unittest
 from unittest.mock import patch
 
@@ -38,6 +39,29 @@ class WorkerProtocolTests(unittest.TestCase):
     def test_valid_status(self):
         report = self.emulate_output('{"status":"VERIFIED"}')
         self.assertEqual(report['status'], 'VERIFIED')
+
+    def test_output_overflow_is_stopped_while_streaming(self):
+        original_popen = subprocess.Popen
+
+        def noisy_worker(*args, **kwargs):
+            script = 'import sys; sys.stdin.buffer.read(); sys.stdout.buffer.write(b"x" * 4194304)'
+            return original_popen([sys.executable, '-c', script], **kwargs)
+
+        with patch('axiomlab.runtime.MAX_RECEIPT_BYTES', 1024), \
+             patch('axiomlab.runtime.subprocess.Popen', side_effect=noisy_worker):
+            report = execute(SPEC)
+        self.assertEqual(report['status'], 'ERROR')
+        self.assertEqual(report['error']['type'], 'WorkerProtocol')
+
+    def test_worker_timeout_still_kills_child(self):
+        original_popen = subprocess.Popen
+
+        def slow_worker(*args, **kwargs):
+            return original_popen([sys.executable, '-c', 'import time; time.sleep(5)'], **kwargs)
+
+        with patch('axiomlab.runtime.subprocess.Popen', side_effect=slow_worker):
+            report = execute(SPEC, timeout=0.05)
+        self.assertEqual(report['status'], 'TIMEOUT')
 
 
 if __name__ == '__main__':
